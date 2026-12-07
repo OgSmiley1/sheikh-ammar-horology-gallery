@@ -177,6 +177,43 @@ for (const file of [...walk(path.join(root, 'dist')), ...(existsSync(path.join(r
 // a wear claim needs a photograph of him; a portrait pairing never claims wear
 for (const w of data.watches) if (w.wornClaim && !w.provenance.some(p => p.type === 'owner_archive' && p.subject === 'photograph')) fail(`watches.json: ${w.slug} claims wear without a photograph of His Highness`);
 
+// The share card: every page must declare the same 1200×630 landscape image, and the file
+// must really be that shape. A portrait unfurls as a narrow strip or a thumbnail.
+const SITE = 'https://museum-current-production.up.railway.app';
+const jpegSize = (file) => {
+  const b = readFileSync(file);
+  for (let i = 2; i < b.length - 9;) {
+    if (b[i] !== 0xff) { i++; continue; }
+    const m = b[i + 1];
+    if (m >= 0xc0 && m <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(m)) return { h: b.readUInt16BE(i + 5), w: b.readUInt16BE(i + 7) };
+    i += 2 + b.readUInt16BE(i + 2);
+  }
+  fail('og-cover.jpg: not a readable JPEG');
+};
+const cover = path.join(root, 'dist/og-cover.jpg');
+if (!existsSync(cover)) fail('dist/og-cover.jpg missing — run scripts/build-og-cover.mjs');
+const coverSize = jpegSize(cover);
+if (coverSize.w !== 1200 || coverSize.h !== 630) fail(`og-cover.jpg is ${coverSize.w}×${coverSize.h}; social cards want 1200×630`);
+for (const [route, doc] of Object.entries(html)) {
+  for (const tag of ['og:image" content="' + SITE + '/og-cover.jpg', 'og:image:width" content="1200', 'og:image:height" content="630', 'twitter:card" content="summary_large_image'])
+    if (!doc.includes(tag)) fail(`${route}: share card tag missing or wrong (${tag.split('"')[0]})`);
+  if (/og:image" content="[^"]*\/(images|assets)\//.test(doc)) fail(`${route}: og:image points at a page photograph, not the 1200×630 card`);
+}
+
+// Nothing is published that no page asks for. dist/ is served whole, so an image left in it
+// is public whether or not the site links to it — that is how a truncated frame and four
+// stray source photographs came to be served for months. Keep unused originals in
+// source-media/, which the Dockerfile does not copy.
+const served = walk(path.join(root, 'dist'));
+const referenced = new Set();
+for (const file of served) {
+  if (!/\.(html|js|css|json|xml|webmanifest|svg)$/i.test(file)) continue;
+  for (const [ref] of readFileSync(file, 'utf8').matchAll(/[\w./-]+\.(?:webp|jpe?g|png|mp4)/gi)) referenced.add(path.basename(ref));
+}
+const orphans = served.filter(f => /\.(webp|jpe?g|png|mp4)$/i.test(f) && !referenced.has(path.basename(f)))
+  .map(f => path.relative(path.join(root, 'dist'), f));
+if (orphans.length) fail(`dist/ serves ${orphans.length} image(s) no page references — move them to source-media/: ${orphans.join(', ')}`);
+
 const royalFiles = readdirSync(path.join(root, 'dist/assets/royal'));
 if (royalFiles.length !== 45) fail(`assets/royal: expected 45 images, found ${royalFiles.length}`);
 if (statSync(path.join(root, 'dist/images/sheikh/sheikh-portrait-1.webp')).size < 10000) fail('hero portrait missing');

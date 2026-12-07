@@ -1,6 +1,45 @@
 # Sheikh Ammar Horology Museum — Current Project State
 
-Updated: 3 October 2026
+Updated: 7 December 2026
+
+## 7 December 2026 — two-month check, security, and a published-surface pass
+**Nothing had moved since 3 October.** `main` is still `88013ab` (27 Sept), so the live site
+has none of this branch's work; draft PR #43 has been open and unreviewed for two months.
+Still owed by the owner: review and merge, the password (below), the 6264/6241 identity, a
+clean 5278 "Horse" maker image.
+
+- **Security — the repository is public, and the admin password was in it.** `MOATH123` was
+  hardcoded in `seed-database.ts` *and* `seed-database.mjs` (CLAUDE.md had recorded only the
+  `.ts`), and it was printed to the console on seed. Both now require `SEED_ADMIN_USERNAME`
+  and `SEED_ADMIN_PASSWORD` and throw without them; the log no longer prints a password.
+  The old lockout worry does not apply: `railway.json` builds only `museum/Dockerfile`, so
+  nothing deployed seeds that database. **It remains in ~8 commits of public history** —
+  removing it from the files does not remove it from history. The owner still has to retire
+  that password wherever it is used, and anywhere it was reused.
+- **1.2 MB was being served that no page asks for.** `dist/` is published whole, so eight
+  unreferenced images were public — among them `watchmaking-event.webp`, which the gate
+  itself calls truncated and "must not be published". Moved to `museum/source-media/unpublished/`
+  (kept, not deleted; the Dockerfile copies only `dist/` and `scripts/`). New gate fails the
+  build on any image in `dist/` that no page references.
+- **The share card.** `og:image` pointed at the 840×1280 portrait, which WhatsApp and X crop
+  to a strip. There is now a real 1200×630 card (`dist/og-cover.jpg`) built by
+  `scripts/build-og-cover.mjs` from `scripts/og-cover.html`, in the site's own register —
+  his portrait held to its own half so no type crosses his face. Pages gained `og:type`,
+  `og:url`, `og:site_name`, `og:locale` (+alternate), image type/width/height/alt and the
+  full `twitter:` set. Gated: the file must exist, be 1200×630, and be the image every page
+  declares.
+- **`CLAUDE.md` rewritten** (302 → 178 lines). It still said 33 pieces, 9 maisons including a
+  Tudor, and `docs/` on GitHub Pages — which is how a session in October handed the owner a
+  dead URL. Now: 45 pieces, 8 maisons, `museum/dist/` on Railway, the gates, and the real
+  open items. September's fuller provenance notes stay in this file and in git history.
+- **Typography finally verified.** Google Fonts was unreachable in October; it is reachable
+  now, so Amiri / Cormorant Garamond / IBM Plex Sans Arabic / Jost were confirmed loading and
+  rendering on home, collection and His Highness, phone and desktop, with no page errors.
+- **Known environment issue:** Pillow is broken in this container (the system `PIL` shadows
+  the pip build), so `build_royal_media.py` cannot run here. The royal images are already
+  built and committed, so nothing was blocked — but a future session rebuilding them needs a
+  virtualenv.
+- Verified: `npm test` 49/49, `verify-rendered` 160/160, both new gates mutation-tested.
 
 ## 3 October 2026 — content integrity rule, and a polish pass (uncommitted until the owner says so)
 **The rule (now gated in `verify-museum.mjs`):** the site is His Highness's own collection. A
