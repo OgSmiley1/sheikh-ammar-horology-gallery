@@ -58,14 +58,16 @@ house's provenance essay crossed with an Islamic manuscript.
 
 ## 3. THE NUMBERS (authoritative — from `museum/dist/watches.json`)
 
-- **45** timepieces
-- **8** maisons: Patek Philippe (12), Rolex (12), Audemars Piguet (6), F.P. Journe (6),
-  Richard Mille (5), Artisans de Genève (2), H. Moser & Cie (1), Lederer (1)
+- **46** timepieces
+- **9** maisons: Patek Philippe (12), Rolex (12), Audemars Piguet (6), F.P. Journe (6),
+  Richard Mille (5), Artisans de Genève (2), H. Moser & Cie (1), Lederer (1),
+  Xhevdet Rexhepi (1)
 - **1954 – 2025**; 3 pieces undated
-- **38** photographs of His Highness with the piece · **7** portrait pairings
+- **39** photographs of His Highness with the piece · **7** portrait pairings
 
 > **There is no Tudor in this collection.** The post naming one shows a different man.
-> Earlier drafts of this file claimed 33 pieces and 9 maisons including Tudor. Both were wrong.
+> Earlier drafts of this file claimed 33 pieces and 9 maisons including Tudor — a different,
+> wrong 9. The current 9th maison is Xhevdet Rexhepi (added 7 Dec 2026), not Tudor.
 
 > **Valuations are not published on the site.** Do not add price figures to any page.
 

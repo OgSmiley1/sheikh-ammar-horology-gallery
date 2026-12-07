@@ -221,7 +221,7 @@ ${b('p', 'ولي عهد عجمان ورئيس المجلس التنفيذي. ت�
 
 <section class="section stone center" aria-labelledby="maisonsTitle">
 ${b('p', 'الدور', 'The Maisons', 'class="label"')}
-${b('h2', 'ثماني دور، وسبعة عقود من صناعة الساعات.', 'Eight maisons. Seven decades of watchmaking.', 'class="title" id="maisonsTitle"')}
+${b('h2', 'تسع دور، وسبعة عقود من صناعة الساعات.', 'Nine maisons. Seven decades of watchmaking.', 'class="title" id="maisonsTitle"')}
 <ul class="maisons-strip" id="maisons"></ul>
 <p style="margin-top:2.5rem"><a class="link" href="/watchmaking/">${b('span', 'اكتشف فن صناعة الساعات', 'Discover the art of watchmaking')}${arrow}</a></p>
 </section>`
@@ -250,7 +250,7 @@ const STORY = [
 const collection = shell({
   page: 'collection', route: '/collection/',
   titleAr: 'المجموعة | الشيخ عمّار بن حميد النعيمي', titleEn: 'The Collection | Sheikh Ammar bin Humaid Al Nuaimi',
-  descAr: 'خمسٌ وأربعون قطعة من ثماني دور، تُعرض كلٌّ منها إلى جانب صاحب السمو الشيخ عمّار بن حميد النعيمي.',
+  descAr: 'ستٌّ وأربعون قطعة من تسع دور، تُعرض كلٌّ منها إلى جانب صاحب السمو الشيخ عمّار بن حميد النعيمي.',
   main: `<section class="reel">
 <div class="reel-frames" id="reelFrames"></div>
 <p class="reel-caption" id="reelCaption"></p>
@@ -259,7 +259,7 @@ const collection = shell({
 ${b('p', 'المجموعة', 'The Collection', 'class="label"')}
 ${b('h1', 'للنفائس تفاصيلها.', 'Distinction is in the details.', 'class="display" id="collectionTitle"')}
 <span class="rule" aria-hidden="true"></span>
-${b('p', 'خمسٌ وأربعون قطعة من ثماني دور، امتدّت عبر سبعة عقود — كلٌّ منها إلى جانب صاحب السمو، وكلٌّ منها حكايةٌ يعرفها هواة الصنعة.', 'Forty-five timepieces from eight maisons, spanning seven decades — each shown with His Highness, each a story the connoisseurs of the craft already know.', 'class="lede"')}
+${b('p', 'ستٌّ وأربعون قطعة من تسع دور، امتدّت عبر سبعة عقود — كلٌّ منها إلى جانب صاحب السمو، وكلٌّ منها حكايةٌ يعرفها هواة الصنعة.', 'Forty-six timepieces from nine maisons, spanning seven decades — each shown with His Highness, each a story the connoisseurs of the craft already know.', 'class="lede"')}
 </section>
 <section class="films on-night" id="films" aria-labelledby="filmsTitle">
 <div class="inner center">
@@ -273,7 +273,7 @@ ${b('h2', 'المجموعة بعدسة الإعلام.', 'The collection, throug
 <section class="section story" id="story" aria-labelledby="storyTitle">
 <div class="inner center">
 ${b('p', 'حكاية المجموعة', 'The story of the collection', 'class="label"')}
-${b('h2', 'خمس قطع، وخمسة أبواب إلى ذائقة واحدة.', 'Five timepieces. Five doors into one discernment.', 'class="title" id="storyTitle"')}
+${b('h2', 'لكل ساعةٍ رمزها. ولكل رمزٍ حكايتُه.', 'Each watch, its emblem. Each emblem, its story.', 'class="title" id="storyTitle"')}
 ${b('p', 'لا تُروى المجموعة بالأرقام، بل بالرموز التي تحملها: صقرٌ وتنين، وحصانٌ وحجرٌ كريم، ومدينةٌ خليجية على ميناء يجمع العالم.', 'A collection is not told in figures, but in the emblems it carries: a hawk and a dragon, a horse and a stone, and a Gulf city on a dial that gathers the world.', 'class="body-2" style="margin-inline:auto"')}
 </div>
 <ol class="story-chapters">

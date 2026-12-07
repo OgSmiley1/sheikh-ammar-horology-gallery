@@ -1,6 +1,45 @@
 # Sheikh Ammar Horology Museum — Current Project State
 
-Updated: 7 December 2026
+Updated: 7 December 2026 (second entry)
+
+## 7 December 2026 (third pass) — a 46th piece, a title rewrite, a name/image audit
+Owner feedback on the story section's heading, plus a new photograph.
+
+- **The story section's title.** "خمس قطع، وخمسة أبواب إلى ذائقة واحدة." / "Five timepieces.
+  Five doors into one discernment." broke the site's own aphoristic house voice (short,
+  two-clause, no numbers — compare the home, exhibition, His Highness and Watchmaking
+  titles) by leading with a literal count. Replaced with **"لكل ساعةٍ رمزها. ولكل رمزٍ
+  حكايتُه." / "Each watch, its emblem. Each emblem, its story."** — matches the register,
+  carries no number, and sets up the five curated chapters without claiming to count them.
+- **46th piece: Xhevdet Rexhepi Minute Inerte**, platinum, green dial. Owner-supplied
+  spotter photograph (His Highness wearing it) plus a clean maker studio image. Verified
+  independently (Watchonista, GPHG) before entry: Xhevdet Rexhepi is Rexhep Rexhepi's
+  (Akrivia's founder) younger brother, trained at the same Geneva atelier before setting
+  this jumping-minute (dead-beat seconds) complication under his own name; 38 mm × 8.5 mm,
+  manual winding, 69 h reserve. The spotter caption's "10 pieces" (for the green dial) is
+  recorded as *reported*, not confirmed — it matches pre-release coverage of a 10-piece
+  green run within a wider 50-piece platinum edition, but no maker source was found stating
+  it directly, so the ledger's `identityNote` says exactly that rather than asserting it.
+  This is the site's 9th maison. Every count this touches follows: `watches.json` (46),
+  the royal-image count gate, the language gate's maison count (9), the collection page's
+  copy, the unit tests' card-count assertions, and `release/v1-manifest.json`'s
+  `recordCount`/`maisonCount` (that file turned out to still describe the live
+  `museum/dist` site, not a frozen historical snapshot — its drift was already visible
+  before this change, since it still named `watchmaking-event.webp`, the file the museum
+  gate itself refuses to publish).
+- **Name/image audit, as asked.** Re-ran the dHash near-duplicate scan at 46 records and
+  looked at the three "black-and-gold dial" Daytonas side by side. No new mismatch found.
+  The one genuine open question — `…-6264-green-strap` and `…-6241-john-player-special`
+  — is confirmed still correctly flagged: different photographs, visually similar watches,
+  not identical images; still needs the owner's or an expert's eye, per the site's own rule
+  against identifying a watch from resemblance alone.
+- **Incidental:** rebuilding royal images in a fresh Pillow virtualenv (the container's
+  system Pillow is still broken — see 7 Dec, second entry) re-encoded five unrelated,
+  already-published portrait-pairing images to different WebP bytes at the same quality
+  setting — a libwebp version difference, not a content change. Confirmed pixel-identical
+  side by side before committing.
+
+Verified: `npm test` 49/49, `verify-rendered` 160/160.
 
 ## 7 December 2026 (second pass) — the presentation pass
 The owner asked for work that does not read as machine-made: something he could hand to

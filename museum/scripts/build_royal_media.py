@@ -44,6 +44,10 @@ WATCH_BOX = {
 }
 
 PHOTOGRAPHS = {
+    # owner-supplied 7 Dec 2026 (celebwatchspotter-style post): His Highness wearing the
+    # piece | the maker's clean studio render. Person box stops short of the pasted price
+    # badge and the oversized marketing watch graphic at the left of the source frame.
+    'xhevdet-rexhepi-minute-inerte': ('museum/source-media/xhevdet-rexhepi-minute-inerte-sheikh-ammar.jpg', ('split', (420, 0, 1080, 1348), (0.4, 0.25), 'museum/source-media/xhevdet-rexhepi-minute-inerte-studio.jpg', 'contain')),
     'rolex-daytona-diw-motley-carbon': ('museum/dist/assets/watches/rolex-daytona-diw-motley-carbon.webp', 'cover-top'),
     # Third-party composites lay the maker's render over His Highness. Re-cut each as a
     # diptych so the render never covers him and the watch is shown whole beside him.
