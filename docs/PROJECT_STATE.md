@@ -2,6 +2,41 @@
 
 Updated: 7 December 2026
 
+## 7 December 2026 (second pass) — the presentation pass
+The owner asked for work that does not read as machine-made: something he could hand to
+His Highness. Screenshots of all five pages at both viewports, with the real typefaces,
+showed four defects and three design faults. All of it is CSS and generator-level; no
+content, no provenance and no gate thresholds were touched.
+
+**Defects, all confirmed by screenshot and re-shot after the fix**
+- *Phone hero collided with the masthead.* `.hero-copy` only cleared the fixed header above
+  900px, so on a phone the hero button drew through the wordmark. It now clears it at every
+  width.
+- *The film poster showed no face.* A 16/9 band taken at `50% 18%` from an 840×1280 portrait
+  cropped to the ghutra. Six candidate crops were rendered and compared; `34%` frames him
+  properly. The gradient over it was lightened so it no longer darkens his chin.
+- *The reference number was orphaned.* `dir="ltr"` keeps `6263` in digit order but also drags
+  the block to the left edge, away from the name it belongs to. Now aligned to the reading
+  side — scoped to the placard and split-feature, so the centred grid cards stay centred.
+- *The phone time band ate a third of the first screen*, stacked in three full-width rows.
+  The three readings now sit side by side.
+
+**Design**
+- *The mount.* Plates sat flat against the page like a web grid. Each now sits in a mount:
+  a hair of stone, one bronze rule, and weight beneath — a cabinet plate, not an `img`. The
+  lot numeral moved off the photograph onto the mount, where a museum would put it.
+- *A measured column.* `.body-2` carried `max-width` with no auto margin, so in Arabic the box
+  hugged the right edge and centred copy read as though it had slipped off its axis. Centred
+  copy is now centred by its box too, and held to a reading measure instead of running the
+  full 1440px.
+- *The section head.* The eyebrow sat a full line from its title and the lede nearly matched
+  it in size, so nothing led. The eyebrow now sits under a short engraved rule, the lede is
+  held back, and the title carries the weight.
+
+Verified: `npm test` 49/49 and `verify-rendered` 160/160 after the last change; both
+languages re-shot at 1512 and 390. The three easing curves, the AAA contrast floor and the
+weight budgets are untouched and still pass.
+
 ## 7 December 2026 — two-month check, security, and a published-surface pass
 **Nothing had moved since 3 October.** `main` is still `88013ab` (27 Sept), so the live site
 has none of this branch's work; draft PR #43 has been open and unreviewed for two months.
