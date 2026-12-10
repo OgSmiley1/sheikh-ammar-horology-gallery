@@ -29,49 +29,51 @@ function canvasTex(size, draw, repeat) {
   draw(c.getContext('2d'), size);
   const t = new CanvasTexture(c);
   t.colorSpace = SRGBColorSpace;
-  t.anisotropy = 8;
+  t.anisotropy = 16;
   if (repeat) { t.wrapS = t.wrapT = RepeatWrapping; t.repeat.set(repeat, repeat); }
   return t;
 }
-const dialTexture = () => canvasTex(1024, (g, s) => {
-  const c = s / 2;
-  const bg = g.createRadialGradient(c * .8, c * .7, 10, c, c, c);
+const dialTexture = () => canvasTex(2048, (g, s) => {
+  const c = s / 2, k = s / 1024;
+  const bg = g.createRadialGradient(c * .8, c * .7, 10 * k, c, c, c);
   bg.addColorStop(0, '#1a2b44'); bg.addColorStop(.7, '#0d1828'); bg.addColorStop(1, '#070d17');
   g.fillStyle = bg; g.fillRect(0, 0, s, s);
   g.translate(c, c);
   for (let i = 0; i < 360; i++) { // sunburst
     g.rotate(TAU / 360);
     g.strokeStyle = `rgba(255,255,255,${i % 2 ? .035 : .06})`;
-    g.beginPath(); g.moveTo(0, 20); g.lineTo(0, c); g.stroke();
+    g.beginPath(); g.moveTo(0, 20 * k); g.lineTo(0, c); g.stroke();
   }
   g.setTransform(1, 0, 0, 1, 0, 0); g.translate(c, c);
   for (let i = 0; i < 60; i++) { // minute track
     const a = i * TAU / 60, r1 = c * .955, r2 = i % 5 ? c * .925 : c * .9;
     g.strokeStyle = i % 5 ? 'rgba(232,220,196,.55)' : 'rgba(232,220,196,.9)';
-    g.lineWidth = i % 5 ? 2 : 4;
+    g.lineWidth = (i % 5 ? 2 : 4) * k;
     g.beginPath(); g.moveTo(Math.sin(a) * r1, -Math.cos(a) * r1); g.lineTo(Math.sin(a) * r2, -Math.cos(a) * r2); g.stroke();
   }
   g.fillStyle = '#d8bd8a'; g.textAlign = 'center'; g.textBaseline = 'middle';
-  g.font = '400 92px Amiri, serif'; g.fillText('ع', 0, -c * .45);
-  g.font = '500 30px Jost, sans-serif'; g.fillStyle = 'rgba(232,220,196,.85)';
+  g.font = `400 ${92 * k}px Amiri, serif`; g.fillText('ع', 0, -c * .45);
+  g.font = `500 ${30 * k}px Jost, sans-serif`; g.fillStyle = 'rgba(232,220,196,.85)';
   g.fillText('A J M A N', 0, c * .42);
-  g.font = '400 22px Jost, sans-serif'; g.fillStyle = 'rgba(232,220,196,.6)';
+  g.font = `400 ${22 * k}px Jost, sans-serif`; g.fillStyle = 'rgba(232,220,196,.6)';
   g.fillText('AUTOMATIC', 0, c * .52);
 });
-const perlage = () => canvasTex(256, (g, s) => {
+const perlage = () => canvasTex(512, (g, s) => {
+  const k = s / 256;
   g.fillStyle = '#b9b9b6'; g.fillRect(0, 0, s, s);
-  for (let y = 0; y < s + 32; y += 22) for (let x = 0; x < s + 32; x += 22) {
-    const gr = g.createRadialGradient(x, y, 1, x, y, 16);
+  for (let y = 0; y < s + 32 * k; y += 22 * k) for (let x = 0; x < s + 32 * k; x += 22 * k) {
+    const gr = g.createRadialGradient(x, y, 1, x, y, 16 * k);
     gr.addColorStop(0, 'rgba(255,255,255,.55)'); gr.addColorStop(.6, 'rgba(160,160,158,.25)'); gr.addColorStop(1, 'rgba(90,90,90,0)');
-    g.fillStyle = gr; g.beginPath(); g.arc(x, y, 16, 0, TAU); g.fill();
+    g.fillStyle = gr; g.beginPath(); g.arc(x, y, 16 * k, 0, TAU); g.fill();
   }
 }, 4);
-const cotes = (tint = '#c9c9c6') => canvasTex(256, (g, s) => {
+const cotes = (tint = '#c9c9c6') => canvasTex(512, (g, s) => {
+  const k = s / 256;
   g.fillStyle = tint; g.fillRect(0, 0, s, s);
-  for (let i = -s; i < s * 2; i += 32) {
-    const gr = g.createLinearGradient(i, 0, i + 32, 32);
+  for (let i = -s; i < s * 2; i += 32 * k) {
+    const gr = g.createLinearGradient(i, 0, i + 32 * k, 32 * k);
     gr.addColorStop(0, 'rgba(255,255,255,.0)'); gr.addColorStop(.5, 'rgba(255,255,255,.45)'); gr.addColorStop(1, 'rgba(0,0,0,.18)');
-    g.save(); g.translate(i, 0); g.rotate(-Math.PI / 5); g.fillStyle = gr; g.fillRect(0, -s, 32, s * 3); g.restore();
+    g.save(); g.translate(i, 0); g.rotate(-Math.PI / 5); g.fillStyle = gr; g.fillRect(0, -s, 32 * k, s * 3); g.restore();
   }
 }, 2);
 
@@ -106,7 +108,7 @@ export function mount(stage, { reduced = false, onPick } = {}) {
   canvas.className = 'stage3d';
   canvas.setAttribute('aria-hidden', 'true');
   const renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'low-power' });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 3));
   renderer.toneMapping = ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.05;
   const scene = new Scene();
