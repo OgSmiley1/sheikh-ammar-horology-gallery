@@ -1417,17 +1417,17 @@
       "imageWidth": 1284,
       "imageHeight": 1800,
       "royalImage": "/assets/royal/patek-philippe-grand-complications-minute-repeater.webp",
-      "royalPairing": "portrait",
-      "imageClass": "portrait_pair",
-      "wornClaim": false,
+      "royalPairing": "photograph",
+      "imageClass": "wrist",
+      "wornClaim": true,
       "provenance": [
         {
           "type": "owner_archive",
-          "subject": "portrait",
-          "source": "images/sheikh/sheikh-portrait-1.webp, images/sheikh/sheikh-portrait-2.jpg, images/sheikh-examining-watches.webp",
+          "subject": "photograph",
+          "source": "source-media/patek-5178g-sheikh-ammar.jpg (watch-spotter post showing His Highness wearing the piece; publisher marks, labels and prices cropped out)",
           "url": null,
-          "date": null,
-          "permission": "gathered by the owner from public social media; owner-confirmed 26 Sep 2026",
+          "date": "2026-10-02",
+          "permission": "gathered by the owner from public social media and supplied 2 Oct 2026",
           "status": "owner-confirmed"
         },
         {
@@ -1988,10 +1988,10 @@
         {
           "type": "owner_archive",
           "subject": "photograph",
-          "source": "archive fp-journe-tourbillon-souverain.webp (Public appearance crop; product details remain source-reviewed)",
+          "source": "source-media/fp-journe-tourbillon-souverain-jade-sheikh-ammar.jpg (watch-spotter post showing His Highness wearing the piece; publisher marks, labels and prices cropped out)",
           "url": null,
-          "date": null,
-          "permission": "gathered by the owner from public social media; owner-confirmed 26 Sep 2026",
+          "date": "2026-10-02",
+          "permission": "gathered by the owner from public social media and supplied 2 Oct 2026",
           "status": "owner-confirmed"
         },
         {
@@ -2123,17 +2123,17 @@
       "imageWidth": 1284,
       "imageHeight": 1800,
       "royalImage": "/assets/royal/patek-philippe-grand-complications-110th-second-monopusher-chronograph.webp",
-      "royalPairing": "portrait",
-      "imageClass": "portrait_pair",
-      "wornClaim": false,
+      "royalPairing": "photograph",
+      "imageClass": "wrist",
+      "wornClaim": true,
       "provenance": [
         {
           "type": "owner_archive",
-          "subject": "portrait",
-          "source": "images/sheikh/sheikh-portrait-1.webp, images/sheikh/sheikh-portrait-2.jpg, images/sheikh-examining-watches.webp",
+          "subject": "photograph",
+          "source": "source-media/patek-5470p-sheikh-ammar.jpg (watch-spotter post showing His Highness wearing the piece; publisher marks, labels and prices cropped out)",
           "url": null,
-          "date": null,
-          "permission": "gathered by the owner from public social media; owner-confirmed 26 Sep 2026",
+          "date": "2026-10-02",
+          "permission": "gathered by the owner from public social media and supplied 2 Oct 2026",
           "status": "owner-confirmed"
         },
         {
@@ -2416,10 +2416,10 @@
         {
           "type": "owner_archive",
           "subject": "photograph",
-          "source": "archive patek-philippe-calatrava.webp (Public appearance image; model association kept editorially bounded)",
+          "source": "source-media/patek-5278-horse-sheikh-ammar.jpg + patek-5278-horse-sheikh-ammar-2.jpg (watch-spotter post showing His Highness wearing the piece; publisher marks, labels and prices cropped out)",
           "url": null,
-          "date": null,
-          "permission": "gathered by the owner from public social media; owner-confirmed 26 Sep 2026",
+          "date": "2026-10-02",
+          "permission": "gathered by the owner from public social media and supplied 2 Oct 2026",
           "status": "owner-confirmed"
         }
       ]
@@ -2886,6 +2886,82 @@
           "subject": "identity",
           "source": "fpjourne.com",
           "url": "https://www.fpjourne.com/en/inside/timepieces/fpjourne-chronographe-rattrapante",
+          "date": null,
+          "permission": "public editorial reference",
+          "status": "url-cited"
+        }
+      ]
+    },
+    {
+      "id": 190003,
+      "brand": "Xhevdet Rexhepi",
+      "slug": "xhevdet-rexhepi-minute-inerte",
+      "nameEn": "Minute Inerte",
+      "nameAr": "مينوت إينرت",
+      "referenceNumber": "Minute Inerte",
+      "referenceEn": "Platinum · green dial",
+      "referenceAr": "بلاتين · ميناء أخضر",
+      "editorialEn": "A Swiss railway clock, closed into a 38 mm case: the seconds hand runs for fifty-eight seconds, rests for two at twelve, then releases the minute hand forward in one jump. Xhevdet Rexhepi — trained at his brother Rexhep's Geneva atelier, Akrivia, before setting this complication under his own name — in platinum, on a green dial, worn by His Highness.",
+      "editorialAr": "ساعة محطة سويسرية، مُحتواةً في علبة ٣٨ مم: يعمل عقرب الثواني ثمانياً وخمسين ثانية، ثم يسكن ثانيتين عند الثانية عشرة، فيُطلق عقرب الدقائق قفزةً واحدة إلى الأمام. كزافدات رجبي — الذي تدرّب في محترف أخيه رجب رجبي في جنيف، أكريفيا، قبل أن يضع هذه الآلية باسمه — بالبلاتين، على ميناء أخضر، على معصم سموّه.",
+      "materialEn": "Platinum",
+      "materialAr": "بلاتين",
+      "caseSizeEn": "38 mm × 8.5 mm",
+      "caseSizeAr": "٣٨ مم × ٨٫٥ مم",
+      "movementEn": "Manual-winding, jumping-minute (dead-beat) escapement, 18,000 vph",
+      "movementAr": "حركة يدوية التعبئة، بإفلات الدقيقة القافزة (النبض المتوقف)، بتردد ١٨٬٠٠٠ ذبذبة/ساعة",
+      "powerReserveEn": "69 hours",
+      "powerReserveAr": "٦٩ ساعة",
+      "complicationsEn": "Jumping minute (minute inerte / dead-beat seconds)",
+      "complicationsAr": "الدقيقة القافزة (مينوت إينرت / ثوانٍ متوقفة النبض)",
+      "yearReleased": 2023,
+      "displayOrder": 46,
+      "displayImage": "/assets/plates/xhevdet-rexhepi-minute-inerte.webp",
+      "mediaNoteEn": "Owner-supplied photograph from a watch-spotter post (7 Dec 2026); the pasted price graphic and publisher mark cropped out",
+      "mediaNoteAr": "صورة قدّمها المالك من منشور لرصد الساعات (٧ ديسمبر ٢٠٢٦)، مع استبعاد شارة السعر الملصقة وعلامة الناشر.",
+      "sourceUrls": [
+        "https://www.watchonista.com/watches/xhevdet-rexhepi-minute-inerte/",
+        "https://gphg.org/en/watches/minute-inerte"
+      ],
+      "identityNote": "Identified 7 Dec 2026 from the spotter post's own maker render, cross-checked against Watchonista and the GPHG entry: round platinum case, green dial with a sub-dial aperture at 6 o'clock showing the jumping-minute mechanism, 38 mm x 8.5 mm, manual winding — the Xhevdet Rexhepi Minute Inerte. The spotter post's '10 pieces' figure for the green dial matches pre-release reporting of 10 green-dial pieces within the wider platinum run (separately reported as 50 pieces, sold out); that total is from press coverage, not the maker, so it is recorded as reported, not confirmed.",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "royalImage": "/assets/royal/xhevdet-rexhepi-minute-inerte.webp",
+      "royalPairing": "photograph",
+      "imageClass": "wrist",
+      "wornClaim": true,
+      "provenance": [
+        {
+          "type": "owner_archive",
+          "subject": "photograph",
+          "source": "source-media/xhevdet-rexhepi-minute-inerte-sheikh-ammar.jpg (supplied in session, 7 Dec 2026; pasted price graphic and publisher mark cropped out of the published image)",
+          "url": null,
+          "date": "2026-12-07",
+          "permission": "gathered by the owner from public social media; owner-confirmed 7 Dec 2026",
+          "status": "owner-confirmed"
+        },
+        {
+          "type": "sighting_report",
+          "subject": "identity and specification",
+          "source": "watch-spotter caption, supplied by the owner: states this is the Crown Prince of Ajman wearing the piece, platinum, green dial, jumping-minute complication, limited to 10 pieces",
+          "url": null,
+          "date": "2026-12-07",
+          "permission": "spotter caption; treated as a lead, verified against the maker's coverage before entry (see identityNote)",
+          "status": "cited-no-url"
+        },
+        {
+          "type": "manufacturer",
+          "subject": "identity",
+          "source": "Watchonista editorial coverage of the Xhevdet Rexhepi Minute Inerte",
+          "url": "https://www.watchonista.com/watches/xhevdet-rexhepi-minute-inerte/",
+          "date": null,
+          "permission": "public editorial reference",
+          "status": "url-cited"
+        },
+        {
+          "type": "manufacturer",
+          "subject": "identity",
+          "source": "GPHG (Grand Prix d'Horlogerie de Genève) entry for Minute Inerte",
+          "url": "https://gphg.org/en/watches/minute-inerte",
           "date": null,
           "permission": "public editorial reference",
           "status": "url-cited"
