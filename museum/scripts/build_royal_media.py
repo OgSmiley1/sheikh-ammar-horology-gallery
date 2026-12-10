@@ -25,6 +25,11 @@ SIZE = 800
 HALF = SIZE // 2
 SEAM_CLEAR = 18  # the badge is a ~36px disc centred on the seam
 
+# Mild unsharp mask: the archive is social-media-resolution source material (soft,
+# re-compressed JPEGs). This counters that softness at output; it does not touch,
+# retouch or alter the content of any photograph of His Highness.
+SHARPEN = ImageFilter.UnsharpMask(radius=1.6, percent=55, threshold=2)
+
 # Person-panel crop box inside the 400x800 left half, where the default crops badly.
 PERSON_CROP = {
     # a child stands in the left of this frame; keep only His Highness
@@ -251,7 +256,8 @@ def main():
             out.paste(person, (0, 0))
             out.paste(watch_panel(slug, display), (HALF, 0))
             pairing = 'portrait'
-        out.save(OUT / f'{slug}.webp', 'WEBP', quality=84, method=6)
+        out = out.filter(SHARPEN)
+        out.save(OUT / f'{slug}.webp', 'WEBP', quality=90, method=6)
         w['royalImage'] = f'/assets/royal/{slug}.webp'
         w['royalPairing'] = pairing
     for i, (a, ha) in enumerate(portrait_panels):
