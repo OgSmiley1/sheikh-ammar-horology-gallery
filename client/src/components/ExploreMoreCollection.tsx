@@ -27,16 +27,16 @@ const allWatches: Watch[] = [
     reference: 'RM 26-02',
     price: { min: 600000, max: 900000 },
     story: {
-      en: 'A masterpiece combining aerospace materials with traditional craftsmanship. The "Evil Eye" tourbillon represents the pinnacle of technical innovation and artistic vision.',
-      ar: 'تحفة فنية تجمع بين مواد الطيران والحرفية التقليدية. يمثل توربيون "عين الشر" قمة الابتكار التقني والرؤية الفنية.',
+      en: 'The RM 26-02 centres on the Evil Eye motif. Its black TZP ceramic case has a 5N red-gold middle.',
+      ar: 'يرتكز تصميم RM 26-02 على عين الشر. صُنعت العلبة من سيراميك TZP الأسود، مع وسط من الذهب الأحمر عيار 5N.',
     },
     movement: 'Caliber RM 26-02, Manual-winding tourbillon',
-    case: 'Titanium with Evil Eye decoration',
+    case: 'Black TZP ceramic with 5N red-gold case middle',
     diameter: '38mm x 47mm',
     complications: ['Tourbillon', 'Hours', 'Minutes'],
     watchImage: '/watches-optimized/rm-26-02.webp',
-    rarity: 'Ultra Rare - Limited Production',
-    year: '2018',
+    rarity: 'Limited Edition — 25 pieces',
+    year: '2015',
   },
   {
     id: 2,
@@ -45,8 +45,8 @@ const allWatches: Watch[] = [
     reference: '5711/1300A-001',
     price: { min: 450000, max: 600000 },
     story: {
-      en: 'The olive green dial Nautilus represents the ultimate in rarity. Only a handful were produced before discontinuation, making it one of the most sought-after modern Patek Philippe watches.',
-      ar: 'يمثل نوتيلوس بالميناء الأخضر الزيتوني قمة الندرة. تم إنتاج حفنة فقط قبل التوقف، مما يجعلها واحدة من أكثر ساعات باتيك فيليب الحديثة المطلوبة.',
+      en: 'The olive-green dial and diamond-set bezel define this Nautilus reference. Its case is crafted in stainless steel.',
+      ar: 'يتميّز هذا المرجع من Nautilus بمينائه الأخضر الزيتوني وإطاره المرصّع بالألماس، مع علبة من الفولاذ المقاوم للصدأ.',
     },
     movement: 'Caliber 26-330 S C, Automatic',
     case: 'Stainless Steel',
@@ -63,16 +63,16 @@ const allWatches: Watch[] = [
     reference: '5470P-001',
     price: { min: 350000, max: 500000 },
     story: {
-      en: 'A unique 1/1 piece created for Only Watch 2019. This platinum chronograph with perpetual calendar represents the absolute pinnacle of Swiss watchmaking excellence.',
-      ar: 'قطعة فريدة 1/1 تم إنشاؤها لمزاد Only Watch 2019. يمثل هذا الكرونوغراف البلاتيني مع التقويم الدائم قمة التميز السويسري المطلقة في صناعة الساعات.',
+      en: 'The 5470P-001 is a platinum 1/10th-second monopusher chronograph, powered by the manually wound CH 29-535 PS 1/10 calibre.',
+      ar: 'المرجع 5470P-001 كرونوغراف أحادي الضاغط لقياس عُشر الثانية، يعمل بعيار CH 29-535 PS 1/10 ذي التعبئة اليدوية.',
     },
-    movement: 'Caliber CHR 27-525 PS Q, Manual-winding',
+    movement: 'Caliber CH 29-535 PS 1/10, Manual-winding',
     case: 'Platinum 950',
     diameter: '41mm',
-    complications: ['Perpetual Calendar', 'Chronograph', 'Moon Phase'],
+    complications: ['1/10th-second monopusher chronograph', 'Instantaneous 30-minute counter', 'Small seconds'],
     watchImage: '/watches-optimized/patek-5470p.webp',
     rarity: 'Unique Piece - 1/1',
-    year: '2019',
+    year: '2022',
   },
   {
     id: 4,
@@ -81,8 +81,8 @@ const allWatches: Watch[] = [
     reference: '5959P-001',
     price: { min: 300000, max: 450000 },
     story: {
-      en: 'The split-seconds chronograph in platinum represents centuries of horological expertise. A masterpiece of technical complexity and refined elegance.',
-      ar: 'يمثل الكرونوغراف المنقسم الثواني من البلاتين قروناً من الخبرة في صناعة الساعات. تحفة من التعقيد التقني والأناقة الراقية.',
+      en: 'This platinum reference features a split-seconds chronograph, allowing two elapsed-time readings from a single start.',
+      ar: 'يتميّز هذا المرجع المصنوع من البلاتين بكرونوغراف مقسّم الثواني، يتيح تسجيل قراءتين زمنيتين من توقيت واحد.',
     },
     movement: 'Caliber CHR 27-525 PS, Manual-winding',
     case: 'Platinum 950',
@@ -99,8 +99,8 @@ const allWatches: Watch[] = [
     reference: '26579CS.OO.1225CS.01',
     price: { min: 200000, max: 300000 },
     story: {
-      en: 'The Royal Oak Perpetual Calendar in stainless steel represents the perfect balance of sportiness and haute horlogerie. A modern icon with timeless appeal.',
-      ar: 'يمثل رويال أوك بالتقويم الدائم من الفولاذ المقاوم للصدأ التوازن المثالي بين الرياضة والساعات الراقية. أيقونة عصرية بجاذبية خالدة.',
+      en: 'The Royal Oak Perpetual Calendar pairs a stainless-steel case and bracelet with a perpetual calendar display.',
+      ar: 'يجمع Royal Oak Perpetual Calendar بين علبة وسوار من الفولاذ المقاوم للصدأ، ووظيفة التقويم الدائم.',
     },
     movement: 'Caliber 5134, Automatic',
     case: 'Stainless Steel',
@@ -129,7 +129,7 @@ export function ExploreMoreCollection() {
             className="text-center mb-16"
           >
             <p className="text-[11px] text-[#d4af37] font-semibold tracking-[0.45em] uppercase mb-5">
-              {isRTL ? 'التحف الاستثنائية' : 'Selected Pieces'}
+              {isRTL ? 'قطع مختارة' : 'Selected Timepieces'}
             </p>
             <div className="flex items-center justify-center gap-4 mb-7">
               <div className="h-px w-14 bg-gradient-to-r from-transparent to-[#d4af37]/50" />
@@ -146,10 +146,10 @@ export function ExploreMoreCollection() {
                 letterSpacing: '-0.015em',
               }}
             >
-              {isRTL ? 'استكشف المجموعة الكاملة' : 'Explore the Full Collection'}
+              {isRTL ? 'استكشف المجموعة' : 'Explore the Collection'}
             </h2>
             <p className="text-[#f5f2e8]/55" style={{ fontSize: 'clamp(0.95rem, 1.5vw, 1.05rem)' }}>
-              {isRTL ? 'اكتشف أندر الساعات الفاخرة في العالم' : "Discover the world's rarest luxury timepieces"}
+              {isRTL ? 'تعرّف إلى قطع مختارة من صناعة الساعات.' : "Selected timepieces from the world of horology."}
             </p>
           </motion.div>
 
@@ -314,7 +314,7 @@ export function ExploreMoreCollection() {
                   <div className="flex gap-4 mb-6">
                     <div className="flex-1 px-4 py-3 border border-[#d4af37] rounded">
                       <p className="text-[#d4af37] text-xs uppercase tracking-widest mb-1">
-                        {isRTL ? 'السعر' : 'Price Range'}
+                        {isRTL ? 'السعر التقديري' : 'Estimated Value'}
                       </p>
                       <p className="text-[#f5f2e8] font-semibold">
                         ${selectedWatch.price.min.toLocaleString()} - ${selectedWatch.price.max.toLocaleString()}
@@ -331,7 +331,7 @@ export function ExploreMoreCollection() {
                   {/* Complications */}
                   <div>
                     <p className="text-[#d4af37] text-xs uppercase tracking-widest mb-2">
-                      {isRTL ? 'المضاعفات' : 'Complications'}
+                      {isRTL ? 'الوظائف الساعية' : 'Functions'}
                     </p>
                     <div className="flex flex-wrap gap-2">
                       {selectedWatch.complications.map((comp, idx) => (

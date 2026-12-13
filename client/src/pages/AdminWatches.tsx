@@ -44,11 +44,11 @@ export default function AdminWatches() {
   // Delete watch mutation
   const deleteMutation = trpc.admin.deleteWatch.useMutation({
     onSuccess: () => {
-      toast.success("Watch deleted successfully");
+      toast.success("Timepiece deleted successfully");
       refetch();
     },
     onError: (error) => {
-      toast.error(error.message || "Failed to delete watch");
+      toast.error(error.message || "Failed to delete timepiece");
     },
   });
 

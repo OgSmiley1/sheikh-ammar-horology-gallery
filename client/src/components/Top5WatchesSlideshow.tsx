@@ -223,7 +223,7 @@ export function Top5WatchesSlideshow() {
       <button
         onClick={goToPrevious}
         className={`absolute ${language === 'ar' ? 'right-4' : 'left-4'} top-1/2 -translate-y-1/2 z-20 p-3 bg-black/50 hover:bg-black/70 text-white rounded-full transition-all duration-300 backdrop-blur-sm border border-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-black`}
-        aria-label={language === 'ar' ? 'الساعة السابقة' : 'Previous watch'}
+        aria-label={language === 'ar' ? 'القطعة السابقة' : 'Previous timepiece'}
       >
         {language === 'ar' ? <ChevronRight className="w-6 h-6" /> : <ChevronLeft className="w-6 h-6" />}
       </button>
@@ -231,7 +231,7 @@ export function Top5WatchesSlideshow() {
       <button
         onClick={goToNext}
         className={`absolute ${language === 'ar' ? 'left-4' : 'right-4'} top-1/2 -translate-y-1/2 z-20 p-3 bg-black/50 hover:bg-black/70 text-white rounded-full transition-all duration-300 backdrop-blur-sm border border-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-black`}
-        aria-label={language === 'ar' ? 'الساعة التالية' : 'Next watch'}
+        aria-label={language === 'ar' ? 'القطعة التالية' : 'Next timepiece'}
       >
         {language === 'ar' ? <ChevronLeft className="w-6 h-6" /> : <ChevronRight className="w-6 h-6" />}
       </button>

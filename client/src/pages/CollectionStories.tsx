@@ -21,72 +21,57 @@ interface Story {
 const stories: Story[] = [
   {
     id: 1,
-    title: {
-      en: 'The Beginning of a Legacy',
-      ar: 'بداية إرث عظيم',
-    },
+    title: { en: 'The Dial', ar: 'الميناء' },
     story: {
-      en: 'Sheikh Ammar\'s journey into horology began with a fascination for mechanical precision and artistic craftsmanship. His first acquisition, a vintage Rolex Daytona, sparked a passion that would grow into one of the world\'s most distinguished collections.',
-      ar: 'بدأت رحلة الشيخ عمار في عالم الساعات بشغف للدقة الميكانيكية والحرفية الفنية. كانت أول ساعة له، رولكس دايتونا عتيقة، شرارة أشعلت شغفاً نما ليصبح واحدة من أكثر المجموعات تميزاً في العالم.',
+      en: 'The dial presents the time and any additional indications. Its layout, finish and markers are specific to each reference.',
+      ar: 'يعرض الميناء الوقت والمؤشرات الإضافية. ويختلف تصميمه وتشطيبه وعلاماته باختلاف المرجع.'
     },
     image: '/watches/rolex-daytona.jpg',
-    year: '2010',
+    year: '',
     tone: 'heritage',
   },
   {
     id: 2,
-    title: {
-      en: 'The Pursuit of Innovation',
-      ar: 'السعي وراء الابتكار',
-    },
+    title: { en: 'Sub-dials', ar: 'الموانئ الفرعية' },
     story: {
-      en: 'Richard Mille\'s revolutionary approach to watchmaking captivated Sheikh Ammar. The RM 26-02 "Evil Eye" represents not just a timepiece, but a statement of technological advancement and artistic vision, combining aerospace materials with traditional craftsmanship.',
-      ar: 'أسلوب ريتشارد ميل الثوري في صناعة الساعات أسر الشيخ عمار. تمثل RM 26-02 "عين الشر" ليس مجرد ساعة، بل بياناً للتقدم التكنولوجي والرؤية الفنية، حيث تجمع بين مواد الطيران والحرفية التقليدية.',
+      en: 'Sub-dials provide separate indications. Depending on the calibre, they may display elapsed time, seconds or calendar information.',
+      ar: 'تُستخدم الموانئ الفرعية لعرض مؤشرات مستقلة. وقد تُظهر، بحسب العيار، الزمن المقاس أو الثواني أو بيانات التقويم.'
     },
     image: '/watches/rm-26-02.jpg',
-    year: '2018',
+    year: '',
     tone: 'innovation',
   },
   {
     id: 3,
-    title: {
-      en: 'Swiss Excellence',
-      ar: 'التميز السويسري',
-    },
+    title: { en: 'The Bezel', ar: 'الإطار' },
     story: {
-      en: 'Patek Philippe represents the pinnacle of Swiss watchmaking. The 5470P, with its perpetual calendar and split-seconds chronograph, embodies centuries of horological expertise. For Sheikh Ammar, it symbolizes the perfect marriage of tradition and technical mastery.',
-      ar: 'تمثل باتيك فيليب قمة صناعة الساعات السويسرية. تجسد 5470P، بتقويمها الدائم وكرونوغرافها المنقسم الثواني، قروناً من الخبرة في صناعة الساعات. بالنسبة للشيخ عمار، ترمز إلى الزواج المثالي بين التقليد والإتقان التقني.',
+      en: 'The bezel surrounds the crystal. It may be fixed or rotating, and on some references it serves a specific timing or measurement function.',
+      ar: 'يحيط الإطار بالزجاج. وقد يكون ثابتاً أو دوّاراً، ويؤدي في بعض المراجع وظيفة مرتبطة بقياس الوقت أو غيره.'
     },
     image: '/watches/patek-5470p.jpg',
-    year: '2020',
+    year: '',
     tone: 'craftsmanship',
   },
   {
     id: 4,
-    title: {
-      en: 'The Independent Spirit',
-      ar: 'الروح المستقلة',
-    },
+    title: { en: 'Movement and Calibre', ar: 'الحركة والعيار' },
     story: {
-      en: 'F.P. Journe\'s Chronomètre à Résonance showcases the brilliance of independent watchmaking. Its unique resonance phenomenon, where two balance wheels synchronize naturally, represents innovation unbounded by corporate constraints—a philosophy Sheikh Ammar deeply appreciates.',
-      ar: 'يعرض F.P. Journe Chronomètre à Résonance تألق صناعة الساعات المستقلة. ظاهرة الرنين الفريدة، حيث يتزامن عجلتا التوازن بشكل طبيعي، تمثل الابتكار غير المقيد بالقيود المؤسسية—فلسفة يقدرها الشيخ عمار بعمق.',
+      en: 'The movement is the mechanism that powers the timepiece. Calibre identifies a particular movement design and its construction.',
+      ar: 'الحركة هي الآلية التي تشغّل القطعة. ويشير العيار إلى تصميم محدد للحركة وبنيتها.'
     },
     image: '/watches/fp-journe.jpg',
-    year: '2019',
+    year: '',
     tone: 'innovation',
   },
   {
     id: 5,
-    title: {
-      en: 'Rare Treasures',
-      ar: 'كنوز نادرة',
-    },
+    title: { en: 'The Case', ar: 'العلبة' },
     story: {
-      en: 'The Patek Philippe Nautilus 5711/1300A in olive green represents the ultimate in rarity. With only a handful produced, this piece exemplifies Sheikh Ammar\'s ability to acquire the most sought-after timepieces in the world, pieces that most collectors can only dream of.',
-      ar: 'تمثل باتيك فيليب نوتيلوس 5711/1300A بالأخضر الزيتوني قمة الندرة. مع إنتاج حفنة فقط، تجسد هذه القطعة قدرة الشيخ عمار على اقتناء أكثر الساعات المطلوبة في العالم، قطع لا يمكن لمعظم الهواة إلا أن يحلموا بها.',
+      en: 'The case houses and protects the movement. Material, dimensions and water resistance should be recorded for each reference.',
+      ar: 'تحتوي العلبة الحركة وتحميها. وتُسجّل مادتها وأبعادها ومقاومتها للماء لكل مرجع على حدة.'
     },
     image: '/watches/nautilus-5711.jpg',
-    year: '2021',
+    year: '',
     tone: 'rarity',
   },
 ];
@@ -155,7 +140,7 @@ export default function CollectionStories() {
             className="text-5xl md:text-7xl font-serif text-[#f5f2e8] mb-6"
             style={{ fontFamily: 'Playfair Display, serif', letterSpacing: '0.05em' }}
           >
-            {language === 'ar' ? 'قصص المجموعة' : 'Collection Stories'}
+            {language === 'ar' ? 'تفاصيل القطعة' : 'Timepiece Details'}
           </motion.h1>
           
           <motion.p
@@ -165,8 +150,8 @@ export default function CollectionStories() {
             className="text-xl text-[#d4af37] font-light max-w-2xl mx-auto"
           >
             {language === 'ar'
-              ? 'رحلة عبر الزمن والحرفية والشغف'
-              : 'A journey through time, craftsmanship, and passion'}
+              ? 'تعريف بمكوّنات القطعة ووظائفها.'
+              : 'A concise guide to the parts and functions of a timepiece.'}
           </motion.p>
         </motion.div>
       </div>
@@ -190,11 +175,6 @@ export default function CollectionStories() {
               >
                 {/* Timeline dot */}
                 <div className="absolute left-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-[#d4af37] border-4 border-[#0a0a0a] z-10" />
-
-                {/* Year badge */}
-                <div className="absolute left-1/2 -translate-x-1/2 -top-8 px-4 py-1 rounded-full bg-[#d4af37]/20 border border-[#d4af37] text-[#d4af37] text-sm">
-                  {story.year}
-                </div>
 
                 {/* Story card */}
                 <div
@@ -257,33 +237,6 @@ export default function CollectionStories() {
             );
           })}
         </div>
-      </div>
-
-      {/* Quote CTA */}
-      <div className="relative py-20 text-center border-t border-[#d4af37]/15" style={{ background: "rgba(212,175,55,0.025)" }}>
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1 }}
-          className="max-w-2xl mx-auto px-4"
-        >
-          <div className="flex items-center justify-center gap-4 mb-8">
-            <div className="h-px w-14 bg-gradient-to-r from-transparent to-[#d4af37]/50" />
-            <div className="w-1.5 h-1.5 rounded-full bg-[#d4af37]/65 rotate-45" />
-            <div className="h-px w-14 bg-gradient-to-l from-transparent to-[#d4af37]/50" />
-          </div>
-          <p
-            className={`text-2xl text-[#d4af37] font-light italic mb-6 ${isRTL ? 'font-arabic' : ''}`}
-            style={{ fontFamily: isRTL ? undefined : 'Playfair Display, serif', lineHeight: 1.7 }}
-          >
-            {language === 'ar'
-              ? '"كل ساعة تحكي قصة من الدقة والصبر والشغف"'
-              : '"Every watch tells a story of precision, patience, and passion"'}
-          </p>
-          <p className={`text-[#f5f2e8]/50 text-sm tracking-widest ${isRTL ? 'font-arabic' : ''}`}>
-            {language === 'ar' ? '— الشيخ عمار بن حميد النعيمي' : '— Sheikh Ammar bin Humaid Al Nuaimi'}
-          </p>
-        </motion.div>
       </div>
 
       <Footer />

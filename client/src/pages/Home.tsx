@@ -56,7 +56,7 @@ export default function Home() {
               imageAlt={isRTL ? "الشيخ عمار بن حميد النعيمي" : "Sheikh Ammar bin Humaid Al Nuaimi"}
             >
                 <p className={`text-[11px] text-[#d4af37] font-semibold tracking-[0.45em] uppercase mb-5 ${isRTL ? 'font-arabic' : ''}`}>
-                  {isRTL ? "المجمِّع الملكي" : "The Royal Collector"}
+                  {isRTL ? "فن الوقت" : "THE ART OF TIME"}
                 </p>
                 <div className={`flex items-center gap-4 mb-7 ${isRTL ? 'justify-end flex-row-reverse' : ''}`}>
                   <div className="h-px w-14 bg-gradient-to-r from-transparent to-[#d4af37]/50" />
@@ -68,33 +68,14 @@ export default function Home() {
                   {isRTL ? "الشيخ عمار بن حميد النعيمي" : "Sheikh Ammar bin Humaid Al Nuaimi"}
                 </h2>
                 <p className={`sheikh-title mb-8 ${isRTL ? 'font-arabic' : ''}`}>
-                  {isRTL ? "ولي عهد عجمان — جامع الساعات الملكي" : "Crown Prince of Ajman — Royal Horologist"}
+                  {isRTL ? "ولي عهد إمارة عجمان" : "Crown Prince of Ajman"}
                 </p>
 
                 <p className={`sheikh-bio text-[#f5f2e8]/65 mb-10 ${isRTL ? 'font-arabic' : ''}`}>
                   {isRTL
-                    ? "يجسّد سمو الشيخ عمار بن حميد النعيمي قيم التراث والابتكار في عالم الساعات الفاخرة. مجموعته الملكية، التي تضم أكثر من 34 قطعة استثنائية من أعرق دور صناعة الساعات في العالم، هي شهادة حية على الذوق الرفيع والعين الثاقبة للجمال."
-                    : "His Highness Sheikh Ammar bin Humaid Al Nuaimi embodies the values of heritage and innovation in the world of fine horology. His Royal Collection — over 34 exceptional timepieces from the world's most distinguished maisons — stands as a testament to refined taste and a discerning eye for beauty."}
+                    ? "سمو الشيخ عمار بن حميد النعيمي هو ولي عهد إمارة عجمان ورئيس المجلس التنفيذي للإمارة. يضم هذا الأرشيف مواداً وصوراً وبيانات متصلة بعالم صناعة الساعات."
+                    : "His Highness Sheikh Ammar bin Humaid Al Nuaimi is the Crown Prince of Ajman and Chairman of the Ajman Executive Council. This archive brings together selected material related to the art and craft of horology."}
                 </p>
-
-                {/* Stats */}
-                <div
-                  className="grid grid-cols-3 gap-6 mb-10 py-8 border-y"
-                  style={{ borderColor: 'rgba(212,175,55,0.15)' }}
-                >
-                  {[
-                    { value: '34+', labelEn: 'Rare Pieces', labelAr: 'قطعة نادرة' },
-                    { value: '$10M+', labelEn: 'Collection Value', labelAr: 'قيمة المجموعة' },
-                    { value: '15+', labelEn: 'Limited Editions', labelAr: 'إصدارات محدودة' },
-                  ].map((stat, idx) => (
-                    <div key={idx} className="text-center">
-                      <span className="sheikh-stat-value">{stat.value}</span>
-                      <span className={`sheikh-stat-label ${isRTL ? 'font-arabic' : ''}`}>
-                        {isRTL ? stat.labelAr : stat.labelEn}
-                      </span>
-                    </div>
-                  ))}
-                </div>
 
                 {/* CTAs */}
                 <div className={`flex flex-wrap gap-4 ${isRTL ? 'justify-end' : ''}`}>
@@ -103,7 +84,7 @@ export default function Home() {
                       className={`px-8 py-3.5 rounded-lg font-semibold text-sm tracking-wide transition-all duration-300 hover:opacity-90 ${isRTL ? 'font-arabic' : ''}`}
                       style={{ background: '#d4af37', color: '#0a0a0a', boxShadow: '0 4px 20px rgba(212,175,55,0.3)' }}
                     >
-                      {isRTL ? "استعرض المجموعة" : "View Collection"}
+                      {isRTL ? "تصفّح المجموعة" : "View Collection"}
                     </button>
                   </Link>
                   <Link href="/sheikh-gallery">
@@ -111,7 +92,7 @@ export default function Home() {
                       className={`px-8 py-3.5 rounded-lg font-semibold text-sm tracking-wide transition-all duration-300 hover:border-[#d4af37]/70 hover:text-[#f5f2e8] ${isRTL ? 'font-arabic' : ''}`}
                       style={{ background: 'transparent', color: '#d4af37', border: '1px solid rgba(212,175,55,0.4)' }}
                     >
-                      {isRTL ? "معرض الصور" : "Photo Gallery"}
+                      {isRTL ? "المعرض البصري" : "Photo Archive"}
                     </button>
                   </Link>
                 </div>
@@ -135,7 +116,7 @@ export default function Home() {
                   className="text-center mb-16"
                 >
                   <p className="text-[11px] text-[#d4af37] font-semibold tracking-[0.45em] uppercase mb-5">
-                    {isRTL ? "البيوت العريقة" : "The Maisons"}
+                    {isRTL ? "دور صناعة الساعات" : "The Maisons"}
                   </p>
                   <div className="flex items-center justify-center gap-4 mb-7">
                     <div className="h-px w-14 bg-gradient-to-r from-transparent to-[#d4af37]/50" />

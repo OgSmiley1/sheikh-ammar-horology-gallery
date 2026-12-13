@@ -116,8 +116,8 @@ const SPEC_ROWS: SpecRow[] = [
   },
   {
     icon: <Award className="w-4 h-4" />,
-    labelEn: "Complications",
-    labelAr: "التعقيدات",
+    labelEn: "Functions",
+    labelAr: "الوظائف الساعية",
     key: "complications",
   },
   {
@@ -220,7 +220,7 @@ function WatchSelectorCard({
             <button
               onClick={onRemove}
               className="absolute top-2 right-2 w-7 h-7 bg-black/70 hover:bg-red-500/80 border border-white/20 hover:border-red-400 rounded-full flex items-center justify-center text-white transition-all"
-              aria-label="Remove watch"
+              aria-label="Remove timepiece"
             >
               <X className="w-3.5 h-3.5" />
             </button>
@@ -256,7 +256,7 @@ function WatchSelectorCard({
               <Plus className="w-6 h-6 text-gold-500" />
             </div>
             <span className="text-gold-500/70 text-sm font-medium">
-              {language === "ar" ? `اختر الساعة ${index + 1}` : `Select Watch ${index + 1}`}
+              {language === "ar" ? `اختر القطعة ${index + 1}` : `Select Timepiece ${index + 1}`}
             </span>
           </button>
 
@@ -270,7 +270,7 @@ function WatchSelectorCard({
                     type="text"
                     value={query}
                     onChange={(e) => setQuery(e.target.value)}
-                    placeholder={language === "ar" ? "البحث عن ساعة..." : "Search watches..."}
+                    placeholder={language === "ar" ? "البحث عن قطعة..." : "Search timepieces..."}
                     className="bg-transparent text-white text-sm outline-none flex-1 placeholder:text-gray-500"
                     autoFocus
                   />
@@ -399,12 +399,12 @@ export default function WatchComparison() {
               letterSpacing: "-0.015em",
             }}
           >
-            {language === "ar" ? "قارن بين الساعات" : "Compare Watches"}
+            {language === "ar" ? "مقارنة القطع" : "Compare Timepieces"}
           </h1>
           <p className={`text-[#f5f2e8]/55 text-lg max-w-2xl mx-auto leading-relaxed ${language === "ar" ? "font-arabic" : ""}`}>
             {language === "ar"
-              ? "اختر حتى 3 ساعات من المجموعة الملكية وقارن مواصفاتها جنبًا إلى جنب"
-              : "Select up to 3 timepieces from the Royal Collection and compare their specifications side by side"}
+              ? "اختر حتى ثلاث قطع وقارن مواصفاتها التقنية."
+              : "Select up to three timepieces and compare their specifications."}
           </p>
         </div>
       </section>
@@ -414,7 +414,7 @@ export default function WatchComparison() {
         <div className="container max-w-6xl mx-auto">
           <div className="flex items-center gap-3 mb-6">
             <h2 className="text-gold-500 text-sm font-semibold tracking-widest uppercase">
-              {language === "ar" ? "اختر الساعات" : "Select Timepieces"}
+              {language === "ar" ? "اختر القطع" : "Select Timepieces"}
             </h2>
             <div className="flex-1 h-px bg-gold-500/20" />
             {activeWatches.length >= 2 && (
@@ -635,7 +635,7 @@ export default function WatchComparison() {
             <p className="text-gray-600 text-xs text-center">
               {language === "ar"
                 ? "* قيم السوق تقديرية وتخضع للتغيير. تواصل مع خبراء الساعات للحصول على تقييمات دقيقة."
-                : "* Market values are estimates and subject to change. Consult watch experts for accurate valuations."}
+                : "* Market values are estimates and subject to change. Consult horology specialists for accurate valuations."}
             </p>
           </div>
         </section>

@@ -19,11 +19,11 @@ import { useLanguage } from '@/contexts/LanguageContext';
 /* ─── Content ──────────────────────────────────────────────────────────────── */
 
 const content = {
-  sectionLabel: { en: 'THE COLLECTOR', ar: 'جامع التحف' },
-  headline: { en: 'A Life Curated in Time', ar: 'حياة منقوشة في الزمن' },
+  sectionLabel: { en: 'ARCHIVE PHOTOGRAPHS', ar: 'صور أرشيفية' },
+  headline: { en: 'From the Archive', ar: 'من الأرشيف' },
   intro: {
-    en: "Sheikh Ammar bin Humaid Al Nuaimi has devoted decades to assembling one of the Arab world's most distinguished private horology collections — not as a pursuit of prestige, but as a lifelong devotion to craftsmanship, heritage, and the quiet art of measured time.",
-    ar: 'أمضى الشيخ عمار بن حميد النعيمي عقوداً في تكوين واحدة من أرقى مجموعات الساعات الخاصة في العالم العربي — لا سعياً للمكانة، بل تعبيراً صادقاً عن شغف بالحرفية والتراث وفن الزمن الرفيع.',
+    en: 'Photographs from different occasions. Captions are limited to visible details and available information.',
+    ar: 'صور من مناسبات مختلفة. يقتصر الوصف على ما يظهر في الصورة والمعلومات المتاحة عنها.',
   },
 
   panels: [
@@ -31,21 +31,17 @@ const content = {
       id: 'father',
       image: '/personal/sheikh-with-father.jpg',
       imageAlt: {
-        en: 'Sheikh Ammar bin Humaid Al Nuaimi in conversation with his father H.H. Sheikh Humaid bin Rashid Al Nuaimi',
-        ar: 'الشيخ عمار بن حميد النعيمي في حوار مع والده صاحب السمو الشيخ حميد بن راشد النعيمي',
+        en: 'Sheikh Ammar bin Humaid Al Nuaimi pictured with his father, H.H. Sheikh Humaid bin Rashid Al Nuaimi',
+        ar: 'سمو الشيخ عمار بن حميد النعيمي مع والده صاحب السمو الشيخ حميد بن راشد النعيمي',
       },
       caption: {
-        en: 'With His Father H.H. Sheikh Humaid bin Rashid Al Nuaimi, Ruler of Ajman',
-        ar: 'مع والده صاحب السمو الشيخ حميد بن راشد النعيمي، حاكم عجمان',
+        en: 'With H.H. Sheikh Humaid bin Rashid Al Nuaimi, Ruler of Ajman',
+        ar: 'مع صاحب السمو الشيخ حميد بن راشد النعيمي، حاكم عجمان',
       },
-      heading: { en: 'Roots of a Passion', ar: 'جذور الشغف' },
+      heading: { en: 'With His Father', ar: 'مع والده' },
       body: {
-        en: 'Every great collection begins with a story passed quietly between generations. For Sheikh Ammar, the love of precision and beauty was nurtured long before the first watch was acquired — in the unhurried conversations, the values, and the standards his father set. A collection is never merely objects; it is a living record of who taught you to see the world.',
-        ar: 'كل مجموعة عظيمة تبدأ بقصة تتناقلها الأجيال بهدوء. بالنسبة للشيخ عمار، نشأ حب الدقة والجمال قبل أن يقتني أولى ساعاته بزمن طويل — في الحوارات الهادئة، والقيم، والمعايير التي غرسها والده. إن المجموعة ليست مجرد أشياء، بل هي سجل حي لمن علّمك رؤية العالم.',
-      },
-      quote: {
-        en: '"A legacy of excellence is not acquired — it is inherited."',
-        ar: '"إرث التميز لا يُقتنى، بل يُورَث"',
+        en: 'The photograph shows Sheikh Ammar bin Humaid Al Nuaimi with his father, H.H. Sheikh Humaid bin Rashid Al Nuaimi, Ruler of Ajman.',
+        ar: 'تجمع الصورة سمو الشيخ عمار بن حميد النعيمي بوالده صاحب السمو الشيخ حميد بن راشد النعيمي، حاكم عجمان.',
       },
       imagePosition: 'left' as const,
     },
@@ -60,14 +56,10 @@ const content = {
         en: 'With H.H. President Mohammed bin Zayed Al Nahyan, President of the UAE',
         ar: 'مع صاحب السمو الرئيس محمد بن زايد آل نهيان، رئيس الإمارات العربية المتحدة',
       },
-      heading: { en: 'In Distinguished Company', ar: 'في صحبة المتميزين' },
+      heading: { en: 'With the UAE President', ar: 'مع رئيس دولة الإمارات' },
       body: {
-        en: "True connoisseurship transcends the object and speaks to character. Sheikh Ammar's refined taste and values are recognised in the highest circles of leadership in the Arab world. A passion for excellence in craft mirrors a commitment to excellence in governance, vision, and legacy — values shared in the distinguished company he keeps.",
-        ar: 'إن المعرفة الحقيقية تتجاوز الشيء وتتحدث عن الشخصية. يُعرف الشيخ عمار بذوقه الرفيع في أرقى الأوساط القيادية في العالم العربي. إن الشغف بالتميز في الحرفية يعكس الالتزام بالتميز في القيادة والرؤية والإرث — قيم مشتركة في الصحبة المتميزة التي يحظى بها.',
-      },
-      quote: {
-        en: '"Refined taste is a language understood only by the finest minds."',
-        ar: '"الذوق الرفيع لغة تعرفها أرقى العقول"',
+        en: 'The photograph shows Sheikh Ammar with H.H. Sheikh Mohamed bin Zayed Al Nahyan, President of the United Arab Emirates.',
+        ar: 'تجمع الصورة سمو الشيخ عمار بصاحب السمو الشيخ محمد بن زايد آل نهيان، رئيس دولة الإمارات العربية المتحدة.',
       },
       imagePosition: 'right' as const,
     },
@@ -75,21 +67,17 @@ const content = {
       id: 'formal',
       image: '/personal/sheikh-formal.jpg',
       imageAlt: {
-        en: 'Sheikh Ammar bin Humaid Al Nuaimi at a formal occasion in his distinctive blue thobe, wearing a rare timepiece',
-        ar: 'الشيخ عمار بن حميد النعيمي في مناسبة رسمية بثوبه الأزرق المميز، يرتدي ساعة نادرة',
+        en: 'Sheikh Ammar bin Humaid Al Nuaimi at a formal occasion, with a timepiece visible on his wrist',
+        ar: 'سمو الشيخ عمار بن حميد النعيمي في مناسبة رسمية، وتظهر قطعة على معصمه',
       },
       caption: {
-        en: 'H.H. Sheikh Ammar at a formal occasion — timepiece on the wrist',
-        ar: 'سموه الشيخ عمار في مناسبة رسمية — الساعة على معصمه',
+        en: 'A timepiece visible at a formal occasion',
+        ar: 'قطعة تظهر على المعصم خلال مناسبة رسمية',
       },
-      heading: { en: 'The Timepiece as Statement', ar: 'الساعة كتعبير عن الشخصية' },
+      heading: { en: 'A Formal Appearance', ar: 'مناسبة رسمية' },
       body: {
-        en: 'A watch on the wrist of Sheikh Ammar is never incidental. Each piece chosen speaks of a moment, a conversation, a memory. The craft he wears is the craft he lives — a visible extension of the values he holds: precision, rarity, and an unwavering commitment to the exceptional. For him, horology is not worn; it is carried.',
-        ar: 'الساعة على معصم الشيخ عمار ليست أمراً عارضاً. كل قطعة مختارة تتحدث عن لحظة، وحوار، وذكرى. الحرفية التي يرتديها هي الحرفية التي يعيشها — امتداد مرئي للقيم التي يحملها: الدقة، والندرة، والالتزام الراسخ بالاستثنائي. فالساعة عنده لا تُلبَس؛ بل تُحمَل.',
-      },
-      quote: {
-        en: '"A great watch is not worn on the wrist — it is carried in the soul."',
-        ar: '"الساعة العظيمة لا تُلبَس على المعصم — بل تُحمَل في الروح"',
+        en: 'A timepiece is visible in this photograph. The image alone does not establish its reference or ownership.',
+        ar: 'تظهر قطعة على معصم سموّه في هذه الصورة. ولا تكفي الصورة وحدها لتحديد مرجعها أو إثبات ملكيتها.',
       },
       imagePosition: 'left' as const,
     },
@@ -301,17 +289,6 @@ export function CollectorStory() {
                   >
                     {isRTL ? panel.body.ar : panel.body.en}
                   </p>
-
-                  {/* Pull quote */}
-                  <div className="border-l-2 border-[#d4af37]/25 pl-5 pt-1">
-                    <p
-                      className="text-[#d4af37]/55 text-sm italic font-light leading-relaxed"
-                      style={{ fontFamily: 'Playfair Display, Georgia, serif' }}
-                      dir={isRTL ? 'rtl' : 'ltr'}
-                    >
-                      {isRTL ? panel.quote.ar : panel.quote.en}
-                    </p>
-                  </div>
                 </motion.div>
               </div>
             );

@@ -4,10 +4,10 @@
  */
 
 export const SITE_CONFIG = {
-  titleEn: "Sheikh Ammar bin Humaid Al Nuaimi - Royal Horology Collection",
-  titleAr: "الشيخ عمار بن حميد النعيمي - المجموعة الملكية للساعات",
-  descriptionEn: "Explore the extraordinary watch collection of His Highness Sheikh Ammar bin Humaid Al Nuaimi, Crown Prince of Ajman, featuring rare timepieces from the world's finest watchmakers.",
-  descriptionAr: "استكشف المجموعة الاستثنائية للساعات الفاخرة لسمو الشيخ عمار بن حميد النعيمي، ولي عهد إمارة عجمان، والتي تضم قطعاً نادرة من أرقى صانعي الساعات في العالم.",
+  titleEn: "Sheikh Ammar bin Humaid Al Nuaimi | The Art of Time",
+  titleAr: "الشيخ عمار بن حميد النعيمي — أرشيف الساعات",
+  descriptionEn: "An archive of photographs, selected timepieces and horological references related to His Highness Sheikh Ammar bin Humaid Al Nuaimi.",
+  descriptionAr: "أرشيف يضم صوراً ومواد وبيانات متصلة بسمو الشيخ عمار بن حميد النعيمي وعالم صناعة الساعات.",
 } as const;
 
 export const SHEIKH_INFO = {
@@ -15,37 +15,47 @@ export const SHEIKH_INFO = {
   nameAr: "الشيخ عمار بن حميد النعيمي",
   titleEn: "Crown Prince of Ajman",
   titleAr: "ولي عهد إمارة عجمان",
-  bioEn: "His Highness Sheikh Ammar bin Humaid Al Nuaimi is the Crown Prince of Ajman and Chairman of the Ajman Executive Council. A visionary leader and passionate collector of haute horlogerie, his collection represents some of the finest and rarest timepieces ever created.",
-  bioAr: "سمو الشيخ عمار بن حميد النعيمي هو ولي عهد إمارة عجمان ورئيس المجلس التنفيذي لإمارة عجمان. قائد صاحب رؤية وجامع شغوف لفن صناعة الساعات الراقية، تمثل مجموعته بعضاً من أفضل وأندر القطع الزمنية التي تم إنشاؤها على الإطلاق.",
+  bioEn: "His Highness Sheikh Ammar bin Humaid Al Nuaimi is the Crown Prince of Ajman and Chairman of the Ajman Executive Council.",
+  bioAr: "سمو الشيخ عمار بن حميد النعيمي هو ولي عهد إمارة عجمان ورئيس المجلس التنفيذي للإمارة.",
 } as const;
 
 export const NAV_ITEMS = {
   home: { en: "Home", ar: "الرئيسية" },
   collection: { en: "Collection", ar: "المجموعة" },
-  sheikhGallery: { en: "Sheikh with Watches", ar: "الشيخ مع الساعات" },
-  brands: { en: "Brands", ar: "العلامات التجارية" },
+  sheikhGallery: { en: "Sheikh with Watches", ar: "صور سموّه مع الساعات" },
+  brands: { en: "Brands", ar: "دور صناعة الساعات" },
   about: { en: "About", ar: "عن سموه" },
   admin: { en: "Admin", ar: "لوحة التحكم" },
 } as const;
 
 export const COLLECTION_INTRO = {
-  titleEn: "A Legacy of Horological Excellence",
-  titleAr: "إرث من التميز في صناعة الساعات",
-  descriptionEn: "This curated collection showcases over 30 exceptional timepieces from the world's most prestigious watchmakers, including Patek Philippe, Richard Mille, F.P. Journe, Audemars Piguet, and Rolex. Each watch tells a story of craftsmanship, innovation, and timeless elegance.",
-  descriptionAr: "تعرض هذه المجموعة المنتقاة أكثر من 30 قطعة استثنائية من أرقى صانعي الساعات في العالم، بما في ذلك باتيك فيليب، ريتشارد ميل، إف بي جورن، أوديمار بيغيه، ورولكس. كل ساعة تحكي قصة من الحرفية والابتكار والأناقة الخالدة.",
+  titleEn: "The Art of Time",
+  titleAr: "فن الوقت",
+  descriptionEn: "An archive of selected timepieces, with their references, specifications and details of construction.",
+  descriptionAr: "يعرض الأرشيف قطعاً مختارة، مع مراجعها ومواصفاتها وتفاصيل صناعتها.",
 } as const;
 
 export const WATCH_CATEGORIES = {
-  complications: { en: "Complications", ar: "التعقيدات" },
+  complications: { en: "Complications", ar: "التعقيدات الساعية" },
+  subdial: { en: "Sub-dial", ar: "الميناء الفرعي" },
+  bezel: { en: "Bezel", ar: "الإطار" },
+  crown: { en: "Crown", ar: "التاج" },
+  hands: { en: "Hands", ar: "العقارب" },
+  indices: { en: "Dial Markers", ar: "علامات الميناء" },
+  bracelet: { en: "Bracelet", ar: "السوار" },
+  strap: { en: "Strap", ar: "الحزام" },
+  caseback: { en: "Case Back", ar: "ظهر العلبة" },
+  crystal: { en: "Crystal", ar: "الزجاج" },
+  calibre: { en: "Calibre", ar: "العيار" },
   material: { en: "Material", ar: "المادة" },
   movement: { en: "Movement", ar: "الحركة" },
-  caseSize: { en: "Case Size", ar: "حجم العلبة" },
-  dialColor: { en: "Dial Color", ar: "لون القرص" },
+  caseSize: { en: "Case Size", ar: "قياس العلبة" },
+  dialColor: { en: "Dial Color", ar: "لون الميناء" },
   waterResistance: { en: "Water Resistance", ar: "مقاومة الماء" },
   powerReserve: { en: "Power Reserve", ar: "احتياطي الطاقة" },
   limitedEdition: { en: "Limited Edition", ar: "إصدار محدود" },
   yearReleased: { en: "Year Released", ar: "سنة الإصدار" },
-  retailPrice: { en: "Retail Price", ar: "السعر بالتجزئة" },
+  retailPrice: { en: "Retail Price", ar: "سعر التجزئة" },
   marketValue: { en: "Market Value", ar: "القيمة السوقية" },
   rarity: { en: "Rarity", ar: "الندرة" },
 } as const;

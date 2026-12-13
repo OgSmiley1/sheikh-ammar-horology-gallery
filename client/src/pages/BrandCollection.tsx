@@ -165,10 +165,10 @@ export default function BrandCollection() {
                     fontWeight: 600,
                   }}
                 >
-                  {language === "ar" ? "الساعات في هذه المجموعة" : "Watches in this Collection"}
+                  {language === "ar" ? "القطع في هذه المجموعة" : "Timepieces in this Collection"}
                 </h2>
                 <p className="text-[#f5f2e8]/40 text-sm">
-                  {watches.length} {language === "ar" ? "ساعة" : watches.length === 1 ? "timepiece" : "timepieces"}
+                  {watches.length} {language === "ar" ? "قطعة" : watches.length === 1 ? "timepiece" : "timepieces"}
                 </p>
                 <div className="h-px w-14 bg-gradient-to-r from-gold-500/60 to-transparent mt-3" />
               </motion.div>
@@ -304,8 +304,8 @@ export default function BrandCollection() {
             <div className="text-center py-24">
               <p className={`text-[#f5f2e8]/40 text-xl ${language === "ar" ? "font-arabic" : ""}`}>
                 {language === "ar"
-                  ? "لا توجد ساعات في هذه المجموعة حالياً"
-                  : "No watches in this collection yet"}
+                  ? "لا توجد قطع في هذه المجموعة حالياً"
+                  : "No timepieces in this collection yet"}
               </p>
             </div>
           )}
