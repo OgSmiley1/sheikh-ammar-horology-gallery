@@ -5,9 +5,9 @@
 
 export const SITE_CONFIG = {
   titleEn: "Sheikh Ammar bin Humaid Al Nuaimi - Royal Horology Collection",
-  titleAr: "الشيخ عمار بن حميد النعيمي - المجموعة الملكية للساعات",
+  titleAr: "الشيخ عمار بن حميد النعيمي — أرشيف الساعات",
   descriptionEn: "Explore the extraordinary watch collection of His Highness Sheikh Ammar bin Humaid Al Nuaimi, Crown Prince of Ajman, featuring rare timepieces from the world's finest watchmakers.",
-  descriptionAr: "استكشف المجموعة الاستثنائية للساعات الفاخرة لسمو الشيخ عمار بن حميد النعيمي، ولي عهد إمارة عجمان، والتي تضم قطعاً نادرة من أرقى صانعي الساعات في العالم.",
+  descriptionAr: "أرشيف متحفي يستعرض نماذج من عالم الساعات الرفيعة، ويربط بين التصميم والهندسة والحرفة، في سياق بصري وتحريري يراعي دقة الوصف والتوثيق.",
 } as const;
 
 export const SHEIKH_INFO = {
@@ -16,36 +16,36 @@ export const SHEIKH_INFO = {
   titleEn: "Crown Prince of Ajman",
   titleAr: "ولي عهد إمارة عجمان",
   bioEn: "His Highness Sheikh Ammar bin Humaid Al Nuaimi is the Crown Prince of Ajman and Chairman of the Ajman Executive Council. A visionary leader and passionate collector of haute horlogerie, his collection represents some of the finest and rarest timepieces ever created.",
-  bioAr: "سمو الشيخ عمار بن حميد النعيمي هو ولي عهد إمارة عجمان ورئيس المجلس التنفيذي لإمارة عجمان. قائد صاحب رؤية وجامع شغوف لفن صناعة الساعات الراقية، تمثل مجموعته بعضاً من أفضل وأندر القطع الزمنية التي تم إنشاؤها على الإطلاق.",
+  bioAr: "سمو الشيخ عمار بن حميد النعيمي هو ولي عهد إمارة عجمان ورئيس المجلس التنفيذي للإمارة. ويقدّم هذا الأرشيف عرضاً منظماً لمواد وصور وقطع مرتبطة بعالم الساعات، مع عناية خاصة بدقة الوصف وسلامة الإسناد.",
 } as const;
 
 export const NAV_ITEMS = {
   home: { en: "Home", ar: "الرئيسية" },
   collection: { en: "Collection", ar: "المجموعة" },
-  sheikhGallery: { en: "Sheikh with Watches", ar: "الشيخ مع الساعات" },
-  brands: { en: "Brands", ar: "العلامات التجارية" },
+  sheikhGallery: { en: "Sheikh with Watches", ar: "صور سموّه مع الساعات" },
+  brands: { en: "Brands", ar: "دور صناعة الساعات" },
   about: { en: "About", ar: "عن سموه" },
   admin: { en: "Admin", ar: "لوحة التحكم" },
 } as const;
 
 export const COLLECTION_INTRO = {
   titleEn: "A Legacy of Horological Excellence",
-  titleAr: "إرث من التميز في صناعة الساعات",
+  titleAr: "مختارات من فن صناعة الساعات الرفيعة",
   descriptionEn: "This curated collection showcases over 30 exceptional timepieces from the world's most prestigious watchmakers, including Patek Philippe, Richard Mille, F.P. Journe, Audemars Piguet, and Rolex. Each watch tells a story of craftsmanship, innovation, and timeless elegance.",
-  descriptionAr: "تعرض هذه المجموعة المنتقاة أكثر من 30 قطعة استثنائية من أرقى صانعي الساعات في العالم، بما في ذلك باتيك فيليب، ريتشارد ميل، إف بي جورن، أوديمار بيغيه، ورولكس. كل ساعة تحكي قصة من الحرفية والابتكار والأناقة الخالدة.",
+  descriptionAr: "تأخذ هذه المساحة زائرها في جولة بين نماذج من دور صناعة الساعات، حيث يلتقي الابتكار الهندسي بدقة الصنعة وثراء التفاصيل.",
 } as const;
 
 export const WATCH_CATEGORIES = {
-  complications: { en: "Complications", ar: "التعقيدات" },
+  complications: { en: "Complications", ar: "التعقيدات الساعية" },
   material: { en: "Material", ar: "المادة" },
   movement: { en: "Movement", ar: "الحركة" },
-  caseSize: { en: "Case Size", ar: "حجم العلبة" },
-  dialColor: { en: "Dial Color", ar: "لون القرص" },
+  caseSize: { en: "Case Size", ar: "قياس العلبة" },
+  dialColor: { en: "Dial Color", ar: "لون الميناء" },
   waterResistance: { en: "Water Resistance", ar: "مقاومة الماء" },
   powerReserve: { en: "Power Reserve", ar: "احتياطي الطاقة" },
   limitedEdition: { en: "Limited Edition", ar: "إصدار محدود" },
   yearReleased: { en: "Year Released", ar: "سنة الإصدار" },
-  retailPrice: { en: "Retail Price", ar: "السعر بالتجزئة" },
+  retailPrice: { en: "Retail Price", ar: "سعر التجزئة" },
   marketValue: { en: "Market Value", ar: "القيمة السوقية" },
   rarity: { en: "Rarity", ar: "الندرة" },
 } as const;
