@@ -62,7 +62,9 @@
     "strap": "Strap",
     "caseback": "Case Back",
     "crystal": "Crystal",
-    "calibre": "Calibre"
+    "calibre": "Calibre",
+    "dialColor": "Dial Color",
+    "functions": "Functions"
   },
   "home": {
     "title": "Sheikh Ammar bin Humaid Al Nuaimi",
