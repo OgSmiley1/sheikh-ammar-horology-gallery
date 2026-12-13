@@ -4,7 +4,7 @@ import { trpc } from "@/lib/trpc";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { Link } from "wouter";
-import { ChevronLeft, ChevronRight, TrendingUp, Award, Clock } from "lucide-react";
+import { ChevronLeft, ChevronRight, Clock } from "lucide-react";
 
 export default function SheikhGallery() {
   const { language } = useLanguage();
@@ -28,16 +28,6 @@ export default function SheikhGallery() {
     ? allBrands?.find((b) => b.id === linkedWatch.brandId)
     : null;
 
-  const formatPrice = (price: number | null) => {
-    if (!price) return language === "ar" ? "السعر عند الطلب" : "Price on Request";
-    return new Intl.NumberFormat(language === "ar" ? "ar-AE" : "en-US", {
-      style: "currency",
-      currency: "USD",
-      minimumFractionDigits: 0,
-      maximumFractionDigits: 0,
-    }).format(price);
-  };
-
   const prev = () => setCurrentIndex((i) => (i - 1 + allDisplay.length) % allDisplay.length);
   const next = () => setCurrentIndex((i) => (i + 1) % allDisplay.length);
 
@@ -45,114 +35,54 @@ export default function SheikhGallery() {
   const staticGalleryItems = [
     {
       imageUrl: "/images/sheikh/IMG_7787(1).png",
-      captionEn: "His Highness Sheikh Ammar bin Humaid Al Nuaimi at an official ceremony, wearing the Richard Mille RM 26-02 Tourbillon Evil Eye — one of only 30 pieces ever produced worldwide.",
-      captionAr: "سمو الشيخ عمار بن حميد النعيمي في مراسم رسمية، يرتدي ريتشارد ميل RM 26-02 توربيون عين الشر — واحدة من 30 قطعة فقط أُنتجت في العالم.",
-      watchNameEn: "Richard Mille RM 26-02 Tourbillon Evil Eye",
-      watchNameAr: "ريتشارد ميل RM 26-02 توربيون عين الشر",
-      brandEn: "Richard Mille",
-      brandAr: "ريتشارد ميل",
-      price: 950000,
-      rarity: "Ultra Rare — 30 pieces",
+      captionEn: "Archive photograph. Identification of any visible timepiece is included only when supported by a verified reference.",
+      captionAr: "صورة أرشيفية. لا تُحدّد القطعة الظاهرة أو تُنسب إلى مرجع بعينه إلا عند توافر توثيق موثوق.",
     },
     {
       imageUrl: "/images/sheikh/IMG_7788(1).png",
-      captionEn: "Sheikh Ammar at an international summit with world leaders, wearing the Patek Philippe Nautilus 5711/1300A with olive-green dial and diamond bezel — the last of its legendary reference.",
-      captionAr: "الشيخ عمار في قمة دولية مع زعماء العالم، يرتدي باتيك فيليب ناوتيلوس 5711/1300A بالميناء الأخضر الزيتوني وإطار ماسي — الأخير من مرجعه الأسطوري.",
-      watchNameEn: "Patek Philippe Nautilus 5711/1300A Olive Green Diamond",
-      watchNameAr: "باتيك فيليب ناوتيلوس 5711/1300A أخضر زيتوني ماسي",
-      brandEn: "Patek Philippe",
-      brandAr: "باتيك فيليب",
-      price: 525000,
-      rarity: "Extremely Rare",
+      captionEn: "Archive photograph. Identification of any visible timepiece is included only when supported by a verified reference.",
+      captionAr: "صورة أرشيفية. لا تُحدّد القطعة الظاهرة أو تُنسب إلى مرجع بعينه إلا عند توافر توثيق موثوق.",
     },
     {
       imageUrl: "/images/sheikh/IMG_7789(1).png",
-      captionEn: "A diplomatic meeting in Abu Dhabi. His Highness wears the Patek Philippe 5470P — the groundbreaking chronograph measuring time to 1/10th of a second, crafted in Platinum 950.",
-      captionAr: "اجتماع دبلوماسي في أبوظبي. سموه يرتدي باتيك فيليب 5470P — الكرونوغراف الرائد الذي يقيس الوقت بدقة 1/10 من الثانية، مصنوع من البلاتين 950.",
-      watchNameEn: "Patek Philippe 5470P Chronograph",
-      watchNameAr: "باتيك فيليب 5470P كرونوغراف",
-      brandEn: "Patek Philippe",
-      brandAr: "باتيك فيليب",
-      price: 500000,
-      rarity: "Extremely Rare",
+      captionEn: "Archive photograph. Identification of any visible timepiece is included only when supported by a verified reference.",
+      captionAr: "صورة أرشيفية. لا تُحدّد القطعة الظاهرة أو تُنسب إلى مرجع بعينه إلا عند توافر توثيق موثوق.",
     },
     {
       imageUrl: "/images/sheikh/IMG_7791(1).png",
-      captionEn: "Sheikh Ammar at the World Economic Forum. On his wrist: the Audemars Piguet Royal Oak Perpetual Calendar in blue ceramic — the first Royal Oak ever crafted entirely in ceramic, accurate until year 2100.",
-      captionAr: "الشيخ عمار في المنتدى الاقتصادي العالمي. على معصمه: أوديمار بيغيه رويال أوك التقويم الدائم من السيراميك الأزرق — أول رويال أوك تقويم دائم مصنوعة بالكامل من السيراميك، دقيقة حتى عام 2100.",
-      watchNameEn: "Audemars Piguet Royal Oak Perpetual Calendar Blue Ceramic",
-      watchNameAr: "أوديمار بيغيه رويال أوك التقويم الدائم سيراميك أزرق",
-      brandEn: "Audemars Piguet",
-      brandAr: "أوديمار بيغيه",
-      price: 250000,
-      rarity: "Rare",
+      captionEn: "Archive photograph. Identification of any visible timepiece is included only when supported by a verified reference.",
+      captionAr: "صورة أرشيفية. لا تُحدّد القطعة الظاهرة أو تُنسب إلى مرجع بعينه إلا عند توافر توثيق موثوق.",
     },
     {
       imageUrl: "/images/sheikh/IMG_7792(1).png",
-      captionEn: "A historic moment at the UAE National Day celebration. Sheikh Ammar wears the F.P. Journe Chronomètre à Résonance — an extraordinary feat of mechanics, limited to 300 pieces worldwide.",
-      captionAr: "لحظة تاريخية في احتفالات اليوم الوطني الإماراتي. الشيخ عمار يرتدي إف بي جورن كرونومتر ريزونانس — إنجاز ميكانيكي استثنائي، محدود بـ 300 قطعة في العالم.",
-      watchNameEn: "F.P. Journe Chronomètre à Résonance",
-      watchNameAr: "إف بي جورن كرونومتر ريزونانس",
-      brandEn: "F.P. Journe",
-      brandAr: "إف بي جورن",
-      price: 340000,
-      rarity: "Extremely Rare",
+      captionEn: "Archive photograph. Identification of any visible timepiece is included only when supported by a verified reference.",
+      captionAr: "صورة أرشيفية. لا تُحدّد القطعة الظاهرة أو تُنسب إلى مرجع بعينه إلا عند توافر توثيق موثوق.",
     },
     {
       imageUrl: "/images/sheikh/IMG_7794(1).png",
-      captionEn: "Sheikh Ammar with international business leaders. His wrist bears the Richard Mille RM 68-01 Cyril Kongo — a hand-painted graffiti masterpiece limited to just 30 pieces, valued at over $2.5 million.",
-      captionAr: "الشيخ عمار مع قادة الأعمال الدوليين. يرتدي ريتشارد ميل RM 68-01 سيريل كونغو — تحفة فنية مرسومة يدويًا بالجرافيتي محدودة بـ 30 قطعة فقط، تُقدَّر قيمتها بأكثر من 2.5 مليون دولار.",
-      watchNameEn: "Richard Mille RM 68-01 Cyril Kongo",
-      watchNameAr: "ريتشارد ميل RM 68-01 سيريل كونغو",
-      brandEn: "Richard Mille",
-      brandAr: "ريتشارد ميل",
-      price: 2500000,
-      rarity: "Ultra Rare — 30 pieces",
+      captionEn: "Archive photograph. Identification of any visible timepiece is included only when supported by a verified reference.",
+      captionAr: "صورة أرشيفية. لا تُحدّد القطعة الظاهرة أو تُنسب إلى مرجع بعينه إلا عند توافر توثيق موثوق.",
     },
     {
       imageUrl: "/images/sheikh/sheikh-world-time-5527g.jpg",
-      captionEn: "A bilateral meeting in Geneva, Switzerland. His Highness wears the Patek Philippe World Time 5527G Manama Edition — specially commissioned to commemorate the Bahrain International Airshow, featuring a cloisonné enamel dial depicting the Manama skyline.",
-      captionAr: "اجتماع ثنائي في جنيف، سويسرا. سموه يرتدي باتيك فيليب التوقيت العالمي 5527G إصدار المنامة — مُكلَّف خصيصًا للاحتفال بمعرض البحرين الدولي للطيران، يتميز بميناء مينا يصور أفق مدينة المنامة.",
-      watchNameEn: "Patek Philippe World Time 5527G Manama Edition",
-      watchNameAr: "باتيك فيليب التوقيت العالمي 5527G إصدار المنامة",
-      brandEn: "Patek Philippe",
-      brandAr: "باتيك فيليب",
-      price: 250000,
-      rarity: "Very Rare",
+      captionEn: "Archive photograph. Identification of any visible timepiece is included only when supported by a verified reference.",
+      captionAr: "صورة أرشيفية. لا تُحدّد القطعة الظاهرة أو تُنسب إلى مرجع بعينه إلا عند توافر توثيق موثوق.",
     },
     {
       imageUrl: "/images/sheikh/sheikh-rm65-01.jpg",
-      captionEn: "His Highness Sheikh Ammar at a Formula 1 Grand Prix. On his wrist gleams the Richard Mille RM 65-01 Automatic Split-Seconds Chronograph — the first ever RM automatic rattrapante, limited to 150 pieces.",
-      captionAr: "سمو الشيخ عمار في سباق الفورمولا 1 للجائزة الكبرى. على معصمه يتلألأ ريتشارد ميل RM 65-01 كرونوغراف أوتوماتيكي مقسم الثواني — أول راتراب أوتوماتيكي من ريتشارد ميل، محدود بـ 150 قطعة.",
-      watchNameEn: "Richard Mille RM 65-01 Automatic Split-Seconds Chronograph",
-      watchNameAr: "ريتشارد ميل RM 65-01 كرونوغراف مقسم الثواني",
-      brandEn: "Richard Mille",
-      brandAr: "ريتشارد ميل",
-      price: 1100000,
-      rarity: "Ultra Rare — 150 pieces",
+      captionEn: "Archive photograph. Identification of any visible timepiece is included only when supported by a verified reference.",
+      captionAr: "صورة أرشيفية. لا تُحدّد القطعة الظاهرة أو تُنسب إلى مرجع بعينه إلا عند توافر توثيق موثوق.",
     },
     {
       imageUrl: "/images/sheikh/IMG_7798(1).png",
-      captionEn: "An exclusive gala dinner in Dubai. Sheikh Ammar wears the Audemars Piguet Royal Oak Salmon Dial Tourbillon in 18K rose gold — a flying tourbillon that beats at the 6 o'clock position, visible through the open-worked dial.",
-      captionAr: "حفل عشاء حصري في دبي. الشيخ عمار يرتدي أوديمار بيغيه رويال أوك توربيون ميناء سلموني من الذهب الوردي عيار 18 قيراطًا — توربيون طائر يدق عند موضع الساعة السادسة.",
-      watchNameEn: "Audemars Piguet Royal Oak Salmon Dial Tourbillon",
-      watchNameAr: "أوديمار بيغيه رويال أوك توربيون ميناء سلموني",
-      brandEn: "Audemars Piguet",
-      brandAr: "أوديمار بيغيه",
-      price: 380000,
-      rarity: "Very Rare",
+      captionEn: "Archive photograph. Identification of any visible timepiece is included only when supported by a verified reference.",
+      captionAr: "صورة أرشيفية. لا تُحدّد القطعة الظاهرة أو تُنسب إلى مرجع بعينه إلا عند توافر توثيق موثوق.",
     },
     {
       imageUrl: "/images/sheikh/IMG_7799(1).png",
-      captionEn: "Sheikh Ammar at a state visit with the President of the Republic. His wrist is adorned with the Rolex GMT-Master II 'Pepsi' with Meteorite dial in 18K white gold — a combination of billion-year-old cosmic material and Swiss precision.",
-      captionAr: "الشيخ عمار في زيارة رسمية مع رئيس الجمهورية. تزيّن معصمه رولكس GMT-ماستر II 'بيبسي' بميناء نيزكي من الذهب الأبيض — مزيج من مادة كونية تبلغ من العمر مليارات السنين والدقة السويسرية.",
-      watchNameEn: "Rolex GMT-Master II 'Pepsi' Meteorite Dial",
-      watchNameAr: "رولكس GMT-ماستر II 'بيبسي' ميناء نيزكي",
-      brandEn: "Rolex",
-      brandAr: "رولكس",
-      price: 130000,
-      rarity: "Extremely Rare",
-    },
+      captionEn: "Archive photograph. Identification of any visible timepiece is included only when supported by a verified reference.",
+      captionAr: "صورة أرشيفية. لا تُحدّد القطعة الظاهرة أو تُنسب إلى مرجع بعينه إلا عند توافر توثيق موثوق.",
+    }
   ];
 
   const hasDBPhotos = allDisplay.length > 0;
@@ -187,7 +117,7 @@ export default function SheikhGallery() {
       <section className="pt-36 pb-14 px-4 text-center">
         <div className="container max-w-4xl mx-auto">
           <p className="text-[11px] text-gold-500 font-semibold tracking-[0.45em] uppercase mb-5">
-            {language === "ar" ? "معرض حصري" : "Exclusive Gallery"}
+            {language === "ar" ? "أرشيف الصور" : "PHOTO ARCHIVE"}
           </p>
           <div className="flex items-center justify-center gap-4 mb-7">
             <div className="h-px w-14 bg-gradient-to-r from-transparent to-gold-500/50" />
@@ -204,12 +134,12 @@ export default function SheikhGallery() {
               letterSpacing: "-0.015em",
             }}
           >
-            {language === "ar" ? "الشيخ مع الساعات" : "Sheikh with Watches"}
+            {language === "ar" ? "صور من الأرشيف" : "From the Archive"}
           </h1>
           <p className="text-[#f5f2e8]/55 text-lg leading-relaxed max-w-2xl mx-auto">
             {language === "ar"
-              ? "لحظات حصرية تجسد صاحب السمو مع أندر الساعات في مجموعته الملكية"
-              : "Exclusive moments capturing His Highness with the rarest timepieces in the Royal Collection"}
+              ? "صور من مناسبات مختلفة. تُضاف بيانات القطعة الظاهرة عند توافر مرجع موثوق."
+              : "Photographs from different occasions. Timepiece details are included when supported by a verified reference."}
           </p>
         </div>
       </section>
@@ -224,15 +154,6 @@ export default function SheikhGallery() {
                 {currentIndex + 1} / {total}
               </span>
             </div>
-
-            {/* Price Tag */}
-            {current?.price && (
-              <div className="absolute top-4 right-4 z-10 bg-gold-500/90 backdrop-blur-sm px-4 py-2 rounded-full">
-                <span className="text-black text-sm font-bold">
-                  {formatPrice(current.price)}
-                </span>
-              </div>
-            )}
 
             <div className={`flex flex-col ${language === "ar" ? "lg:flex-row-reverse" : "lg:flex-row"} min-h-[500px]`}>
               {/* Image */}
@@ -310,28 +231,6 @@ export default function SheikhGallery() {
                     {language === "ar" ? (current.captionAr || current.captionEn) : (current.captionEn || current.captionAr)}
                   </p>
                 )}
-
-                {/* Stats Row */}
-                <div className="flex flex-wrap gap-6 pt-4 border-t border-gold-500/20">
-                  {current?.price && (
-                    <div className="flex items-center gap-2">
-                      <TrendingUp className="w-5 h-5 text-gold-500" />
-                      <div>
-                        <p className="text-xs text-gray-500">{language === "ar" ? "القيمة السوقية" : "Market Value"}</p>
-                        <p className="text-lg font-bold text-gold-500">{formatPrice(current.price)}</p>
-                      </div>
-                    </div>
-                  )}
-                  {current?.rarity && (
-                    <div className="flex items-center gap-2">
-                      <Award className="w-5 h-5 text-gold-500" />
-                      <div>
-                        <p className="text-xs text-[#f5f2e8]/35">{language === "ar" ? "الندرة" : "Rarity"}</p>
-                        <p className="text-sm font-semibold text-[#f5f2e8]/80">{current.rarity}</p>
-                      </div>
-                    </div>
-                  )}
-                </div>
 
                 {/* View Details Button */}
                 {(current as any).slug && (
