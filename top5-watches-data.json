@@ -10,17 +10,17 @@
       "referenceNumber": "RM 26-02",
       "priceUSD": 750000,
       "priceRange": "$600,000 - $900,000",
-      "storyEn": "The RM 26-02 centres its design on a hand-painted Evil Eye motif. A manual-winding tourbillon calibre sits within a titanium tonneau case.",
-      "storyAr": "يتوسط ميناء RM 26-02 رسم عين الشر المنفّذ يدوياً. وتضم العلبة المصنوعة من التيتانيوم عياراً يدوياً مزوّداً بتوربيون.",
+      "storyEn": "The RM 26-02 centres on the Evil Eye motif. Its black TZP ceramic case has a 5N red-gold middle.",
+      "storyAr": "يرتكز تصميم RM 26-02 على عين الشر. صُنعت العلبة من سيراميك TZP الأسود، مع وسط من الذهب الأحمر عيار 5N.",
       "specifications": {
         "movement": "Manual-winding tourbillon",
-        "case": "Titanium tonneau case",
+        "case": "Black TZP ceramic with 5N red-gold case middle",
         "diameter": "45.66mm x 39.70mm",
         "thickness": "13.84mm",
         "crystal": "Sapphire",
         "waterResistance": "50m",
         "strap": "Rubber",
-        "limitedEdition": "30 pieces",
+        "limitedEdition": "25 pieces",
         "complications": [
           "Tourbillon",
           "Hand-painted enamel dial"
@@ -29,7 +29,7 @@
       "sheikhImage": "/images/sheikh/IMG_7787(1).png",
       "watchImage": "/Kk1343Q4elek.jpg",
       "rarity": "Ultra Rare",
-      "year": "2016"
+      "year": "2015"
     },
     {
       "id": 2,
@@ -72,8 +72,8 @@
       "referenceNumber": "5470P-001",
       "priceUSD": 425000,
       "priceRange": "$350,000 - $500,000+",
-      "storyEn": "The 5470P-001 is a monopusher chronograph with tenth-of-a-second measurement. It is presented in a platinum 950 case with a blue dial.",
-      "storyAr": "يقدّم المرجع 5470P-001 كرونوغرافاً أحادي الضاغط يقيس عُشر الثانية، داخل علبة من البلاتين عيار 950 وميناء أزرق.",
+      "storyEn": "The 5470P-001 is a platinum 1/10th-second monopusher chronograph, powered by the manually wound CH 29-535 PS 1/10 calibre.",
+      "storyAr": "المرجع 5470P-001 كرونوغراف أحادي الضاغط لقياس عُشر الثانية، يعمل بعيار CH 29-535 PS 1/10 ذي التعبئة اليدوية.",
       "specifications": {
         "movement": "Caliber CH 29-535 PS 1/10, Manual-winding",
         "case": "Platinum 950",
@@ -83,15 +83,15 @@
         "waterResistance": "30m",
         "strap": "Alligator leather",
         "complications": [
-          "1/10th second chronograph",
-          "30-minute counter",
-          "Date"
+          "1/10th-second monopusher chronograph",
+          "Instantaneous 30-minute counter",
+          "Small seconds"
         ]
       },
       "sheikhImage": "/images/sheikh/IMG_7788(1).png",
       "watchImage": "/Ceqoi1iMXqUE.jpg",
       "rarity": "Very Rare",
-      "year": "2021"
+      "year": "2022"
     },
     {
       "id": 4,
