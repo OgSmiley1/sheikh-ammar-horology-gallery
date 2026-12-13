@@ -56,7 +56,7 @@ export default function Home() {
               imageAlt={isRTL ? "الشيخ عمار بن حميد النعيمي" : "Sheikh Ammar bin Humaid Al Nuaimi"}
             >
                 <p className={`text-[11px] text-[#d4af37] font-semibold tracking-[0.45em] uppercase mb-5 ${isRTL ? 'font-arabic' : ''}`}>
-                  {isRTL ? "في رحاب فن صناعة الساعات الرفيعة" : "The Art of Fine Watchmaking"}
+                  {isRTL ? "فن الوقت" : "THE ART OF TIME"}
                 </p>
                 <div className={`flex items-center gap-4 mb-7 ${isRTL ? 'justify-end flex-row-reverse' : ''}`}>
                   <div className="h-px w-14 bg-gradient-to-r from-transparent to-[#d4af37]/50" />
@@ -73,28 +73,9 @@ export default function Home() {
 
                 <p className={`sheikh-bio text-[#f5f2e8]/65 mb-10 ${isRTL ? 'font-arabic' : ''}`}>
                   {isRTL
-                    ? "سمو الشيخ عمار بن حميد النعيمي هو ولي عهد إمارة عجمان ورئيس المجلس التنفيذي للإمارة. وتأتي هذه المساحة لتقدّم عرضاً متحفياً للقطع والصور والمواد المرتبطة بعالم الساعات، ضمن سرد يعتني بتاريخ القطعة ودقة صناعتها وسلامة المعلومات المنشورة عنها."
-                    : "His Highness Sheikh Ammar bin Humaid Al Nuaimi embodies the values of heritage and innovation in the world of fine horology. His Royal Collection — over 34 exceptional timepieces from the world's most distinguished maisons — stands as a testament to refined taste and a discerning eye for beauty."}
+                    ? "سمو الشيخ عمار بن حميد النعيمي هو ولي عهد إمارة عجمان ورئيس المجلس التنفيذي للإمارة. يضم هذا الأرشيف مواداً وصوراً وبيانات متصلة بعالم صناعة الساعات."
+                    : "His Highness Sheikh Ammar bin Humaid Al Nuaimi is the Crown Prince of Ajman and Chairman of the Ajman Executive Council. This archive brings together selected material related to the art and craft of horology."}
                 </p>
-
-                {/* Stats */}
-                <div
-                  className="grid grid-cols-3 gap-6 mb-10 py-8 border-y"
-                  style={{ borderColor: 'rgba(212,175,55,0.15)' }}
-                >
-                  {[
-                    { value: '01', labelEn: 'Craftsmanship', labelAr: 'دقة الصنعة' },
-                    { value: '02', labelEn: 'Engineering', labelAr: 'براعة الهندسة' },
-                    { value: '03', labelEn: 'Heritage', labelAr: 'ثراء التاريخ' },
-                  ].map((stat, idx) => (
-                    <div key={idx} className="text-center">
-                      <span className="sheikh-stat-value">{stat.value}</span>
-                      <span className={`sheikh-stat-label ${isRTL ? 'font-arabic' : ''}`}>
-                        {isRTL ? stat.labelAr : stat.labelEn}
-                      </span>
-                    </div>
-                  ))}
-                </div>
 
                 {/* CTAs */}
                 <div className={`flex flex-wrap gap-4 ${isRTL ? 'justify-end' : ''}`}>
@@ -111,7 +92,7 @@ export default function Home() {
                       className={`px-8 py-3.5 rounded-lg font-semibold text-sm tracking-wide transition-all duration-300 hover:border-[#d4af37]/70 hover:text-[#f5f2e8] ${isRTL ? 'font-arabic' : ''}`}
                       style={{ background: 'transparent', color: '#d4af37', border: '1px solid rgba(212,175,55,0.4)' }}
                     >
-                      {isRTL ? "صور سموّه مع الساعات" : "Photo Gallery"}
+                      {isRTL ? "المعرض البصري" : "Photo Archive"}
                     </button>
                   </Link>
                 </div>
