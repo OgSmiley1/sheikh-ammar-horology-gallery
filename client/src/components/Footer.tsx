@@ -7,11 +7,11 @@ export function Footer() {
   const navLinks = [
     { href: "/", labelEn: "Home", labelAr: "الرئيسية" },
     { href: "/collections", labelEn: "Collection", labelAr: "المجموعة" },
-    { href: "/sheikh-gallery", labelEn: "Gallery", labelAr: "معرض الصور" },
+    { href: "/sheikh-gallery", labelEn: "Gallery", labelAr: "صور سموّه مع الساعات" },
     { href: "/compare", labelEn: "Compare", labelAr: "المقارنة" },
-    { href: "/top10", labelEn: "Top 10", labelAr: "أفضل ١٠" },
-    { href: "/timeline", labelEn: "Timeline", labelAr: "الجدول الزمني" },
-    { href: "/stories", labelEn: "Stories", labelAr: "القصص" },
+    { href: "/top10", labelEn: "Top 10", labelAr: "مختارات من عشر ساعات" },
+    { href: "/timeline", labelEn: "Timeline", labelAr: "مسار المجموعة" },
+    { href: "/stories", labelEn: "Stories", labelAr: "حكايات الساعات" },
   ];
 
   return (
@@ -53,13 +53,13 @@ export function Footer() {
                   {isRTL ? "الشيخ عمار بن حميد النعيمي" : "Sheikh Ammar"}
                 </p>
                 <p className="text-xs text-[#f5f2e8]/40">
-                  {isRTL ? "المجموعة الملكية" : "Royal Collection"}
+                  {isRTL ? "أرشيف الساعات" : "Horology Archive"}
                 </p>
               </div>
             </Link>
             <p className="text-xs text-[#f5f2e8]/35 leading-relaxed max-w-xs text-center md:text-start">
               {isRTL
-                ? "مجموعة من أرقى الساعات الفاخرة في العالم العربي."
+                ? "أرشيف متحفي يستعرض نماذج من فن صناعة الساعات الرفيعة، ويضيء على تفاصيلها التقنية والجمالية."
                 : "One of the Arab world's most distinguished private horology collections."}
             </p>
           </div>
@@ -67,7 +67,7 @@ export function Footer() {
           {/* Navigation */}
           <div className="flex flex-col items-center gap-2">
             <p className="text-[10px] text-[#d4af37]/50 tracking-[0.4em] uppercase font-medium mb-1">
-              {isRTL ? "التنقل" : "Navigate"}
+              {isRTL ? "تصفّح الأرشيف" : "Navigate"}
             </p>
             <nav className="flex flex-wrap justify-center gap-x-5 gap-y-1.5">
               {navLinks.map((link) => (
@@ -85,7 +85,7 @@ export function Footer() {
           {/* Provenance */}
           <div className="flex flex-col items-center md:items-end gap-2 text-center md:text-end">
             <p className="text-[10px] text-[#d4af37]/50 tracking-[0.4em] uppercase font-medium mb-1">
-              {isRTL ? "الهوية" : "Provenance"}
+              {isRTL ? "صاحب السمو" : "His Highness"}
             </p>
             <p
               className="text-sm font-semibold text-[#f5f2e8]/70"
@@ -106,7 +106,7 @@ export function Footer() {
         <div className="border-t border-[#d4af37]/10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-2">
           <p className="text-[11px] text-[#f5f2e8]/25">
             © {new Date().getFullYear()}{" "}
-            {isRTL ? "مجموعة الشيخ عمار الملكية" : "Sheikh Ammar Royal Collection"}.{" "}
+            {isRTL ? "أرشيف الساعات" : "Sheikh Ammar Royal Collection"}.{" "}
             {isRTL ? "جميع الحقوق محفوظة." : "All rights reserved."}
           </p>
           <Link
