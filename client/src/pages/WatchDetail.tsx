@@ -374,7 +374,7 @@ export default function WatchDetail() {
                       value: language === "ar" ? (watch.movementAr || watch.movement) : watch.movement,
                     },
                     watch.dialColor && {
-                      label: t("common.dial"),
+                      label: t("common.dialColor"),
                       value: language === "ar" ? (watch.dialColorAr || watch.dialColor) : watch.dialColor,
                     },
                     watch.waterResistance && {
@@ -409,7 +409,7 @@ export default function WatchDetail() {
                         border: "1px solid rgba(212, 175, 55, 0.1)",
                       }}
                     >
-                      <p className="text-[10px] text-gold-500/55 tracking-widest uppercase mb-1">{t("common.complications")}</p>
+                      <p className="text-[10px] text-gold-500/55 tracking-widest uppercase mb-1">{t("common.functions")}</p>
                       <p className="text-[#f5f2e8]/80 text-sm font-medium">
                         {language === "ar" ? (watch.complicationsAr || watch.complications) : watch.complications}
                       </p>
