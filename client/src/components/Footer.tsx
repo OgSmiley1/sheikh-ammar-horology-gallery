@@ -7,7 +7,7 @@ export function Footer() {
   const navLinks = [
     { href: "/", labelEn: "Home", labelAr: "الرئيسية" },
     { href: "/collections", labelEn: "Collection", labelAr: "المجموعة" },
-    { href: "/sheikh-gallery", labelEn: "Gallery", labelAr: "صور سموّه مع الساعات" },
+    { href: "/sheikh-gallery", labelEn: "Gallery", labelAr: "المعرض البصري" },
     { href: "/compare", labelEn: "Compare", labelAr: "المقارنة" },
     { href: "/top10", labelEn: "Top 10", labelAr: "مختارات من عشر ساعات" },
     { href: "/timeline", labelEn: "Timeline", labelAr: "مسار المجموعة" },
@@ -59,8 +59,8 @@ export function Footer() {
             </Link>
             <p className="text-xs text-[#f5f2e8]/35 leading-relaxed max-w-xs text-center md:text-start">
               {isRTL
-                ? "أرشيف متحفي يستعرض نماذج من فن صناعة الساعات الرفيعة، ويضيء على تفاصيلها التقنية والجمالية."
-                : "One of the Arab world's most distinguished private horology collections."}
+                ? "أرشيف يضم صوراً ومواد وبيانات متصلة بعالم صناعة الساعات."
+                : "An archive of selected timepieces and horological references."}
             </p>
           </div>
 
@@ -106,7 +106,7 @@ export function Footer() {
         <div className="border-t border-[#d4af37]/10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-2">
           <p className="text-[11px] text-[#f5f2e8]/25">
             © {new Date().getFullYear()}{" "}
-            {isRTL ? "أرشيف الساعات" : "Sheikh Ammar Royal Collection"}.{" "}
+            {isRTL ? "أرشيف الساعات" : "Sheikh Ammar Horology Archive"}.{" "}
             {isRTL ? "جميع الحقوق محفوظة." : "All rights reserved."}
           </p>
           <Link
