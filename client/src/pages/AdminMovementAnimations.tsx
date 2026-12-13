@@ -377,7 +377,7 @@ export default function AdminMovementAnimations() {
           <div className="text-center py-20 text-gray-600">
             <Layers className="w-16 h-16 mx-auto mb-4 opacity-20" />
             <p className="text-lg">No movement layers yet</p>
-            <p className="text-sm mt-2">Add PNG layer images for the watch movement visualization</p>
+            <p className="text-sm mt-2">Add PNG layer images for the timepiece movement visualization</p>
           </div>
         ) : (
           <div className="space-y-3">
