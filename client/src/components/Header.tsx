@@ -84,7 +84,7 @@ export function Header() {
                   {isRTL ? "الشيخ عمار بن حميد النعيمي" : "Sheikh Ammar"}
                 </div>
                 <div className={`text-xs text-muted-foreground ${language === "ar" ? "font-arabic" : ""}`}>
-                  {isRTL ? "المجموعة الملكية" : "Royal Collection"}
+                  {isRTL ? "ولي عهد إمارة عجمان" : "Crown Prince of Ajman"}
                 </div>
               </div>
             </Link>
@@ -122,8 +122,8 @@ export function Header() {
                     ? "border-[#d4af37] bg-[#d4af37]/15 text-[#d4af37] shadow-[0_0_12px_rgba(212,175,55,0.3)]"
                     : "border-[#d4af37]/20 text-[#d4af37]/50 hover:border-[#d4af37]/50 hover:text-[#d4af37]"
                 }`}
-                aria-label={isCinematic ? "Switch to classic mode" : "Switch to cinematic mode"}
-                title={isCinematic ? "Cinematic Mode ON" : "Classic Mode"}
+                aria-label={isRTL ? (isCinematic ? "الانتقال إلى العرض الهادئ" : "الانتقال إلى العرض السينمائي") : (isCinematic ? "Switch to classic mode" : "Switch to cinematic mode")}
+                title={isRTL ? (isCinematic ? "العرض السينمائي مفعّل" : "العرض الهادئ") : (isCinematic ? "Cinematic Mode ON" : "Classic Mode")}
               >
                 <Sparkles className="w-4 h-4" />
                 {isCinematic && (
@@ -142,7 +142,7 @@ export function Header() {
               <button
                 className="lg:hidden p-2 rounded-md text-primary hover:bg-primary/10 transition-colors focus:outline-none focus:ring-2 focus:ring-primary"
                 onClick={() => setMobileOpen((v) => !v)}
-                aria-label={mobileOpen ? "Close menu" : "Open menu"}
+                aria-label={isRTL ? (mobileOpen ? "إغلاق القائمة" : "فتح القائمة") : (mobileOpen ? "Close menu" : "Open menu")}
                 aria-expanded={mobileOpen}
               >
                 {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -190,7 +190,7 @@ export function Header() {
                 <button
                   className="p-2 rounded-md text-[#d4af37] hover:bg-[#d4af37]/10 transition-colors"
                   onClick={() => setMobileOpen(false)}
-                  aria-label="Close menu"
+                  aria-label={isRTL ? "إغلاق القائمة" : "Close menu"}
                 >
                   <X className="w-5 h-5" />
                 </button>
