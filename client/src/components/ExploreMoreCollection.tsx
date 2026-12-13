@@ -129,7 +129,7 @@ export function ExploreMoreCollection() {
             className="text-center mb-16"
           >
             <p className="text-[11px] text-[#d4af37] font-semibold tracking-[0.45em] uppercase mb-5">
-              {isRTL ? 'التحف الاستثنائية' : 'Selected Pieces'}
+              {isRTL ? 'قطع مختارة' : 'Selected Timepieces'}
             </p>
             <div className="flex items-center justify-center gap-4 mb-7">
               <div className="h-px w-14 bg-gradient-to-r from-transparent to-[#d4af37]/50" />
@@ -146,10 +146,10 @@ export function ExploreMoreCollection() {
                 letterSpacing: '-0.015em',
               }}
             >
-              {isRTL ? 'استكشف المجموعة الكاملة' : 'Explore the Full Collection'}
+              {isRTL ? 'استكشف المجموعة' : 'Explore the Collection'}
             </h2>
             <p className="text-[#f5f2e8]/55" style={{ fontSize: 'clamp(0.95rem, 1.5vw, 1.05rem)' }}>
-              {isRTL ? 'اكتشف أندر الساعات الفاخرة في العالم' : "Discover the world's rarest luxury timepieces"}
+              {isRTL ? 'تعرّف إلى قطع مختارة من صناعة الساعات.' : "Selected timepieces from the world of horology."}
             </p>
           </motion.div>
 
@@ -314,7 +314,7 @@ export function ExploreMoreCollection() {
                   <div className="flex gap-4 mb-6">
                     <div className="flex-1 px-4 py-3 border border-[#d4af37] rounded">
                       <p className="text-[#d4af37] text-xs uppercase tracking-widest mb-1">
-                        {isRTL ? 'السعر' : 'Price Range'}
+                        {isRTL ? 'السعر التقديري' : 'Estimated Value'}
                       </p>
                       <p className="text-[#f5f2e8] font-semibold">
                         ${selectedWatch.price.min.toLocaleString()} - ${selectedWatch.price.max.toLocaleString()}
@@ -331,7 +331,7 @@ export function ExploreMoreCollection() {
                   {/* Complications */}
                   <div>
                     <p className="text-[#d4af37] text-xs uppercase tracking-widest mb-2">
-                      {isRTL ? 'المضاعفات' : 'Complications'}
+                      {isRTL ? 'التعقيدات الساعية' : 'Complications'}
                     </p>
                     <div className="flex flex-wrap gap-2">
                       {selectedWatch.complications.map((comp, idx) => (
