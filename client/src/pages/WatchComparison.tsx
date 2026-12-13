@@ -116,8 +116,8 @@ const SPEC_ROWS: SpecRow[] = [
   },
   {
     icon: <Award className="w-4 h-4" />,
-    labelEn: "Complications",
-    labelAr: "التعقيدات",
+    labelEn: "Functions",
+    labelAr: "الوظائف الساعية",
     key: "complications",
   },
   {
