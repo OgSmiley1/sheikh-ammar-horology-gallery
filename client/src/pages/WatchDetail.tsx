@@ -525,7 +525,7 @@ export default function WatchDetail() {
               custom={0}
             >
               <p className="text-[11px] text-gold-500 font-semibold tracking-[0.45em] uppercase mb-4">
-                {language === "ar" ? "مع الساعة" : "With the Watch"}
+                {language === "ar" ? "مع القطعة" : "With the Timepiece"}
               </p>
               <h2
                 className={`text-[#f5f2e8] ${language === "ar" ? "font-arabic" : ""}`}
@@ -537,7 +537,7 @@ export default function WatchDetail() {
               >
                 {language === "ar"
                   ? "صور سمو الشيخ عمار مع الساعة"
-                  : "His Highness Sheikh Ammar with the Watch"}
+                  : "His Highness Sheikh Ammar with the Timepiece"}
               </h2>
               <div className="flex items-center justify-center gap-4 mt-5">
                 <div className="h-px w-12 bg-gradient-to-r from-transparent to-gold-500/45" />
