@@ -242,7 +242,7 @@ export default function AdminDashboard() {
                 <thead className="bg-gray-900/50 border-b border-gold-500/20">
                   <tr>
                     <th className="px-6 py-4 text-left text-sm font-medium text-gray-400">Rank</th>
-                    <th className="px-6 py-4 text-left text-sm font-medium text-gray-400">Watch</th>
+                    <th className="px-6 py-4 text-left text-sm font-medium text-gray-400">Timepiece</th>
                     <th className="px-6 py-4 text-left text-sm font-medium text-gray-400">Brand</th>
                     <th className="px-6 py-4 text-right text-sm font-medium text-gray-400">Views</th>
                   </tr>
@@ -295,7 +295,7 @@ export default function AdminDashboard() {
                   <tr>
                     <th className="px-6 py-4 text-left text-sm font-medium text-gray-400">Time</th>
                     <th className="px-6 py-4 text-left text-sm font-medium text-gray-400">Page</th>
-                    <th className="px-6 py-4 text-left text-sm font-medium text-gray-400">Watch/Brand</th>
+                    <th className="px-6 py-4 text-left text-sm font-medium text-gray-400">Timepiece / Maison</th>
                     <th className="px-6 py-4 text-left text-sm font-medium text-gray-400">Session</th>
                   </tr>
                 </thead>
