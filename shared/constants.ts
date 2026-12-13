@@ -4,10 +4,10 @@
  */
 
 export const SITE_CONFIG = {
-  titleEn: "Sheikh Ammar bin Humaid Al Nuaimi - Royal Horology Collection",
+  titleEn: "Sheikh Ammar bin Humaid Al Nuaimi | The Art of Time",
   titleAr: "الشيخ عمار بن حميد النعيمي — أرشيف الساعات",
-  descriptionEn: "Explore the extraordinary watch collection of His Highness Sheikh Ammar bin Humaid Al Nuaimi, Crown Prince of Ajman, featuring rare timepieces from the world's finest watchmakers.",
-  descriptionAr: "أرشيف متحفي يستعرض نماذج من عالم الساعات الرفيعة، ويربط بين التصميم والهندسة والحرفة، في سياق بصري وتحريري يراعي دقة الوصف والتوثيق.",
+  descriptionEn: "An archive of photographs, selected timepieces and horological references related to His Highness Sheikh Ammar bin Humaid Al Nuaimi.",
+  descriptionAr: "أرشيف يضم صوراً ومواد وبيانات متصلة بسمو الشيخ عمار بن حميد النعيمي وعالم صناعة الساعات.",
 } as const;
 
 export const SHEIKH_INFO = {
@@ -15,8 +15,8 @@ export const SHEIKH_INFO = {
   nameAr: "الشيخ عمار بن حميد النعيمي",
   titleEn: "Crown Prince of Ajman",
   titleAr: "ولي عهد إمارة عجمان",
-  bioEn: "His Highness Sheikh Ammar bin Humaid Al Nuaimi is the Crown Prince of Ajman and Chairman of the Ajman Executive Council. A visionary leader and passionate collector of haute horlogerie, his collection represents some of the finest and rarest timepieces ever created.",
-  bioAr: "سمو الشيخ عمار بن حميد النعيمي هو ولي عهد إمارة عجمان ورئيس المجلس التنفيذي للإمارة. ويقدّم هذا الأرشيف عرضاً منظماً لمواد وصور وقطع مرتبطة بعالم الساعات، مع عناية خاصة بدقة الوصف وسلامة الإسناد.",
+  bioEn: "His Highness Sheikh Ammar bin Humaid Al Nuaimi is the Crown Prince of Ajman and Chairman of the Ajman Executive Council.",
+  bioAr: "سمو الشيخ عمار بن حميد النعيمي هو ولي عهد إمارة عجمان ورئيس المجلس التنفيذي للإمارة.",
 } as const;
 
 export const NAV_ITEMS = {
@@ -29,14 +29,24 @@ export const NAV_ITEMS = {
 } as const;
 
 export const COLLECTION_INTRO = {
-  titleEn: "A Legacy of Horological Excellence",
-  titleAr: "مختارات من فن صناعة الساعات الرفيعة",
-  descriptionEn: "This curated collection showcases over 30 exceptional timepieces from the world's most prestigious watchmakers, including Patek Philippe, Richard Mille, F.P. Journe, Audemars Piguet, and Rolex. Each watch tells a story of craftsmanship, innovation, and timeless elegance.",
-  descriptionAr: "تأخذ هذه المساحة زائرها في جولة بين نماذج من دور صناعة الساعات، حيث يلتقي الابتكار الهندسي بدقة الصنعة وثراء التفاصيل.",
+  titleEn: "The Art of Time",
+  titleAr: "فن الوقت",
+  descriptionEn: "An archive of selected timepieces, with their references, specifications and details of construction.",
+  descriptionAr: "يعرض الأرشيف قطعاً مختارة، مع مراجعها ومواصفاتها وتفاصيل صناعتها.",
 } as const;
 
 export const WATCH_CATEGORIES = {
   complications: { en: "Complications", ar: "التعقيدات الساعية" },
+  subdial: { en: "Sub-dial", ar: "الميناء الفرعي" },
+  bezel: { en: "Bezel", ar: "الإطار" },
+  crown: { en: "Crown", ar: "التاج" },
+  hands: { en: "Hands", ar: "العقارب" },
+  indices: { en: "Dial Markers", ar: "علامات الميناء" },
+  bracelet: { en: "Bracelet", ar: "السوار" },
+  strap: { en: "Strap", ar: "الحزام" },
+  caseback: { en: "Case Back", ar: "ظهر العلبة" },
+  crystal: { en: "Crystal", ar: "الزجاج" },
+  calibre: { en: "Calibre", ar: "العيار" },
   material: { en: "Material", ar: "المادة" },
   movement: { en: "Movement", ar: "الحركة" },
   caseSize: { en: "Case Size", ar: "قياس العلبة" },
