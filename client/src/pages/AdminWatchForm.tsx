@@ -163,18 +163,18 @@ export default function AdminWatchForm() {
 
   const createMutation = trpc.admin.createWatch.useMutation({
     onSuccess: () => {
-      toast.success("Watch created successfully");
+      toast.success("Timepiece created successfully");
       setLocation("/admin/watches");
     },
-    onError: (err) => toast.error(err.message || "Failed to create watch"),
+    onError: (err) => toast.error(err.message || "Failed to create timepiece"),
   });
 
   const updateMutation = trpc.admin.updateWatch.useMutation({
     onSuccess: () => {
-      toast.success("Watch updated successfully");
+      toast.success("Timepiece updated successfully");
       setLocation("/admin/watches");
     },
-    onError: (err) => toast.error(err.message || "Failed to update watch"),
+    onError: (err) => toast.error(err.message || "Failed to update timepiece"),
   });
 
   function set(field: keyof WatchFormData, value: string | boolean) {
@@ -368,7 +368,7 @@ export default function AdminWatchForm() {
             <div className="flex items-center gap-2">
               <Crown className="w-7 h-7 text-gold-500" />
               <h1 className="text-xl font-bold text-gold-500">
-                {isEdit ? "Edit Watch" : "Add New Watch"}
+                {isEdit ? "Edit Timepiece" : "Add New Timepiece"}
               </h1>
             </div>
           </div>
@@ -422,7 +422,7 @@ export default function AdminWatchForm() {
             />
           </div>
 
-          <BilingualField label="Watch Name" fieldEn="nameEn" fieldAr="nameAr" required />
+          <BilingualField label="Timepiece Name" fieldEn="nameEn" fieldAr="nameAr" required />
 
           {/* Slug */}
           <div className="mb-4">
@@ -572,7 +572,7 @@ export default function AdminWatchForm() {
             <Input
               value={form.mainImageUrl}
               onChange={(e) => set("mainImageUrl", e.target.value)}
-              placeholder="/uploads/watch-image.jpg"
+              placeholder="/uploads/timepiece-image.jpg"
               className="bg-gray-900 border-gold-500/30 text-white"
             />
             {form.mainImageUrl && (
@@ -592,7 +592,7 @@ export default function AdminWatchForm() {
               className="bg-gold-500 hover:bg-gold-600 text-black font-bold px-8"
             >
               <Save className="w-4 h-4 mr-2" />
-              {isPending ? "Saving…" : isEdit ? "Save Changes" : "Create Watch"}
+              {isPending ? "Saving…" : isEdit ? "Save Changes" : "Create Timepiece"}
             </Button>
             <Button
               type="button"
