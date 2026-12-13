@@ -184,7 +184,7 @@ export function Header() {
                     {isRTL ? "الشيخ عمار" : "Sheikh Ammar"}
                   </p>
                   <p className={`text-xs text-[#f5f2e8]/50 ${language === "ar" ? "font-arabic" : ""}`}>
-                    {isRTL ? "المجموعة الملكية" : "Royal Collection"}
+                    {isRTL ? "أرشيف الساعات" : "Royal Collection"}
                   </p>
                 </div>
                 <button
