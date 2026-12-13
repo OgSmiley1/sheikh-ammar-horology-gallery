@@ -256,7 +256,7 @@ function WatchSelectorCard({
               <Plus className="w-6 h-6 text-gold-500" />
             </div>
             <span className="text-gold-500/70 text-sm font-medium">
-              {language === "ar" ? `اختر القطعة ${index + 1}` : `Select Watch ${index + 1}`}
+              {language === "ar" ? `اختر القطعة ${index + 1}` : `Select Timepiece ${index + 1}`}
             </span>
           </button>
 
@@ -635,7 +635,7 @@ export default function WatchComparison() {
             <p className="text-gray-600 text-xs text-center">
               {language === "ar"
                 ? "* قيم السوق تقديرية وتخضع للتغيير. تواصل مع خبراء الساعات للحصول على تقييمات دقيقة."
-                : "* Market values are estimates and subject to change. Consult watch experts for accurate valuations."}
+                : "* Market values are estimates and subject to change. Consult horology specialists for accurate valuations."}
             </p>
           </div>
         </section>
