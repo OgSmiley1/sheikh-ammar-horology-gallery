@@ -35,8 +35,16 @@ export default function SheikhGallery() {
   const staticGalleryItems = [
     {
       imageUrl: "/images/sheikh/IMG_7787(1).png",
-      captionEn: "Archive photograph. Identification of any visible timepiece is included only when supported by a verified reference.",
-      captionAr: "صورة أرشيفية. لا تُحدّد القطعة الظاهرة أو تُنسب إلى مرجع بعينه إلا عند توافر توثيق موثوق.",
+      captionEn: "Archive photograph of His Highness Sheikh Ammar bin Humaid Al Nuaimi.",
+      captionAr: "صورة أرشيفية لسمو الشيخ عمار بن حميد النعيمي.",
+      watchNameEn: "",
+      watchNameAr: "",
+      brandEn: "",
+      brandAr: "",
+      price: null,
+      rarity: "",
+      slug: undefined,
+      brandSlug: undefined,
     },
     {
       imageUrl: "/images/sheikh/IMG_7788(1).png",
@@ -138,8 +146,8 @@ export default function SheikhGallery() {
           </h1>
           <p className="text-[#f5f2e8]/55 text-lg leading-relaxed max-w-2xl mx-auto">
             {language === "ar"
-              ? "صور من مناسبات مختلفة. تُضاف بيانات القطعة الظاهرة عند توافر مرجع موثوق."
-              : "Photographs from different occasions. Timepiece details are included when supported by a verified reference."}
+              ? "صور من الأرشيف. تُذكر بيانات أي timepiece عند توافر مرجع موثوق."
+              : "Photographs from the archive. Timepiece details are included only when supported by a verified reference."}
           </p>
         </div>
       </section>
