@@ -331,7 +331,7 @@ export function ExploreMoreCollection() {
                   {/* Complications */}
                   <div>
                     <p className="text-[#d4af37] text-xs uppercase tracking-widest mb-2">
-                      {isRTL ? 'التعقيدات الساعية' : 'Complications'}
+                      {isRTL ? 'الوظائف الساعية' : 'Functions'}
                     </p>
                     <div className="flex flex-wrap gap-2">
                       {selectedWatch.complications.map((comp, idx) => (
