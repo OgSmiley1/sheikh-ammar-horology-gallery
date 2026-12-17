@@ -47,7 +47,7 @@ html.lenis,html.lenis body{height:auto}
 .lenis.lenis-smooth [data-lenis-prevent]{overscroll-behavior:contain}
 .lenis.lenis-stopped{overflow:hidden}
 /* film grain: the glue that makes paper, gold and photograph one surface */
-html::after{content:'';position:fixed;inset:-10%;z-index:95;pointer-events:none;opacity:.035;background:url('/assets/grain.png') repeat;animation:grain 1.2s steps(4) infinite}
+html::after{content:'';position:fixed;inset:-10%;z-index:95;pointer-events:none;opacity:.035;background:url('/sheikh-ammar-horology-gallery/assets/grain.png') repeat;animation:grain 1.2s steps(4) infinite}
 @keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-2%,1%)}50%{transform:translate(1%,-2%)}75%{transform:translate(-1%,2%)}to{transform:translate(0,0)}}
 /* words rise from behind their own line; Arabic is split by word only */
 .w{display:inline-block;vertical-align:top}
@@ -107,7 +107,7 @@ em{font-style:italic}
 .skip:focus{top:1rem}
 
 /* ————— header ————— */
-.masthead{position:fixed;inset:0 0 auto;z-index:40;height:var(--header);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 var(--gutter);color:var(--ink);background:rgba(246,243,238,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--hair);transition:background .5s var(--ease-ambient),color .5s var(--ease-ambient),border-color .5s var(--ease-ambient)}
+.masthead{position:fixed;inset:0 0 auto;z-index:40;height:var(--header);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 var(--gutter);color:var(--ink);background:rgba(246,243,238,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--hair);transition:background .5s var(--ease-ambient),color .5s var(--ease-ambient),border-color .5s var(--ease-ambient)}
 .masthead.over{background:transparent;color:var(--moon);border-color:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
 .masthead.over::before{content:'';position:absolute;inset:0 0 -40px;background:linear-gradient(rgba(10,10,9,.55),transparent);pointer-events:none;z-index:-1}
 .menu-toggle{justify-self:start;display:inline-flex;align-items:center;gap:.85rem;min-height:44px;min-width:44px;font:400 .74rem/1 var(--sans);letter-spacing:.22em;text-transform:uppercase}
@@ -234,7 +234,7 @@ main{display:block}
 @media (max-width:700px){.screen{aspect-ratio:1}}
 .screen .frame{position:absolute;inset:0;opacity:0;transition:opacity 1.6s var(--ease-ambient)}
 .screen .frame.on{opacity:1}
-.screen .frame .fill{position:absolute;inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);object-fit:cover;filter:blur(32px) brightness(.45);transform:scale(1.1)}
+.screen .frame{background:radial-gradient(ellipse at 50% 45%,#1d1a16 0%,#0a0a09 72%)} /* was a second, 32 px-blurred copy of every frame */
 .screen .frame .still{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .screen.playing .frame.on .still{animation:drift 7s var(--ease-ambient) both}
 @keyframes drift{from{transform:scale(1)}to{transform:scale(1.045)}}
@@ -328,7 +328,7 @@ main{display:block}
 :root[lang=ar] .film-name{font:500 1rem/1 'IBM Plex Sans Arabic',sans-serif;letter-spacing:0}
 .film-stage{position:absolute;inset:0;z-index:3;overflow:hidden;background:#000}
 /* the frame we show crops the host's title bar and logo band */
-.film-stage iframe{position:absolute;left:0;top:-9%;width:100%;height:118%;border:0}
+.film-stage iframe{position:absolute;inset-inline-start:0;top:-9%;width:100%;height:118%;border:0}
 .film.loading .film-stage::after{content:'';position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-20px;border:1px solid rgba(216,189,138,.3);border-top-color:var(--gold);border-radius:50%;animation:spin 1.2s var(--ease-ambient) infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 .film-bar{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.75rem}
@@ -403,6 +403,11 @@ dialog.sheet::backdrop{background:rgba(15,15,14,.6)}
 .guide-tags{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.75rem 0 0}
 .guide-tags a{font-size:.9rem;text-decoration:none;border:1px solid var(--hair);padding:.5rem .9rem;transition:border-color var(--hover)}
 .guide-tags a:hover{border-color:var(--ink)}
+.essays{margin-top:1rem}
+.essay{padding:1.1rem 0 1.2rem;border-bottom:1px solid var(--hair)}
+.essay h4{margin:0 0 .45rem;font:400 1.15rem/1.4 var(--serif,'Cormorant Garamond'),serif;color:var(--ink)}
+:root[lang=ar] .essay h4{font:400 1.3rem/1.5 'Amiri',serif}
+.essay p{margin:0;color:var(--ink-2);line-height:1.85;max-width:62ch}
 .sheet-nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:1rem;padding:0 var(--gutter);min-height:72px;border-top:1px solid var(--hair);background:var(--paper)}
 .sheet-nav button{min-height:44px;font:400 .72rem/1 'Jost',sans-serif;letter-spacing:.2em;text-transform:uppercase;justify-self:start}
 :root[lang=ar] .sheet-nav button{font:500 .95rem/1 'IBM Plex Sans Arabic',sans-serif;letter-spacing:0}
@@ -430,7 +435,7 @@ dialog.sheet::backdrop{background:rgba(15,15,14,.6)}
 :root[lang=ar] .hall-controls button{font:500 .95rem/1 'IBM Plex Sans Arabic',sans-serif;letter-spacing:0}
 .hall-dots{display:flex;gap:.6rem}
 .hall-dots button{width:44px;height:44px;position:relative}
-.hall-dots button::after{content:'';position:absolute;left:10px;right:10px;top:50%;height:1px;background:rgba(243,239,231,.35)}
+.hall-dots button::after{content:'';position:absolute;inset-inline:10px;top:50%;height:1px;background:rgba(243,239,231,.35)}
 .hall-dots button[aria-current=true]::after{background:var(--gold);height:2px}
 .hall-count{font:300 .95rem/1 'Jost',sans-serif;color:var(--moon-2);letter-spacing:.1em}
 
@@ -750,3 +755,55 @@ blockquote.epigraph{margin:2rem auto 0;padding:0;border:none;max-width:640px}
 :root[lang=ar] .title{letter-spacing:0}
 .display{letter-spacing:-.018em}
 :root[lang=ar] .display{letter-spacing:0}
+/* movement controls and the part inspector */
+.stage-controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5rem .75rem;margin:1rem auto 0;max-width:40rem}
+.stage-controls[hidden]{display:none}
+.stage-controls button{min-height:44px;padding:.55rem 1rem;border:1px solid var(--hair);background:transparent;color:var(--ink);font:400 .78rem/1 'Jost',sans-serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:border-color var(--hover),background var(--hover)}
+:root[lang=ar] .stage-controls button{font:500 .92rem/1 'IBM Plex Sans Arabic',sans-serif;letter-spacing:0}
+.stage-controls button:hover{border-color:var(--ink)}
+.stage-controls button[aria-pressed=true]{border-color:var(--bronze);color:var(--bronze)}
+.stage-controls .explode{display:flex;align-items:center;gap:.6rem;min-height:44px;color:var(--ink-2);font-size:.9rem}
+.stage-controls input[type=range]{inline-size:8.5rem;accent-color:var(--bronze)}
+.callout-fr{display:block;margin-top:.3rem;color:var(--ink-2);font:italic 400 1rem/1.4 var(--serif)}
+.callout-craft{display:block;margin-top:.75rem;color:var(--ink-2);font-size:.95rem;line-height:1.75}
+.callout-craft b,.callout-links b{color:var(--bronze);font-weight:500;margin-inline-end:.4rem}
+.callout-links{display:flex;flex-wrap:wrap;align-items:baseline;gap:.35rem .9rem;margin-top:.75rem;font-size:.92rem}
+.callout-links b{flex-basis:100%}
+.callout-links .link{background:none;border:0;padding:.35rem 0;color:var(--ink);cursor:pointer;text-decoration:underline;text-decoration-color:var(--hair);text-underline-offset:.3em}
+.callout-links .link:hover{text-decoration-color:var(--bronze)}
+
+/* responsive royal images: the picture wrapper takes no box of its own */
+picture{display:contents}
+/* the home hero slideshow: whole photographs over their own colour field, a slow drift */
+.royal-hero-slideshow{background:#09090b;isolation:isolate}
+.royal-hero-slide{position:absolute;inset:0;opacity:0;transition:opacity 1.8s var(--ease-ambient);will-change:opacity}
+.royal-hero-slide.is-active{opacity:1;z-index:1}
+.hero-media .royal-hero-slide img{animation:none}
+.royal-hero-slide .ambient{position:absolute;inset:-8%;width:116%;height:116%;object-fit:cover;opacity:.7}
+.royal-hero-slide .slide{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 50%;transform:scale(1)}
+.royal-hero-slide.portrait .slide{object-fit:cover;object-position:50% 18%}
+.royal-hero-slide.is-active .slide{animation:kenburns 9s var(--ease-ambient) both}
+.royal-hero-slide.diptych.is-active .slide{--kb:1.035}
+@keyframes kenburns{from{transform:scale(1)}to{transform:scale(var(--kb,1.07))}}
+.royal-hero-slideshow.is-paused .royal-hero-slide.is-active .slide{animation-play-state:paused}
+.hero-media.royal-hero-slideshow::after{z-index:2;pointer-events:none}
+.hero-caption{position:absolute;inset-inline:0;bottom:0;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem var(--gutter) 1.1rem;color:var(--moon)}
+.hero-piece{background:none;border:0;padding:.4rem 0;color:var(--moon);font:400 1.05rem/1.3 var(--serif);cursor:pointer;text-align:start;text-decoration:underline;text-decoration-color:rgba(243,239,231,.35);text-underline-offset:.35em;min-height:44px}
+:root[lang=ar] .hero-piece{font:400 1.15rem/1.4 'Amiri',serif}
+.hero-piece:hover{text-decoration-color:var(--gold)}
+.hero-dots{display:flex;gap:.45rem;margin-inline-start:auto}
+.hero-dots i{display:block;width:18px;height:2px;background:rgba(243,239,231,.3);transition:background .6s var(--ease-ambient),width .6s var(--ease-ambient)}
+.hero-dots i.on{width:32px;background:var(--gold)}
+.hero-pause{min-height:44px;min-width:44px;padding:.4rem .8rem;background:none;border:1px solid rgba(243,239,231,.3);color:var(--moon);font:400 .72rem/1 'Jost',sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+:root[lang=ar] .hero-pause{font:500 .88rem/1 'IBM Plex Sans Arabic',sans-serif;letter-spacing:0}
+.hero-verse{margin:1.1rem auto 0;max-width:30ch;color:var(--moon-2);font:400 1.2rem/1.9 'Amiri',serif;text-align:center}
+:root[lang=en] .hero-verse{font:italic 400 1.15rem/1.7 var(--serif)}
+@media (prefers-reduced-motion:reduce){.royal-hero-slide{transition:none}.royal-hero-slide.is-active .slide{animation:none}}
+.hero-pause,.hero-piece{white-space:nowrap}
+.hero-piece{overflow:hidden;text-overflow:ellipsis;max-width:58%}
+@media (max-width:600px){.hero-caption{gap:.6rem;padding-block:.6rem .8rem}.hero-piece,:root[lang=ar] .hero-piece{font-size:.98rem}.hero-dots i{width:12px}.hero-dots i.on{width:22px}.hero-pause{padding:.4rem .6rem}}
+
+/* phones and touch screens: no backdrop blur under the header, a solid ground instead */
+@media (pointer:coarse){.masthead{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(246,243,238,.985)}}
+/* where the marbled-paper shader is skipped, a still vignette keeps the ground from going flat */
+:root.lite body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(130% 90% at 50% 0%,rgba(255,255,255,.5),rgba(255,255,255,0) 55%),radial-gradient(120% 120% at 50% 50%,rgba(0,0,0,0) 60%,rgba(70,52,30,.07))}

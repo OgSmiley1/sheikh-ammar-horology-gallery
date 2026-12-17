@@ -19,7 +19,7 @@ const words = {
     zoom: 'تكبير الصورة', zoomOut: 'تصغير الصورة', zoomHint: 'اضغط على الصورة للتكبير',
     reference: 'المرجع', material: 'مادة العلبة', movement: 'العيار / الحركة', caseSize: 'أبعاد العلبة',
     powerReserve: 'احتياطي الطاقة', complications: 'التعقيدات', yearReleased: 'عام طرح الطراز',
-    editorialRecord: 'حكاية القطعة', technicalRecord: 'السجل التقني', understandCraft: 'اكتشف العيار والتعقيدات',
+    editorialRecord: 'حكاية القطعة', technicalRecord: 'السجل التقني', understandCraft: 'اكتشف العيار والتعقيدات', essayTitle: 'الصنعة في هذه القطعة',
     pairedPhotograph: 'صاحب السمو مع القطعة.',
     pairedPortrait: 'صورة رسمية لصاحب السمو، تُعرض إلى جانب القطعة.',
     royalAlt: w => `صاحب السمو الشيخ عمّار بن حميد النعيمي — ${w}`,
@@ -42,7 +42,7 @@ const words = {
     zoom: 'Enlarge image', zoomOut: 'Reduce image', zoomHint: 'Select the image to enlarge',
     reference: 'Reference', material: 'Case material', movement: 'Calibre / movement', caseSize: 'Case dimensions',
     powerReserve: 'Power reserve', complications: 'Complications', yearReleased: 'Model introduction',
-    editorialRecord: 'The story of the timepiece', technicalRecord: 'Technical record', understandCraft: 'Explore the calibre and complications',
+    editorialRecord: 'The story of the timepiece', technicalRecord: 'Technical record', understandCraft: 'Explore the calibre and complications', essayTitle: 'The complications, explained',
     pairedPhotograph: 'His Highness with the timepiece.',
     pairedPortrait: 'An official portrait of His Highness, presented beside the timepiece.',
     royalAlt: w => `His Highness Sheikh Ammar bin Humaid Al Nuaimi — ${w}`,
@@ -64,15 +64,25 @@ const t = k => words[state.ar ? 'ar' : 'en'][k];
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const local = (w, k) => w[k + (state.ar ? 'Ar' : 'En')] || w[k] || '';
 const indic = v => String(v).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+// Arabic-Indic numerals for Arabic text, but a calibre or reference code (CH 29-535 PS Q,
+// 240 Q, RMAC4) stays exactly as the maison writes it, isolated left-to-right.
+const indicText = v => String(v).replace(/[A-Z0-9][A-Z0-9./ -]*[A-Z0-9]|[0-9]/g, m => /[A-Z]/.test(m) ? `\u2066${m}\u2069` : indic(m.replace(/(\d)\.(\d)/g, '$1٫$2')));
 
 const maisonAr = {
   'Patek Philippe': 'باتيك فيليب', 'Audemars Piguet': 'أوديمار بيغيه', 'Rolex': 'رولكس',
-  'Richard Mille': 'ريشار ميل', 'F.P. Journe': 'إف. بي. جورن', 'H. Moser & Cie': 'إتش. موزر وشركاه',
-  'Artisans de Genève': 'أرتيزان دو جنيف', 'Lederer': 'ليديرير'
+  'Richard Mille': 'ريتشارد ميل', 'F.P. Journe': 'إف بي جورن', 'H. Moser & Cie': 'إتش موزر وشركاه',
+  'Artisans de Genève': 'أرتيزان دو جنيف', 'Lederer': 'ليديرير', 'Xhevdet Rexhepi': 'جفدت ريجبي'
 };
 const maison = w => state.ar ? (maisonAr[w.brand] || w.brand) : w.brand;
 const reference = w => local(w, 'reference') || w.referenceNumber || '';
 const royalImage = w => w.royalImage || w.displayImage;
+// a phone downloads a phone's image: AVIF where the browser takes it, WebP otherwise,
+// each at 400 or 800 px by the slot it fills (build-variants.mjs writes royalSrcset)
+function royalPic(w, attrs, sizes) {
+  const set = w.royalSrcset, src = esc(royalImage(w));
+  if (!set) return `<img src="${src}" ${attrs}>`;
+  return `<picture><source type="image/avif" srcset="${esc(set.avif)}" sizes="${sizes}"><img src="${src}" srcset="${esc(set.webp)}" sizes="${sizes}" ${attrs}></picture>`;
+}
 
 // ————— language —————
 function applyLanguage() {
@@ -165,7 +175,7 @@ function tickClock() {
 // ————— cards —————
 function royalFigure(w, { lot = false, loading = 'lazy' } = {}) {
   const n = state.all.indexOf(w) + 1;
-  return `<figure class="royal">${lot ? `<span class="lot" dir="ltr">${state.ar ? indic(String(n).padStart(2, '0')) : String(n).padStart(2, '0')}</span>` : ''}<img src="${esc(royalImage(w))}" alt="${esc(t('royalAlt')(local(w, 'name')))}" width="800" height="800" loading="${loading}" decoding="async"></figure>`;
+  return `<figure class="royal">${lot ? `<span class="lot" dir="ltr">${state.ar ? indic(String(n).padStart(2, '0')) : String(n).padStart(2, '0')}</span>` : ''}${royalPic(w, `alt="${esc(t('royalAlt')(local(w, 'name')))}" width="800" height="800" loading="${loading}" decoding="async"`, '(max-width: 700px) 50vw, (max-width: 1200px) 33vw, 380px')}</figure>`;
 }
 function card(w, opts = {}) {
   return `<article class="piece${opts.reveal ? ' reveal' : ''}"><button type="button" class="card" data-watch="${esc(w.slug)}" aria-label="${esc(t('explore') + ' — ' + local(w, 'name'))}">${royalFigure(w, { lot: opts.lot, loading: opts.loading })}<div class="meta"><span class="maison">${esc(maison(w))}</span><h3>${esc(local(w, 'name'))}</h3><span class="ref" dir="ltr">${esc(reference(w))}</span><span class="discover">${esc(t('explore'))}</span></div></button></article>`;
@@ -216,7 +226,7 @@ function renderMaisons() {
   list.innerHTML = [...new Set(state.all.map(w => w.brand))].map(b => `<li>${esc(state.ar ? maisonAr[b] || b : b)}</li>`).join('');
 }
 function renderAll() {
-  renderFilters(); renderGrid(); renderFeatured(); renderMaisons(); buildFrames(); buildReel(); renderToday(); renderDial(); renderGuest(); renderTimeMachine(); renderCrowns(); renderHotspotNumbers();
+  renderFilters(); renderGrid(); renderFeatured(); renderMaisons(); buildFrames(); buildReel(); renderToday(); renderDial(); renderGuest(); renderTimeMachine(); renderCrowns(); renderHotspotNumbers(); initHeroShow();
   observeReveals();
 }
 
@@ -227,7 +237,7 @@ const COMPLICATIONS = [
   ['dual-time', 'Dual Time & GMT', 'التوقيت المزدوج وGMT', /dual time|gmt|التوقيت المزدوج/],
   ['perpetual-calendar', 'Perpetual Calendar', 'التقويم الدائم', /perpetual calendar|تقويم دائم|التقويم الدائم/],
   ['minute-repeater', 'Minute Repeater', 'مُكرِّر الدقائق', /minute repeater|مكرر الدقائق|مُكرِّر الدقائق|مكرّر/],
-  ['rattrapante', 'Split-seconds Chronograph / Rattrapante', 'كرونوغراف الثواني المنقسمة / راترابانت', /split-seconds|rattrapante|المنقسمة|راترابانت/],
+  ['rattrapante', 'Split-seconds Chronograph / Rattrapante', 'كرونوغراف الثواني المنقسمة (راترابانت)', /split-seconds|rattrapante|المنقسمة|راترابانت/],
   ['world-time', 'World Time', 'التوقيت العالمي', /world time|التوقيت العالمي/],
   ['flyback', 'Flyback Chronograph', 'كرونوغراف فلاي باك', /flyback|فلاي باك/],
   ['moon-phase', 'Moon-phase Indication', 'مؤشر أطوار القمر', /moon ?phase|أطوار القمر/]
@@ -237,13 +247,18 @@ function complicationLinks(w) {
   const hits = COMPLICATIONS.filter(c => c[3].test(raw));
   return hits.length ? `<div class="guide-tags complication-guide-tags">${hits.map(([id, en, ar]) => `<a href="/sheikh-ammar-horology-gallery/watchmaking/#complication-${id}">${esc(state.ar ? ar : en)}</a>`).join('')}</div>` : '';
 }
+function complicationEssays(w) {
+  const list = state.ar ? w.complicationEssayAr : w.complicationEssayEn;
+  if (!list?.length) return '';
+  return `<section class="essays" aria-label="${esc(t('essayTitle'))}"><h3 class="specs-title">${esc(t('essayTitle'))}</h3>${list.map(e => `<article class="essay"><h4>${esc(e.title)}</h4><p>${esc(state.ar ? indicText(e.text) : e.text)}</p></article>`).join('')}</section>`;
+}
 function normaliseEnglish(v) {
   return String(v).replace(/\bCaliber\b/g, 'Calibre').replace(/\bAutomatic Chronograph\b/gi, 'Self-winding chronograph')
     .replace(/\bAutomatic\b/gi, 'Self-winding').replace(/\bManual Chronograph\b/gi, 'Manual-winding chronograph')
     .replace(/\bManual Tourbillon\b/gi, 'Manual-winding tourbillon').replace(/\bManual\b(?=\s+[A-Z0-9])/g, 'Manual-winding')
     .replace(/\bSplit Seconds\b/gi, 'Split-seconds').replace(/power-reserve/gi, 'power reserve');
 }
-const materialAr = { 'Platinum': 'بلاتين', 'White Gold': 'ذهب أبيض', '18k White Gold': 'ذهب أبيض عيار 18', 'Stainless Steel': 'فولاذ مقاوم للصدأ', 'Steel': 'فولاذ', 'Titanium': 'تيتانيوم', 'White Ceramic': 'سيراميك أبيض', 'Blue Ceramic': 'سيراميك أزرق', 'Sapphire': 'ياقوت صناعي', 'Yellow Gold': 'ذهب أصفر', 'Carbon': 'كربون' };
+const materialAr = { 'Platinum': 'بلاتين', 'White Gold': 'ذهب أبيض', '18k White Gold': 'ذهب أبيض عيار 18', 'Stainless Steel': 'فولاذ مقاوم للصدأ', 'Steel': 'فولاذ', 'Titanium': 'تيتانيوم', 'White Ceramic': 'سيراميك أبيض', 'Blue Ceramic': 'سيراميك أزرق', 'Sapphire': 'زجاج الياقوت (السافير)', 'Sapphire Crystal': 'زجاج الياقوت (السافير)', 'Yellow Gold': 'ذهب أصفر', 'Carbon': 'كربون' };
 function normaliseArabic(v) {
   return String(v).replace(/,\s*/g, '، ').replace(/;\s*/g, ' · ').replace(/(\d(?:\.\d+)?)مم/g, '$1 مم')
     .replace(/^ذاتية التعبئة$/, 'حركة ذاتية التعبئة').replace(/^يدوية التعبئة$/, 'حركة يدوية التعبئة')
@@ -272,8 +287,9 @@ function renderDetail() {
 <p class="label story-label detail-kicker">${esc(t('editorialRecord'))}</p>
 <p class="story description">${esc(local(w, 'editorial') || local(w, 'description'))}</p>
 <h3 class="specs-title detail-tech-title">${esc(t('technicalRecord'))}</h3>
-<dl class="specs">${specs.map(([k, v]) => `<div><dt>${esc(t(k))}</dt><dd${k === 'reference' ? ' dir="ltr"' : ''}>${esc(k === 'reference' || !state.ar ? v : indic(v))}</dd></div>`).join('')}</dl>
+<dl class="specs">${specs.map(([k, v]) => `<div><dt>${esc(t(k))}</dt><dd${k === 'reference' ? ' dir="ltr"' : ''}>${esc(k === 'reference' || !state.ar ? v : indicText(v))}</dd></div>`).join('')}</dl>
 ${complicationLinks(w)}
+${complicationEssays(w)}
 <p style="margin-top:2rem"><a class="link" href="/sheikh-ammar-horology-gallery/watchmaking/#complications"><span>${esc(t('understandCraft'))}</span><span class="arrow" aria-hidden="true">→</span></a></p>
 </div></div>`;
   const pos = $('#detailPosition');
@@ -336,7 +352,7 @@ const FRAMES = [
   { slug: 'fp-journe-tourbillon-souverain', ar: 'توربيونٌ يدور على مرأى العين، إلى جانب ميناءٍ من اليشم.', en: 'A tourbillon turning in plain sight beside a jade dial.' },
   { slug: 'patek-philippe-perpetual-calendar-5270p-green', ar: 'تقويمٌ دائم وكرونوغراف، في أخضرٍ عميق.', en: 'A perpetual calendar and chronograph, in deep green.' },
   { slug: 'audemars-piguet-royal-oak-flying-tourbillon-salmon-26522ce', ar: 'رويال أوك بتوربيون طائر، على ميناءٍ بلون السلمون.', en: 'A Royal Oak flying tourbillon on a salmon dial.' },
-  { slug: 'rolex-6100-chinese-dragon-cloisonne', ar: 'تنّينٌ من المينا الزجاجية — من أندر ما صنعت رولكس.', en: 'A dragon in cloisonné enamel — among the rarest Rolex ever made.' },
+  { slug: 'rolex-6100-chinese-dragon-cloisonne', ar: 'تنّينٌ من المينا المقصوصة (كلوازونيه) — من أندر ما صنعت رولكس.', en: 'A dragon in cloisonné enamel — among the rarest Rolex ever made.' },
   { img: '/sheikh-ammar-horology-gallery/images/sheikh-examining-watches.webp', ar: 'للوقت قدر. وللساعات حكاية.', en: 'Time has its measure. Every timepiece, its story.' }
 ];
 const screen = { i: 0, playing: false, timer: null };
@@ -345,7 +361,7 @@ function buildFrames() {
   if (!box || box.childElementCount || state.loading || !state.all.length) return;
   box.innerHTML = FRAMES.map((f, i) => {
     const src = f.img || royalImage(bySlug(f.slug) || {}) || '';
-    return `<div class="frame${i === 0 ? ' on' : ''}"><img class="fill" src="${esc(src)}" alt="" loading="lazy"><img class="still" src="${esc(src)}" alt="" loading="lazy" width="800" height="800"></div>`;
+    return `<div class="frame${i === 0 ? ' on' : ''}"><img class="still" src="${esc(src)}" alt="" loading="lazy" width="800" height="800"></div>`;
   }).join('');
 }
 function showFrame(i) {
@@ -433,8 +449,8 @@ function buildReel() {
   const box = $('#reelFrames');
   if (!box || box.childElementCount || state.loading || !state.all.length) return;
   box.innerHTML = REEL_FRAMES.map((f, i) => {
-    const src = royalImage(bySlug(f.slug) || {}) || '';
-    return `<div class="frame${i === 0 ? ' on' : ''}"><img src="${esc(src)}" alt="" loading="${i === 0 ? 'eager' : 'lazy'}" width="800" height="800"></div>`;
+    const w = bySlug(f.slug) || {};
+    return `<div class="frame${i === 0 ? ' on' : ''}">${royalPic(w, `alt="" loading="${i === 0 ? 'eager' : 'lazy'}" width="800" height="800"`, 'min(100vw, 600px)')}</div>`;
   }).join('');
   showReelFrame(0);
   if (!reduceMotion()) runReel();
@@ -444,7 +460,37 @@ function buildReel() {
 // A still illustration that turns to its caseback for the six parts only visible
 // there. Not any one maison's watch — plain SVG line art, the same technique as
 // the live dial above it. No 3D engine, no new dependency.
-const STAGE_BACK_PARTS = new Set(['calibre', 'escapement', 'balance', 'barrel', 'rotor', 'bridges']);
+const STAGE_BACK_PARTS = new Set(['calibre', 'escapement', 'balance', 'barrel', 'rotor', 'bridges', 'tourbillon', 'repeater']);
+// The inspector: the horologist's French name, the finishing craft, and the pieces in His
+// Highness's collection where the part is the protagonist. The role itself is the card's text.
+const has = re => w => re.test([w.nameEn, w.materialEn, w.movementEn, w.complicationsEn, w.descriptionEn, w.storyEn].join(' '));
+const essay = id => w => (w.complicationEssayEn || []).some(e => e.id === id);
+const WATCH_PARTS = {
+  case: { fr: 'Boîte', ar: 'تُخرَط العلبة من كتلةٍ واحدة، ثم تتناوب عليها أسطحٌ مصقولة كالمرآة وأخرى مُسفَّعة بالفرشاة.', en: 'Turned from a single block, then alternated between mirror-polished and brushed surfaces.', in: has(/ceramic|carbon|bmg|metallic glass|sapphire crystal/i) },
+  bezel: { fr: 'Lunette', ar: 'تُنقش تدريجات الإطار أو تُصبّ في السيراميك، ثم تُملأ وتُلمَّع حتى تُقرأ بلا ظلّ.', en: 'Graduations are engraved or moulded in ceramic, then filled and polished until they read without shadow.', in: has(/gmt|tachymet|pepsi/i) },
+  crystal: { fr: 'Glace saphir', ar: 'يُنمّى زجاج الياقوت (السافير) بلّوراً، ثم يُقطع ويُصقل ويُعالج بطبقةٍ مضادّة للانعكاس.', en: 'Sapphire is grown as a crystal, then cut, polished and given an anti-reflective coating.', in: has(/sapphire crystal|transparent/i) },
+  dial: { fr: 'Cadran', ar: 'مينا «غران فو» تُصهر في الفرن، وكلوازونيه تُرسم بأسلاك الذهب، وحجرٌ ونيزكٌ يُشقّان رقائق دقيقة.', en: 'Grand feu enamel fired in the kiln, cloisonné drawn in gold wire, stone and meteorite sliced to wafers.', in: has(/enamel|cloisonn|jade|meteorite|vantablack|coral|horse/i) },
+  hands: { fr: 'Aiguilles', ar: 'تُصقل العقارب يدوياً، أو تُزرَّق بالحرارة حتى تبلغ لون الفولاذ الأزرق العميق.', en: 'Hands are polished by hand, or heat-blued until the steel turns a deep blue.', in: has(/jumping|inerte|finger|FFC/i) },
+  crown: { fr: 'Couronne et poussoirs', ar: 'يُخرَط التاج بأخاديد دقيقة تسهّل الإمساك به، وتُضبط الأزرار لتمنح نقرةً واضحةً حاسمة.', en: 'The crown is knurled for grip; pushers are tuned to give one clean, decisive click.', in: has(/monopusher|split-seconds|rattrapante/i) },
+  calibre: { fr: 'Calibre et rouage', ar: 'تُزيَّن الصفيحة بنقش «بيرلاج» الدائري، وتُشطف حواف العجلات يدوياً (أنغلاج) وتُلمَّع.', en: 'The mainplate is decorated with perlage; wheel edges are bevelled by hand (anglage) and polished.', in: w => essay('minute-repeater')(w) || essay('perpetual-calendar')(w) || essay('rattrapante')(w) },
+  escapement: { fr: 'Échappement à ancre suisse', ar: 'شوكةٌ فولاذية مصقولة يدوياً، بحجرين من الياقوت الأحمر الصناعي يقلّلان الاحتكاك.', en: 'A hand-polished steel lever, with two synthetic ruby pallets to reduce friction.', in: has(/résonance|resonance|lederer|central impulse|CIC/i) },
+  balance: { fr: 'Balancier-spiral', ar: 'موازنةٌ يدوية دقيقة بالبراغي، ونابضٌ شعري مقاومٌ للمغناطيسية.', en: 'Fine hand-poising with timing screws, and an anti-magnetic hairspring.', in: has(/résonance|resonance|lederer|CIC/i) },
+  barrel: { fr: 'Barillet', ar: 'نقشٌ حلزوني دائري (سنيلنغ) على غطاء البرميل، ومعالجةٌ دقيقة لأسنانه.', en: 'A spiral snailing on the barrel cover, and finely finished teeth.', in: essay('constant-force') },
+  rotor: { fr: 'Masse oscillante', ar: 'تُصاغ غالباً من الذهب الثقيل، وتُزيَّن بنقش «غيوشيه» أو خطوط «كوت دو جنيف».', en: 'Usually cast in heavy gold, and decorated with guilloché or Côtes de Genève.', in: has(/self-winding|automatic/i) },
+  bridges: { fr: 'Ponts et rubis', ar: 'خطوط «كوت دو جنيف» على الجسور، وحوافٌ مشطوفة يدوياً (أنغلاج)، وتلميعٌ مرآوي.', en: 'Côtes de Genève on the bridges, hand-bevelled edges (anglage), and mirror polishing.', in: has(/skeleton|openwork|openworked|ruthenium/i) },
+  tourbillon: { fr: 'Cage de tourbillon', ar: 'قفصٌ فائق الخفّة لا يتجاوز وزنه أجزاءً من الغرام، تُشطف أذرعه وتُلمَّع يدوياً.', en: 'An ultra-light cage weighing a fraction of a gram, its arms bevelled and polished by hand.', in: essay('tourbillon') },
+  repeater: { fr: 'Timbres et marteaux de répétition minutes', ar: 'يُضبط الصوت بالأذن في جنيف، وتُصمَّم العلبة صندوقَ رنينٍ صغيراً.', en: 'The sound is tuned by ear in Geneva, the case designed as a small sound-box.', in: essay('minute-repeater') }
+};
+function partInspector(part) {
+  const p = WATCH_PARTS[part];
+  if (!p) return { ar: '', en: '' };
+  const pieces = state.all.filter(p.in).slice(0, 4);
+  const links = lang => pieces.length ? `<span class="callout-links"><b>${lang === 'ar' ? 'في مجموعة سموّه' : 'In His Highness’s collection'}</b>${pieces.map(w => `<button type="button" class="link" data-watch="${esc(w.slug)}">${esc(lang === 'ar' ? (w.nameAr || w.nameEn) : w.nameEn)}</button>`).join('')}</span>` : '';
+  return {
+    ar: `<span class="callout-fr" lang="fr" dir="ltr">${esc(p.fr)}</span><span class="callout-craft"><b>الصنعة</b> ${esc(p.ar)}</span>${links('ar')}`,
+    en: `<span class="callout-fr" lang="fr">${esc(p.fr)}</span><span class="callout-craft"><b>Craft</b> ${esc(p.en)}</span>${links('en')}`
+  };
+}
 function initAnatomyStage() {
   const stage = $('#watchStage'), grid = $('#anatomyGrid'), inner = $('#stageInner'), caption = $('#stageCaption');
   if (!stage || !grid || !inner) return;
@@ -461,13 +507,16 @@ function initAnatomyStage() {
       // the callout: the card's own N°, the part, and what it does — kept in step with the language switch
       const html = (num, title, text) => `<span class="callout-n">${esc(num)}</span><b class="callout-title">${esc(title)}</b><span class="callout-text">${esc(text)}</span>`;
       caption.setAttribute('data-html', '');
-      caption.dataset.ar = html(label?.dataset.ar || indic(n), h3.dataset.ar, para?.dataset.ar || '');
-      caption.dataset.en = html(label?.dataset.en || 'N° ' + n, h3.dataset.en, para?.dataset.en || '');
+      const more = partInspector(part);
+      caption.dataset.ar = html(label?.dataset.ar || indic(n), h3.dataset.ar, para?.dataset.ar || '') + more.ar;
+      caption.dataset.en = html(label?.dataset.en || 'N° ' + n, h3.dataset.en, para?.dataset.en || '') + more.en;
       caption.innerHTML = state.ar ? caption.dataset.ar : caption.dataset.en;
     }
   };
   grid.addEventListener('click', e => { const btn = e.target.closest('.anatomy-card'); if (btn) choose(btn); });
   // the numbered hotspots on the drawing choose the same part as its card
+  // a piece named in the inspector opens its folio, here, without leaving the page
+  caption?.addEventListener('click', e => { const b = e.target.closest('[data-watch]'); const w = b && bySlug(b.dataset.watch); if (w) openDetail(w); });
   stage.addEventListener('click', e => {
     const hot = e.target.closest('.hotspot');
     const btn = hot && grid.querySelector(`.anatomy-card[data-part="${hot.dataset.part}"]`);
@@ -478,16 +527,86 @@ function initAnatomyStage() {
   const io = new IntersectionObserver(entries => {
     if (!entries.some(e => e.isIntersecting)) return;
     io.disconnect();
-    import('/sheikh-ammar-horology-gallery/watch3d.js').then(m => {
+    // built in idle time, so the 3D watch never competes with the page's first paint
+    const idle = window.requestIdleCallback || (f => setTimeout(f, 200));
+    new Promise(r => idle(r, { timeout: 2500 })).then(() => import('/sheikh-ammar-horology-gallery/watch3d.js')).then(m => {
       w3d = m.mount(stage, {
         reduced: matchMedia('(prefers-reduced-motion: reduce)').matches,
         onPick: part => { const btn = grid.querySelector(`.anatomy-card[data-part="${part}"]`); if (btn) choose(btn); }
       });
       const sel = grid.querySelector('.anatomy-card[aria-pressed="true"]');
       if (sel) w3d.select(sel.dataset.part);
+      initMovementControls(w3d);
     }).catch(() => stage.classList.remove('has-3d'));
-  }, { rootMargin: '600px 0px' });
+  }, { rootMargin: '200px 0px' });
   io.observe(stage);
+}
+// play / pause, a quarter-speed inspection, the exploded view and a way back
+function initMovementControls(w3d) {
+  const bar = $('#stageControls');
+  if (!bar) return;
+  bar.hidden = false;
+  const play = $('#mvPlay'), slow = $('#mvSlow'), range = $('#mvExplode');
+  const label = (btn, ar, en) => { const t = btn.querySelector('span'); t.dataset.ar = ar; t.dataset.en = en; t.textContent = state.ar ? ar : en; };
+  const setPlay = on => { const v = w3d.setPlaying(on); play.setAttribute('aria-pressed', String(v)); label(play, v ? 'إيقاف الحركة' : 'تشغيل الحركة', v ? 'Pause the movement' : 'Run the movement'); };
+  setPlay(!reduceMotion());
+  play.onclick = () => setPlay(play.getAttribute('aria-pressed') !== 'true');
+  slow.onclick = () => { const on = slow.getAttribute('aria-pressed') !== 'true'; slow.setAttribute('aria-pressed', String(on)); w3d.setSpeed(on ? .25 : 1); if (on) setPlay(true); };
+  range.oninput = () => w3d.setExplode(range.value / 100);
+  $('#mvReset').onclick = () => {
+    range.value = 0; slow.setAttribute('aria-pressed', 'false'); w3d.setSpeed(1); w3d.reset();
+    $$('.anatomy-card').forEach(b => b.setAttribute('aria-pressed', 'false'));
+    $('#watchStage')?.classList.remove('picked'); $('#stageInner')?.classList.remove('flipped');
+    const cap = $('#stageCaption'); if (cap) { cap.innerHTML = ''; cap.dataset.ar = ''; cap.dataset.en = ''; }
+  };
+}
+// ————— the home hero slideshow —————
+function initHeroShow() {
+  const show = $('#heroShow');
+  if (!show || show.dataset.ready) return;
+  show.dataset.ready = '1';
+  const slides = $$('.royal-hero-slide', show), dots = $$('.hero-dots i', show), piece = $('#heroPiece'), pause = $('#heroPause');
+  let i = 0, timer = 0, early = 0, paused = reduceMotion(), onScreen = true;
+  const load = sl => {
+    if (!sl || sl.dataset.loaded) return;
+    sl.dataset.loaded = '1';
+    const source = sl.querySelector('source'), img = sl.querySelector('img.slide');
+    if (source?.dataset.srcset) source.srcset = source.dataset.srcset;
+    if (img?.dataset.srcset) img.srcset = img.dataset.srcset;
+    if (img?.dataset.src) img.src = img.dataset.src;
+  };
+  const caption = () => {
+    const sl = slides[i];
+    piece.hidden = !sl.dataset.slug;
+    piece.dataset.watch = sl.dataset.slug;
+    piece.dataset.ar = sl.dataset.nameAr; piece.dataset.en = sl.dataset.nameEn;
+    piece.textContent = state.ar ? sl.dataset.nameAr : sl.dataset.nameEn;
+  };
+  const go = n => {
+    slides[i].classList.remove('is-active'); slides[i].setAttribute('aria-hidden', 'true');
+    i = (n + slides.length) % slides.length;
+    load(slides[i]);
+    slides[i].classList.add('is-active'); slides[i].removeAttribute('aria-hidden');
+    dots.forEach((d, k) => d.classList.toggle('on', k === i));
+    caption();
+  };
+  const SHOW = 7500;
+  const run = () => {
+    clearTimeout(timer); clearTimeout(early);
+    if (paused || !onScreen) return;
+    early = setTimeout(() => load(slides[(i + 1) % slides.length]), SHOW - 1500); // the next slide, 1.5 s ahead
+    timer = setTimeout(() => { if (!document.hidden) go(i + 1); run(); }, SHOW);
+  };
+  const setPaused = p => {
+    paused = p; pause.setAttribute('aria-pressed', String(p)); show.classList.toggle('is-paused', p);
+    const t = pause.querySelector('span'); t.dataset.ar = p ? 'تشغيل العرض' : 'إيقاف العرض'; t.dataset.en = p ? 'Play' : 'Pause'; t.textContent = state.ar ? t.dataset.ar : t.dataset.en;
+    run();
+  };
+  pause.addEventListener('click', () => setPaused(!paused));
+  piece.addEventListener('click', () => { const w = bySlug(piece.dataset.watch); if (w) openDetail(w); });
+  if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; run(); }).observe(show);
+  caption();
+  setPaused(paused);
 }
 function renderHotspotNumbers() {
   $$('.hotspot text[data-num]').forEach(el => { el.textContent = state.ar ? indic(el.dataset.num) : el.dataset.num; });
@@ -656,7 +775,7 @@ function tmOnYear(year) {
 }
 function tmCard(w) {
   const year = w.yearReleased ? tmNum(w.yearReleased) : local(w, 'yearLabel') || t('tmUndated');
-  return `<article class="era-card" data-year="${esc(w.yearReleased || '')}"><button type="button" data-watch="${esc(w.slug)}" aria-label="${esc(t('explore') + ' — ' + local(w, 'name'))}"><figure><img src="${esc(royalImage(w))}" alt="" width="800" height="800" loading="lazy" decoding="async"></figure><span class="era-card-year" dir="ltr">${esc(year)}</span><span class="era-card-maison">${esc(maison(w))}</span><span class="era-card-name">${esc(local(w, 'name'))}</span></button></article>`;
+  return `<article class="era-card" data-year="${esc(w.yearReleased || '')}"><button type="button" data-watch="${esc(w.slug)}" aria-label="${esc(t('explore') + ' — ' + local(w, 'name'))}"><figure>${royalPic(w, 'alt="" width="800" height="800" loading="lazy" decoding="async"', '(max-width: 700px) 60vw, 300px')}</figure><span class="era-card-year" dir="ltr">${esc(year)}</span><span class="era-card-maison">${esc(maison(w))}</span><span class="era-card-name">${esc(local(w, 'name'))}</span></button></article>`;
 }
 function tmRenderEra() {
   const box = $('#eraCards'), cap = $('#eraCaption');
@@ -848,7 +967,7 @@ const STOPS = [
     ar: 'توربيونٌ يدور على مرأى العين، إلى جانب ميناءٍ من اليشم الأخضر؛ هندسةٌ تُرى قبل أن تُفهم.',
     en: 'A tourbillon turning in plain sight beside a green jade dial: engineering you see before you understand it.' },
   { slug: 'richard-mille-rm-26-02-tourbillon-evil-eye', chapterAr: 'جرأة الرمز', chapterEn: 'The daring of symbol',
-    ar: 'عينٌ ولهبٌ منحوتان تحت زجاج توربيون يدوي التعبئة من ريشار ميل؛ جرأةٌ في المادة والرمز معاً.',
+    ar: 'عينٌ ولهبٌ منحوتان تحت زجاج توربيون يدوي التعبئة من ريتشارد ميل؛ جرأةٌ في المادة والرمز معاً.',
     en: 'An eye and a flame sculpted beneath the crystal of a hand-wound Richard Mille tourbillon: daring in material and symbol alike.' }
 ];
 const tour = { index: 0, timer: null };
@@ -994,7 +1113,7 @@ function selectDial(i, focus = true) {
   if (focus) $(`#dialMarks [data-dial="${dial.index}"]`)?.focus({ preventScroll: true });
   const hand = $('#dialHand');
   if (hand) hand.style.transform = `rotate(${(dial.index * 360 / n).toFixed(2)}deg)`;
-  $('#dialCentre').innerHTML = `<img src="${esc(royalImage(w))}" alt="" width="800" height="800" loading="lazy">`;
+  $('#dialCentre').innerHTML = royalPic(w, 'alt="" width="800" height="800" loading="lazy"', '(max-width: 700px) 46vw, 320px');
   const year = w.yearReleased ? (state.ar ? indic(w.yearReleased) : w.yearReleased) : local(w, 'yearLabel');
   $('#dialCaption').innerHTML = `<span class="year">${esc(year)}</span><span class="maison">${esc(maison(w))}</span><h3>${esc(local(w, 'name'))}</h3><button type="button" class="link" data-watch="${esc(w.slug)}"><span>${esc(t('dialOpen'))}</span><span class="arrow" aria-hidden="true">→</span></button>`;
 }
