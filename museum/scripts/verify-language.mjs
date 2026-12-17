@@ -30,6 +30,30 @@ for (const [bad, preferred] of [
 }
 if (!pages.includes('للوقت قدر.<em>وللساعات حكاية.</em>')) fail('language gate: the hero must read «للوقت قدر. وللساعات حكاية.»');
 
+// The haute-horlogerie glossary (owner's brief, 17 Dec 2026): one term per thing, everywhere.
+const ledger = JSON.stringify(data);
+for (const [bad, preferred] of [
+  ['ريشار ميل', 'ريتشارد ميل'], ['أرتيزان دي جنيف', 'أرتيزان دو جنيف'], ['إف. بي.', 'إف بي جورن'],
+  ['إتش. موزر', 'إتش موزر وشركاه'], ['أوديمار بيجيه', 'أوديمار بيغيه'], ['كزافدات', 'جفدت ريجبي'],
+  ['أحادي الضاغط', 'أحادي الزر'], ['المينا الزجاجية', 'المينا المقصوصة (كلوازونيه)'],
+  ['زجاج معدني سائب', 'الزجاج المعدني الكتلي'], ['مهيكلة', 'حركة مفرّغة بالكامل'],
+  ['ثوانٍ متوقفة النبض', 'الثواني الميتة'], ['ساعة محطة سويسرية', 'ساعة من صانع ساعات مستقل'],
+  ['مُحتواةً في علبة', 'في علبة'], ['الياقوت الصناعي', 'زجاج الياقوت (السافير)'], ['ياقوت صناعي', 'زجاج الياقوت (السافير)'],
+  ['كريستال الياقوت', 'زجاج الياقوت (السافير)'], ['تقويم أبدي', 'التقويم الدائم'], ['القطعة الساعية', 'القطعة'],
+  ['علامات الميناء', 'مؤشرات الميناء'], ['الثواني المنقسمة / راترابانت', 'كرونوغراف الثواني المنقسمة (راترابانت)']
+]) if (all.includes(bad) || ledger.includes(bad)) fail(`language gate: glossary — found "${bad}", the house term is "${preferred}"`);
+// Valuations are never published, and watches.json is served whole.
+if (/HKD|CHF\s?\d|US\$|\$\s?\d{2,}|دولار/.test(ledger)) fail('language gate: a price or auction result is in watches.json');
+// Every Arabic story is Arabic; only maison codes (CH 29-535 PS Q, RMAC4) may stay in Latin.
+for (const w of data.watches) for (const f of ['storyAr', 'descriptionAr', 'materialAr', 'movementAr', 'complicationsAr'])
+  if (/\b[a-z]{3,}\b/.test(String(w[f] || ''))) fail(`language gate: ${w.slug}.${f} carries English words`);
+// Complication essays: Arabic and English in step, written once in scripts/build-essays.mjs.
+for (const w of data.watches) {
+  const ar = w.complicationEssayAr || [], en = w.complicationEssayEn || [];
+  if (ar.length !== en.length || ar.some((e, i) => e.id !== en[i].id)) fail(`language gate: ${w.slug} complication essays out of step`);
+  if (ar.some(e => /[A-Za-z]{3,}/.test(e.text + e.title))) fail(`language gate: ${w.slug} Arabic essay carries Latin script`);
+}
+
 // English register.
 for (const [bad, preferred] of [['Functions', 'Complications'], ['Dual Time / GMT', 'Dual Time & GMT'], ['Split-seconds / Rattrapante', 'Split-seconds Chronograph / Rattrapante'], ['watch collection', 'horological collection']])
   if (all.includes(bad)) fail(`language gate: found "${bad}", prefer "${preferred}"`);
@@ -59,15 +83,15 @@ for (const m of pages.matchAll(/data-ar="([^"]*)"/g)) {
 }
 
 // Counts.
-if (!Array.isArray(data.watches) || data.watches.length !== 45) fail('language gate: canonical collection count must be 45');
+if (!Array.isArray(data.watches) || data.watches.length !== 46) fail('language gate: canonical collection count must be 46');
 const maisons = new Set(data.watches.map(w => w.brand));
-if (maisons.size !== 8) fail(`language gate: canonical Maison count must be 8, found ${maisons.size}`);
-if (manifest && manifest.site.recordCount !== 45) fail('language gate: release manifest recordCount must be 45');
+if (maisons.size !== 9) fail(`language gate: canonical Maison count must be 9, found ${maisons.size}`);
+if (manifest && manifest.site.recordCount !== 46) fail('language gate: release manifest recordCount must be 46');
 if (!app.includes("replace(/\\bCaliber\\b/g, 'Calibre')")) fail('language gate: Caliber source values need runtime normalisation');
 
 const named = new Map(data.watches.map(w => [w.id, w]));
 if (named.get(60028)?.nameEn !== 'Chronomètre à Résonance') fail('language gate: F.P. Journe Résonance spelling regressed');
-if (named.get(90006)?.nameAr !== 'FFC — عيار 1300.3') fail('language gate: Arabic calibre terminology regressed');
+if (named.get(90006)?.nameAr !== '«إف إف سي» — العيار 1300.3') fail('language gate: Arabic calibre terminology regressed');
 if (data.watches.some(w => w.brand === 'Artisans de Geneve')) fail('language gate: Artisans de Genève accent regressed');
 if (data.watches.some(w => /^\d{8}$/.test(String(w.yearReleased)))) fail('language gate: malformed year in ledger');
-console.log('Language gate passed: Arabic-first purity, English register, 45 timepieces, 8 Maisons.');
+console.log('Language gate passed: Arabic-first purity, English register, 46 timepieces, 9 Maisons.');
