@@ -235,12 +235,12 @@ const STORY = [
     'تبدأ الحكاية برمزٍ يعرفه أهل الخليج قبل أن يعرفوا الساعات: صقر قريش، مستقرٌّ بين عدّادات دايتونا الكلاسيكية. التكوين المألوف يبقى متزناً، لكن حضوره يصبح مختلفاً — كأن الميناء صار شارةً لا أداةً لقياس الوقت فحسب.',
     'The story begins with an emblem the Gulf knew long before it knew watches: the Quraysh hawk, settled among the counters of a classical Daytona. The familiar composition keeps its balance, yet its presence changes — the dial becomes an insignia, not only an instrument.'],
   ['rolex-6100-chinese-dragon-cloisonne', 'رولكس · 6100', 'Rolex · 6100', 'التنين', 'The dragon',
-    'ثم ينتقل النظر إلى الفن الزخرفي: أسلاكٌ من الذهب ترسم هيئة التنين أولاً، ثم تمنحه المينا الزجاجية ألوانه. في علبةٍ بقطر 34 مم يلتقي فن «غراند فو» بالميكانيكا — لقاءٌ نادرٌ لا يتكرر كثيراً.',
+    'ثم ينتقل النظر إلى الفن الزخرفي: أسلاكٌ من الذهب ترسم هيئة التنين أولاً، ثم تمنحه المينا المقصوصة (كلوازونيه) ألوانه. في علبةٍ بقطر 34 مم يلتقي فن «غراند فو» بالميكانيكا — لقاءٌ نادرٌ لا يتكرر كثيراً.',
     'Then the eye turns to decorative art: gold wire draws the dragon first, and grand-feu enamel gives it colour. In a 34 mm case, cloisonné meets mechanics — a meeting rarely repeated.'],
   ['patek-philippe-calatrava', 'باتيك فيليب · 5278/500G-001', 'Patek Philippe · 5278/500G-001', 'الحصان', 'The horse',
     'ولأن السيرة الرسمية تذكر الفروسية بين اهتمامات سموّه، يأتي الحصان في موضعه: مشغولٌ على الميناء، يجاور فن مُكرِّر الدقائق. قطعةٌ تُرى وتُسمع معاً — صورةٌ تتأملها، ونغمةٌ تقرع الوقت عند الطلب.',
     'And since the official biography records horsemanship among His Highness’s interests, the horse finds its place: worked into the dial beside the art of the minute repeater. A piece seen and heard at once — an image to contemplate, a chime that strikes the time on demand.'],
-  ['fp-journe-tourbillon-souverain', 'إف. بي. جورن · توربيون سوفران', 'F.P. Journe · Tourbillon Souverain', 'اليشم', 'The jade',
+  ['fp-journe-tourbillon-souverain', 'إف بي جورن · توربيون سوفران', 'F.P. Journe · Tourbillon Souverain', 'اليشم', 'The jade',
     'عند جورن يهدأ الإيقاع: أخضر اليشم الطبيعي يجاور قفص التوربيون في تكوين خاص. عمق الحجر يقابل انتظام الحركة، فتلتقي الأرض والآلة على ميناءٍ واحد.',
     'With Journe the rhythm slows: natural green jade sits beside the tourbillon cage in a special configuration. The depth of the stone answers the regularity of the movement — earth and machine on one dial.'],
   ['patek-philippe-world-time-5230g-011-manama', 'باتيك فيليب · 5230G-011', 'Patek Philippe · 5230G-011', 'المنامة', 'Manama',
@@ -363,7 +363,7 @@ ${b('p', 'وُلد في عجمان في 31 مارس 1969. تلقّى تعليم�
 ${b('p', 'الوقت والقيادة', 'Time and leadership', 'class="label"')}
 <blockquote class="epigraph">
 <p class="verse" lang="ar" dir="rtl">الوقتُ انعكاسٌ للقيادة<br>والانضباط والوعي الراقي.</p>
-<p class="verse-rendering" dir="ltr">Time is a reflection of leadership,<br>of discipline, and of a refined awareness.</p>
+<p class="verse-rendering" lang="en" dir="ltr">Time is a reflection of leadership,<br>of discipline, and of a refined awareness.</p>
 </blockquote>
 </div>
 </section>
@@ -392,9 +392,9 @@ ${timeline.map(([year, tAr, tEn, pAr, pEn, src]) => `<li><time datetime="${year}
 
 // ————— Watchmaking —————
 const anatomy = [
-  ['العلبة', 'Case', 'الهيكل الذي يحمي الحركة ويحدد حضور الساعة على المعصم؛ قد يُصنع من الفولاذ أو الذهب أو التيتانيوم أو السيراميك أو الياقوت الصناعي.', 'The structure that protects the movement and defines the watch on the wrist; crafted in steel, gold, titanium, ceramic or sapphire.', 'case'],
+  ['العلبة', 'Case', 'الهيكل الذي يحمي الحركة ويحدد حضور الساعة على المعصم؛ قد يُصنع من الفولاذ أو الذهب أو التيتانيوم أو السيراميك أو زجاج الياقوت (السافير).', 'The structure that protects the movement and defines the watch on the wrist; crafted in steel, gold, titanium, ceramic or sapphire.', 'case'],
   ['الإطار', 'Bezel', 'الحلقة المحيطة بالزجاج؛ قد تكون ثابتة أو دوّارة، أو تحمل مقياساً مثل التاكيمتر.', 'The ring surrounding the crystal; fixed or rotating, or carrying a scale such as a tachymeter.', 'bezel'],
-  ['الزجاج', 'Crystal', 'السطح الشفاف الذي يحمي الميناء؛ والياقوت الصناعي هو الاختيار الشائع في صناعة الساعات الراقية.', 'The transparent surface protecting the dial; sapphire crystal is the standard of Haute Horlogerie.', 'crystal'],
+  ['الزجاج', 'Crystal', 'السطح الشفاف الذي يحمي الميناء؛ وزجاج الياقوت (السافير) هو الاختيار الشائع في صناعة الساعات الراقية.', 'The transparent surface protecting the dial; sapphire crystal is the standard of Haute Horlogerie.', 'crystal'],
   ['الميناء', 'Dial', 'الوجه البصري للقطعة: المؤشرات والأرقام والعدّادات والفتحات التي تنظّم قراءة الوقت والتعقيدات.', 'The visual face of the timepiece: markers, numerals, counters and apertures that organise time and complications.', 'dial'],
   ['العقارب', 'Hands', 'تنقل قراءة الساعات والدقائق والثواني، وقد تحمل وظائف إضافية مثل توقيت الكرونوغراف أو المنطقة الزمنية الثانية.', 'They indicate hours, minutes and seconds, and may carry further functions such as chronograph timing or a second time zone.', 'hands'],
   ['التاج والأزرار', 'Crown & pushers', 'التاج لضبط الوقت والتعبئة؛ والأزرار تتحكم بوظائف مثل بدء الكرونوغراف وإيقافه وإعادته إلى الصفر.', 'The crown sets and winds the watch; pushers start, stop and reset functions such as the chronograph.', 'crown'],
@@ -413,7 +413,7 @@ const complications = [
   ['dual-time', 'DT', 'التوقيت المزدوج وGMT', 'Dual Time & GMT', 'يعرض التوقيت المزدوج منطقة زمنية ثانية، غالباً بعقرب أو ميناء فرعي مستقل؛ أما GMT فيعتمد عادةً عقرباً ومقياساً من أربع وعشرين ساعة.', 'Dual Time displays a second time zone, often by an independent hand or subdial; GMT typically uses a 24-hour hand and scale.', ['على المعصم', 'On the wrist', 'أثناء السفر، اقرأ التوقيت المحلي والتوقيت في عجمان معاً، دون إعادة ضبط الساعة.', 'While travelling, read local time and the time in Ajman together, without resetting the watch.']],
   ['perpetual-calendar', 'PC', 'التقويم الدائم', 'Perpetual Calendar', 'يتابع اختلاف أطوال الشهور والسنوات الكبيسة ميكانيكياً، ليحافظ على التاريخ الصحيح ما دامت الساعة تعمل.', 'Mechanically accounts for the differing lengths of months and for leap years, keeping the correct date while the watch runs.'],
   ['minute-repeater', 'MR', 'مُكرِّر الدقائق', 'Minute Repeater', 'تعقيدٌ صوتي يقرع الساعات وأرباعها والدقائق عند الطلب، عبر مطارق صغيرة تضرب أجراساً داخل العلبة.', 'An acoustic complication that chimes the hours, quarter-hours and minutes on demand through miniature hammers and gongs.'],
-  ['rattrapante', 'RT', 'كرونوغراف الثواني المنقسمة / راترابانت', 'Split-seconds Chronograph / Rattrapante', 'عقربا ثوانٍ متراكبان يتيحان قياس زمنين متزامنين أو زمنٍ وسيط، بينما يواصل أحدهما القياس.', 'Two superimposed chronograph hands allow simultaneous or intermediate timing while one continues to run.'],
+  ['rattrapante', 'RT', 'كرونوغراف الثواني المنقسمة (راترابانت)', 'Split-seconds Chronograph / Rattrapante', 'عقربا ثوانٍ متراكبان يتيحان قياس زمنين متزامنين أو زمنٍ وسيط، بينما يواصل أحدهما القياس.', 'Two superimposed chronograph hands allow simultaneous or intermediate timing while one continues to run.'],
   ['world-time', 'WT', 'التوقيت العالمي', 'World Time', 'يجمع عادةً حلقة من أربع وعشرين ساعة بأسماء المدن، لقراءة مناطق العالم الزمنية في نظرة واحدة.', 'Typically combines a 24-hour ring with city names to read the world’s time zones at a glance.'],
   ['flyback', 'FB', 'كرونوغراف فلاي باك', 'Flyback Chronograph', 'ضغطة واحدة أثناء عمل الكرونوغراف تعيد العقرب إلى الصفر وتبدأ قياساً جديداً فوراً.', 'A single press resets the running chronograph to zero and immediately starts a new interval.'],
   ['moon-phase', 'MP', 'مؤشر أطوار القمر', 'Moon-phase Indication', 'عرضٌ فلكي يتتبّع الدورة القمرية بصرياً، غالباً عبر قرصٍ يدور خلف فتحة في الميناء.', 'An astronomical indication that follows the lunar cycle, often by a disc turning beneath an aperture.']

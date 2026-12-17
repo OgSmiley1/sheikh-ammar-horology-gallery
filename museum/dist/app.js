@@ -19,7 +19,7 @@ const words = {
     zoom: 'تكبير الصورة', zoomOut: 'تصغير الصورة', zoomHint: 'اضغط على الصورة للتكبير',
     reference: 'المرجع', material: 'مادة العلبة', movement: 'العيار / الحركة', caseSize: 'أبعاد العلبة',
     powerReserve: 'احتياطي الطاقة', complications: 'التعقيدات', yearReleased: 'عام طرح الطراز',
-    editorialRecord: 'حكاية القطعة', technicalRecord: 'السجل التقني', understandCraft: 'اكتشف العيار والتعقيدات',
+    editorialRecord: 'حكاية القطعة', technicalRecord: 'السجل التقني', understandCraft: 'اكتشف العيار والتعقيدات', essayTitle: 'الصنعة في هذه القطعة',
     pairedPhotograph: 'صاحب السمو مع القطعة.',
     pairedPortrait: 'صورة رسمية لصاحب السمو، تُعرض إلى جانب القطعة.',
     royalAlt: w => `صاحب السمو الشيخ عمّار بن حميد النعيمي — ${w}`,
@@ -42,7 +42,7 @@ const words = {
     zoom: 'Enlarge image', zoomOut: 'Reduce image', zoomHint: 'Select the image to enlarge',
     reference: 'Reference', material: 'Case material', movement: 'Calibre / movement', caseSize: 'Case dimensions',
     powerReserve: 'Power reserve', complications: 'Complications', yearReleased: 'Model introduction',
-    editorialRecord: 'The story of the timepiece', technicalRecord: 'Technical record', understandCraft: 'Explore the calibre and complications',
+    editorialRecord: 'The story of the timepiece', technicalRecord: 'Technical record', understandCraft: 'Explore the calibre and complications', essayTitle: 'The complications, explained',
     pairedPhotograph: 'His Highness with the timepiece.',
     pairedPortrait: 'An official portrait of His Highness, presented beside the timepiece.',
     royalAlt: w => `His Highness Sheikh Ammar bin Humaid Al Nuaimi — ${w}`,
@@ -64,11 +64,14 @@ const t = k => words[state.ar ? 'ar' : 'en'][k];
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const local = (w, k) => w[k + (state.ar ? 'Ar' : 'En')] || w[k] || '';
 const indic = v => String(v).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+// Arabic-Indic numerals for Arabic text, but a calibre or reference code (CH 29-535 PS Q,
+// 240 Q, RMAC4) stays exactly as the maison writes it, isolated left-to-right.
+const indicText = v => String(v).replace(/[A-Z0-9][A-Z0-9./ -]*[A-Z0-9]|[0-9]/g, m => /[A-Z]/.test(m) ? `\u2066${m}\u2069` : indic(m.replace(/(\d)\.(\d)/g, '$1٫$2')));
 
 const maisonAr = {
   'Patek Philippe': 'باتيك فيليب', 'Audemars Piguet': 'أوديمار بيغيه', 'Rolex': 'رولكس',
-  'Richard Mille': 'ريشار ميل', 'F.P. Journe': 'إف. بي. جورن', 'H. Moser & Cie': 'إتش. موزر وشركاه',
-  'Artisans de Genève': 'أرتيزان دو جنيف', 'Lederer': 'ليديرير'
+  'Richard Mille': 'ريتشارد ميل', 'F.P. Journe': 'إف بي جورن', 'H. Moser & Cie': 'إتش موزر وشركاه',
+  'Artisans de Genève': 'أرتيزان دو جنيف', 'Lederer': 'ليديرير', 'Xhevdet Rexhepi': 'جفدت ريجبي'
 };
 const maison = w => state.ar ? (maisonAr[w.brand] || w.brand) : w.brand;
 const reference = w => local(w, 'reference') || w.referenceNumber || '';
@@ -227,7 +230,7 @@ const COMPLICATIONS = [
   ['dual-time', 'Dual Time & GMT', 'التوقيت المزدوج وGMT', /dual time|gmt|التوقيت المزدوج/],
   ['perpetual-calendar', 'Perpetual Calendar', 'التقويم الدائم', /perpetual calendar|تقويم دائم|التقويم الدائم/],
   ['minute-repeater', 'Minute Repeater', 'مُكرِّر الدقائق', /minute repeater|مكرر الدقائق|مُكرِّر الدقائق|مكرّر/],
-  ['rattrapante', 'Split-seconds Chronograph / Rattrapante', 'كرونوغراف الثواني المنقسمة / راترابانت', /split-seconds|rattrapante|المنقسمة|راترابانت/],
+  ['rattrapante', 'Split-seconds Chronograph / Rattrapante', 'كرونوغراف الثواني المنقسمة (راترابانت)', /split-seconds|rattrapante|المنقسمة|راترابانت/],
   ['world-time', 'World Time', 'التوقيت العالمي', /world time|التوقيت العالمي/],
   ['flyback', 'Flyback Chronograph', 'كرونوغراف فلاي باك', /flyback|فلاي باك/],
   ['moon-phase', 'Moon-phase Indication', 'مؤشر أطوار القمر', /moon ?phase|أطوار القمر/]
@@ -237,13 +240,18 @@ function complicationLinks(w) {
   const hits = COMPLICATIONS.filter(c => c[3].test(raw));
   return hits.length ? `<div class="guide-tags complication-guide-tags">${hits.map(([id, en, ar]) => `<a href="/watchmaking/#complication-${id}">${esc(state.ar ? ar : en)}</a>`).join('')}</div>` : '';
 }
+function complicationEssays(w) {
+  const list = state.ar ? w.complicationEssayAr : w.complicationEssayEn;
+  if (!list?.length) return '';
+  return `<section class="essays" aria-label="${esc(t('essayTitle'))}"><h3 class="specs-title">${esc(t('essayTitle'))}</h3>${list.map(e => `<article class="essay"><h4>${esc(e.title)}</h4><p>${esc(state.ar ? indicText(e.text) : e.text)}</p></article>`).join('')}</section>`;
+}
 function normaliseEnglish(v) {
   return String(v).replace(/\bCaliber\b/g, 'Calibre').replace(/\bAutomatic Chronograph\b/gi, 'Self-winding chronograph')
     .replace(/\bAutomatic\b/gi, 'Self-winding').replace(/\bManual Chronograph\b/gi, 'Manual-winding chronograph')
     .replace(/\bManual Tourbillon\b/gi, 'Manual-winding tourbillon').replace(/\bManual\b(?=\s+[A-Z0-9])/g, 'Manual-winding')
     .replace(/\bSplit Seconds\b/gi, 'Split-seconds').replace(/power-reserve/gi, 'power reserve');
 }
-const materialAr = { 'Platinum': 'بلاتين', 'White Gold': 'ذهب أبيض', '18k White Gold': 'ذهب أبيض عيار 18', 'Stainless Steel': 'فولاذ مقاوم للصدأ', 'Steel': 'فولاذ', 'Titanium': 'تيتانيوم', 'White Ceramic': 'سيراميك أبيض', 'Blue Ceramic': 'سيراميك أزرق', 'Sapphire': 'ياقوت صناعي', 'Yellow Gold': 'ذهب أصفر', 'Carbon': 'كربون' };
+const materialAr = { 'Platinum': 'بلاتين', 'White Gold': 'ذهب أبيض', '18k White Gold': 'ذهب أبيض عيار 18', 'Stainless Steel': 'فولاذ مقاوم للصدأ', 'Steel': 'فولاذ', 'Titanium': 'تيتانيوم', 'White Ceramic': 'سيراميك أبيض', 'Blue Ceramic': 'سيراميك أزرق', 'Sapphire': 'زجاج الياقوت (السافير)', 'Sapphire Crystal': 'زجاج الياقوت (السافير)', 'Yellow Gold': 'ذهب أصفر', 'Carbon': 'كربون' };
 function normaliseArabic(v) {
   return String(v).replace(/,\s*/g, '، ').replace(/;\s*/g, ' · ').replace(/(\d(?:\.\d+)?)مم/g, '$1 مم')
     .replace(/^ذاتية التعبئة$/, 'حركة ذاتية التعبئة').replace(/^يدوية التعبئة$/, 'حركة يدوية التعبئة')
@@ -272,8 +280,9 @@ function renderDetail() {
 <p class="label story-label detail-kicker">${esc(t('editorialRecord'))}</p>
 <p class="story description">${esc(local(w, 'editorial') || local(w, 'description'))}</p>
 <h3 class="specs-title detail-tech-title">${esc(t('technicalRecord'))}</h3>
-<dl class="specs">${specs.map(([k, v]) => `<div><dt>${esc(t(k))}</dt><dd${k === 'reference' ? ' dir="ltr"' : ''}>${esc(k === 'reference' || !state.ar ? v : indic(v))}</dd></div>`).join('')}</dl>
+<dl class="specs">${specs.map(([k, v]) => `<div><dt>${esc(t(k))}</dt><dd${k === 'reference' ? ' dir="ltr"' : ''}>${esc(k === 'reference' || !state.ar ? v : indicText(v))}</dd></div>`).join('')}</dl>
 ${complicationLinks(w)}
+${complicationEssays(w)}
 <p style="margin-top:2rem"><a class="link" href="/watchmaking/#complications"><span>${esc(t('understandCraft'))}</span><span class="arrow" aria-hidden="true">→</span></a></p>
 </div></div>`;
   const pos = $('#detailPosition');
@@ -336,7 +345,7 @@ const FRAMES = [
   { slug: 'fp-journe-tourbillon-souverain', ar: 'توربيونٌ يدور على مرأى العين، إلى جانب ميناءٍ من اليشم.', en: 'A tourbillon turning in plain sight beside a jade dial.' },
   { slug: 'patek-philippe-perpetual-calendar-5270p-green', ar: 'تقويمٌ دائم وكرونوغراف، في أخضرٍ عميق.', en: 'A perpetual calendar and chronograph, in deep green.' },
   { slug: 'audemars-piguet-royal-oak-flying-tourbillon-salmon-26522ce', ar: 'رويال أوك بتوربيون طائر، على ميناءٍ بلون السلمون.', en: 'A Royal Oak flying tourbillon on a salmon dial.' },
-  { slug: 'rolex-6100-chinese-dragon-cloisonne', ar: 'تنّينٌ من المينا الزجاجية — من أندر ما صنعت رولكس.', en: 'A dragon in cloisonné enamel — among the rarest Rolex ever made.' },
+  { slug: 'rolex-6100-chinese-dragon-cloisonne', ar: 'تنّينٌ من المينا المقصوصة (كلوازونيه) — من أندر ما صنعت رولكس.', en: 'A dragon in cloisonné enamel — among the rarest Rolex ever made.' },
   { img: '/images/sheikh-examining-watches.webp', ar: 'للوقت قدر. وللساعات حكاية.', en: 'Time has its measure. Every timepiece, its story.' }
 ];
 const screen = { i: 0, playing: false, timer: null };
@@ -848,7 +857,7 @@ const STOPS = [
     ar: 'توربيونٌ يدور على مرأى العين، إلى جانب ميناءٍ من اليشم الأخضر؛ هندسةٌ تُرى قبل أن تُفهم.',
     en: 'A tourbillon turning in plain sight beside a green jade dial: engineering you see before you understand it.' },
   { slug: 'richard-mille-rm-26-02-tourbillon-evil-eye', chapterAr: 'جرأة الرمز', chapterEn: 'The daring of symbol',
-    ar: 'عينٌ ولهبٌ منحوتان تحت زجاج توربيون يدوي التعبئة من ريشار ميل؛ جرأةٌ في المادة والرمز معاً.',
+    ar: 'عينٌ ولهبٌ منحوتان تحت زجاج توربيون يدوي التعبئة من ريتشارد ميل؛ جرأةٌ في المادة والرمز معاً.',
     en: 'An eye and a flame sculpted beneath the crystal of a hand-wound Richard Mille tourbillon: daring in material and symbol alike.' }
 ];
 const tour = { index: 0, timer: null };

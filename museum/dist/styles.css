@@ -328,7 +328,7 @@ main{display:block}
 :root[lang=ar] .film-name{font:500 1rem/1 'IBM Plex Sans Arabic',sans-serif;letter-spacing:0}
 .film-stage{position:absolute;inset:0;z-index:3;overflow:hidden;background:#000}
 /* the frame we show crops the host's title bar and logo band */
-.film-stage iframe{position:absolute;left:0;top:-9%;width:100%;height:118%;border:0}
+.film-stage iframe{position:absolute;inset-inline-start:0;top:-9%;width:100%;height:118%;border:0}
 .film.loading .film-stage::after{content:'';position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-20px;border:1px solid rgba(216,189,138,.3);border-top-color:var(--gold);border-radius:50%;animation:spin 1.2s var(--ease-ambient) infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 .film-bar{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.75rem}
@@ -403,6 +403,11 @@ dialog.sheet::backdrop{background:rgba(15,15,14,.6)}
 .guide-tags{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.75rem 0 0}
 .guide-tags a{font-size:.9rem;text-decoration:none;border:1px solid var(--hair);padding:.5rem .9rem;transition:border-color var(--hover)}
 .guide-tags a:hover{border-color:var(--ink)}
+.essays{margin-top:1rem}
+.essay{padding:1.1rem 0 1.2rem;border-bottom:1px solid var(--hair)}
+.essay h4{margin:0 0 .45rem;font:400 1.15rem/1.4 var(--serif,'Cormorant Garamond'),serif;color:var(--ink)}
+:root[lang=ar] .essay h4{font:400 1.3rem/1.5 'Amiri',serif}
+.essay p{margin:0;color:var(--ink-2);line-height:1.85;max-width:62ch}
 .sheet-nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:1rem;padding:0 var(--gutter);min-height:72px;border-top:1px solid var(--hair);background:var(--paper)}
 .sheet-nav button{min-height:44px;font:400 .72rem/1 'Jost',sans-serif;letter-spacing:.2em;text-transform:uppercase;justify-self:start}
 :root[lang=ar] .sheet-nav button{font:500 .95rem/1 'IBM Plex Sans Arabic',sans-serif;letter-spacing:0}
@@ -430,7 +435,7 @@ dialog.sheet::backdrop{background:rgba(15,15,14,.6)}
 :root[lang=ar] .hall-controls button{font:500 .95rem/1 'IBM Plex Sans Arabic',sans-serif;letter-spacing:0}
 .hall-dots{display:flex;gap:.6rem}
 .hall-dots button{width:44px;height:44px;position:relative}
-.hall-dots button::after{content:'';position:absolute;left:10px;right:10px;top:50%;height:1px;background:rgba(243,239,231,.35)}
+.hall-dots button::after{content:'';position:absolute;inset-inline:10px;top:50%;height:1px;background:rgba(243,239,231,.35)}
 .hall-dots button[aria-current=true]::after{background:var(--gold);height:2px}
 .hall-count{font:300 .95rem/1 'Jost',sans-serif;color:var(--moon-2);letter-spacing:.1em}
 
