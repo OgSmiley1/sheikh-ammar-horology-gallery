@@ -116,7 +116,7 @@ for (const part of ['case', 'bezel', 'crystal', 'dial', 'hands', 'crown', 'calib
 const watchmaking = html['dist/watchmaking/index.html'];
 for (const tokenText of ['Timeless timepieces.', 'One of not many', 'Chronograph', 'Tourbillon', 'Dual Time &amp; GMT', 'Perpetual Calendar', 'Minute Repeater', 'Split-seconds Chronograph / Rattrapante', 'World Time', 'A turbine is not a tourbillon.'])
   if (!watchmaking.includes(tokenText)) fail(`watchmaking guide: missing ${tokenText}`);
-if ((watchmaking.match(/<article>/g) || []).length !== 12) fail('watchmaking guide: expected 12 anatomy entries');
+if ((watchmaking.match(/<article>/g) || []).length !== 14) fail('watchmaking guide: expected 14 anatomy entries (12 parts + tourbillon cage + repeater gongs)');
 if ((watchmaking.match(/<article id="complication-/g) || []).length !== 9) fail('watchmaking guide: expected 9 complications');
 
 for (const required of ['dist/robots.txt', 'dist/sitemap.xml', 'dist/site.webmanifest', 'dist/favicon.svg'])

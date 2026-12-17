@@ -755,3 +755,19 @@ blockquote.epigraph{margin:2rem auto 0;padding:0;border:none;max-width:640px}
 :root[lang=ar] .title{letter-spacing:0}
 .display{letter-spacing:-.018em}
 :root[lang=ar] .display{letter-spacing:0}
+/* movement controls and the part inspector */
+.stage-controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5rem .75rem;margin:1rem auto 0;max-width:40rem}
+.stage-controls[hidden]{display:none}
+.stage-controls button{min-height:44px;padding:.55rem 1rem;border:1px solid var(--hair);background:transparent;color:var(--ink);font:400 .78rem/1 'Jost',sans-serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:border-color var(--hover),background var(--hover)}
+:root[lang=ar] .stage-controls button{font:500 .92rem/1 'IBM Plex Sans Arabic',sans-serif;letter-spacing:0}
+.stage-controls button:hover{border-color:var(--ink)}
+.stage-controls button[aria-pressed=true]{border-color:var(--bronze);color:var(--bronze)}
+.stage-controls .explode{display:flex;align-items:center;gap:.6rem;min-height:44px;color:var(--ink-2);font-size:.9rem}
+.stage-controls input[type=range]{inline-size:8.5rem;accent-color:var(--bronze)}
+.callout-fr{display:block;margin-top:.3rem;color:var(--ink-2);font:italic 400 1rem/1.4 var(--serif)}
+.callout-craft{display:block;margin-top:.75rem;color:var(--ink-2);font-size:.95rem;line-height:1.75}
+.callout-craft b,.callout-links b{color:var(--bronze);font-weight:500;margin-inline-end:.4rem}
+.callout-links{display:flex;flex-wrap:wrap;align-items:baseline;gap:.35rem .9rem;margin-top:.75rem;font-size:.92rem}
+.callout-links b{flex-basis:100%}
+.callout-links .link{background:none;border:0;padding:.35rem 0;color:var(--ink);cursor:pointer;text-decoration:underline;text-decoration-color:var(--hair);text-underline-offset:.3em}
+.callout-links .link:hover{text-decoration-color:var(--bronze)}

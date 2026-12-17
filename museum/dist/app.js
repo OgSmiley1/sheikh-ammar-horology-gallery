@@ -453,7 +453,37 @@ function buildReel() {
 // A still illustration that turns to its caseback for the six parts only visible
 // there. Not any one maison's watch — plain SVG line art, the same technique as
 // the live dial above it. No 3D engine, no new dependency.
-const STAGE_BACK_PARTS = new Set(['calibre', 'escapement', 'balance', 'barrel', 'rotor', 'bridges']);
+const STAGE_BACK_PARTS = new Set(['calibre', 'escapement', 'balance', 'barrel', 'rotor', 'bridges', 'tourbillon', 'repeater']);
+// The inspector: the horologist's French name, the finishing craft, and the pieces in His
+// Highness's collection where the part is the protagonist. The role itself is the card's text.
+const has = re => w => re.test([w.nameEn, w.materialEn, w.movementEn, w.complicationsEn, w.descriptionEn, w.storyEn].join(' '));
+const essay = id => w => (w.complicationEssayEn || []).some(e => e.id === id);
+const WATCH_PARTS = {
+  case: { fr: 'Boîte', ar: 'تُخرَط العلبة من كتلةٍ واحدة، ثم تتناوب عليها أسطحٌ مصقولة كالمرآة وأخرى مُسفَّعة بالفرشاة.', en: 'Turned from a single block, then alternated between mirror-polished and brushed surfaces.', in: has(/ceramic|carbon|bmg|metallic glass|sapphire crystal/i) },
+  bezel: { fr: 'Lunette', ar: 'تُنقش تدريجات الإطار أو تُصبّ في السيراميك، ثم تُملأ وتُلمَّع حتى تُقرأ بلا ظلّ.', en: 'Graduations are engraved or moulded in ceramic, then filled and polished until they read without shadow.', in: has(/gmt|tachymet|pepsi/i) },
+  crystal: { fr: 'Glace saphir', ar: 'يُنمّى زجاج الياقوت (السافير) بلّوراً، ثم يُقطع ويُصقل ويُعالج بطبقةٍ مضادّة للانعكاس.', en: 'Sapphire is grown as a crystal, then cut, polished and given an anti-reflective coating.', in: has(/sapphire crystal|transparent/i) },
+  dial: { fr: 'Cadran', ar: 'مينا «غران فو» تُصهر في الفرن، وكلوازونيه تُرسم بأسلاك الذهب، وحجرٌ ونيزكٌ يُشقّان رقائق دقيقة.', en: 'Grand feu enamel fired in the kiln, cloisonné drawn in gold wire, stone and meteorite sliced to wafers.', in: has(/enamel|cloisonn|jade|meteorite|vantablack|coral|horse/i) },
+  hands: { fr: 'Aiguilles', ar: 'تُصقل العقارب يدوياً، أو تُزرَّق بالحرارة حتى تبلغ لون الفولاذ الأزرق العميق.', en: 'Hands are polished by hand, or heat-blued until the steel turns a deep blue.', in: has(/jumping|inerte|finger|FFC/i) },
+  crown: { fr: 'Couronne et poussoirs', ar: 'يُخرَط التاج بأخاديد دقيقة تسهّل الإمساك به، وتُضبط الأزرار لتمنح نقرةً واضحةً حاسمة.', en: 'The crown is knurled for grip; pushers are tuned to give one clean, decisive click.', in: has(/monopusher|split-seconds|rattrapante/i) },
+  calibre: { fr: 'Calibre et rouage', ar: 'تُزيَّن الصفيحة بنقش «بيرلاج» الدائري، وتُشطف حواف العجلات يدوياً (أنغلاج) وتُلمَّع.', en: 'The mainplate is decorated with perlage; wheel edges are bevelled by hand (anglage) and polished.', in: w => essay('minute-repeater')(w) || essay('perpetual-calendar')(w) || essay('rattrapante')(w) },
+  escapement: { fr: 'Échappement à ancre suisse', ar: 'شوكةٌ فولاذية مصقولة يدوياً، بحجرين من الياقوت الأحمر الصناعي يقلّلان الاحتكاك.', en: 'A hand-polished steel lever, with two synthetic ruby pallets to reduce friction.', in: has(/résonance|resonance|lederer|central impulse|CIC/i) },
+  balance: { fr: 'Balancier-spiral', ar: 'موازنةٌ يدوية دقيقة بالبراغي، ونابضٌ شعري مقاومٌ للمغناطيسية.', en: 'Fine hand-poising with timing screws, and an anti-magnetic hairspring.', in: has(/résonance|resonance|lederer|CIC/i) },
+  barrel: { fr: 'Barillet', ar: 'نقشٌ حلزوني دائري (سنيلنغ) على غطاء البرميل، ومعالجةٌ دقيقة لأسنانه.', en: 'A spiral snailing on the barrel cover, and finely finished teeth.', in: essay('constant-force') },
+  rotor: { fr: 'Masse oscillante', ar: 'تُصاغ غالباً من الذهب الثقيل، وتُزيَّن بنقش «غيوشيه» أو خطوط «كوت دو جنيف».', en: 'Usually cast in heavy gold, and decorated with guilloché or Côtes de Genève.', in: has(/self-winding|automatic/i) },
+  bridges: { fr: 'Ponts et rubis', ar: 'خطوط «كوت دو جنيف» على الجسور، وحوافٌ مشطوفة يدوياً (أنغلاج)، وتلميعٌ مرآوي.', en: 'Côtes de Genève on the bridges, hand-bevelled edges (anglage), and mirror polishing.', in: has(/skeleton|openwork|openworked|ruthenium/i) },
+  tourbillon: { fr: 'Cage de tourbillon', ar: 'قفصٌ فائق الخفّة لا يتجاوز وزنه أجزاءً من الغرام، تُشطف أذرعه وتُلمَّع يدوياً.', en: 'An ultra-light cage weighing a fraction of a gram, its arms bevelled and polished by hand.', in: essay('tourbillon') },
+  repeater: { fr: 'Timbres et marteaux de répétition minutes', ar: 'يُضبط الصوت بالأذن في جنيف، وتُصمَّم العلبة صندوقَ رنينٍ صغيراً.', en: 'The sound is tuned by ear in Geneva, the case designed as a small sound-box.', in: essay('minute-repeater') }
+};
+function partInspector(part) {
+  const p = WATCH_PARTS[part];
+  if (!p) return { ar: '', en: '' };
+  const pieces = state.all.filter(p.in).slice(0, 4);
+  const links = lang => pieces.length ? `<span class="callout-links"><b>${lang === 'ar' ? 'في مجموعة سموّه' : 'In His Highness’s collection'}</b>${pieces.map(w => `<button type="button" class="link" data-watch="${esc(w.slug)}">${esc(lang === 'ar' ? (w.nameAr || w.nameEn) : w.nameEn)}</button>`).join('')}</span>` : '';
+  return {
+    ar: `<span class="callout-fr" lang="fr" dir="ltr">${esc(p.fr)}</span><span class="callout-craft"><b>الصنعة</b> ${esc(p.ar)}</span>${links('ar')}`,
+    en: `<span class="callout-fr" lang="fr">${esc(p.fr)}</span><span class="callout-craft"><b>Craft</b> ${esc(p.en)}</span>${links('en')}`
+  };
+}
 function initAnatomyStage() {
   const stage = $('#watchStage'), grid = $('#anatomyGrid'), inner = $('#stageInner'), caption = $('#stageCaption');
   if (!stage || !grid || !inner) return;
@@ -470,13 +500,16 @@ function initAnatomyStage() {
       // the callout: the card's own N°, the part, and what it does — kept in step with the language switch
       const html = (num, title, text) => `<span class="callout-n">${esc(num)}</span><b class="callout-title">${esc(title)}</b><span class="callout-text">${esc(text)}</span>`;
       caption.setAttribute('data-html', '');
-      caption.dataset.ar = html(label?.dataset.ar || indic(n), h3.dataset.ar, para?.dataset.ar || '');
-      caption.dataset.en = html(label?.dataset.en || 'N° ' + n, h3.dataset.en, para?.dataset.en || '');
+      const more = partInspector(part);
+      caption.dataset.ar = html(label?.dataset.ar || indic(n), h3.dataset.ar, para?.dataset.ar || '') + more.ar;
+      caption.dataset.en = html(label?.dataset.en || 'N° ' + n, h3.dataset.en, para?.dataset.en || '') + more.en;
       caption.innerHTML = state.ar ? caption.dataset.ar : caption.dataset.en;
     }
   };
   grid.addEventListener('click', e => { const btn = e.target.closest('.anatomy-card'); if (btn) choose(btn); });
   // the numbered hotspots on the drawing choose the same part as its card
+  // a piece named in the inspector opens its folio, here, without leaving the page
+  caption?.addEventListener('click', e => { const b = e.target.closest('[data-watch]'); const w = b && bySlug(b.dataset.watch); if (w) openDetail(w); });
   stage.addEventListener('click', e => {
     const hot = e.target.closest('.hotspot');
     const btn = hot && grid.querySelector(`.anatomy-card[data-part="${hot.dataset.part}"]`);
@@ -494,9 +527,29 @@ function initAnatomyStage() {
       });
       const sel = grid.querySelector('.anatomy-card[aria-pressed="true"]');
       if (sel) w3d.select(sel.dataset.part);
+      initMovementControls(w3d);
     }).catch(() => stage.classList.remove('has-3d'));
   }, { rootMargin: '600px 0px' });
   io.observe(stage);
+}
+// play / pause, a quarter-speed inspection, the exploded view and a way back
+function initMovementControls(w3d) {
+  const bar = $('#stageControls');
+  if (!bar) return;
+  bar.hidden = false;
+  const play = $('#mvPlay'), slow = $('#mvSlow'), range = $('#mvExplode');
+  const label = (btn, ar, en) => { const t = btn.querySelector('span'); t.dataset.ar = ar; t.dataset.en = en; t.textContent = state.ar ? ar : en; };
+  const setPlay = on => { const v = w3d.setPlaying(on); play.setAttribute('aria-pressed', String(v)); label(play, v ? 'إيقاف الحركة' : 'تشغيل الحركة', v ? 'Pause the movement' : 'Run the movement'); };
+  setPlay(!reduceMotion());
+  play.onclick = () => setPlay(play.getAttribute('aria-pressed') !== 'true');
+  slow.onclick = () => { const on = slow.getAttribute('aria-pressed') !== 'true'; slow.setAttribute('aria-pressed', String(on)); w3d.setSpeed(on ? .25 : 1); if (on) setPlay(true); };
+  range.oninput = () => w3d.setExplode(range.value / 100);
+  $('#mvReset').onclick = () => {
+    range.value = 0; slow.setAttribute('aria-pressed', 'false'); w3d.setSpeed(1); w3d.reset();
+    $$('.anatomy-card').forEach(b => b.setAttribute('aria-pressed', 'false'));
+    $('#watchStage')?.classList.remove('picked'); $('#stageInner')?.classList.remove('flipped');
+    const cap = $('#stageCaption'); if (cap) { cap.innerHTML = ''; cap.dataset.ar = ''; cap.dataset.en = ''; }
+  };
 }
 function renderHotspotNumbers() {
   $$('.hotspot text[data-num]').forEach(el => { el.textContent = state.ar ? indic(el.dataset.num) : el.dataset.num; });

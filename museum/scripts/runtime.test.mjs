@@ -229,7 +229,7 @@ test('watchmaking guide is bilingual and keeps the owner phrase', async () => {
   assert.equal(doc.documentElement.dir, 'rtl');
   assert.match(doc.querySelector('.craft-hero h1').textContent, /تتجاوز الزمن/);
   assert.equal(doc.querySelector('.craft-manifesto').textContent, 'واحدةٌ من قِلّة.');
-  assert.equal(doc.querySelectorAll('.anatomy-grid article').length, 12);
+  assert.equal(doc.querySelectorAll('.anatomy-grid article').length, 14);
   assert.equal(doc.querySelectorAll('.complication-list article').length, 9);
   doc.querySelector('#lang').click();
   assert.equal(doc.querySelector('.craft-hero h1').textContent.trim(), 'Timeless timepieces.');

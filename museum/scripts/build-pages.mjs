@@ -403,10 +403,12 @@ const anatomy = [
   ['عجلة الاتزان والنابض الشعري', 'Balance & hairspring', 'منظومة تنظيم الحركة؛ تتذبذب بإيقاع منتظم يحدد معدّل سير الساعة ودقتها.', 'The regulating oscillator, whose steady oscillation governs the rate of the timepiece.', 'balance'],
   ['برميل النابض', 'Mainspring barrel', 'يخزّن الطاقة في النابض الرئيسي ويطلقها تدريجياً لتشغيل الحركة.', 'It stores energy in the mainspring and releases it progressively to power the movement.', 'barrel'],
   ['الدوّار', 'Rotor', 'كتلة متحركة في الحركة ذاتية التعبئة تدور مع حركة المعصم لتعبئة النابض الرئيسي.', 'A weighted mass in a self-winding movement that turns with the wrist to wind the mainspring.', 'rotor'],
-  ['الجسور والجواهر', 'Bridges & jewels', 'تثبّت مكونات الحركة وتدعم محاورها؛ وتقلل الجواهر الاصطناعية الاحتكاك في النقاط الدقيقة.', 'Bridges support the movement’s architecture, while synthetic jewels reduce friction at critical pivots.', 'bridges']
+  ['الجسور والجواهر', 'Bridges & jewels', 'تثبّت مكونات الحركة وتدعم محاورها؛ وتقلل الجواهر الاصطناعية الاحتكاك في النقاط الدقيقة.', 'Bridges support the movement’s architecture, while synthetic jewels reduce friction at critical pivots.', 'bridges'],
+  ['قفص التوربيون', 'Tourbillon cage', 'قفصٌ دوّار يحمل عجلة الاتزان ونظام الإفلات معاً، ويُتمّ دورته كل ستين ثانية ليبدّد أثر الجاذبية الأرضية على دقّة الضبط.', 'A rotating cage carrying balance and escapement together, turning once a minute so that gravity’s pull on the rate averages out.', 'tourbillon'],
+  ['أجراس ومطارق مُكرِّر الدقائق', 'Minute-repeater gongs & hammers', 'جرسان فولاذيان ملتفّان حول الحركة، تطرقهما مطرقتان لتعزفا الساعات والأرباع والدقائق عند الطلب.', 'Two coiled steel gongs around the movement, struck by two hammers to sound the hours, quarters and minutes on demand.', 'repeater']
 ];
 // Parts visible only from the caseback; clicking one of these flips the stage.
-const BACK_PARTS = new Set(['calibre', 'escapement', 'balance', 'barrel', 'rotor', 'bridges']);
+const BACK_PARTS = new Set(['calibre', 'escapement', 'balance', 'barrel', 'rotor', 'bridges', 'tourbillon', 'repeater']);
 const complications = [
   ['chronograph', 'CH', 'الكرونوغراف', 'Chronograph', 'آلية مستقلة لقياس فترات زمنية قصيرة؛ تبدأ وتتوقف وتُصفَّر عبر الأزرار، وغالباً تظهر ثوانيها في عقرب مركزي مع عدّادات فرعية للدقائق أو الساعات.', 'An independent mechanism for timing elapsed intervals. It starts, stops and resets by pushers, typically with a central seconds hand and sub-counters for minutes or hours.'],
   ['tourbillon', 'TB', 'التوربيون', 'Tourbillon', 'قفصٌ دوّار يحمل عجلة الاتزان ونظام الإفلات، ابتُكر تاريخياً لتقليل أثر أخطاء الوضعية عبر تدوير المنظومة المنظِّمة باستمرار.', 'A rotating cage carrying the balance and escapement, historically conceived to average positional errors by continually turning the regulating organ.'],
@@ -441,7 +443,7 @@ const bezelTicks = Array.from({ length: 60 }, (_, i) => {
 // N°1–N°12: numbered hotspots pinned to each part's place on the drawing
 const HOTSPOTS = { case: [62, 330], bezel: [72, 72], crystal: [138, 124], dial: [200, 300], hands: [176, 168], crown: [356, 200],
   calibre: [200, 336], escapement: [196, 246], balance: [138, 262], barrel: [262, 146], rotor: [286, 214], bridges: [158, 108] };
-const hotspots = front => anatomy.map(([ar, en, , , part], i) => ({ part, i })).filter(({ part }) => BACK_PARTS.has(part) !== front)
+const hotspots = front => anatomy.map(([ar, en, , , part], i) => ({ part, i })).filter(({ part }) => HOTSPOTS[part] && BACK_PARTS.has(part) !== front)
   .map(({ part, i }) => { const [x, y] = HOTSPOTS[part]; return `<g class="hotspot" data-part="${part}" data-n="${i + 1}" transform="translate(${x} ${y})"><circle class="hot-hit" r="24"/><circle class="hot-dot" r="12"/><text y="4.5" data-num="${i + 1}">${i + 1}</text></g>`; }).join('');
 const stageFace = (side) => {
   const front = side === 'front';
@@ -576,6 +578,12 @@ ${b('p', 'من الميناء والعقارب إلى العيار ونظام ا
 <div class="stage-col">
 ${watchStage}
 ${b('p', 'اسحب لتدوير الساعة، أو المس جزءاً منها.', 'Drag to turn the watch, or touch one of its parts.', 'class="stage-hint"')}
+<div class="stage-controls" id="stageControls" role="group" aria-label="التحكم في الحركة" data-label-ar="التحكم في الحركة" data-label-en="Movement controls" hidden>
+<button type="button" id="mvPlay" aria-pressed="true">${b('span', 'إيقاف الحركة', 'Pause the movement')}</button>
+<button type="button" id="mvSlow" aria-pressed="false">${b('span', 'حركة بطيئة ×٠٫٢٥', 'Slow motion ×0.25')}</button>
+<label class="explode">${b('span', 'تفكيك الطبقات', 'Exploded view')}<input type="range" id="mvExplode" min="0" max="100" step="1" value="0"></label>
+<button type="button" id="mvReset">${b('span', 'إعادة الضبط', 'Reset')}</button>
+</div>
 <p class="stage-caption" id="stageCaption" aria-live="polite"></p>
 </div>
 <div class="anatomy anatomy-grid" id="anatomyGrid">

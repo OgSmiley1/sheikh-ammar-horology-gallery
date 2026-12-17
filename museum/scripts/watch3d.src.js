@@ -14,6 +14,10 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
 
 const TAU = Math.PI * 2;
 const GOLD = 0xd8b46a;
+// phones get lighter textures and a lower pixel ratio: the GPU budget is the frame rate
+const MOBILE = typeof matchMedia === 'function' && (matchMedia('(pointer: coarse)').matches || innerWidth < 768);
+// the horologist's name for each mesh group, for anyone reading userData
+const PART_ID = { balance: 'balance_wheel', escapement: 'escapement', tourbillon: 'tourbillon_cage', barrel: 'mainspring_barrel', rotor: 'rotor', repeater: 'minute_repeater_gongs', calibre: 'gear_train', crystal: 'sapphire_crystal', bezel: 'case_bezel', case: 'case_bezel' };
 
 // ————— materials —————
 const steel = (rough = .2) => new MeshPhysicalMaterial({ color: 0xdedbd5, metalness: 1, roughness: rough, clearcoat: .25 });
@@ -33,7 +37,7 @@ function canvasTex(size, draw, repeat) {
   if (repeat) { t.wrapS = t.wrapT = RepeatWrapping; t.repeat.set(repeat, repeat); }
   return t;
 }
-const dialTexture = () => canvasTex(2048, (g, s) => {
+const dialTexture = () => canvasTex(MOBILE ? 1024 : 2048, (g, s) => {
   const c = s / 2, k = s / 1024;
   const bg = g.createRadialGradient(c * .8, c * .7, 10 * k, c, c, c);
   bg.addColorStop(0, '#1a2b44'); bg.addColorStop(.7, '#0d1828'); bg.addColorStop(1, '#070d17');
@@ -58,7 +62,7 @@ const dialTexture = () => canvasTex(2048, (g, s) => {
   g.font = `400 ${22 * k}px Jost, sans-serif`; g.fillStyle = 'rgba(232,220,196,.6)';
   g.fillText('AUTOMATIC', 0, c * .52);
 });
-const perlage = () => canvasTex(512, (g, s) => {
+const perlage = () => canvasTex(MOBILE ? 256 : 512, (g, s) => {
   const k = s / 256;
   g.fillStyle = '#b9b9b6'; g.fillRect(0, 0, s, s);
   for (let y = 0; y < s + 32 * k; y += 22 * k) for (let x = 0; x < s + 32 * k; x += 22 * k) {
@@ -67,7 +71,7 @@ const perlage = () => canvasTex(512, (g, s) => {
     g.fillStyle = gr; g.beginPath(); g.arc(x, y, 16 * k, 0, TAU); g.fill();
   }
 }, 4);
-const cotes = (tint = '#c9c9c6') => canvasTex(512, (g, s) => {
+const cotes = (tint = '#c9c9c6') => canvasTex(MOBILE ? 256 : 512, (g, s) => {
   const k = s / 256;
   g.fillStyle = tint; g.fillRect(0, 0, s, s);
   for (let i = -s; i < s * 2; i += 32 * k) {
@@ -108,7 +112,7 @@ export function mount(stage, { reduced = false, onPick } = {}) {
   canvas.className = 'stage3d';
   canvas.setAttribute('aria-hidden', 'true');
   const renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'low-power' });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 3));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, MOBILE ? 1.5 : 2));
   renderer.toneMapping = ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.05;
   const scene = new Scene();
@@ -122,7 +126,7 @@ export function mount(stage, { reduced = false, onPick } = {}) {
 
   const watch = new Group(); scene.add(watch);
   const parts = {}; // part name → [meshes]
-  const add = (part, mesh, parent = watch) => { mesh.userData.part = part; (parts[part] ||= []).push(mesh); parent.add(mesh); return mesh; };
+  const add = (part, mesh, parent = watch) => { mesh.userData.part = part; mesh.userData.partId = PART_ID[part] || part; (parts[part] ||= []).push(mesh); parent.add(mesh); return mesh; };
 
   // case: middle case, lugs, caseback ring
   add('case', new Mesh(lathe([[15.4, -4.6], [18.4, -4.6], [19.5, -3.9], [20.1, -3], [20.1, 1.5], [19.7, 2.3], [16.4, 2.3]]), steel(.18)));
@@ -160,7 +164,7 @@ export function mount(stage, { reduced = false, onPick } = {}) {
   const second = add('hands', new Mesh(extrude(handShape(14.2, .18, 3.4), .08, 0), new MeshPhysicalMaterial({ color: 0xb5493f, metalness: .6, roughness: .3 }))); second.position.z = 2.05;
   add('hands', new Mesh(new CylinderGeometry(.75, .75, .5, 32).rotateX(Math.PI / 2), gold(.2))).position.z = 2.2;
   // crown (knurled) and two pushers
-  const crownG = new Group(); crownG.position.set(20.1, 0, -.6); watch.add(crownG);
+  const crownG = new Group(); crownG.userData.part = 'crown'; crownG.position.set(20.1, 0, -.6); watch.add(crownG);
   const knurl = new CylinderGeometry(2.9, 2.9, 3.4, 48, 1);
   const p = knurl.attributes.position;
   for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i), a = Math.atan2(z, x), r = Math.hypot(x, z); if (r > 2) { const k = Math.round(a / (TAU / 48)) % 2 ? 2.62 : 2.9; p.setX(i, Math.cos(a) * k); p.setZ(i, Math.sin(a) * k); } }
@@ -179,8 +183,10 @@ export function mount(stage, { reduced = false, onPick } = {}) {
   add('calibre', new Mesh(new CylinderGeometry(15.6, 15.6, 1.2, 96).rotateX(Math.PI / 2), new MeshStandardMaterial({ map: perlage(), color: 0xd0d0cc, metalness: .9, roughness: .38 })), mvt).position.z = -.2;
   const backRing = add('case', new Mesh(lathe([[13.4, -4.4], [15.5, -4.4], [15.5, -5.1], [13.4, -5.1]]), steel(.25)));
   backRing.position.z = 0;
-  add('crystal', new Mesh(new CylinderGeometry(13.5, 13.5, .5, 96).rotateX(Math.PI / 2), sapphire())).position.z = -4.85;
-  const POS = { barrel: [-5.6, 6.4], center: [0, 0], third: [4.6, 3.8], fourth: [5.8, -2.4], escape: [3.6, -6.6], pallet: [.6, -7.6], balance: [-4.4, -7.8] };
+  // the caseback sapphire reflects less than the front: head-on, a full reflection would wash out the movement
+  const backGlass = sapphire(); backGlass.envMapIntensity = .35; backGlass.opacity = .08;
+  add('crystal', new Mesh(new CylinderGeometry(13.5, 13.5, .5, 96).rotateX(Math.PI / 2), backGlass)).position.z = -4.85;
+  const POS = { barrel: [-5.6, 6.4], center: [0, 0], third: [4.6, 3.8], fourth: [5.8, -2.4], cage: [-3.6, -8.6] };
   const at = (m, [x, y], z) => { m.position.set(x, y, z); return m; };
   const barrel = at(add('barrel', new Mesh(extrude(gearShape(64, 5.4, .35, 1), .9, .05), gold(.24)), mvt), POS.barrel, .5);
   add('barrel', new Mesh(new CylinderGeometry(1.4, 1.4, 1.2, 6).rotateX(Math.PI / 2), steel(.25)), barrel).position.z = .9;
@@ -189,12 +195,22 @@ export function mount(stage, { reduced = false, onPick } = {}) {
     at(add('calibre', new Mesh(extrude(gearShape(48, 3.2, .26, .35), .4, .03), gold(.24)), mvt), POS.third, .6),
     at(add('calibre', new Mesh(extrude(gearShape(40, 2.6, .24, .3), .4, .03), gold(.24)), mvt), POS.fourth, .65)
   ];
-  const escape = at(add('escapement', new Mesh(extrude(gearShape(15, 1.9, .55, .25, true), .3, .02), blued()), mvt), POS.escape, .7);
-  const pallet = new Group(); at(pallet, POS.pallet, .8); mvt.add(pallet);
+  for (const w of wheels) w.userData.layer = 'train';
+  // the tourbillon: a three-armed cage turning once a minute, carrying escapement and balance
+  const cage = new Group(); cage.userData.part = 'tourbillon'; at(cage, POS.cage, 0); mvt.add(cage);
+  for (const z of [.2, 1.95]) add('tourbillon', new Mesh(new TorusGeometry(4.7, z > 1 ? .22 : .17, 10, 96), steel(.1)), cage).position.z = z;
+  for (let i = 0; i < 3; i++) {
+    const a = i * TAU / 3 + .5;
+    const arm = add('tourbillon', new Mesh(new BoxGeometry(4.7, .48, .2), steel(.08)), cage); arm.position.set(Math.cos(a) * 2.35, Math.sin(a) * 2.35, 2.1); arm.rotation.z = a;
+    add('tourbillon', new Mesh(new CylinderGeometry(.26, .26, 1.8, 12).rotateX(Math.PI / 2), steel(.12)), cage).position.set(Math.cos(a) * 4.7, Math.sin(a) * 4.7, 1.08);
+    add('tourbillon', new Mesh(new CylinderGeometry(.3, .3, .2, 12).rotateX(Math.PI / 2), blued()), cage).position.set(Math.cos(a) * 4.2, Math.sin(a) * 4.2, 2.25);
+  }
+  const escape = at(add('escapement', new Mesh(extrude(gearShape(15, 1.4, .42, .2, true), .3, .02), blued()), cage), [2.6, -1.6], .6);
+  const pallet = new Group(); at(pallet, [1.1, -2.6], .8); pallet.scale.setScalar(.55); pallet.userData.base = 2.05; pallet.rotation.z = 2.05; cage.add(pallet);
   const forkShape = new Shape(); forkShape.moveTo(-2.6, .35); forkShape.lineTo(2.2, .35); forkShape.lineTo(2.6, 1.3); forkShape.lineTo(2.9, -.5); forkShape.lineTo(-2.4, -.35); forkShape.lineTo(-2.9, -1.4); forkShape.lineTo(-3.2, .4); forkShape.closePath();
   add('escapement', new Mesh(extrude(forkShape, .25, .02), steel(.18)), pallet);
   for (const x of [2.7, -3]) add('escapement', new Mesh(new BoxGeometry(.35, .9, .35), ruby()), pallet).position.set(x, x > 0 ? .9 : -1, .2);
-  const balance = new Group(); at(balance, POS.balance, 1.1); mvt.add(balance);
+  const balance = new Group(); at(balance, [0, 0], 1.25); balance.scale.setScalar(.86); cage.add(balance);
   add('balance', new Mesh(new TorusGeometry(3.3, .32, 16, 96), gold(.18)), balance);
   for (const a of [0, Math.PI / 2]) add('balance', new Mesh(new BoxGeometry(6.6, .3, .2), gold(.2)), balance).rotation.z = a;
   for (let i = 0; i < 8; i++) { const a = i * TAU / 8; add('balance', new Mesh(new CylinderGeometry(.22, .22, .5, 12).rotateX(Math.PI / 2), gold(.15)), balance).position.set(Math.cos(a) * 3.3, Math.sin(a) * 3.3, 0); }
@@ -209,10 +225,27 @@ export function mount(stage, { reduced = false, onPick } = {}) {
     sh.lineTo(x1 - nx, y1 - ny); sh.absarc(x1, y1, w, a - Math.PI / 2, a + Math.PI / 2, true);
     return sh;
   };
-  for (const [x1, y1, x2, y2, w, z] of [[-13.4, 9.6, -5.6, 6.4, 1.3, 1.3], [-5.6, 6.4, 1.6, 9.8, 1.1, 1.3], [-2, 13, 6.8, -4.2, 1.2, 1.3], [0, 0, 9.4, 6, 1, 1.3], [12.6, -3, 3.6, -6.6, 1, 1.3], [-12.2, -10.2, -4.4, -7.8, 1.05, 2.2]])
+  for (const [x1, y1, x2, y2, w, z] of [[-13.4, 9.6, -5.6, 6.4, 1.3, 1.3], [-5.6, 6.4, 1.6, 9.8, 1.1, 1.3], [-2, 13, 6.8, -4.2, 1.2, 1.3], [0, 0, 9.4, 6, 1, 1.3], [12.6, -3, 5.8, -2.4, 1, 1.3], [-13.2, -5.6, -3.6, -8.6, 1.05, 2.6]])
     add('bridges', new Mesh(extrude(bar(x1, y1, x2, y2, w), .6, .12), bridgeMat), mvt).position.z = z;
-  for (const [x, y, z] of [[-5.6, 6.4, 2.1], [0, 0, 2.1], [4.6, 3.8, 2.1], [5.8, -2.4, 2.1], [3.6, -6.6, 2.1], [-4.4, -7.8, 2.9], [.6, -7.6, 2.1]])
-    add('bridges', new Mesh(new CylinderGeometry(.42, .42, .3, 20).rotateX(Math.PI / 2), ruby()), mvt).position.set(x, y, z);
+  for (const [x, y, z] of [[-5.6, 6.4, 2.1], [0, 0, 2.1], [4.6, 3.8, 2.1], [5.8, -2.4, 2.1], [-3.6, -8.6, 3.2]]) {
+    const j = add('bridges', new Mesh(new CylinderGeometry(.42, .42, .3, 20).rotateX(Math.PI / 2), ruby()), mvt); j.position.set(x, y, z); j.userData.partId = 'ruby_jewels';
+  }
+  // minute repeater: two coiled gongs around the movement and their hammers
+  const hammers = [];
+  // they run round the open half of the movement, inside the caseback opening, clear of barrel and cage
+  for (const [r, z] of [[12.25, 1.0], [12.9, 1.4]]) {
+    const pts = []; for (let i = 0; i <= 90; i++) { const a = 1.48 - i / 90 * 2.9; pts.push(new Vector3(Math.cos(a) * r, Math.sin(a) * r, z)); }
+    add('repeater', new Mesh(new TubeGeometry(new CatmullRomCurve3(pts), 180, .26, 10), steel(.06)), mvt);
+  }
+  add('repeater', new Mesh(new BoxGeometry(1.4, 1.4, 1), steel(.2)), mvt).position.set(Math.cos(1.52) * 12.6, Math.sin(1.52) * 12.6, .95);
+  for (const [k, a] of [[0, 1.2], [1, 1.0]]) {
+    // each hammer pivots inside the gongs and points outward; its head rests a hair from the gong
+    const h = new Group(); h.userData.part = 'repeater'; at(h, [Math.cos(a) * 9.9, Math.sin(a) * 9.9], .95 + k * .3); mvt.add(h);
+    add('repeater', new Mesh(new BoxGeometry(2.2, .4, .28), blued()), h).position.x = 1.1;
+    add('repeater', new Mesh(new CylinderGeometry(.45, .45, .42, 16).rotateX(Math.PI / 2), steel(.15)), h).position.x = 2.1 + k * .5;
+    add('repeater', new Mesh(new CylinderGeometry(.32, .32, .5, 16).rotateX(Math.PI / 2), ruby()), h);
+    h.rotation.z = a; h.userData.base = a; hammers.push(h);
+  }
   for (const [x, y] of [[-9, 9], [7.4, 6.4], [-11, 2], [7, -5], [-9.6, -10]]) add('bridges', new Mesh(new CylinderGeometry(.55, .55, .3, 20).rotateX(Math.PI / 2), blued()), mvt).position.set(x, y, 2.15);
   // rotor
   const rotorShape = new Shape(); rotorShape.absarc(0, 0, 14.6, 0, Math.PI); rotorShape.lineTo(-1.8, 0); rotorShape.absarc(0, 0, 1.8, Math.PI, 0, true); rotorShape.closePath();
@@ -233,8 +266,11 @@ export function mount(stage, { reduced = false, onPick } = {}) {
     hands: { yaw: -.08, pitch: .12, zoom: 1.75, at: [0, 2, 1.5], lift: [crystal, 7] },
     crown: { yaw: -1.2, pitch: .22, zoom: 1.9, at: [21, 0, 0] },
     calibre: { yaw: B, pitch: .12, zoom: 1.25, at: [0, 0, -3], rotorPark: park(POS.fourth) },
-    escapement: { yaw: B + .15, pitch: .2, zoom: 2.3, at: [-2.2, -7, -3], rotorPark: park(POS.escape) },
-    balance: { yaw: B - .15, pitch: .2, zoom: 2.2, at: [4.4, -7.8, -3], rotorPark: park(POS.balance) },
+    // escape wheel and balance ride in the cage, so their views frame the cage's centre
+    escapement: { yaw: B + .15, pitch: .22, zoom: 4.4, at: [3.6, -8.6, -3], rotorPark: park(POS.cage) },
+    balance: { yaw: B - .15, pitch: .22, zoom: 4.6, at: [3.6, -8.6, -3], rotorPark: park(POS.cage) },
+    tourbillon: { yaw: B, pitch: .3, zoom: 3.7, at: [3.6, -8.6, -3], rotorPark: park(POS.cage) },
+    repeater: { yaw: B + .28, pitch: .3, zoom: 2.2, at: [-7.5, 2.5, -3], rotorPark: park([12, 1]), strike: true },
     barrel: { yaw: B, pitch: .2, zoom: 2.4, at: [5.6, 6.4, -3], rotorPark: park(POS.barrel) },
     rotor: { yaw: B + .25, pitch: .35, zoom: 1.2, at: [0, 0, -3], spin: true },
     bridges: { yaw: B - .2, pitch: .3, zoom: 1.5, at: [0, 0, -3], rotorPark: park(POS.third) }
@@ -242,21 +278,40 @@ export function mount(stage, { reduced = false, onPick } = {}) {
   const view = { yaw: VIEWS.overview.yaw, pitch: VIEWS.overview.pitch, zoom: 1, at: new Vector3() };
   let goal = { ...VIEWS.overview }, picked = null, rotorAngle = .4, rotorGoal = null, last = performance.now(), dragging = false;
   const lifts = new Map([[bezel, 0], [crystal, 0]]);
-  const glow = new Color(0x9a7430);
+  const glow = new Color(0x9a7430), hoverGlow = new Color(0x3d2e12), none = new Color(0);
+  // exploded view: each layer slides along the watch's axis; dial side forward, movement side back
+  const layers = [];
+  for (const o of watch.children) {
+    if (o === mvt) continue;
+    const part = o.userData.part, off = part === 'crystal' && o.position.z < 0 ? -21 : ({ crystal: 15, bezel: 10, hands: 6.5, dial: 3.2 })[part];
+    if (off) layers.push([o, o.position.z, off]);
+  }
+  for (const o of mvt.children) {
+    const off = ({ train: 2.4, barrel: 3, repeater: 1.6, tourbillon: 5.2, bridges: 8.5, rotor: 13 })[o.userData.layer || o.userData.part];
+    if (off) layers.push([o, o.position.z, off]);
+  }
+  let explode = 0, explodeGoal = 0, playing = !reduced, speed = 1, mt = 0, hovered = null;
 
+  function paint() {
+    for (const [name, meshes] of Object.entries(parts)) for (const m of meshes) {
+      if (!m.material?.emissive) continue;
+      if (!m.material.userData.cloned) { m.material = m.material.clone(); m.material.userData.cloned = true; }
+      m.material.emissive.copy(name === picked ? glow : name === hovered ? hoverGlow : none);
+      // what is not chosen steps back a little, so the chosen part reads first
+      const c = m.material.color; if (!c) continue;
+      if (!m.material.userData.base) m.material.userData.base = c.clone();
+      c.copy(m.material.userData.base).multiplyScalar(!picked || name === picked || name === 'crystal' ? 1 : .6);
+    }
+  }
   function select(part) {
     picked = VIEWS[part] ? part : null;
     goal = { ...(VIEWS[part] || VIEWS.overview) };
     rotorGoal = goal.rotorPark == null ? null : rotorAngle + (((goal.rotorPark - rotorAngle) % TAU) + TAU * 1.5) % TAU - Math.PI;
-    for (const [name, meshes] of Object.entries(parts)) for (const m of meshes) {
-      const mats = Array.isArray(m.material) ? m.material : [m.material];
-      for (const mat of mats) if (mat?.emissive) { if (!mat.userData.cloned) { m.material = mat.clone(); m.material.userData.cloned = true; } }
-      if (m.material?.emissive) m.material.emissive.copy(name === part ? glow : new Color(0));
-    }
+    paint();
     if (reduced) snap();
     wake();
   }
-  function snap() { Object.assign(view, { yaw: goal.yaw, pitch: goal.pitch, zoom: goal.zoom }); view.at.set(...goal.at); for (const k of lifts.keys()) lifts.set(k, goal.lift?.[0] === k ? goal.lift[1] : 0); if (rotorGoal != null) rotorAngle = rotorGoal; }
+  function snap() { Object.assign(view, { yaw: goal.yaw, pitch: goal.pitch, zoom: goal.zoom }); view.at.set(...goal.at); for (const k of lifts.keys()) lifts.set(k, goal.lift?.[0] === k ? goal.lift[1] : 0); if (rotorGoal != null) rotorAngle = rotorGoal; explode = explodeGoal; }
 
   // ————— time: the hands keep Ajman time (UTC+4) —————
   function setHands(now) {
@@ -265,24 +320,34 @@ export function mount(stage, { reduced = false, onPick } = {}) {
   }
 
   // ————— drag to turn; a tap picks the part under the finger —————
+  const ray = new Raycaster(), ndc = new V2();
   let px = 0, py = 0, moved = 0, vx = 0, vy = 0;
   canvas.addEventListener('pointerdown', e => { dragging = true; moved = 0; px = e.clientX; py = e.clientY; canvas.setPointerCapture(e.pointerId); wake(); });
+  const pick = e => {
+    const r = canvas.getBoundingClientRect();
+    ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+    ray.setFromCamera(ndc, camera);
+    const hits = ray.intersectObject(watch, true).filter(h => h.object.userData.part && h.object.material);
+    return (hits.find(h => h.object.userData.part !== 'crystal') || hits[0])?.object.userData.part || null;
+  };
+  let hoverQueued = false;
   canvas.addEventListener('pointermove', e => {
+    if (!dragging && e.pointerType === 'mouse' && !hoverQueued) {
+      hoverQueued = true;
+      requestAnimationFrame(() => { hoverQueued = false; const h = pick(e); if (h !== hovered) { hovered = h; canvas.style.cursor = h ? 'pointer' : 'grab'; paint(); wake(); } });
+    }
     if (!dragging) return;
     const dx = e.clientX - px, dy = e.clientY - py; px = e.clientX; py = e.clientY; moved += Math.abs(dx) + Math.abs(dy);
     vx = dx * .01; vy = dy * .01; goal.yaw += vx; goal.pitch = Math.max(-1.3, Math.min(1.3, goal.pitch + vy)); view.yaw = goal.yaw; view.pitch = goal.pitch; wake();
   });
-  const ray = new Raycaster(), ndc = new V2();
   canvas.addEventListener('pointerup', e => {
     dragging = false;
     if (moved > 6) return;
-    const r = canvas.getBoundingClientRect();
-    ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
-    ray.setFromCamera(ndc, camera);
-    const hit = ray.intersectObject(watch, true).find(h => h.object.userData.part && h.object.material && !(h.object.userData.part === 'crystal'));
-    if (hit && onPick) onPick(hit.object.userData.part);
+    const part = pick(e);
+    if (part && onPick) onPick(part);
   });
   canvas.addEventListener('pointercancel', () => { dragging = false; });
+  canvas.addEventListener('pointerleave', () => { if (hovered) { hovered = null; paint(); wake(); } });
 
   // ————— the loop runs only while the stage is on screen —————
   let raf = 0, visible = true;
@@ -297,28 +362,35 @@ export function mount(stage, { reduced = false, onPick } = {}) {
     const k = reduced ? 1 : 1 - Math.pow(.0012, dt);
     if (!dragging) { view.yaw += (goal.yaw - view.yaw) * k; view.pitch += (goal.pitch - view.pitch) * k; }
     view.zoom += (goal.zoom - view.zoom) * k; view.at.lerp(new Vector3(...goal.at), k);
-    for (const [m, v] of lifts) { const target = goal.lift?.[0] === m ? goal.lift[1] : 0; const nv = v + (target - v) * k; lifts.set(m, nv); m.position.z = (m === crystal ? 0 : 0) + nv; }
+    for (const [m, v] of lifts) { const target = goal.lift?.[0] === m ? goal.lift[1] : 0; lifts.set(m, v + (target - v) * k); }
+    explode += (explodeGoal - explode) * k;
+    for (const [o, base, off] of layers) o.position.z = base + explode * off + (lifts.get(o) || 0);
     if (!picked && !dragging && !reduced) goal.yaw = VIEWS.overview.yaw + Math.sin(now / 4200) * .35;
-    // the movement runs: 28,800 vph balance, stepping escape wheel, turning train
-    if (!reduced) {
-      const t = now / 1000;
-      balance.rotation.z = Math.sin(t * TAU * 2.5) * 3.6;
-      pallet.rotation.z = Math.sign(Math.sin(t * TAU * 2.5)) * .12;
-      escape.rotation.z = -Math.floor(t * 5) * TAU / 30;
+    // the movement runs at 28,800 vph: a 4 Hz balance, eight escape-wheel steps a second,
+    // the tourbillon cage once a minute; its own clock, so it can pause or slow to a quarter
+    if (playing) {
+      mt += dt * speed;
+      const t = mt;
+      balance.rotation.z = Math.sin(t * TAU * 4) * 4.2;
+      pallet.rotation.z = pallet.userData.base + Math.sign(Math.sin(t * TAU * 4)) * .12;
+      escape.rotation.z = -Math.floor(t * 8) * TAU / 30;
+      cage.rotation.z = t * TAU / 60;
       wheels[2].rotation.z = t * TAU / 60; wheels[1].rotation.z = -t * TAU / 450; wheels[0].rotation.z = t * TAU / 3600; barrel.rotation.z = -t * TAU / 28800;
-      if (goal.spin) rotorAngle += dt * 2.4;
+      if (goal.spin) rotorAngle += dt * speed * 2.4;
       else if (rotorGoal != null) rotorAngle += (rotorGoal - rotorAngle) * k;
-      else rotorAngle += dt * .35;
-    }
+      else rotorAngle += dt * speed * .35;
+      // the repeater, when chosen: hours low, quarters in pairs, minutes high — a hammer's flick
+      hammers.forEach((h, i) => { const ph = (t * 2.2 + i * .5) % 1; h.rotation.z = h.userData.base + (goal.strike && ph < .14 ? -.22 * Math.sin(ph / .14 * Math.PI) : 0); });
+      if (speed === 1) setHands(Date.now());
+    } else if (rotorGoal != null) rotorAngle += (rotorGoal - rotorAngle) * k;
     rotor.rotation.z = rotorAngle;
-    setHands(Date.now());
     watch.rotation.set(view.pitch, view.yaw, 0, 'YXZ');
     const off = view.at.clone().applyEuler(watch.rotation);
     watch.position.copy(off.multiplyScalar(-1));
-    camera.zoom = view.zoom * (stage.clientWidth < 600 ? .82 : 1); camera.updateProjectionMatrix();
+    camera.zoom = view.zoom * (stage.clientWidth < 600 ? .82 : 1) * (1 - explode * .3); camera.updateProjectionMatrix();
     renderer.render(scene, camera);
-    const settled = Math.abs(goal.yaw - view.yaw) + Math.abs(goal.pitch - view.pitch) + Math.abs(goal.zoom - view.zoom) < .001;
-    if (visible && !document.hidden && (!reduced || !settled)) raf = requestAnimationFrame(frame);
+    const settled = Math.abs(goal.yaw - view.yaw) + Math.abs(goal.pitch - view.pitch) + Math.abs(goal.zoom - view.zoom) + Math.abs(explodeGoal - explode) < .001;
+    if (visible && !document.hidden && (!reduced || playing || !settled)) raf = requestAnimationFrame(frame);
   }
   function wake() { if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } }
   new ResizeObserver(size).observe(stage);
@@ -329,5 +401,14 @@ export function mount(stage, { reduced = false, onPick } = {}) {
   stage.prepend(canvas);
   stage.classList.add('has-3d');
   size();
-  return { select };
+  setHands(Date.now());
+  return {
+    select,
+    setPlaying(on) { playing = !!on; wake(); return playing; },
+    setSpeed(x) { speed = x; wake(); },
+    // 0 = assembled, 1 = every layer apart; turned to a three-quarter view so the stack reads
+    setExplode(x) { explodeGoal = Math.max(0, Math.min(1, x)); if (x > 0 && !picked && !dragging) Object.assign(goal, { yaw: -.75, pitch: 1.0 }); if (reduced) snap(); wake(); },
+    reset() { explodeGoal = 0; hovered = null; select(null); },
+    parts: Object.keys(parts)
+  };
 }
