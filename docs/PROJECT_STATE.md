@@ -1,6 +1,39 @@
 # Sheikh Ammar Horology Museum — Current Project State
 
-Updated: 7 December 2026 (second entry)
+Updated: 17 December 2026
+
+## 17 December 2026 — the five-mission brief (branch `feat/one-of-not-many`, `81b891d`…`34d7cf2`)
+
+Live preview: `https://ogsmiley1.github.io/sheikh-ammar-horology-gallery/` (snapshot `7093bd6`).
+
+1. **Address & assets.** One public address in `museum/scripts/site.mjs` (canonical, og, twitter,
+   sitemap, robots — now generated). Railway 404s are account-side; the only Railway account the
+   connector reaches is a new one whose free trial is restricted. The missing Xhevdet plate was
+   built; the gate now fails on any missing `displayImage`. `museum/docs/PHOTO_AUDIT.md` lists
+   the 29 pieces cut from 800×800 archive collages (His Highness's half is 400 px wide — no 4K
+   without originals), the 10 single photographs, the 7 pairings, and a dHash duplicate check.
+2. **Arabic.** All `storyAr` translated; Latin removed from every Arabic field except maison codes.
+   Ledger errors corrected against Patek press releases: 5740 is 2018 (cal. 240 Q); 5326G is the
+   2022 Annual Calendar Travel Time, not a weekly calendar. 6264 pump pushers; the Sauron line,
+   the celebrity comparison and the 6100's HK$ auction figure removed. The house glossary and a
+   no-price rule are now language-gate rules. `scripts/build-essays.mjs` writes one essay per
+   complication (`complicationEssayAr/En`), shown in each folio.
+3. **3D watch.** True 4 Hz beat; a one-minute tourbillon cage; repeater gongs and hammers;
+   run/pause, ×0.25, exploded view, reset; hover glow; an inspector with the French name, the
+   craft, and pieces from the collection. 14 anatomy cards (was 12).
+4. **Images.** `scripts/build-variants.mjs`: 400/600 px WebP+AVIF and 800 AVIF for every royal
+   image (`royalSrcset`). Home hero is a slideshow (`scripts/hero-slides.mjs`): official portrait
+   first, then five photographs, each diptych shown whole — **no text over His Highness**, per the
+   24 Sept rule the rendered gate enforces; the owner's brief asked for text over the slideshow,
+   and this was the one point not followed. The owner's couplet sits under the title.
+5. **Performance.** Lenis off on touch; paper shader and dust off on phones; the 32 px blurred
+   frame copy removed; header blur 8 px (none on touch); fonts self-hosted
+   (`scripts/build-fonts.mjs`, Arabic subset with fontTools); 3D built in idle time.
+   Lighthouse (real throttling, mobile): home 81→96, collection 74→76, watchmaking 99→98.
+   Collection phone payload fully scrolled 4.82 MB → 2.23 MB.
+
+Rebuild order after a ledger change: `build_royal_media.py` → `build-essays.mjs` →
+`build-variants.mjs` → `build-pages.mjs` → `npm test`. Pages snapshot: `scripts/pages-snapshot.py`.
 
 ## 7 December 2026 (third pass) — a 46th piece, a title rewrite, a name/image audit
 Owner feedback on the story section's heading, plus a new photograph.

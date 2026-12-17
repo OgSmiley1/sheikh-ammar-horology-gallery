@@ -89,7 +89,11 @@ MUSEUM_URL=http://127.0.0.1:3000 npm run test:rendered   # 160 real-browser chec
   generated HTML**, or your change dies at the next build.
 - `dist/app.js` is the runtime; `dist/royal.js` is the motion layer; `dist/watch3d.js` is the
   3D anatomy watch, bundled by `scripts/build-watch3d.mjs` from `scripts/watch3d.src.js`.
-- Royal imagery is built by `scripts/build_royal_media.py` into `dist/assets/royal/`.
+- Royal imagery is built by `scripts/build_royal_media.py` into `dist/assets/royal/`; then
+  `scripts/build-essays.mjs` (complication essays), `scripts/build-variants.mjs` (phone-sized
+  AVIF/WebP, `royalSrcset`), `scripts/build-pages.mjs`. Fonts: `scripts/build-fonts.mjs`.
+  The GitHub Pages snapshot is made with `scripts/pages-snapshot.py` (never run it on `dist/`).
+- **No text is ever laid over His Highness** — the home hero slideshow keeps the title beside it.
 - **Release:** merge to `main`, then point the `museum-current` service at the new commit.
   Rollback: redeploy the previous Railway deployment.
 
