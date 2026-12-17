@@ -6,8 +6,9 @@ import { writeFileSync, mkdirSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { SITE, ROUTES } from './site.mjs';
+
 const dist = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../dist');
-const SITE = 'https://museum-current-production.up.railway.app';
 
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 // bilingual text node: <tag data-ar data-en>Arabic</tag>
@@ -633,4 +634,10 @@ for (const [file, html] of Object.entries(pages)) {
   mkdirSync(path.dirname(path.join(dist, file)), { recursive: true });
   writeFileSync(path.join(dist, file), html);
 }
-console.log('pages built:', Object.keys(pages).join(', '));
+writeFileSync(path.join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${ROUTES.map(([r, f, p]) => `  <url><loc>${SITE}${r}</loc><changefreq>${f}</changefreq><priority>${p}</priority></url>`).join('\n')}
+</urlset>
+`);
+writeFileSync(path.join(dist, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
+console.log('pages built:', Object.keys(pages).join(', '), '+ sitemap.xml, robots.txt');

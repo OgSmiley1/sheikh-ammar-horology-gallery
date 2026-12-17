@@ -138,6 +138,8 @@ for (const watch of data.watches) {
   if (!['photograph', 'portrait'].includes(watch.royalPairing)) fail(`watches.json: ${watch.slug} must declare how His Highness appears (photograph | portrait)`);
   const asset = path.join(root, 'dist', watch.royalImage.slice(1));
   if (!existsSync(asset) || !isWebp(asset)) fail(`watches.json: royal image for ${watch.slug} is missing or not a complete WebP`);
+  // the runtime falls back to displayImage; a ledger path that 404s must never ship
+  if (watch.displayImage && !existsSync(path.join(root, 'dist', watch.displayImage.slice(1)))) fail(`watches.json: displayImage for ${watch.slug} does not exist (${watch.displayImage})`);
 }
 // Provenance: every record states how His Highness appears and what the image rests on.
 const TYPES = new Set(['owner_archive', 'manufacturer', 'auction', 'sighting_report']);
@@ -179,7 +181,9 @@ for (const w of data.watches) if (w.wornClaim && !w.provenance.some(p => p.type 
 
 // The share card: every page must declare the same 1200×630 landscape image, and the file
 // must really be that shape. A portrait unfurls as a narrow strip or a thumbnail.
-const SITE = 'https://museum-current-production.up.railway.app';
+const { SITE } = await import('./site.mjs');
+for (const file of ['dist/sitemap.xml', 'dist/robots.txt', ...routes])
+  if (/railway\.app/.test(read(file))) fail(`${file}: still names a Railway address; the public address is ${SITE}`);
 const jpegSize = (file) => {
   const b = readFileSync(file);
   for (let i = 2; i < b.length - 9;) {

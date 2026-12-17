@@ -37,7 +37,8 @@ house's provenance essay crossed with an Islamic manuscript.
 
 | | |
 |---|---|
-| **The live site** | `https://museum-current-production.up.railway.app` |
+| **The live site** | `https://ogsmiley1.github.io/sheikh-ammar-horology-gallery/` (branch `gh-pages-preview`, a static snapshot of `museum/dist` with paths prefixed). The Railway URLs below returned 404 as of 17 Dec 2026 — an account-side problem, not the repo. The public address used for canonical/og/sitemap lives in **one place: `museum/scripts/site.mjs`** |
+| **Former live site** | `https://museum-current-production.up.railway.app` |
 | **Its source** | `museum/dist/` — plain HTML/CSS/JS, no framework, no build step for the pages |
 | **Railway service** | `museum-current`, built from `museum/Dockerfile` (which runs `npm test` — a failing test refuses to ship) |
 | **Preview service** | `museum-vision` → `https://museum-vision-production.up.railway.app`, pinned to whichever branch is under review |
