@@ -31,6 +31,11 @@ const NAV = [
 ];
 const arabicDigits = n => String(n).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
 
+// The collection's largest paint is the reel's first photograph, which app.js only builds
+// after the ledger arrives; this lets the browser start on it at once. Keep in step with
+// REEL_FRAMES[0] in dist/app.js.
+const REEL_FIRST = 'rolex-daytona-6263-quraysh-hawk';
+const REEL_PRELOAD = `\n<link rel="preload" as="image" type="image/avif" imagesrcset="/assets/royal/v/${REEL_FIRST}-400.avif 400w, /assets/royal/v/${REEL_FIRST}-600.avif 600w, /assets/royal/v/${REEL_FIRST}-800.avif 800w" imagesizes="min(100vw, 600px)" fetchpriority="high">`;
 function shell({ page, route, titleAr, titleEn, descAr, main, sheet = true }) {
   const nav = NAV.map(([href, ar, en], i) =>
     `<a href="${href}"${href === route ? ' aria-current="page"' : ''}><span aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>${b('b', ar, en)}</a>`
@@ -65,9 +70,7 @@ function shell({ page, route, titleAr, titleEn, descAr, main, sheet = true }) {
 <meta name="twitter:description" content="${esc(descAr)}">
 <meta name="twitter:image" content="${SITE}/og-cover.jpg">
 <meta name="twitter:image:alt" content="${esc(ogAlt)}">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=IBM+Plex+Sans+Arabic:wght@300;400;500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/fonts/fonts.css">${page === 'collection' ? REEL_PRELOAD : ''}
 <link rel="stylesheet" href="/styles.css">
 <script defer src="/app.js"></script>
 <script defer src="/royal.js"></script>

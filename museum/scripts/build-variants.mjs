@@ -1,5 +1,5 @@
 // Responsive image variants, so a phone downloads a phone's image.
-//   every royal image:  v/<slug>-400.webp, v/<slug>-400.avif, v/<slug>-800.avif
+//   every royal image:  v/<slug>-400 and -600 (WebP, AVIF), v/<slug>-800.avif
 //                       (the 800 px WebP itself stays the canonical royalImage)
 //   hero slides:        v/<slug>-ambient.webp — a 32 px pre-blurred colour field, drawn
 //                       behind the contained photograph so the slide reads full-bleed
@@ -35,8 +35,11 @@ for (const w of data.watches) {
   const src = path.join(dist, w.royalImage.slice(1)), slug = w.slug, v = `/assets/royal/v/${slug}`;
   await make(src, path.join(dist, `${v}-400.webp`), 400, 'webp');
   await make(src, path.join(dist, `${v}-400.avif`), 400, 'avif');
+  // 600 px: what a 3x phone actually needs for a half-width card
+  await make(src, path.join(dist, `${v}-600.webp`), 600, 'webp');
+  await make(src, path.join(dist, `${v}-600.avif`), 600, 'avif');
   await make(src, path.join(dist, `${v}-800.avif`), 800, 'avif');
-  w.royalSrcset = { webp: `${v}-400.webp 400w, ${w.royalImage} 800w`, avif: `${v}-400.avif 400w, ${v}-800.avif 800w` };
+  w.royalSrcset = { webp: `${v}-400.webp 400w, ${v}-600.webp 600w, ${w.royalImage} 800w`, avif: `${v}-400.avif 400w, ${v}-600.avif 600w, ${v}-800.avif 800w` };
 }
 // the hero slides' ambient fields, and the official portrait at phone width
 for (const s of HERO_SLIDES) {
@@ -51,4 +54,4 @@ await make(portrait, path.join(dist, 'images/sheikh/v/sheikh-portrait-1-840.avif
 writeFileSync(file, JSON.stringify(data, null, 2) + '\n');
 rmSync(dir, { recursive: true, force: true });
 if (!existsSync(path.join(dist, 'assets/royal/v'))) throw new Error('variants not written');
-console.log(`variants: ${data.watches.length} royal images × 3, ${HERO_SLIDES.length} ambient fields, portrait × 3`);
+console.log(`variants: ${data.watches.length} royal images × 5, ${HERO_SLIDES.length} ambient fields, portrait × 3`);

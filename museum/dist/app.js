@@ -361,7 +361,7 @@ function buildFrames() {
   if (!box || box.childElementCount || state.loading || !state.all.length) return;
   box.innerHTML = FRAMES.map((f, i) => {
     const src = f.img || royalImage(bySlug(f.slug) || {}) || '';
-    return `<div class="frame${i === 0 ? ' on' : ''}"><img class="fill" src="${esc(src)}" alt="" loading="lazy"><img class="still" src="${esc(src)}" alt="" loading="lazy" width="800" height="800"></div>`;
+    return `<div class="frame${i === 0 ? ' on' : ''}"><img class="still" src="${esc(src)}" alt="" loading="lazy" width="800" height="800"></div>`;
   }).join('');
 }
 function showFrame(i) {
@@ -527,7 +527,9 @@ function initAnatomyStage() {
   const io = new IntersectionObserver(entries => {
     if (!entries.some(e => e.isIntersecting)) return;
     io.disconnect();
-    import('/watch3d.js').then(m => {
+    // built in idle time, so the 3D watch never competes with the page's first paint
+    const idle = window.requestIdleCallback || (f => setTimeout(f, 200));
+    new Promise(r => idle(r, { timeout: 2500 })).then(() => import('/watch3d.js')).then(m => {
       w3d = m.mount(stage, {
         reduced: matchMedia('(prefers-reduced-motion: reduce)').matches,
         onPick: part => { const btn = grid.querySelector(`.anatomy-card[data-part="${part}"]`); if (btn) choose(btn); }
@@ -536,7 +538,7 @@ function initAnatomyStage() {
       if (sel) w3d.select(sel.dataset.part);
       initMovementControls(w3d);
     }).catch(() => stage.classList.remove('has-3d'));
-  }, { rootMargin: '600px 0px' });
+  }, { rootMargin: '200px 0px' });
   io.observe(stage);
 }
 // play / pause, a quarter-speed inspection, the exploded view and a way back

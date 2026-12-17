@@ -13,6 +13,9 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
   const small = matchMedia('(max-width: 768px)').matches;
+  // a finger scrolls natively, crisply; and a phone's GPU goes to the page, not to the paper
+  const touch = matchMedia('(pointer: coarse)').matches, lite = small || touch;
+  root.classList.toggle('lite', lite);
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const EASE = { entry: 'expo.out', ambient: 'sine.inOut', hover: 'power2.out' };
 
@@ -126,15 +129,15 @@ void main(){
   }
 
   async function motion() {
-    const p = paper();
-    try { await Promise.all([load('/vendor/gsap.min.js'), load('/vendor/lenis.min.js')]); } catch { return; }
+    const p = lite ? null : paper();
+    try { await Promise.all([load('/vendor/gsap.min.js'), touch ? null : load('/vendor/lenis.min.js')]); } catch { return; }
     const gsap = window.gsap;
     if (!gsap) return;
     root.classList.add('motion');
 
     // one loop for everything: Lenis, the paper, the dust
     let lenis = null;
-    if (window.Lenis) {
+    if (window.Lenis && !touch) {
       const chapters = $('.chapters');
       const offset = -(72 + (chapters ? chapters.offsetHeight : 0) + 16);
       lenis = new window.Lenis({ duration: 1.2, smoothWheel: true, syncTouch: false, autoRaf: false, anchors: { offset } });
@@ -164,9 +167,9 @@ void main(){
     const tm = $('#tm');
     const tmTint = () => { const e = tm ? Number(getComputedStyle(tm).getPropertyValue('--era')) || 1 : 1; return [Math.round(216 + (232 - 216) * (1 - e)), Math.round(189 - 20 * (1 - e) + 10 * e), Math.round(138 - 50 * (1 - e) + 40 * e)]; };
     const hero = $('#tmDust');
-    if (hero) rooms.push([hero, dust(hero, small ? 45 : 140, tmTint)]);
+    if (hero && !lite) rooms.push([hero, dust(hero, 140, tmTint)]);
     const crownRoom = $('.crown-room');
-    if (crownRoom) {
+    if (crownRoom && !lite) {
       const c = document.createElement('canvas'); c.className = 'dust'; c.setAttribute('aria-hidden', 'true');
       crownRoom.prepend(c); rooms.push([c, dust(c, small ? 40 : 110, () => [216, 189, 138])]);
     }

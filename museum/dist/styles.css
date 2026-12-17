@@ -107,7 +107,7 @@ em{font-style:italic}
 .skip:focus{top:1rem}
 
 /* ————— header ————— */
-.masthead{position:fixed;inset:0 0 auto;z-index:40;height:var(--header);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 var(--gutter);color:var(--ink);background:rgba(246,243,238,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--hair);transition:background .5s var(--ease-ambient),color .5s var(--ease-ambient),border-color .5s var(--ease-ambient)}
+.masthead{position:fixed;inset:0 0 auto;z-index:40;height:var(--header);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 var(--gutter);color:var(--ink);background:rgba(246,243,238,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--hair);transition:background .5s var(--ease-ambient),color .5s var(--ease-ambient),border-color .5s var(--ease-ambient)}
 .masthead.over{background:transparent;color:var(--moon);border-color:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
 .masthead.over::before{content:'';position:absolute;inset:0 0 -40px;background:linear-gradient(rgba(10,10,9,.55),transparent);pointer-events:none;z-index:-1}
 .menu-toggle{justify-self:start;display:inline-flex;align-items:center;gap:.85rem;min-height:44px;min-width:44px;font:400 .74rem/1 var(--sans);letter-spacing:.22em;text-transform:uppercase}
@@ -234,7 +234,7 @@ main{display:block}
 @media (max-width:700px){.screen{aspect-ratio:1}}
 .screen .frame{position:absolute;inset:0;opacity:0;transition:opacity 1.6s var(--ease-ambient)}
 .screen .frame.on{opacity:1}
-.screen .frame .fill{position:absolute;inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);object-fit:cover;filter:blur(32px) brightness(.45);transform:scale(1.1)}
+.screen .frame{background:radial-gradient(ellipse at 50% 45%,#1d1a16 0%,#0a0a09 72%)} /* was a second, 32 px-blurred copy of every frame */
 .screen .frame .still{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .screen.playing .frame.on .still{animation:drift 7s var(--ease-ambient) both}
 @keyframes drift{from{transform:scale(1)}to{transform:scale(1.045)}}
@@ -802,3 +802,8 @@ picture{display:contents}
 .hero-pause,.hero-piece{white-space:nowrap}
 .hero-piece{overflow:hidden;text-overflow:ellipsis;max-width:58%}
 @media (max-width:600px){.hero-caption{gap:.6rem;padding-block:.6rem .8rem}.hero-piece,:root[lang=ar] .hero-piece{font-size:.98rem}.hero-dots i{width:12px}.hero-dots i.on{width:22px}.hero-pause{padding:.4rem .6rem}}
+
+/* phones and touch screens: no backdrop blur under the header, a solid ground instead */
+@media (pointer:coarse){.masthead{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(246,243,238,.985)}}
+/* where the marbled-paper shader is skipped, a still vignette keeps the ground from going flat */
+:root.lite body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(130% 90% at 50% 0%,rgba(255,255,255,.5),rgba(255,255,255,0) 55%),radial-gradient(120% 120% at 50% 50%,rgba(0,0,0,0) 60%,rgba(70,52,30,.07))}

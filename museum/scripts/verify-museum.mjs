@@ -225,3 +225,9 @@ if (statSync(path.join(root, 'dist/images/sheikh/sheikh-portrait-1.webp')).size 
 console.log(`Museum verification passed: ${routes.length} routes, ${data.watches.length} records, each shown with His Highness (${data.watches.filter(w => w.royalPairing === 'photograph').length} photographs, ${data.watches.filter(w => w.royalPairing === 'portrait').length} portrait pairings).`);
 console.log(`Motion: three curves; paper shader floor ${paperFloor.toFixed(2)}:1 for bronze; scripts ${scriptKB.toFixed(1)} KB gzip; 3D watch ${w3dKB.toFixed(1)} KB gzip, on demand.`);
 console.log(`Provenance: ${pending['owner-confirmed']} confirmed by the owner, ${pending['pending-owner']} awaiting the owner, ${pending['cited-no-url']} citations without links, ${pending['url-cited']} links not re-checked; ${data.watches.filter(w => w.identityReview).length} identity reviews.`);
+// The collection preloads the reel's first photograph (its largest paint); keep the two in step.
+{
+  const first = (app.match(/const REEL_FRAMES = \[\s*\{ slug: '([^']+)'/) || [])[1];
+  if (!first || !html['dist/collection/index.html'].includes(`rel="preload" as="image" type="image/avif" imagesrcset="/assets/royal/v/${first}-400.avif`))
+    fail(`collection: the image preload must name the reel's first frame (${first})`);
+}
