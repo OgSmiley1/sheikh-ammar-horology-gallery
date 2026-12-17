@@ -76,6 +76,13 @@ const maisonAr = {
 const maison = w => state.ar ? (maisonAr[w.brand] || w.brand) : w.brand;
 const reference = w => local(w, 'reference') || w.referenceNumber || '';
 const royalImage = w => w.royalImage || w.displayImage;
+// a phone downloads a phone's image: AVIF where the browser takes it, WebP otherwise,
+// each at 400 or 800 px by the slot it fills (build-variants.mjs writes royalSrcset)
+function royalPic(w, attrs, sizes) {
+  const set = w.royalSrcset, src = esc(royalImage(w));
+  if (!set) return `<img src="${src}" ${attrs}>`;
+  return `<picture><source type="image/avif" srcset="${esc(set.avif)}" sizes="${sizes}"><img src="${src}" srcset="${esc(set.webp)}" sizes="${sizes}" ${attrs}></picture>`;
+}
 
 // ————— language —————
 function applyLanguage() {
@@ -168,7 +175,7 @@ function tickClock() {
 // ————— cards —————
 function royalFigure(w, { lot = false, loading = 'lazy' } = {}) {
   const n = state.all.indexOf(w) + 1;
-  return `<figure class="royal">${lot ? `<span class="lot" dir="ltr">${state.ar ? indic(String(n).padStart(2, '0')) : String(n).padStart(2, '0')}</span>` : ''}<img src="${esc(royalImage(w))}" alt="${esc(t('royalAlt')(local(w, 'name')))}" width="800" height="800" loading="${loading}" decoding="async"></figure>`;
+  return `<figure class="royal">${lot ? `<span class="lot" dir="ltr">${state.ar ? indic(String(n).padStart(2, '0')) : String(n).padStart(2, '0')}</span>` : ''}${royalPic(w, `alt="${esc(t('royalAlt')(local(w, 'name')))}" width="800" height="800" loading="${loading}" decoding="async"`, '(max-width: 700px) 50vw, (max-width: 1200px) 33vw, 380px')}</figure>`;
 }
 function card(w, opts = {}) {
   return `<article class="piece${opts.reveal ? ' reveal' : ''}"><button type="button" class="card" data-watch="${esc(w.slug)}" aria-label="${esc(t('explore') + ' — ' + local(w, 'name'))}">${royalFigure(w, { lot: opts.lot, loading: opts.loading })}<div class="meta"><span class="maison">${esc(maison(w))}</span><h3>${esc(local(w, 'name'))}</h3><span class="ref" dir="ltr">${esc(reference(w))}</span><span class="discover">${esc(t('explore'))}</span></div></button></article>`;
@@ -219,7 +226,7 @@ function renderMaisons() {
   list.innerHTML = [...new Set(state.all.map(w => w.brand))].map(b => `<li>${esc(state.ar ? maisonAr[b] || b : b)}</li>`).join('');
 }
 function renderAll() {
-  renderFilters(); renderGrid(); renderFeatured(); renderMaisons(); buildFrames(); buildReel(); renderToday(); renderDial(); renderGuest(); renderTimeMachine(); renderCrowns(); renderHotspotNumbers();
+  renderFilters(); renderGrid(); renderFeatured(); renderMaisons(); buildFrames(); buildReel(); renderToday(); renderDial(); renderGuest(); renderTimeMachine(); renderCrowns(); renderHotspotNumbers(); initHeroShow();
   observeReveals();
 }
 
@@ -442,8 +449,8 @@ function buildReel() {
   const box = $('#reelFrames');
   if (!box || box.childElementCount || state.loading || !state.all.length) return;
   box.innerHTML = REEL_FRAMES.map((f, i) => {
-    const src = royalImage(bySlug(f.slug) || {}) || '';
-    return `<div class="frame${i === 0 ? ' on' : ''}"><img src="${esc(src)}" alt="" loading="${i === 0 ? 'eager' : 'lazy'}" width="800" height="800"></div>`;
+    const w = bySlug(f.slug) || {};
+    return `<div class="frame${i === 0 ? ' on' : ''}">${royalPic(w, `alt="" loading="${i === 0 ? 'eager' : 'lazy'}" width="800" height="800"`, 'min(100vw, 600px)')}</div>`;
   }).join('');
   showReelFrame(0);
   if (!reduceMotion()) runReel();
@@ -550,6 +557,54 @@ function initMovementControls(w3d) {
     $('#watchStage')?.classList.remove('picked'); $('#stageInner')?.classList.remove('flipped');
     const cap = $('#stageCaption'); if (cap) { cap.innerHTML = ''; cap.dataset.ar = ''; cap.dataset.en = ''; }
   };
+}
+// ————— the home hero slideshow —————
+function initHeroShow() {
+  const show = $('#heroShow');
+  if (!show || show.dataset.ready) return;
+  show.dataset.ready = '1';
+  const slides = $$('.royal-hero-slide', show), dots = $$('.hero-dots i', show), piece = $('#heroPiece'), pause = $('#heroPause');
+  let i = 0, timer = 0, early = 0, paused = reduceMotion(), onScreen = true;
+  const load = sl => {
+    if (!sl || sl.dataset.loaded) return;
+    sl.dataset.loaded = '1';
+    const source = sl.querySelector('source'), img = sl.querySelector('img.slide');
+    if (source?.dataset.srcset) source.srcset = source.dataset.srcset;
+    if (img?.dataset.srcset) img.srcset = img.dataset.srcset;
+    if (img?.dataset.src) img.src = img.dataset.src;
+  };
+  const caption = () => {
+    const sl = slides[i];
+    piece.hidden = !sl.dataset.slug;
+    piece.dataset.watch = sl.dataset.slug;
+    piece.dataset.ar = sl.dataset.nameAr; piece.dataset.en = sl.dataset.nameEn;
+    piece.textContent = state.ar ? sl.dataset.nameAr : sl.dataset.nameEn;
+  };
+  const go = n => {
+    slides[i].classList.remove('is-active'); slides[i].setAttribute('aria-hidden', 'true');
+    i = (n + slides.length) % slides.length;
+    load(slides[i]);
+    slides[i].classList.add('is-active'); slides[i].removeAttribute('aria-hidden');
+    dots.forEach((d, k) => d.classList.toggle('on', k === i));
+    caption();
+  };
+  const SHOW = 7500;
+  const run = () => {
+    clearTimeout(timer); clearTimeout(early);
+    if (paused || !onScreen) return;
+    early = setTimeout(() => load(slides[(i + 1) % slides.length]), SHOW - 1500); // the next slide, 1.5 s ahead
+    timer = setTimeout(() => { if (!document.hidden) go(i + 1); run(); }, SHOW);
+  };
+  const setPaused = p => {
+    paused = p; pause.setAttribute('aria-pressed', String(p)); show.classList.toggle('is-paused', p);
+    const t = pause.querySelector('span'); t.dataset.ar = p ? 'تشغيل العرض' : 'إيقاف العرض'; t.dataset.en = p ? 'Play' : 'Pause'; t.textContent = state.ar ? t.dataset.ar : t.dataset.en;
+    run();
+  };
+  pause.addEventListener('click', () => setPaused(!paused));
+  piece.addEventListener('click', () => { const w = bySlug(piece.dataset.watch); if (w) openDetail(w); });
+  if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; run(); }).observe(show);
+  caption();
+  setPaused(paused);
 }
 function renderHotspotNumbers() {
   $$('.hotspot text[data-num]').forEach(el => { el.textContent = state.ar ? indic(el.dataset.num) : el.dataset.num; });
@@ -718,7 +773,7 @@ function tmOnYear(year) {
 }
 function tmCard(w) {
   const year = w.yearReleased ? tmNum(w.yearReleased) : local(w, 'yearLabel') || t('tmUndated');
-  return `<article class="era-card" data-year="${esc(w.yearReleased || '')}"><button type="button" data-watch="${esc(w.slug)}" aria-label="${esc(t('explore') + ' — ' + local(w, 'name'))}"><figure><img src="${esc(royalImage(w))}" alt="" width="800" height="800" loading="lazy" decoding="async"></figure><span class="era-card-year" dir="ltr">${esc(year)}</span><span class="era-card-maison">${esc(maison(w))}</span><span class="era-card-name">${esc(local(w, 'name'))}</span></button></article>`;
+  return `<article class="era-card" data-year="${esc(w.yearReleased || '')}"><button type="button" data-watch="${esc(w.slug)}" aria-label="${esc(t('explore') + ' — ' + local(w, 'name'))}"><figure>${royalPic(w, 'alt="" width="800" height="800" loading="lazy" decoding="async"', '(max-width: 700px) 60vw, 300px')}</figure><span class="era-card-year" dir="ltr">${esc(year)}</span><span class="era-card-maison">${esc(maison(w))}</span><span class="era-card-name">${esc(local(w, 'name'))}</span></button></article>`;
 }
 function tmRenderEra() {
   const box = $('#eraCards'), cap = $('#eraCaption');
@@ -1056,7 +1111,7 @@ function selectDial(i, focus = true) {
   if (focus) $(`#dialMarks [data-dial="${dial.index}"]`)?.focus({ preventScroll: true });
   const hand = $('#dialHand');
   if (hand) hand.style.transform = `rotate(${(dial.index * 360 / n).toFixed(2)}deg)`;
-  $('#dialCentre').innerHTML = `<img src="${esc(royalImage(w))}" alt="" width="800" height="800" loading="lazy">`;
+  $('#dialCentre').innerHTML = royalPic(w, 'alt="" width="800" height="800" loading="lazy"', '(max-width: 700px) 46vw, 320px');
   const year = w.yearReleased ? (state.ar ? indic(w.yearReleased) : w.yearReleased) : local(w, 'yearLabel');
   $('#dialCaption').innerHTML = `<span class="year">${esc(year)}</span><span class="maison">${esc(maison(w))}</span><h3>${esc(local(w, 'name'))}</h3><button type="button" class="link" data-watch="${esc(w.slug)}"><span>${esc(t('dialOpen'))}</span><span class="arrow" aria-hidden="true">→</span></button>`;
 }

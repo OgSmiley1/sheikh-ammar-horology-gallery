@@ -7,6 +7,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { SITE, ROUTES } from './site.mjs';
+import { HERO_SLIDES } from './hero-slides.mjs';
+import { readFileSync } from 'node:fs';
 
 const dist = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../dist');
 
@@ -105,18 +107,48 @@ ${sheet ? `<dialog class="sheet" id="detail" aria-labelledby="detailTitle">
 }
 
 // ————— Home —————
+// ————— the home hero: a slideshow of His Highness with his pieces —————
+// The official portrait leads (and stays alone under reduced motion). Only the first slide
+// loads with the page; each next one is fetched shortly before it is shown. A diptych is
+// shown whole over its own colour field, so neither His Highness nor the piece is cut, and
+// no text is ever laid over him.
+const ledger = JSON.parse(readFileSync(path.join(dist, 'watches.json'), 'utf8')).watches;
+const heroShow = (() => {
+  const SIZES = '(min-width: 900px) 50vw, 100vw';
+  const slides = HERO_SLIDES.map((sl, i) => {
+    const w = sl.slug && ledger.find(x => x.slug === sl.slug);
+    if (sl.slug && !w) throw new Error(`hero slide ${sl.slug} is not in the ledger`);
+    const altAr = w ? `صاحب السمو الشيخ عمّار بن حميد النعيمي مع ${w.nameAr}` : 'صاحب السمو الشيخ عمّار بن حميد النعيمي';
+    const altEn = w ? `His Highness Sheikh Ammar bin Humaid Al Nuaimi with the ${w.nameEn}` : 'His Highness Sheikh Ammar bin Humaid Al Nuaimi';
+    const [wd, ht] = sl.kind === 'portrait' ? [840, 1280] : [800, 800];
+    const first = i === 0;
+    const img = first
+      ? `<img class="slide" src="${sl.src}" srcset="${sl.webp}" sizes="${SIZES}" alt="${altAr}" data-alt-ar="${altAr}" data-alt-en="${esc(altEn)}" width="${wd}" height="${ht}" fetchpriority="high">`
+      : `<img class="slide" src="${sl.ambient}" data-src="${sl.src}" data-srcset="${sl.webp}" sizes="${SIZES}" alt="${altAr}" data-alt-ar="${altAr}" data-alt-en="${esc(altEn)}" width="${wd}" height="${ht}" decoding="async">`;
+    return `<div class="royal-hero-slide ${sl.kind}${first ? ' is-active' : ''}"${first ? '' : ' aria-hidden="true"'} data-slug="${sl.slug || ''}" data-name-ar="${w ? esc(w.nameAr) : ''}" data-name-en="${w ? esc(w.nameEn) : ''}">`
+      + `<img class="ambient" src="${sl.ambient}" alt="" aria-hidden="true">`
+      + `<picture><source type="image/avif" ${first ? 'srcset' : 'data-srcset'}="${sl.avif}" sizes="${SIZES}">${img}</picture></div>`;
+  }).join('\n');
+  const dots = HERO_SLIDES.map((_, i) => `<i${i ? '' : ' class="on"'}></i>`).join('');
+  return `<figure class="hero-media royal-hero-slideshow" id="heroShow" aria-roledescription="carousel" aria-label="صاحب السمو مع مقتنياته" data-label-ar="صاحب السمو مع مقتنياته" data-label-en="His Highness with his timepieces">
+${slides}
+<figcaption class="hero-caption"><button type="button" class="hero-piece" id="heroPiece" hidden></button><span class="hero-dots" aria-hidden="true">${dots}</span><button type="button" class="hero-pause" id="heroPause" aria-pressed="false">${b('span', 'إيقاف العرض', 'Pause')}</button></figcaption>
+</figure>`;
+})();
+
 const home = shell({
   page: 'home', route: '/',
   titleAr: 'الشيخ عمّار بن حميد النعيمي | مجموعة الساعات',
   titleEn: 'Sheikh Ammar bin Humaid Al Nuaimi | The Horological Collection',
   descAr: 'مجموعة ساعات صاحب السمو الشيخ عمّار بن حميد النعيمي، ولي عهد عجمان.',
   main: `<section class="hero" aria-labelledby="heroTitle">
-<figure class="hero-media"><img src="/images/sheikh/sheikh-portrait-1.webp" alt="صاحب السمو الشيخ عمّار بن حميد النعيمي" data-alt-ar="صاحب السمو الشيخ عمّار بن حميد النعيمي" data-alt-en="His Highness Sheikh Ammar bin Humaid Al Nuaimi" width="840" height="1280" fetchpriority="high"></figure>
+${heroShow}
 <div class="hero-copy">
 <svg class="hero-ring" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="98" pathLength="1"/></svg>
 <p class="invite" id="invite" hidden></p>
 ${b('p', 'عجمان · الإمارات العربية المتحدة', 'Ajman · United Arab Emirates', 'class="label"')}
 ${b('h1', 'للوقت قدر.<em>وللساعات حكاية.</em>', 'Time has its measure.<em>Every timepiece, its story.</em>', 'class="display" id="heroTitle"')}
+${b('p', 'الوقتُ سِرٌّ ما يُقاسُ بعقربٍ<br>لكنّه في كفِّ عمّارٍ يُصان', 'Time is a secret no hand can measure;<br>in Ammar’s keeping, it is kept safe.', 'class="hero-verse"')}
 ${b('p', 'مجموعة ساعات صاحب السمو الشيخ عمّار بن حميد النعيمي، ولي عهد عجمان — حيث يُحتفى بالصنعة، ويُحفظ الوقت.', 'The horological collection of His Highness Sheikh Ammar bin Humaid Al Nuaimi, Crown Prince of Ajman — where craft is honoured and time is kept.', 'class="standfirst"')}
 <a class="button" href="/collection/">${b('span', 'اكتشف المجموعة', 'Discover the collection')}</a>
 <span class="scroll-cue" aria-hidden="true"></span>

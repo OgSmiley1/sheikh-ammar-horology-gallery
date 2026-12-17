@@ -218,7 +218,7 @@ const orphans = served.filter(f => /\.(webp|jpe?g|png|mp4)$/i.test(f) && !refere
   .map(f => path.relative(path.join(root, 'dist'), f));
 if (orphans.length) fail(`dist/ serves ${orphans.length} image(s) no page references — move them to source-media/: ${orphans.join(', ')}`);
 
-const royalFiles = readdirSync(path.join(root, 'dist/assets/royal'));
+const royalFiles = readdirSync(path.join(root, 'dist/assets/royal')).filter(f => f.endsWith('.webp')); // responsive variants live in v/
 if (royalFiles.length !== 46) fail(`assets/royal: expected 46 images, found ${royalFiles.length}`);
 if (statSync(path.join(root, 'dist/images/sheikh/sheikh-portrait-1.webp')).size < 10000) fail('hero portrait missing');
 
