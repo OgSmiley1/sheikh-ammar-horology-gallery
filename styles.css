@@ -807,3 +807,111 @@ picture{display:contents}
 @media (pointer:coarse){.masthead{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(246,243,238,.985)}}
 /* where the marbled-paper shader is skipped, a still vignette keeps the ground from going flat */
 :root.lite body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(130% 90% at 50% 0%,rgba(255,255,255,.5),rgba(255,255,255,0) 55%),radial-gradient(120% 120% at 50% 50%,rgba(0,0,0,0) 60%,rgba(70,52,30,.07))}
+
+/* ————— In Your Hands (/sheikh-ammar-horology-gallery/vitrine/): the 3D study models ————— */
+.v-room{position:relative;height:100svh;min-height:560px;background:var(--paper);overflow:hidden;isolation:isolate}
+.v-stage{position:absolute;inset:var(--header) 0 0 0;cursor:grab;z-index:0}
+.v-stage.is-grabbing{cursor:grabbing}
+.v-stage canvas{opacity:0;transition:opacity .6s var(--ease-entry)}
+.v-stage.is-ready canvas{opacity:1}
+.v-stage.is-ready .v-veil:empty{display:none}
+.v-stage.is-changing canvas{opacity:0;transition-duration:.18s}
+.v-veil{position:absolute;inset:0;z-index:1;display:grid;place-items:center;margin:0;pointer-events:none;font:400 1rem/1.6 var(--sans);color:var(--ink-2)}
+.v-rail{position:absolute;z-index:2;top:calc(var(--header) + 1.25rem);inset-inline-start:var(--gutter);display:flex;flex-direction:column;gap:.5rem}
+.v-rail button{position:relative;width:60px;height:84px;padding:0;border:0;background:none;cursor:pointer;opacity:.78;transition:opacity var(--hover),transform var(--hover)}
+.v-rail button:hover,.v-rail button[aria-current="true"]{opacity:1}
+.v-rail button:hover{transform:scale(1.04)}
+.v-rail button::after{content:"";position:absolute;inset-block:14%;inset-inline-end:-6px;width:1.5px;background:var(--bronze);transform:scaleY(0);transition:transform .3s var(--ease-entry)}
+.v-rail button[aria-current="true"]::after{transform:scaleY(1)}
+.v-rail img{width:100%;height:100%;object-fit:contain;display:block}
+.v-rail button:focus-visible,.v-tools button:focus-visible,.v-record:focus-visible{outline:2px solid var(--bronze);outline-offset:3px}
+.v-caption{position:absolute;z-index:2;inset-inline-start:var(--gutter);bottom:clamp(1.25rem,4vh,2.75rem);max-width:min(30rem,calc(100% - 2 * var(--gutter) - 4rem));pointer-events:none}
+.v-caption > *{pointer-events:auto}
+.v-caption .label{margin:0 0 .5rem}
+.v-maison{margin:0;font:500 .78rem/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--bronze)}
+.v-title{margin:.15rem 0 .35rem;font:400 clamp(1.7rem,3.2vw,2.8rem)/1.08 var(--serif);color:var(--ink)}
+.v-ref{margin:0 0 1rem;font:400 .85rem/1.5 var(--sans);color:var(--ink-2)}
+.v-worn{display:flex;align-items:center;gap:.75rem;margin:0 0 .9rem}
+.v-worn img{width:56px;height:56px;object-fit:cover;border-radius:2px;filter:saturate(.92)}
+.v-worn figcaption{font:400 .82rem/1.4 var(--sans);color:var(--ink-2)}
+.v-record{background:none;border:0;padding:0;cursor:pointer;font:inherit;color:var(--ink)}
+.v-tools{position:absolute;z-index:2;inset-inline-end:var(--gutter);bottom:clamp(1.25rem,4vh,2.75rem);display:flex;flex-direction:column;gap:.5rem}
+.v-tools button{width:42px;height:42px;border-radius:50%;border:1px solid var(--hair);background:rgba(246,243,238,.86);color:var(--ink);font:300 1.25rem/1 var(--sans);cursor:pointer;transition:background var(--hover),border-color var(--hover)}
+.v-tools button:hover{background:var(--white);border-color:var(--ink-2)}
+.v-hint{position:absolute;z-index:2;top:calc(var(--header) + 1.4rem);left:50%;transform:translateX(-50%);margin:0;padding:.45rem .9rem;border-radius:999px;background:rgba(246,243,238,.86);font:400 .8rem/1.4 var(--sans);color:var(--ink-2);white-space:nowrap;pointer-events:none;transition:opacity .8s var(--ease-ambient)}
+.v-hint.is-gone{opacity:0}
+.v-note{position:absolute;z-index:2;bottom:.45rem;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 2 * var(--gutter));margin:0;text-align:center;font:400 .7rem/1.4 var(--sans);color:var(--ink-2);opacity:.9}
+@media (max-width:760px){
+  .v-stage{inset:calc(var(--header) + 5rem) 0 15.5rem 0}
+  .v-rail{flex-direction:row;top:calc(var(--header) + .75rem);inset-inline:var(--gutter);overflow-x:auto;scrollbar-width:none}
+  .v-rail button{width:44px;height:62px;flex:none}
+  .v-rail button::after{inset-block:auto -6px;inset-inline:18%;width:auto;height:1.5px;transform:scaleX(0)}
+  .v-rail button[aria-current="true"]::after{transform:scaleX(1)}
+  .v-hint{top:calc(var(--header) + 5.4rem);font-size:.72rem}
+  .v-caption{bottom:1.9rem}
+  .v-worn img{width:44px;height:44px}
+  .v-tools{bottom:1.9rem}
+  .v-tools button{width:38px;height:38px}
+}
+@media (prefers-reduced-motion:reduce){.v-stage canvas,.v-hint,.v-rail button{transition:none}}
+/* ————— motion pass (Dec 2026): procession, rosette, progress line, shimmer, stagger ————— */
+/* The gold progress hairline */
+.progress-line{position:fixed;inset:0 0 auto 0;height:2px;z-index:60;pointer-events:none}
+.progress-line i{display:block;height:100%;background:linear-gradient(90deg,#8a6a3a,var(--gold),#f1dfb8);transform:scaleX(0);transform-origin:left;will-change:transform}
+:root[dir=rtl] .progress-line i{transform-origin:right}
+
+/* The guilloché rosette — decoration behind night sections, never behind a portrait */
+:is(.night,.hall,.procession):has(>.rosette){position:relative;isolation:isolate;overflow:clip}
+.rosette{position:absolute;width:min(78vw,920px);aspect-ratio:1;inset-inline-end:-22%;top:50%;margin-top:calc(min(78vw,920px) / -2);color:var(--gold);opacity:.09;pointer-events:none;z-index:-1;animation:turn 150s var(--ease-ambient) infinite alternate}
+.rosette-left{inset-inline-end:auto;inset-inline-start:-30%}
+.rosette-hall{top:12%;margin-top:0;inset-inline-end:-30%;opacity:.07}
+@keyframes turn{from{transform:rotate(-24deg)}to{transform:rotate(24deg)}}
+
+/* The procession */
+.procession{background:var(--night);color:var(--moon);padding:clamp(4.5rem,10vw,8rem) 0 clamp(3rem,6vw,4.5rem)}
+.procession .inner{padding:0 var(--gutter);margin-bottom:clamp(2.5rem,5vw,3.5rem)}
+.proc-rows{display:grid;gap:clamp(1rem,2vw,1.6rem);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.proc-row{overflow:hidden}
+.proc-track{--w:clamp(180px,22vw,280px);--gap:clamp(.8rem,1.6vw,1.4rem);display:flex;gap:var(--gap);width:max-content;will-change:transform}
+.proc-item{display:block;flex:0 0 var(--w);width:var(--w);padding:0;border:0;background:none;color:inherit;text-decoration:none;cursor:pointer;text-align:center}
+.proc-item img{display:block;width:100%;aspect-ratio:1;object-fit:cover;background:var(--night-2);filter:saturate(.92);transition:transform 1s var(--ease),filter .6s var(--ease),box-shadow .6s var(--ease)}
+.proc-item:hover img,.proc-item:focus-visible img{transform:translateY(-6px) scale(1.03);filter:saturate(1.08);box-shadow:0 18px 40px -18px rgba(216,189,138,.55)}
+.proc-item:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.proc-cap{display:block;padding:.85rem .25rem 0;background:var(--night)}
+.proc-cap .maison{display:block;color:var(--gold);font:400 .66rem/1.4 'Jost',sans-serif;letter-spacing:.22em;text-transform:uppercase}
+:root[lang=ar] .proc-cap .maison{font:500 .85rem/1.5 'IBM Plex Sans Arabic',sans-serif;letter-spacing:0}
+.proc-cap b{display:block;font:400 1.05rem/1.35 var(--serif);color:var(--moon);margin-top:.25rem}
+.proc-foot{margin:clamp(2rem,4vw,3rem) 0 0;padding:0 var(--gutter)}
+.proc-pause{background:none;border:1px solid rgba(216,189,138,.6);color:var(--moon);padding:.7rem 1.3rem;min-height:44px;font:400 .72rem/1 'Jost',sans-serif;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;transition:background .4s var(--ease),color .4s var(--ease)}
+:root[lang=ar] .proc-pause{font:500 .92rem/1 'IBM Plex Sans Arabic',sans-serif;letter-spacing:0}
+.proc-pause:hover{background:var(--moon);color:var(--night)}
+/* Still procession: a quiet, hand-scrolled shelf instead of motion */
+.procession.still .proc-row{overflow-x:auto;scrollbar-width:thin}
+.procession.still .proc-track{transform:none!important}
+.procession.still .proc-track>[aria-hidden=true]{display:none}
+
+
+/* Gold light travelling across the hero's second line */
+.hero h1 em{background:linear-gradient(100deg,var(--gold) 0%,var(--gold) 38%,#fbefd2 50%,var(--gold) 62%,var(--gold) 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 7s 2.5s var(--ease-ambient) infinite}
+@keyframes shimmer{from{background-position:100% 0}60%,to{background-position:0 0}}
+
+/* A sheen that crosses a royal photograph on hover */
+.royal::before{content:'';position:absolute;inset:clamp(.4rem,.9vw,.7rem);z-index:1;background:linear-gradient(115deg,transparent 35%,rgba(255,248,230,.28) 50%,transparent 65%);background-size:300% 100%;background-position:100% 0;pointer-events:none}
+.piece:hover .royal::before,.piece:focus-within .royal::before{background-position:0 0;transition:background-position 1.3s var(--ease)}
+
+/* Cards arrive in a cascade, not all at once */
+.grid .piece.reveal:nth-child(3n+2),.featured-grid .piece.reveal:nth-child(3n+2){transition-delay:.12s}
+.grid .piece.reveal:nth-child(3n),.featured-grid .piece.reveal:nth-child(3n){transition-delay:.24s}
+
+/* Section titles draw a short gold rule beneath themselves as they arrive */
+.section .title::after,.procession .title::after{content:'';display:block;width:56px;height:1px;margin:1.1rem auto 0;background:var(--gold);transform:scaleX(0);transition:transform 1.4s .2s var(--ease)}
+.split .title::after{margin-inline:0}
+.title.drawn::after{transform:scaleX(1)}
+
+@media (prefers-reduced-motion:reduce){
+  .rosette,.hero h1 em{animation:none!important}
+  .hero h1 em{background:none;color:var(--gold)}
+  .royal::before{display:none}
+  .title::after{transform:none!important}
+}
+@media (forced-colors:active){.rosette,.progress-line{display:none}.hero h1 em{color:CanvasText;background:none}}

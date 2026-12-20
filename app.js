@@ -175,7 +175,7 @@ function tickClock() {
 // ————— cards —————
 function royalFigure(w, { lot = false, loading = 'lazy' } = {}) {
   const n = state.all.indexOf(w) + 1;
-  return `<figure class="royal">${lot ? `<span class="lot" dir="ltr">${state.ar ? indic(String(n).padStart(2, '0')) : String(n).padStart(2, '0')}</span>` : ''}${royalPic(w, `alt="${esc(t('royalAlt')(local(w, 'name')))}" width="800" height="800" loading="${loading}" decoding="async"`, '(max-width: 700px) 50vw, (max-width: 1200px) 33vw, 380px')}</figure>`;
+  return `<figure class="royal">${lot ? `<span class="lot" dir="ltr">${state.ar ? indic(String(n).padStart(2, '0')) : String(n).padStart(2, '0')}</span>` : ''}${royalPic(w, `alt="${esc(t('royalAlt')(local(w, 'name')))}" width="800" height="800" loading="${loading}" decoding="async"`, '(max-width: 619px) 92vw, (max-width: 1039px) 46vw, 400px')}</figure>`;
 }
 function card(w, opts = {}) {
   return `<article class="piece${opts.reveal ? ' reveal' : ''}"><button type="button" class="card" data-watch="${esc(w.slug)}" aria-label="${esc(t('explore') + ' — ' + local(w, 'name'))}">${royalFigure(w, { lot: opts.lot, loading: opts.loading })}<div class="meta"><span class="maison">${esc(maison(w))}</span><h3>${esc(local(w, 'name'))}</h3><span class="ref" dir="ltr">${esc(reference(w))}</span><span class="discover">${esc(t('explore'))}</span></div></button></article>`;
@@ -226,7 +226,7 @@ function renderMaisons() {
   list.innerHTML = [...new Set(state.all.map(w => w.brand))].map(b => `<li>${esc(state.ar ? maisonAr[b] || b : b)}</li>`).join('');
 }
 function renderAll() {
-  renderFilters(); renderGrid(); renderFeatured(); renderMaisons(); buildFrames(); buildReel(); renderToday(); renderDial(); renderGuest(); renderTimeMachine(); renderCrowns(); renderHotspotNumbers(); initHeroShow();
+  renderFilters(); renderGrid(); renderFeatured(); renderMaisons(); buildFrames(); buildReel(); renderToday(); renderDial(); renderGuest(); renderTimeMachine(); renderCrowns(); renderHotspotNumbers(); initHeroShow(); buildProcession();
   observeReveals();
 }
 
@@ -1151,6 +1151,101 @@ function attachLoupe(zoom) {
   zoom.addEventListener('pointerleave', () => lens.classList.remove('on'));
 }
 
+
+// ————— the procession: every royal photograph, two rows in counter-motion —————
+// Driven by requestAnimationFrame at a constant speed (the CSS motion language has no
+// linear curve, by design). The duplicate half of each track is aria-hidden and
+// unfocusable, so keyboard and screen-reader users meet each piece once. It rests while
+// hovered or focused, while off screen or in a background tab, and when paused with the
+// visible control (WCAG 2.2.2). Under reduced motion it is a still, hand-scrolled shelf.
+const proc = { paused: false, hold: false, visible: false, raf: 0, last: 0, x: [0, 0] };
+function procItem(w, dup) {
+  const label = esc(local(w, 'name'));
+  const pic = royalPic(w, `alt="${dup ? '' : esc(t('royalAlt')(local(w, 'name')))}" width="800" height="800" loading="lazy" decoding="async"`, '(max-width: 600px) 180px, (max-width: 1280px) 22vw, 280px');
+  const inner = `${pic}<span class="proc-cap"><span class="maison">${esc(maison(w))}</span><b>${label}</b></span>`;
+  const hide = dup ? ' aria-hidden="true" tabindex="-1"' : '';
+  return $('#detail')
+    ? `<button type="button" class="proc-item" data-watch="${esc(w.slug)}"${hide}>${inner}</button>`
+    : `<a class="proc-item" href="/sheikh-ammar-horology-gallery/collection/#${esc(w.slug)}"${hide}>${inner}</a>`;
+}
+function buildProcession() {
+  const a = $('#procRowA'), b = $('#procRowB');
+  if (!a || !b || state.loading || state.error) return;
+  const all = state.all.filter(w => royalImage(w));
+  const half = Math.ceil(all.length / 2);
+  const rows = [all.slice(0, half), all.slice(half).reverse()];
+  [a, b].forEach((row, i) => {
+    const items = rows[i];
+    row.innerHTML = `<div class="proc-track">${items.map(w => procItem(w, false)).join('')}${items.map(w => procItem(w, true)).join('')}</div>`;
+  });
+  setProcPaused(proc.paused);
+  startProcession();
+}
+function procStep(now) {
+  proc.raf = 0;
+  const dt = Math.min(64, now - (proc.last || now)); proc.last = now;
+  const moving = !proc.paused && !proc.hold && proc.visible && !document.hidden;
+  $$('#procession .proc-track').forEach((track, i) => {
+    const loop = track.scrollWidth / 2;
+    if (!loop) return;
+    if (moving) proc.x[i] = (proc.x[i] + dt * 0.032) % loop;   // ~32 px a second
+    const x = i === 0 ? -proc.x[i] : proc.x[i] - loop;
+    track.style.transform = `translate3d(${x.toFixed(2)}px,0,0)`;
+  });
+  if (moving) proc.raf = requestAnimationFrame(procStep);
+  else proc.last = 0;
+}
+function startProcession() {
+  if (!proc.raf && $('#procession') && !reduceMotion()) proc.raf = requestAnimationFrame(procStep);
+}
+function setProcPaused(p) {
+  proc.paused = p;
+  const btn = $('#procPause');
+  if (!btn) return;
+  btn.setAttribute('aria-pressed', String(p));
+  const span = btn.querySelector('span');
+  const ar = p ? 'استئناف الموكب' : 'إيقاف الموكب', en = p ? 'Resume the procession' : 'Pause the procession';
+  span.dataset.ar = ar; span.dataset.en = en; span.textContent = state.ar ? ar : en;
+  startProcession();
+}
+function initProcession() {
+  const sec = $('#procession'), btn = $('#procPause');
+  if (!sec || !btn) return;
+  if (reduceMotion()) { btn.hidden = true; sec.classList.add('still'); return; }
+  btn.onclick = () => setProcPaused(!proc.paused);
+  const rows = sec.querySelector('.proc-rows');
+  const hold = v => { proc.hold = v; startProcession(); };
+  rows.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') hold(true); });
+  rows.addEventListener('pointerleave', () => hold(false));
+  rows.addEventListener('focusin', e => { if (e.target.matches(':focus-visible')) hold(true); });
+  rows.addEventListener('focusout', () => hold(false));
+  document.addEventListener('visibilitychange', startProcession);
+  if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => { proc.visible = e.isIntersecting; startProcession(); }).observe(sec);
+  else proc.visible = true;
+}
+
+// ————— a gold hairline that measures how far through the page you are —————
+function initProgressLine() {
+  const bar = $('#progressLine');
+  if (!bar) return;
+  let queued = false;
+  const update = () => {
+    queued = false;
+    const max = document.documentElement.scrollHeight - innerHeight;
+    bar.style.transform = `scaleX(${max > 0 ? Math.min(1, scrollY / max) : 0})`;
+  };
+  addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
+  addEventListener('resize', update);
+  update();
+}
+
+// ————— /collection/#slug opens that piece (the Craft page's procession links here) —————
+function openFromHash() {
+  if (page !== 'collection' || !$('#detail')) return;
+  const w = bySlug(decodeURIComponent(location.hash.slice(1)));
+  if (w) openDetail(w);
+}
+
 // ————— scroll reveals —————
 let revealObserver;
 function observeReveals() {
@@ -1160,6 +1255,11 @@ function observeReveals() {
     if (e.isIntersecting) { e.target.classList.add('seen'); revealObserver.unobserve(e.target); }
   }), { rootMargin: '0px 0px -8% 0px' });
   els.forEach(e => revealObserver.observe(e));
+  // titles draw their gold rule when they come into view
+  const titles = $$('.title:not(.drawn)');
+  if (!('IntersectionObserver' in window) || reduceMotion()) { titles.forEach(e => e.classList.add('drawn')); return; }
+  const io = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('drawn'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' });
+  titles.forEach(e => io.observe(e));
 }
 
 // ————— data —————
@@ -1181,6 +1281,7 @@ async function load() {
   }
   renderAll();
   if (page === 'exhibition') showStop(exhibitionStartIndex(), false);
+  openFromHash();
 }
 
 // ————— wiring —————
@@ -1223,11 +1324,13 @@ initExhibition();
 initAnatomyStage();
 initTimeMachine();
 initFilms();
+initProcession();
+initProgressLine();
 applyLanguage();
 tickClock();
 setInterval(tickClock, 1000);
 initDial();
 initVeil();
 // pages that show no timepieces never fetch the ledger
-if (!$('#grid') && !$('#featuredGrid') && !$('#frames') && !$('#eraRail') && !$('#crownPieces') && page !== 'exhibition') state.loading = false;
+if (!$('#grid') && !$('#featuredGrid') && !$('#frames') && !$('#eraRail') && !$('#crownPieces') && !$('#procession') && page !== 'exhibition' && page !== 'vitrine') state.loading = false;
 else load();
