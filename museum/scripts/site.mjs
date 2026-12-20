@@ -6,5 +6,6 @@ export const ROUTES = [
   ['/collection/', 'weekly', '0.9'],
   ['/exhibition/', 'monthly', '0.8'],
   ['/watchmaking/', 'monthly', '0.8'],
-  ['/his-highness/', 'monthly', '0.8']
+  ['/his-highness/', 'monthly', '0.8'],
+  ['/vitrine/', 'monthly', '0.7']
 ];

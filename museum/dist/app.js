@@ -1229,5 +1229,5 @@ setInterval(tickClock, 1000);
 initDial();
 initVeil();
 // pages that show no timepieces never fetch the ledger
-if (!$('#grid') && !$('#featuredGrid') && !$('#frames') && !$('#eraRail') && !$('#crownPieces') && page !== 'exhibition') state.loading = false;
+if (!$('#grid') && !$('#featuredGrid') && !$('#frames') && !$('#eraRail') && !$('#crownPieces') && page !== 'exhibition' && page !== 'vitrine') state.loading = false;
 else load();

@@ -27,7 +27,8 @@ const NAV = [
   ['/collection/', 'المجموعة', 'The Collection'],
   ['/exhibition/', 'المعرض', 'The Exhibition'],
   ['/his-highness/', 'صاحب السمو', 'His Highness'],
-  ['/watchmaking/', 'صناعة الساعات', 'Watchmaking']
+  ['/watchmaking/', 'صناعة الساعات', 'Watchmaking'],
+  ['/vitrine/', 'بين يديك', 'In Your Hands']
 ];
 const arabicDigits = n => String(n).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
 
@@ -672,7 +673,37 @@ ${b('p', 'المعرفة لا تُذهب الدهشة؛ بل تجعل التفا
 </section>`
 });
 
-const pages = { 'index.html': home, 'collection/index.html': collection, 'exhibition/index.html': exhibition, 'his-highness/index.html': highness, 'watchmaking/index.html': watchmaking };
+// In Your Hands — the pieces His Highness has been photographed wearing, as 3D study
+// models you can turn, pinch and inspect. The engine is dist/vitrine3d.js (from
+// scripts/vitrine3d.src.js); the page logic is dist/vitrine.js.
+const vitrine = shell({
+  page: 'vitrine', route: '/vitrine/',
+  titleAr: 'بين يديك | الشيخ عمّار بن حميد النعيمي', titleEn: 'In Your Hands | Sheikh Ammar bin Humaid Al Nuaimi',
+  descAr: 'القطع التي ارتداها صاحب السمو، بأبعادها الثلاثة: أدِرها وقرّبها وتأمّل تفاصيلها.',
+  main: `<section class="v-room" aria-labelledby="vTitle">
+<div class="v-stage" id="vStage"><p class="v-veil" id="vVeil" aria-hidden="true"></p></div>
+<nav class="v-rail" id="vRail" aria-label="القطع" data-label-ar="القطع" data-label-en="The pieces"></nav>
+<div class="v-caption" aria-live="polite">
+${b('p', 'بين يديك', 'In Your Hands', 'class="label"')}
+<p class="v-maison" id="vMaison"></p>
+<h1 class="v-title" id="vTitle"></h1>
+<p class="v-ref" id="vRef" dir="ltr"></p>
+<figure class="v-worn" id="vWorn"><img id="vWornImg" src="/images/sheikh/sheikh-portrait-2.jpg" alt="" width="96" height="96" loading="lazy">${b('figcaption', 'صاحب السمو بهذه القطعة', 'His Highness wearing this piece')}</figure>
+<button type="button" class="v-record link" id="vRecord">${b('span', 'السجل الكامل', 'The full record')}${arrow}</button>
+</div>
+<div class="v-tools">
+<button type="button" id="vZoomIn" aria-label="قرّب" data-label-ar="قرّب" data-label-en="Look closer">+</button>
+<button type="button" id="vZoomOut" aria-label="أبعِد" data-label-ar="أبعِد" data-label-en="Step back">−</button>
+<button type="button" id="vHome" aria-label="العودة إلى الواجهة" data-label-ar="العودة إلى الواجهة" data-label-en="Return to the front">⟲</button>
+</div>
+${b('p', 'اسحب لتُدير القطعة · قرّب بإصبعين أو بالعجلة · انقر مرتين للعودة', 'Drag to turn · pinch or scroll to look closer · double-tap to return', 'class="v-hint" id="vHint"')}
+${b('p', 'نماذج دراسية ثلاثية الأبعاد صنعها المتحف بنفسه، لا ملفات الدور، ولا تحمل شعاراتها.', 'Three-dimensional study models made by the museum — not the maisons’ files, and without their marks.', 'class="v-note"')}
+<noscript>${b('p', 'يحتاج هذا العرض إلى JavaScript وWebGL.', 'This view needs JavaScript and WebGL.', 'class="v-note"')}</noscript>
+</section>
+<script type="module" src="/vitrine.js"></script>`
+});
+
+const pages = { 'index.html': home, 'collection/index.html': collection, 'exhibition/index.html': exhibition, 'his-highness/index.html': highness, 'watchmaking/index.html': watchmaking, 'vitrine/index.html': vitrine };
 for (const [file, html] of Object.entries(pages)) {
   mkdirSync(path.dirname(path.join(dist, file)), { recursive: true });
   writeFileSync(path.join(dist, file), html);

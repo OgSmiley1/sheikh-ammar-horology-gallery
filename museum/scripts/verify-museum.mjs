@@ -7,7 +7,7 @@ const root = path.resolve(new URL('..', import.meta.url).pathname);
 const fail = (message) => { throw new Error(message); };
 const read = (file) => readFileSync(path.join(root, file), 'utf8');
 
-const routes = ['dist/index.html', 'dist/collection/index.html', 'dist/exhibition/index.html', 'dist/his-highness/index.html', 'dist/watchmaking/index.html'];
+const routes = ['dist/index.html', 'dist/collection/index.html', 'dist/exhibition/index.html', 'dist/his-highness/index.html', 'dist/watchmaking/index.html', 'dist/vitrine/index.html'];
 const html = Object.fromEntries(routes.map(r => [r, read(r)]));
 for (const [route, doc] of Object.entries(html)) {
   if (!doc.includes('<html lang="ar" dir="rtl"') || !doc.includes('<body')) fail(`${route}: must open in Arabic, right-to-left`);
@@ -15,7 +15,7 @@ for (const [route, doc] of Object.entries(html)) {
   const ids = [...doc.matchAll(/\sid="([^"]+)"/g)].map(([, id]) => id);
   const duplicates = ids.filter((id, i) => ids.indexOf(id) !== i);
   if (duplicates.length) fail(`${route}: duplicate ids ${[...new Set(duplicates)].join(', ')}`);
-  for (const href of ['/', '/collection/', '/exhibition/', '/his-highness/', '/watchmaking/'])
+  for (const href of ['/', '/collection/', '/exhibition/', '/his-highness/', '/watchmaking/', '/vitrine/'])
     if (!doc.includes(`href="${href}"`)) fail(`${route}: navigation link ${href} missing`);
   // Royal rules — see CLAUDE.md and the owner's 24 Sept 2026 directive.
   const header = doc.slice(doc.indexOf('<header'), doc.indexOf('</header>'));
@@ -217,6 +217,16 @@ for (const file of served) {
 const orphans = served.filter(f => /\.(webp|jpe?g|png|mp4)$/i.test(f) && !referenced.has(path.basename(f)))
   .map(f => path.relative(path.join(root, 'dist'), f));
 if (orphans.length) fail(`dist/ serves ${orphans.length} image(s) no page references — move them to source-media/: ${orphans.join(', ')}`);
+
+// In Your Hands: only pieces His Highness has been photographed wearing, each with that photograph.
+const vitrineIds = [...read('scripts/vitrine3d.src.js').matchAll(/\{ id: (\d+), key: '([\w-]+)'/g)].map(m => [+m[1], m[2]]);
+if (!vitrineIds.length) fail('vitrine3d.src.js: no pieces declared');
+for (const [id, key] of vitrineIds) {
+  const w = data.watches.find(x => x.id === id);
+  if (!w || w.wornClaim !== true || !w.royalImage) fail(`vitrine: piece ${id} is not a photographed-wearing record`);
+  if (!existsSync(path.join(root, 'dist/assets/vitrine', key + '.webp'))) fail(`vitrine: thumbnail for ${key} missing`);
+}
+if (!read('dist/vitrine.js').includes('wornClaim === true')) fail('vitrine.js: must filter to worn pieces');
 
 const royalFiles = readdirSync(path.join(root, 'dist/assets/royal')).filter(f => f.endsWith('.webp')); // responsive variants live in v/
 if (royalFiles.length !== 46) fail(`assets/royal: expected 46 images, found ${royalFiles.length}`);
