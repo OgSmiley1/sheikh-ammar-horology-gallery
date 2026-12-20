@@ -504,3 +504,74 @@ blockquote.epigraph{margin:2rem auto 0;padding:0;border:none;max-width:640px}
 .loupe{position:absolute;left:0;top:0;width:180px;height:180px;border-radius:50%;pointer-events:none;opacity:0;background-repeat:no-repeat;box-shadow:0 0 0 1px rgba(255,255,255,.85),0 0 0 6px rgba(15,15,14,.35),0 18px 40px rgba(0,0,0,.45);transition:opacity .25s}
 .loupe.on{opacity:1}
 @media (hover:hover) and (pointer:fine){.zoom[aria-pressed=false]{cursor:crosshair}}
+
+/* ————— motion pass (Dec 2026): procession, rosette, progress line, shimmer, stagger ————— */
+/* The gold progress hairline */
+.progress-line{position:fixed;inset:0 0 auto 0;height:2px;z-index:60;pointer-events:none}
+.progress-line i{display:block;height:100%;background:linear-gradient(90deg,#8a6a3a,var(--gold),#f1dfb8);transform:scaleX(0);transform-origin:left;will-change:transform}
+:root[dir=rtl] .progress-line i{transform-origin:right}
+
+/* The guilloché rosette — decoration behind night sections, never behind a portrait */
+.night,.hall,.craft-hero,.procession{position:relative;overflow:hidden}
+.rosette{position:absolute;width:min(78vw,920px);aspect-ratio:1;inset-inline-end:-22%;top:50%;margin-top:calc(min(78vw,920px) / -2);color:var(--gold);opacity:.09;pointer-events:none;z-index:0;animation:turn 240s linear infinite}
+.rosette-left{inset-inline-end:auto;inset-inline-start:-30%}
+.rosette-hall{top:12%;margin-top:0;inset-inline-end:-30%;opacity:.07}
+.rosette-craft{inset-inline-end:auto;inset-inline-start:-38%;opacity:.07;animation-direction:reverse}
+.night>*:not(.rosette),.hall>*:not(.rosette),.craft-hero>*:not(.rosette),.procession>*:not(.rosette){position:relative;z-index:1}
+@keyframes turn{to{transform:rotate(360deg)}}
+
+/* The procession */
+.procession{background:var(--night);color:var(--moon);padding:clamp(4.5rem,10vw,8rem) 0 clamp(3rem,6vw,4.5rem)}
+.procession .inner{padding:0 var(--gutter);margin-bottom:clamp(2.5rem,5vw,3.5rem)}
+.proc-rows{display:grid;gap:clamp(1rem,2vw,1.6rem);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.proc-row{overflow:hidden}
+.proc-track{--w:clamp(180px,22vw,280px);--gap:clamp(.8rem,1.6vw,1.4rem);display:flex;gap:var(--gap);width:max-content;animation:procession calc(var(--n) * 5.2s) linear infinite}
+.proc-row.rev .proc-track{animation-direction:reverse}
+.procession:hover .proc-track,.procession:focus-within .proc-track,.procession.paused .proc-track{animation-play-state:paused}
+@keyframes procession{to{transform:translateX(calc(-50% - var(--gap) / 2))}}
+.proc-item{display:block;flex:0 0 var(--w);width:var(--w);padding:0;border:0;background:none;color:inherit;text-decoration:none;cursor:pointer;text-align:center}
+.proc-item img{display:block;width:100%;aspect-ratio:1;object-fit:cover;background:var(--night-2);filter:saturate(.92);transition:transform 1s var(--ease),filter .6s var(--ease),box-shadow .6s var(--ease)}
+.proc-item:hover img,.proc-item:focus-visible img{transform:translateY(-6px) scale(1.03);filter:saturate(1.08);box-shadow:0 18px 40px -18px rgba(216,189,138,.55)}
+.proc-item:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.proc-cap{display:block;padding:.85rem .25rem 0;background:var(--night)}
+.proc-cap .maison{display:block;color:var(--gold);font:400 .66rem/1.4 'Jost',sans-serif;letter-spacing:.22em;text-transform:uppercase}
+:root[lang=ar] .proc-cap .maison{font:500 .85rem/1.5 'IBM Plex Sans Arabic',sans-serif;letter-spacing:0}
+.proc-cap b{display:block;font:400 1.05rem/1.35 var(--serif);color:var(--moon);margin-top:.25rem}
+.proc-foot{margin:clamp(2rem,4vw,3rem) 0 0;padding:0 var(--gutter)}
+.proc-pause{background:none;border:1px solid rgba(216,189,138,.6);color:var(--moon);padding:.7rem 1.3rem;min-height:44px;font:400 .72rem/1 'Jost',sans-serif;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;transition:background .4s var(--ease),color .4s var(--ease)}
+:root[lang=ar] .proc-pause{font:500 .92rem/1 'IBM Plex Sans Arabic',sans-serif;letter-spacing:0}
+.proc-pause:hover{background:var(--moon);color:var(--night)}
+/* Still procession: a quiet, hand-scrolled shelf instead of motion */
+.procession.still .proc-row{overflow-x:auto;scrollbar-width:thin}
+.procession.still .proc-track{animation:none}
+.procession.still .proc-track>[aria-hidden=true]{display:none}
+
+/* The hero portrait: a slow camera drift after it settles. object-position only,
+   so the image's box never grows toward the headline. */
+.hero-media img{animation:settle 4.5s var(--ease) both,camera 26s 4.5s ease-in-out infinite alternate}
+@keyframes camera{from{object-position:50% 18%}to{object-position:50% 30%}}
+
+/* Gold light travelling across the hero's second line */
+.hero h1 em{background:linear-gradient(100deg,var(--gold) 0%,var(--gold) 38%,#fbefd2 50%,var(--gold) 62%,var(--gold) 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 7s 2.5s ease-in-out infinite}
+@keyframes shimmer{from{background-position:100% 0}60%,to{background-position:0 0}}
+
+/* A sheen that crosses a royal photograph on hover */
+.royal::after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,248,230,.28) 50%,transparent 65%);transform:translateX(-120%);pointer-events:none}
+.piece:hover .royal::after,.piece:focus-within .royal::after{transform:translateX(120%);transition:transform 1.3s var(--ease)}
+
+/* Cards arrive in a cascade, not all at once */
+.grid .piece.reveal:nth-child(3n+2),.featured-grid .piece.reveal:nth-child(3n+2){transition-delay:.12s}
+.grid .piece.reveal:nth-child(3n),.featured-grid .piece.reveal:nth-child(3n){transition-delay:.24s}
+
+/* Section titles draw a short gold rule beneath themselves as they arrive */
+.section .title::after,.procession .title::after{content:'';display:block;width:56px;height:1px;margin:1.1rem auto 0;background:var(--gold);transform:scaleX(0);transition:transform 1.4s .2s var(--ease)}
+.split .title::after{margin-inline:0}
+.title.drawn::after{transform:scaleX(1)}
+
+@media (prefers-reduced-motion:reduce){
+  .rosette,.proc-track,.hero-media img,.hero h1 em{animation:none!important}
+  .hero h1 em{background:none;color:var(--gold)}
+  .royal::after{display:none}
+  .title::after{transform:none!important}
+}
+@media (forced-colors:active){.rosette,.progress-line{display:none}.hero h1 em{color:CanvasText;background:none}}

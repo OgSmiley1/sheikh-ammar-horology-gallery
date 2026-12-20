@@ -26,6 +26,29 @@ const NAV = [
 ];
 const arabicDigits = n => String(n).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
 
+
+// ————— motion graphics —————
+// A guilloché rosette in the site's gold: drawn, not photographed, so it carries no
+// image-rights or portrait risk. It turns very slowly behind night sections; it is
+// aria-hidden and frozen under prefers-reduced-motion.
+const rosette = (cls = '') => {
+  const rings = [];
+  for (let i = 0; i < 48; i++) rings.push(`<ellipse cx="200" cy="200" rx="188" ry="74" transform="rotate(${(i * 3.75).toFixed(2)} 200 200)"/>`);
+  for (let i = 0; i < 24; i++) rings.push(`<circle cx="${(200 + 60 * Math.cos(i * Math.PI / 12)).toFixed(2)}" cy="${(200 + 60 * Math.sin(i * Math.PI / 12)).toFixed(2)}" r="60"/>`);
+  return `<svg class="rosette${cls ? ' ' + cls : ''}" viewBox="0 0 400 400" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width=".6">${rings.join('')}<circle cx="200" cy="200" r="196"/><circle cx="200" cy="200" r="122"/></g></svg>`;
+};
+// The procession: every royal photograph in two counter-moving rows. Filled by app.js.
+const procession = `<section class="procession night" id="procession" aria-labelledby="processionTitle">
+${rosette('rosette-left')}
+<div class="inner center">
+${b('p', 'الموكب', 'The Procession', 'class="label"')}
+${b('h2', 'خمسٌ وأربعون لحظة، في مسيرٍ واحد.', 'Forty-five moments, in a single procession.', 'class="title" id="processionTitle"')}
+${b('p', 'كل صورةٍ هنا قطعةٌ من المجموعة إلى جانب صاحب السمو. توقّف عند ما يستوقفك، واختره لتفتح حكايته.', 'Every photograph here is a timepiece from the collection, beside His Highness. Pause on what holds your eye, and choose it to open its story.', 'class="body-2" style="margin-inline:auto"')}
+</div>
+<div class="proc-rows" dir="ltr"><div class="proc-row" id="procRowA"></div><div class="proc-row rev" id="procRowB"></div></div>
+<p class="center proc-foot"><button type="button" class="proc-pause" id="procPause" aria-pressed="false">${b('span', 'إيقاف الموكب', 'Pause the procession')}</button></p>
+</section>`;
+
 function shell({ page, route, titleAr, titleEn, descAr, main, sheet = true }) {
   const nav = NAV.map(([href, ar, en], i) =>
     `<a href="${href}"${href === route ? ' aria-current="page"' : ''}><span aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>${b('b', ar, en)}</a>`
@@ -53,6 +76,7 @@ function shell({ page, route, titleAr, titleEn, descAr, main, sheet = true }) {
 </head>
 <body data-page="${page}">
 ${b('a', 'انتقل إلى المحتوى', 'Skip to content', 'class="skip" href="#main"')}
+<div class="progress-line" aria-hidden="true"><i id="progressLine"></i></div>
 <header class="masthead${['home'].includes(page) ? ' over' : ''}" id="masthead">
 <button class="menu-toggle" id="menu" aria-expanded="false" aria-controls="siteMenu"><span class="lines" aria-hidden="true"></span>${b('span', 'القائمة', 'Menu')}</button>
 <a class="wordmark" href="/" aria-label="مجلس الوقت — الصفحة الرئيسية" data-label-ar="مجلس الوقت — الصفحة الرئيسية" data-label-en="The Majlis of Time — home"><span class="mark" data-ar="مجلس الوقت" data-en="The Majlis of Time">مجلس الوقت</span><span class="sub" data-ar="مجموعة الشيخ عمّار بن حميد النعيمي" data-en="Sheikh Ammar bin Humaid Al Nuaimi">مجموعة الشيخ عمّار بن حميد النعيمي</span></a>
@@ -142,6 +166,8 @@ ${b('p', 'شخصية الميناء، وذكاء الحركة، وحضور ال�
 <div class="featured-grid" id="featuredGrid" aria-busy="true"></div>
 </section>
 
+${procession}
+
 <section class="section night dial-room" id="dialRoom" aria-labelledby="dialTitle">
 <div class="inner center">
 ${b('p', 'المجموعة على ميناءٍ واحد', 'The collection on a single dial', 'class="label"')}
@@ -180,6 +206,7 @@ ${b('h2', 'للنفائس تفاصيلها.', 'Distinction is in the details.', 
 </section>
 
 <section class="section night" aria-labelledby="storyTitle">
+${rosette()}
 <div class="split">
 <figure class="reveal"><img src="/images/sheikh-examining-watches.webp" alt="صاحب السمو يتأمّل كتاب ساعات" data-alt-ar="صاحب السمو يتأمّل كتاب ساعات" data-alt-en="His Highness studying a book of timepieces" width="1179" height="1607" loading="lazy"></figure>
 <div class="words">
@@ -231,6 +258,7 @@ const exhibition = shell({
   titleAr: 'قاعة العرض | مجلس الوقت', titleEn: 'The Exhibition | The Majlis of Time',
   descAr: 'قاعة العرض — ثلاث محطات مختارة من مجموعة صاحب السمو الشيخ عمّار بن حميد النعيمي.',
   main: `<section class="hall on-night" id="exhibition" aria-labelledby="tourTitle">
+${rosette('rosette-hall')}
 <div class="hall-head">
 ${b('p', 'قاعة العرض', 'The Exhibition', 'class="label"')}
 ${b('h1', 'قطعة. ولحظة تأمّل.', 'One piece. A moment to look.', 'class="title" id="tourTitle"')}
@@ -415,6 +443,7 @@ const watchmaking = shell({
   descAr: 'فن صناعة الساعات — دليل ثنائي اللغة إلى تشريح الساعة والتعقيدات وقراءة السجل التقني.',
   sheet: false,
   main: `<section class="craft-hero on-night" aria-labelledby="craftTitle">
+${rosette('rosette-craft')}
 <div>
 ${b('p', 'فن صناعة الساعات', 'The Art of Watchmaking', 'class="label"')}
 ${b('h1', 'قطعٌ تتجاوز الزمن.', 'Timeless timepieces.', 'class="display" id="craftTitle"')}
@@ -485,6 +514,7 @@ ${b('h2', 'من المرجع إلى احتياطي الطاقة.', 'From referen
 ${records.map(([ar, en, dAr, dEn]) => `<div>${b('dt', ar, en)}${b('dd', dAr, dEn)}</div>`).join('\n')}
 </dl>
 </section>
+${procession}
 <section class="section night" aria-labelledby="closingTitle">
 <div class="split">
 <figure><img src="/images/sheikh-examining-watches.webp" alt="صاحب السمو يتأمّل كتاب ساعات" data-alt-ar="صاحب السمو يتأمّل كتاب ساعات" data-alt-en="His Highness studying a book of timepieces" width="1179" height="1607" loading="lazy"></figure>
