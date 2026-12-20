@@ -1,6 +1,36 @@
 # Sheikh Ammar Horology Museum — Current Project State
 
-Updated: 27 September 2026
+Updated: 20 December 2026
+
+## 20 December 2026 — a motion pass: the procession, the rosette, and a moving page
+The owner asked for more movement, graphics, slideshows and background life. Shipped, all
+from material already cleared for the site (no new photographs of His Highness, no video):
+- **The procession** (`#procession`, Home after "Selected by the Majlis", and The Craft before
+  its closing section): all 45 royal photographs in two counter-moving rows, a pure CSS
+  `transform` loop over a duplicated track. The duplicate is `aria-hidden` and `tabindex=-1`,
+  so each piece is met once by keyboard and screen readers. It pauses on hover and focus, and
+  has a visible Pause/Resume button (WCAG 2.2.2). Under reduced motion it becomes a still,
+  hand-scrolled shelf and the button hides. On Home a card opens the detail sheet. The Craft
+  has no sheet, so its cards link to `/collection/#<slug>`, which now opens that piece on arrival.
+- **The guilloché rosette**: generated SVG line art in the site's gold, turning once every
+  4 minutes behind night sections (Home story, procession, Exhibition hall, Craft hero). It is
+  an `aria-hidden` sibling, never a background-image ancestor, so the AAA contrast gate still
+  measures the text against the real night surface.
+- **The hero camera**: after the existing settle, the portrait drifts slowly via `object-position`
+  only. A `transform: scale` would grow the img's box toward the headline and trip the
+  "no text over His Highness" gate.
+- A gold scroll-progress hairline on every page, a gold light passing across the hero's
+  second line, a sheen across royal photographs on hover, card cascades, and section titles
+  drawing a short gold rule as they arrive. All of it is off under reduced motion and forced colours.
+- **Not done: freely licensed photographs from the web.** Wikimedia Commons was allowed in
+  the build environment and CC BY-SA candidates were shortlisted (Ajman Museum 2007 set by
+  Bahnfrend, the barjeel tower, Ajman old mosque, Ajman coast, UAE falconry). Commons returned
+  HTTP 429 to every download from that egress. If they are ever added, each one needs its
+  author, licence and link credited on the page (CC BY-SA requires it), and none may sit
+  behind His Highness's portrait or under text.
+- Verified: `npm test` 37/37, `verify-rendered.mjs` 160/160. Playwright confirmed the rows
+  move, Pause holds them, the label swaps language, a card opens the sheet, reduced motion is
+  still, and a Craft link opens the right piece in the Collection.
 
 ## 27 September 2026 — nav names, a verse, and the anatomy stage (rest of the wider pass)
 The owner chose the recommended option on all four questions this pass raised (see the

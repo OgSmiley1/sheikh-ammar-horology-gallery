@@ -203,7 +203,7 @@ function renderMaisons() {
   list.innerHTML = [...new Set(state.all.map(w => w.brand))].map(b => `<li>${esc(state.ar ? maisonAr[b] || b : b)}</li>`).join('');
 }
 function renderAll() {
-  renderFilters(); renderGrid(); renderFeatured(); renderMaisons(); buildFrames(); buildReel(); renderToday(); renderDial(); renderGuest();
+  renderFilters(); renderGrid(); renderFeatured(); renderMaisons(); buildFrames(); buildReel(); renderToday(); renderDial(); renderGuest(); buildProcession();
   observeReveals();
 }
 
@@ -638,6 +638,71 @@ function attachLoupe(zoom) {
   zoom.addEventListener('pointerleave', () => lens.classList.remove('on'));
 }
 
+
+// ————— the procession: every royal photograph, two rows in counter-motion —————
+// Pure CSS transform animation on a duplicated track; the duplicate is aria-hidden
+// and unfocusable so keyboard and screen-reader users meet each piece once.
+// WCAG 2.2.2: a visible pause control, plus hover/focus pause. Static under reduced motion.
+const proc = { paused: false };
+function procItem(w, dup) {
+  const label = esc(local(w, 'name'));
+  const inner = `<img src="${esc(royalImage(w))}" alt="${dup ? '' : esc(t('royalAlt')(local(w, 'name')))}" width="800" height="800" loading="lazy" decoding="async"><span class="proc-cap"><span class="maison">${esc(maison(w))}</span><b>${label}</b></span>`;
+  const hide = dup ? ' aria-hidden="true" tabindex="-1"' : '';
+  return $('#detail')
+    ? `<button type="button" class="proc-item" data-watch="${esc(w.slug)}"${hide}>${inner}</button>`
+    : `<a class="proc-item" href="/collection/#${esc(w.slug)}"${hide}>${inner}</a>`;
+}
+function buildProcession() {
+  const a = $('#procRowA'), b = $('#procRowB');
+  if (!a || !b || state.loading || state.error) return;
+  const all = state.all.filter(w => royalImage(w));
+  const half = Math.ceil(all.length / 2);
+  const rows = [all.slice(0, half), all.slice(half).reverse()];
+  [a, b].forEach((row, i) => {
+    const items = rows[i];
+    row.innerHTML = `<div class="proc-track" style="--n:${items.length}">${items.map(w => procItem(w, false)).join('')}${items.map(w => procItem(w, true)).join('')}</div>`;
+  });
+  setProcPaused(proc.paused);
+}
+function setProcPaused(p) {
+  proc.paused = p;
+  $('#procession')?.classList.toggle('paused', p);
+  const btn = $('#procPause');
+  if (!btn) return;
+  btn.setAttribute('aria-pressed', String(p));
+  const span = btn.querySelector('span');
+  const ar = p ? 'استئناف الموكب' : 'إيقاف الموكب', en = p ? 'Resume the procession' : 'Pause the procession';
+  span.dataset.ar = ar; span.dataset.en = en; span.textContent = state.ar ? ar : en;
+}
+function initProcession() {
+  const btn = $('#procPause');
+  if (!btn) return;
+  if (reduceMotion()) { btn.hidden = true; $('#procession').classList.add('still'); return; }
+  btn.onclick = () => setProcPaused(!proc.paused);
+}
+
+// ————— a gold hairline that measures how far through the page you are —————
+function initProgressLine() {
+  const bar = $('#progressLine');
+  if (!bar) return;
+  let queued = false;
+  const update = () => {
+    queued = false;
+    const max = document.documentElement.scrollHeight - innerHeight;
+    bar.style.transform = `scaleX(${max > 0 ? Math.min(1, scrollY / max) : 0})`;
+  };
+  addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
+  addEventListener('resize', update);
+  update();
+}
+
+// ————— /collection/#slug opens that piece (the Craft page's procession links here) —————
+function openFromHash() {
+  if (page !== 'collection' || !$('#detail')) return;
+  const w = bySlug(decodeURIComponent(location.hash.slice(1)));
+  if (w) openDetail(w);
+}
+
 // ————— scroll reveals —————
 let revealObserver;
 function observeReveals() {
@@ -647,6 +712,11 @@ function observeReveals() {
     if (e.isIntersecting) { e.target.classList.add('seen'); revealObserver.unobserve(e.target); }
   }), { rootMargin: '0px 0px -8% 0px' });
   els.forEach(e => revealObserver.observe(e));
+  // titles draw their gold rule when they come into view
+  const titles = $$('.title:not(.drawn)');
+  if (!('IntersectionObserver' in window) || reduceMotion()) { titles.forEach(e => e.classList.add('drawn')); return; }
+  const io = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('drawn'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' });
+  titles.forEach(e => io.observe(e));
 }
 
 // ————— data —————
@@ -668,6 +738,7 @@ async function load() {
   }
   renderAll();
   if (page === 'exhibition') showStop(exhibitionStartIndex(), false);
+  openFromHash();
 }
 
 // ————— wiring —————
@@ -705,10 +776,12 @@ initDetail();
 initScreen();
 initExhibition();
 initAnatomyStage();
+initProcession();
+initProgressLine();
 applyLanguage();
 tickClock();
 setInterval(tickClock, 1000);
 initDial();
 initVeil();
-if (!$('#grid') && !$('#featuredGrid') && !$('#frames') && page !== 'exhibition') state.loading = false;
+if (!$('#grid') && !$('#featuredGrid') && !$('#frames') && !$('#procession') && page !== 'exhibition') state.loading = false;
 else load();
