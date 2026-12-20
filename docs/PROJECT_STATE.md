@@ -1,6 +1,48 @@
 # Sheikh Ammar Horology Museum — Current Project State
 
-Updated: 17 December 2026
+Updated: 20 December 2026
+
+## 20 December 2026 — the motion pass, merged into this line (on top of `9f10c92`, the 3D vitrine)
+The owner asked for more movement, graphics and slideshows, then asked for everything to land
+in this project. The pass was first merged to `main` as PR #45 (`c88eb42`) and is merged here
+from `main`; this branch now carries the five missions, the vitrine and the motion pass together.
+- **The procession** (`#procession`, Home after "Selected by the Majlis", and The Craft before
+  its closing section): every royal photograph in two counter-moving rows. It is driven by
+  `requestAnimationFrame` at a constant ~32 px/s, because the motion language (three curves,
+  enforced by `verify-museum.mjs`) has no `linear`, and a constant march cannot be written in the
+  other three. It rests when hovered, when a card has keyboard focus (`:focus-visible` only, so a
+  mouse user is not left frozen after closing a sheet), when off screen, in a background tab, or
+  when paused with its visible control (WCAG 2.2.2). The duplicate half of each track is
+  `aria-hidden` and `tabindex=-1`. Under reduced motion it is a still, hand-scrolled shelf.
+  Images come through `royalPic` (AVIF/WebP srcset), so a phone downloads a phone's file.
+  Title carries no number («للحظات موكبها. وللوقت حضرتُه.»): the count is now 46, and the house
+  voice keeps numbers out of titles.
+- **`/collection/#<slug>` opens that piece** on arrival.
+- **The guilloché rosette** (generated SVG, gold) sways ±24° on `--ease-ambient` behind the Home
+  story, the procession and the Exhibition hall. It sits at `z-index:-1` inside an isolated
+  section (`:has(>.rosette)`, `overflow:clip`), so no sibling's position or sticky context changes,
+  and the AAA gate still measures text against the real night surface.
+- A gold scroll-progress hairline, the hero's gold line shimmering, a sheen across royal plates
+  on hover (on `.royal::before`, because `::after` is the mount's bronze rule), a card cascade,
+  and titles drawing a gold rule on arrival. All off under reduced motion and forced colours.
+  The single-portrait "camera" drift from PR #45 was dropped: the hero is the slideshow now.
+- **Image quality fix:** grid cards told the browser they were `50vw` on phones, but the grid is
+  one column there (~92vw), so phones fetched the 600 px file. Now `(max-width:619px) 92vw,
+  (max-width:1039px) 46vw, 400px`. Measured with real file pixels (not the srcset-corrected
+  `naturalWidth`) across all 6 routes at 1440@2x and 390@3x: every image now gets the largest
+  file that exists. What remains soft at retina sizes is the 800 px ceiling of the source
+  photographs (see `museum/docs/PHOTO_AUDIT.md`), which only originals can lift.
+- **Not done: freely licensed web photographs.** Wikimedia Commons was allowed in the build
+  environment and CC BY-SA candidates shortlisted (Ajman Museum 2007 set by Bahnfrend, the
+  barjeel, Ajman old mosque, the coast, UAE falconry), but Commons answered HTTP 429 to every
+  download from that egress. If added later, each needs a visible author/licence credit
+  (CC BY-SA requires it), and none may sit behind His Highness's portrait or under text.
+- Verified: `npm test` 49/49, `verify-rendered.mjs` 160/160, and Playwright: rows move, hover and
+  keyboard focus hold them, Pause holds and its label swaps language, a card opens the right sheet
+  on Home and The Craft, the hash link opens the piece, reduced motion stays still, no page errors
+  or 4xx on any route.
+- **Release:** Railway is still not reachable from the build environment (the only workspace the
+  connector sees is restricted). Release is by the owner in the dashboard.
 
 ## 17 December 2026 — the five-mission brief (branch `feat/one-of-not-many`, `81b891d`…`34d7cf2`)
 
