@@ -180,7 +180,7 @@ main{display:block}
 /* the masthead floats transparent over the hero, so the copy clears it on its own */
 .hero-copy{padding:calc(var(--header) + 1.25rem) var(--gutter) clamp(3rem,8vh,5rem);text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;isolation:isolate;overflow:hidden}
 .hero-ring{position:absolute;left:50%;top:50%;width:min(88%,560px);aspect-ratio:1;transform:translate(-50%,-50%);z-index:-1;pointer-events:none;overflow:visible}
-.hero-ring circle{fill:none;stroke:var(--gold);stroke-width:.35;opacity:.42;stroke-dasharray:1;stroke-dashoffset:0}
+.hero-ring circle{fill:none;stroke:var(--gold);stroke-width:.35;opacity:.14;stroke-dasharray:1;stroke-dashoffset:0}
 .hero-copy .label{color:var(--gold)}
 .hero h1{margin-bottom:1.5rem}
 .hero h1 em{display:block;color:var(--gold)}

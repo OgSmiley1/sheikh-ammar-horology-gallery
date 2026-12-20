@@ -239,26 +239,8 @@ void main(){
     bindCrowns();
     new MutationObserver(bindCrowns).observe($('#crownPieces') || document.createElement('i'), { childList: true });
 
-    // a jeweller's cursor on fine pointers only: a ring that follows with a little weight
+    // no custom cursor: the real pointer stays, so nothing ever sits over a portrait or a line of text
     if (fine) {
-      const ringEl = document.createElement('div'); ringEl.className = 'cursor'; ringEl.setAttribute('aria-hidden', 'true');
-      const dot = document.createElement('div'); dot.className = 'cursor-dot'; dot.setAttribute('aria-hidden', 'true');
-      document.body.append(ringEl, dot);
-      const rx = gsap.quickTo(ringEl, 'x', { duration: .45, ease: EASE.entry }), ry = gsap.quickTo(ringEl, 'y', { duration: .45, ease: EASE.entry });
-      const dx = gsap.quickTo(dot, 'x', { duration: .08, ease: EASE.hover }), dy = gsap.quickTo(dot, 'y', { duration: .08, ease: EASE.hover });
-      // hidden until the hand first moves, so it never waits in the corner at 0,0
-      let met = false;
-      addEventListener('pointermove', e => {
-        if (e.pointerType !== 'mouse') return;
-        if (!met) { met = true; gsap.set([ringEl, dot], { x: e.clientX, y: e.clientY }); ringEl.classList.add('on'); dot.classList.add('on'); root.classList.add('has-cursor'); }
-        rx(e.clientX); ry(e.clientY); dx(e.clientX); dy(e.clientY);
-        const hot = e.target.closest?.('a,button,[data-watch],[role="slider"],.hotspot,input,label');
-        ringEl.classList.toggle('hot', !!hot);
-        ringEl.classList.toggle('grab', !!e.target.closest?.('#timeMachine'));
-      }, { passive: true });
-      document.addEventListener('pointerleave', () => { ringEl.style.opacity = '0'; dot.style.opacity = '0'; });
-      document.addEventListener('pointerenter', () => { ringEl.style.opacity = ''; dot.style.opacity = ''; });
-
       // magnetic controls: they lean toward the hand, and settle back when it leaves
       $$('.button, .film-play, .tm-now, .screen-trigger').forEach(el => {
         const mx = gsap.quickTo(el, 'x', { duration: .4, ease: EASE.hover }), my = gsap.quickTo(el, 'y', { duration: .4, ease: EASE.hover });
