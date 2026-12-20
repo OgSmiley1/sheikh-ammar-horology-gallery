@@ -1,6 +1,329 @@
 # Sheikh Ammar Horology Museum — Current Project State
 
-Updated: 27 September 2026
+Updated: 20 December 2026
+
+## 20 December 2026 — the motion pass, merged into this line (on top of `9f10c92`, the 3D vitrine)
+The owner asked for more movement, graphics and slideshows, then asked for everything to land
+in this project. The pass was first merged to `main` as PR #45 (`c88eb42`) and is merged here
+from `main`; this branch now carries the five missions, the vitrine and the motion pass together.
+- **The procession** (`#procession`, Home after "Selected by the Majlis", and The Craft before
+  its closing section): every royal photograph in two counter-moving rows. It is driven by
+  `requestAnimationFrame` at a constant ~32 px/s, because the motion language (three curves,
+  enforced by `verify-museum.mjs`) has no `linear`, and a constant march cannot be written in the
+  other three. It rests when hovered, when a card has keyboard focus (`:focus-visible` only, so a
+  mouse user is not left frozen after closing a sheet), when off screen, in a background tab, or
+  when paused with its visible control (WCAG 2.2.2). The duplicate half of each track is
+  `aria-hidden` and `tabindex=-1`. Under reduced motion it is a still, hand-scrolled shelf.
+  Images come through `royalPic` (AVIF/WebP srcset), so a phone downloads a phone's file.
+  Title carries no number («للحظات موكبها. وللوقت حضرتُه.»): the count is now 46, and the house
+  voice keeps numbers out of titles.
+- **`/collection/#<slug>` opens that piece** on arrival.
+- **The guilloché rosette** (generated SVG, gold) sways ±24° on `--ease-ambient` behind the Home
+  story, the procession and the Exhibition hall. It sits at `z-index:-1` inside an isolated
+  section (`:has(>.rosette)`, `overflow:clip`), so no sibling's position or sticky context changes,
+  and the AAA gate still measures text against the real night surface.
+- A gold scroll-progress hairline, the hero's gold line shimmering, a sheen across royal plates
+  on hover (on `.royal::before`, because `::after` is the mount's bronze rule), a card cascade,
+  and titles drawing a gold rule on arrival. All off under reduced motion and forced colours.
+  The single-portrait "camera" drift from PR #45 was dropped: the hero is the slideshow now.
+- **Image quality fix:** grid cards told the browser they were `50vw` on phones, but the grid is
+  one column there (~92vw), so phones fetched the 600 px file. Now `(max-width:619px) 92vw,
+  (max-width:1039px) 46vw, 400px`. Measured with real file pixels (not the srcset-corrected
+  `naturalWidth`) across all 6 routes at 1440@2x and 390@3x: every image now gets the largest
+  file that exists. What remains soft at retina sizes is the 800 px ceiling of the source
+  photographs (see `museum/docs/PHOTO_AUDIT.md`), which only originals can lift.
+- **Not done: freely licensed web photographs.** Wikimedia Commons was allowed in the build
+  environment and CC BY-SA candidates shortlisted (Ajman Museum 2007 set by Bahnfrend, the
+  barjeel, Ajman old mosque, the coast, UAE falconry), but Commons answered HTTP 429 to every
+  download from that egress. If added later, each needs a visible author/licence credit
+  (CC BY-SA requires it), and none may sit behind His Highness's portrait or under text.
+- Verified: `npm test` 49/49, `verify-rendered.mjs` 160/160, and Playwright: rows move, hover and
+  keyboard focus hold them, Pause holds and its label swaps language, a card opens the right sheet
+  on Home and The Craft, the hash link opens the piece, reduced motion stays still, no page errors
+  or 4xx on any route.
+- **Release:** Railway is still not reachable from the build environment (the only workspace the
+  connector sees is restricted). Release is by the owner in the dashboard.
+
+## 17 December 2026 — the five-mission brief (branch `feat/one-of-not-many`, `81b891d`…`34d7cf2`)
+
+Live preview: `https://ogsmiley1.github.io/sheikh-ammar-horology-gallery/` (snapshot `7093bd6`).
+
+1. **Address & assets.** One public address in `museum/scripts/site.mjs` (canonical, og, twitter,
+   sitemap, robots — now generated). Railway 404s are account-side; the only Railway account the
+   connector reaches is a new one whose free trial is restricted. The missing Xhevdet plate was
+   built; the gate now fails on any missing `displayImage`. `museum/docs/PHOTO_AUDIT.md` lists
+   the 29 pieces cut from 800×800 archive collages (His Highness's half is 400 px wide — no 4K
+   without originals), the 10 single photographs, the 7 pairings, and a dHash duplicate check.
+2. **Arabic.** All `storyAr` translated; Latin removed from every Arabic field except maison codes.
+   Ledger errors corrected against Patek press releases: 5740 is 2018 (cal. 240 Q); 5326G is the
+   2022 Annual Calendar Travel Time, not a weekly calendar. 6264 pump pushers; the Sauron line,
+   the celebrity comparison and the 6100's HK$ auction figure removed. The house glossary and a
+   no-price rule are now language-gate rules. `scripts/build-essays.mjs` writes one essay per
+   complication (`complicationEssayAr/En`), shown in each folio.
+3. **3D watch.** True 4 Hz beat; a one-minute tourbillon cage; repeater gongs and hammers;
+   run/pause, ×0.25, exploded view, reset; hover glow; an inspector with the French name, the
+   craft, and pieces from the collection. 14 anatomy cards (was 12).
+4. **Images.** `scripts/build-variants.mjs`: 400/600 px WebP+AVIF and 800 AVIF for every royal
+   image (`royalSrcset`). Home hero is a slideshow (`scripts/hero-slides.mjs`): official portrait
+   first, then five photographs, each diptych shown whole — **no text over His Highness**, per the
+   24 Sept rule the rendered gate enforces; the owner's brief asked for text over the slideshow,
+   and this was the one point not followed. The owner's couplet sits under the title.
+5. **Performance.** Lenis off on touch; paper shader and dust off on phones; the 32 px blurred
+   frame copy removed; header blur 8 px (none on touch); fonts self-hosted
+   (`scripts/build-fonts.mjs`, Arabic subset with fontTools); 3D built in idle time.
+   Lighthouse (real throttling, mobile): home 81→96, collection 74→76, watchmaking 99→98.
+   Collection phone payload fully scrolled 4.82 MB → 2.23 MB.
+
+Rebuild order after a ledger change: `build_royal_media.py` → `build-essays.mjs` →
+`build-variants.mjs` → `build-pages.mjs` → `npm test`. Pages snapshot: `scripts/pages-snapshot.py`.
+
+## 7 December 2026 (third pass) — a 46th piece, a title rewrite, a name/image audit
+Owner feedback on the story section's heading, plus a new photograph.
+
+- **The story section's title.** "خمس قطع، وخمسة أبواب إلى ذائقة واحدة." / "Five timepieces.
+  Five doors into one discernment." broke the site's own aphoristic house voice (short,
+  two-clause, no numbers — compare the home, exhibition, His Highness and Watchmaking
+  titles) by leading with a literal count. Replaced with **"لكل ساعةٍ رمزها. ولكل رمزٍ
+  حكايتُه." / "Each watch, its emblem. Each emblem, its story."** — matches the register,
+  carries no number, and sets up the five curated chapters without claiming to count them.
+- **46th piece: Xhevdet Rexhepi Minute Inerte**, platinum, green dial. Owner-supplied
+  spotter photograph (His Highness wearing it) plus a clean maker studio image. Verified
+  independently (Watchonista, GPHG) before entry: Xhevdet Rexhepi is Rexhep Rexhepi's
+  (Akrivia's founder) younger brother, trained at the same Geneva atelier before setting
+  this jumping-minute (dead-beat seconds) complication under his own name; 38 mm × 8.5 mm,
+  manual winding, 69 h reserve. The spotter caption's "10 pieces" (for the green dial) is
+  recorded as *reported*, not confirmed — it matches pre-release coverage of a 10-piece
+  green run within a wider 50-piece platinum edition, but no maker source was found stating
+  it directly, so the ledger's `identityNote` says exactly that rather than asserting it.
+  This is the site's 9th maison. Every count this touches follows: `watches.json` (46),
+  the royal-image count gate, the language gate's maison count (9), the collection page's
+  copy, the unit tests' card-count assertions, and `release/v1-manifest.json`'s
+  `recordCount`/`maisonCount` (that file turned out to still describe the live
+  `museum/dist` site, not a frozen historical snapshot — its drift was already visible
+  before this change, since it still named `watchmaking-event.webp`, the file the museum
+  gate itself refuses to publish).
+- **Name/image audit, as asked.** Re-ran the dHash near-duplicate scan at 46 records and
+  looked at the three "black-and-gold dial" Daytonas side by side. No new mismatch found.
+  The one genuine open question — `…-6264-green-strap` and `…-6241-john-player-special`
+  — is confirmed still correctly flagged: different photographs, visually similar watches,
+  not identical images; still needs the owner's or an expert's eye, per the site's own rule
+  against identifying a watch from resemblance alone.
+- **Incidental:** rebuilding royal images in a fresh Pillow virtualenv (the container's
+  system Pillow is still broken — see 7 Dec, second entry) re-encoded five unrelated,
+  already-published portrait-pairing images to different WebP bytes at the same quality
+  setting — a libwebp version difference, not a content change. Confirmed pixel-identical
+  side by side before committing.
+
+Verified: `npm test` 49/49, `verify-rendered` 160/160.
+
+## 7 December 2026 (second pass) — the presentation pass
+The owner asked for work that does not read as machine-made: something he could hand to
+His Highness. Screenshots of all five pages at both viewports, with the real typefaces,
+showed four defects and three design faults. All of it is CSS and generator-level; no
+content, no provenance and no gate thresholds were touched.
+
+**Defects, all confirmed by screenshot and re-shot after the fix**
+- *Phone hero collided with the masthead.* `.hero-copy` only cleared the fixed header above
+  900px, so on a phone the hero button drew through the wordmark. It now clears it at every
+  width.
+- *The film poster showed no face.* A 16/9 band taken at `50% 18%` from an 840×1280 portrait
+  cropped to the ghutra. Six candidate crops were rendered and compared; `34%` frames him
+  properly. The gradient over it was lightened so it no longer darkens his chin.
+- *The reference number was orphaned.* `dir="ltr"` keeps `6263` in digit order but also drags
+  the block to the left edge, away from the name it belongs to. Now aligned to the reading
+  side — scoped to the placard and split-feature, so the centred grid cards stay centred.
+- *The phone time band ate a third of the first screen*, stacked in three full-width rows.
+  The three readings now sit side by side.
+
+**Design**
+- *The mount.* Plates sat flat against the page like a web grid. Each now sits in a mount:
+  a hair of stone, one bronze rule, and weight beneath — a cabinet plate, not an `img`. The
+  lot numeral moved off the photograph onto the mount, where a museum would put it.
+- *A measured column.* `.body-2` carried `max-width` with no auto margin, so in Arabic the box
+  hugged the right edge and centred copy read as though it had slipped off its axis. Centred
+  copy is now centred by its box too, and held to a reading measure instead of running the
+  full 1440px.
+- *The section head.* The eyebrow sat a full line from its title and the lede nearly matched
+  it in size, so nothing led. The eyebrow now sits under a short engraved rule, the lede is
+  held back, and the title carries the weight.
+
+Verified: `npm test` 49/49 and `verify-rendered` 160/160 after the last change; both
+languages re-shot at 1512 and 390. The three easing curves, the AAA contrast floor and the
+weight budgets are untouched and still pass.
+
+## 7 December 2026 — two-month check, security, and a published-surface pass
+**Nothing had moved since 3 October.** `main` is still `88013ab` (27 Sept), so the live site
+has none of this branch's work; draft PR #43 has been open and unreviewed for two months.
+Still owed by the owner: review and merge, the password (below), the 6264/6241 identity, a
+clean 5278 "Horse" maker image.
+
+- **Security — the repository is public, and the admin password was in it.** `MOATH123` was
+  hardcoded in `seed-database.ts` *and* `seed-database.mjs` (CLAUDE.md had recorded only the
+  `.ts`), and it was printed to the console on seed. Both now require `SEED_ADMIN_USERNAME`
+  and `SEED_ADMIN_PASSWORD` and throw without them; the log no longer prints a password.
+  The old lockout worry does not apply: `railway.json` builds only `museum/Dockerfile`, so
+  nothing deployed seeds that database. **It remains in ~8 commits of public history** —
+  removing it from the files does not remove it from history. The owner still has to retire
+  that password wherever it is used, and anywhere it was reused.
+- **1.2 MB was being served that no page asks for.** `dist/` is published whole, so eight
+  unreferenced images were public — among them `watchmaking-event.webp`, which the gate
+  itself calls truncated and "must not be published". Moved to `museum/source-media/unpublished/`
+  (kept, not deleted; the Dockerfile copies only `dist/` and `scripts/`). New gate fails the
+  build on any image in `dist/` that no page references.
+- **The share card.** `og:image` pointed at the 840×1280 portrait, which WhatsApp and X crop
+  to a strip. There is now a real 1200×630 card (`dist/og-cover.jpg`) built by
+  `scripts/build-og-cover.mjs` from `scripts/og-cover.html`, in the site's own register —
+  his portrait held to its own half so no type crosses his face. Pages gained `og:type`,
+  `og:url`, `og:site_name`, `og:locale` (+alternate), image type/width/height/alt and the
+  full `twitter:` set. Gated: the file must exist, be 1200×630, and be the image every page
+  declares.
+- **`CLAUDE.md` rewritten** (302 → 178 lines). It still said 33 pieces, 9 maisons including a
+  Tudor, and `docs/` on GitHub Pages — which is how a session in October handed the owner a
+  dead URL. Now: 45 pieces, 8 maisons, `museum/dist/` on Railway, the gates, and the real
+  open items. September's fuller provenance notes stay in this file and in git history.
+- **Typography finally verified.** Google Fonts was unreachable in October; it is reachable
+  now, so Amiri / Cormorant Garamond / IBM Plex Sans Arabic / Jost were confirmed loading and
+  rendering on home, collection and His Highness, phone and desktop, with no page errors.
+- **Known environment issue:** Pillow is broken in this container (the system `PIL` shadows
+  the pip build), so `build_royal_media.py` cannot run here. The royal images are already
+  built and committed, so nothing was blocked — but a future session rebuilding them needs a
+  virtualenv.
+- Verified: `npm test` 49/49, `verify-rendered` 160/160, both new gates mutation-tested.
+
+## 3 October 2026 — content integrity rule, and a polish pass (uncommitted until the owner says so)
+**The rule (now gated in `verify-museum.mjs`):** the site is His Highness's own collection. A
+watch seen only on another family member, or a photograph of someone else, never enters it,
+whatever a spotter's caption says. Uncertain attributions stay unpublished and are flagged.
+No "Al Nuaimi family" section. The gate refuses, with the evidence recorded beside each rule:
+- RM 67-01 — the posts show H.H. Sheikh Humaid bin Rashid Al Nuaimi, Ruler of Ajman;
+- RM 27-03 and any mention of Sheikh Rashid bin Humaid bin Rashid Al Nuaimi — the three
+  Time Keeper KW photographs the owner sent on 3 Oct show him, not His Highness. They were
+  **not added**; their SHA-256 hashes are blocked in `dist/` and `source-media/`;
+- Tudor Black Bay — the post names Sheikh Ammar but shows a different man;
+- the "Time Keeper" publisher mark;
+- any wear claim without a photograph of His Highness.
+Mutation-tested: a renamed copy of a refused photograph and an "RM 27-03" name both fail.
+
+**Audit findings left as they are (need the owner):** the 6264 and 6241 Daytonas still look
+like one watch (`identityReview` on both); four model names repeat (Tourbillon Souverain,
+Daytona Paul Newman, Royal Oak Perpetual Calendar, Calatrava), each a different reference.
+
+**Polish in this pass:** gzip for text from `serve.mjs` (watches.json 184→33 KB, watch3d.js
+581→150 KB; first-view weight down 30–70% per page); the 320 px English masthead and the
+Collection search no longer overflow; the maison filter row fades at its edge to show it
+scrolls; the detail sheet returns focus to whatever opened it (story chapters included);
+Arabic spec values use Arabic-Indic digits like the year; failed photographs everywhere show
+the quiet "image unavailable" note, and decorative reel frames simply drop out.
+
+## 2 October 2026 — `museum-vision` is now the preview of PR #43
+- **Live site (unchanged):** `museum-current` → https://museum-current-production.up.railway.app,
+  deployment `c0fe8fe2`, serving `main` @ `88013ab`. GitHub Pages (`docs/`) is historical, not the site.
+- **Preview:** Railway's free plan refused a new service, so the owner chose to reuse the legacy
+  `museum-vision` (idle; last build failed 26 Sep). It is now pinned to `feat/one-of-not-many`
+  @ `847b068`, built by `museum/Dockerfile` (which runs `npm test`), started with
+  `node scripts/serve.mjs`, healthcheck `/healthz`, no watch patterns (the old `__retired__/never/**` pattern, and then
+  `museum/**` on a docs-only commit, made Railway skip the build). Sleep mode stays on.
+  URL: https://museum-vision-production.up.railway.app
+- To preview a later commit, reconnect `museum-vision` to that SHA. Production is released only
+  by the owner's merge to `main`, then reconnecting `museum-current` (see 26 Sep notes).
+- **Owner review of the preview (2 Oct), acted on in the same PR:**
+  - *Films:* only `Air31Kly7Ys` stays. The second film (prices on screen) became a written
+    story on the Collection page: five chapters, each drawn from its piece's ledger record, each
+    with the royal image, and no prices. The player crop is now proportional (`-9%/118%`), not
+    a fixed 60 px, so phones no longer lose the picture.
+  - *Royal images:* the four third-party composites that laid a render over His Highness are
+    now diptychs (him | the complete watch). The maker cut-outs' half-transparent smears are
+    flattened onto black. Four new owner-supplied photographs show him wearing the Tourbillon
+    Souverain (jade), the 5278 "Horse", the 5470P and the 5178G; the last two move from
+    portrait pairings to photographs (38 photographs, 7 portrait pairings). Not used, by rule:
+    the RM 67-01 posts (the Ruler, his father), the Tudor post (a different man), and the
+    5531G, 5610 and black split-seconds chronograph (not in the ledger; the owner decides).
+  - *Anatomy:* a 3D watch (`scripts/watch3d.src.js`, bundled by `scripts/build-watch3d.mjs`
+    into `dist/watch3d.js`, 149.6 KB gzip, gated at 160) now carries all twelve parts as real
+    objects: case and lugs, bezel, sapphire crystal, dial and indices, hands on Ajman time, a
+    knurled crown and pushers, and a running movement behind an exhibition caseback (barrel,
+    train, escapement, balance and hairspring, rotor, skeleton bridges and jewels). Choosing a
+    part turns the watch to it, lifts the crystal or bezel away, and parks the rotor clear;
+    dragging turns it; tapping a part selects its card. It loads only on Watchmaking, only
+    with WebGL, only as the stage nears the screen; the SVG drawing remains the fallback. A
+    generic watch, not a maison's design — no Cartier or other model was copied.
+  - *Phones:* the chapter bar no longer sticks, so the stage sits under the masthead on an
+    opaque ground and the cards never show behind it.
+- PR #42 (Codex) adds shared Claude/Codex rules only (`AGENTS.md`, three skills mirrored in
+  `.claude/skills/` and `.agents/skills/`); no site code.
+
+## 29 September 2026 — "One of not many" (branch `feat/one-of-not-many`, draft PR — not merged, not deployed)
+Built from the owner's *Cloud Code Build Pack — One of Not Many*. The companion vision brief
+(`cloud-code-brief-one-of-not-many.md`) was **not** attached — the build pack arrived twice —
+so every judgement of tone below was made from the pack alone. The owner reviews before any merge.
+
+**Audit appendix (commit `e8a7bca`, executed first, line by line).** Nav back to plain names
+(الرئيسية / المجموعة / المعرض / صاحب السمو / صناعة الساعات) — this **supersedes the 27 Sept
+Diwan / Riwaq / Craft names** below. «مجلس الوقت / The Majlis of Time» is gone from wordmark,
+veil, colophon and titles, replaced by his name. The two AI-written couplets are replaced by the
+owner's line «الوقتُ انعكاسٌ للقيادة والانضباط والوعي الراقي», **unattributed** — no published
+source was found in that exact wording. Outbound timeline links removed; sources kept in
+`build-pages.mjs` as provenance only. Not needed: `collection-film.mp4`, stale
+`watchmaking.js` / `vision.*` are not on main; every page already had a `<title>`.
+
+**Motion foundation.** GSAP **core only** (3.15.0) + Lenis (1.3.26), self-hosted in
+`dist/vendor/`, refreshed only by `scripts/vendor.mjs` (pinned). No ScrollTrigger / Draggable /
+Inertia / SplitText / Flip — the museum's own reveal, drag, inertia and word-split code replaces
+them (with them the budget would have been ~68 KB before any of our code). `dist/royal.js` is the
+motion layer and the **only** place the libraries load; under `prefers-reduced-motion` it paints
+one still frame of the paper and fetches nothing. One loop: `gsap.ticker` drives Lenis and the
+paper. **Three curves, nothing else**, CSS and GSAP alike: entry `expo.out` = `--ease-entry`,
+ambient `sine.inOut` = `--ease-ambient`, hover `power2.out` = `--ease-hover` (150 ms).
+
+**The paper.** Raw WebGL1 marbling, half resolution, 24 fps, behind every light page. Its mood
+follows Ajman's hour (dawn → sand → pearl). Film grain at 3.5 % over everything; gold dust in the
+dark rooms (Time Machine, crown room). The veins are deliberately shallow: bronze labels hold
+**7.18:1** on the darkest vein with the grain at its mean (gated — a first draft measured 6.98).
+
+**The Time Machine** (Watchmaking hero). A drawn watch that keeps Ajman time at rest (8 beats/s)
+and names *the present* to screen readers. Pull and turn the crown (or the dial, wheel, keys) and
+the hands, era register and year aperture travel 1954 → 2025, clicking into detents at each year
+a model in the ledger was introduced; the decade's pieces appear beneath. Decade rail with counts,
+`#era-1970s`-style deep links, ← → mirrored in Arabic, Escape returns to the present, haptic tick
+only under a hand on the crown. Every year and count comes from `watches.json`.
+
+**Crown pieces** (Home, «ستُّ قطع. كلٌّ منها واحدةٌ من قِلّة.»). Chosen by one rule: six kinds of
+rarity, each named from the piece's own ledger record — survival (6100 Chinese Dragon), emblem
+(6263 Quraysh), mechanism (3939HP), hand (FFC), art (RM 68-01 Kongo), ending (5711 Olive). Each
+enthroned with His Highness, with a liquid-metal hover on fine pointers only. **Owner to confirm
+the six.**
+
+**Films** (Collection only): `Air31Kly7Ys`, `HFt8kspnTwg`, behind our own posters of His Highness.
+Nothing from the host loads until the play button is pressed; then the no-cookie player runs with
+`controls:0` under our own pause / mute / close bar, its title and chrome cropped out of frame. If it
+cannot load, a quiet bilingual note says so. **The IDs could not be played from the build sandbox
+(egress blocked), so the owner should press play once on a preview.**
+
+**Also:** the veil exits as a clip-path wipe with a hard 7 s fallback and tells the hero when it
+lifts; anatomy hotspots N°1–N°12 sit on the stage below the Time Machine, and the callout carries
+the card's own number; a jeweller's cursor and magnetic buttons on fine pointers only, appearing
+on the first mouse move.
+
+**Weight.** All shipped script 59.3 KB gzip (gated ≤ 84): GSAP 28.3 + Lenis 5.4 + `royal.js` 6.3 +
+`app.js` 20.5. Added over main ≈ **46.7 KB** against the pack's ~70 KB.
+
+**Gates added** (`verify-museum.mjs`, all mutation-checked — 14 mutations, 14 caught): shader AAA
+floor, grain ceiling, the three curves pinned to their GSAP twins, no bare keyword curves, vendor
+never in a page, reduced motion never fetches, script budget, and the owner's film rule (host
+references, one API load from `playFilm`, click-only start, Collection-only, exact IDs).
+**Tests:** 47 (was 37) — Time Machine in both readings, deep link, crowns, films (one load, our
+controls, error path), hotspots, veil event, `royal.js` smoke; windows now always close, so a
+failing test can no longer hang the run. Rendered gate 160/160.
+
+**Flagged, deliberately not fixed** (each needs the owner):
+- `rolex-daytona-paul-newman-6264-green-strap` and `rolex-daytona-6241-john-player-special` — the
+  images look like the same watch (identity review open).
+- Undated: `rolex-daytona-diw-motley-carbon`, `artisans-de-geneve-andrea-pirlo-rolex-submariner`
+  (shown under "Undated" on the rail). `rolex-daytona-6265-black-dial` carries only "1970s", so it
+  sits in that decade with no detent.
+- The 45th piece (`fp-journe-chronographe-monopoussoir-rattrapante-titanium`) — still unrequested
+  by the build pack; untouched.
+- 13 citations without URLs — untouched.
 
 ## 27 September 2026 — nav names, a verse, and the anatomy stage (rest of the wider pass)
 The owner chose the recommended option on all four questions this pass raised (see the

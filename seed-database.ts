@@ -344,10 +344,21 @@ async function seed() {
 
   console.log("\n👤 Seeding admin user...");
 
-  const hashedPassword = await bcrypt.hash("MOATH123", 10);
+  // The password is supplied at run time and never stored here: this repository is
+  // public, so a literal would be a published credential.
+  const adminUsername = process.env.SEED_ADMIN_USERNAME;
+  const adminPassword = process.env.SEED_ADMIN_PASSWORD;
+  if (!adminUsername || !adminPassword) {
+    throw new Error(
+      "Set SEED_ADMIN_USERNAME and SEED_ADMIN_PASSWORD before seeding. " +
+        "Nothing is baked in — choose a password that has never been committed.",
+    );
+  }
+
+  const hashedPassword = await bcrypt.hash(adminPassword, 10);
 
   await db.insert(schema.adminUsers).values({
-    username: "MOATH",
+    username: adminUsername,
     passwordHash: hashedPassword,
     fullName: "Administrator",
     email: "admin@sheikhammargallery.com",
@@ -355,7 +366,7 @@ async function seed() {
     isActive: true,
   });
 
-  console.log("  ✓ Admin user created (username: MOATH, password: MOATH123)");
+  console.log(`  ✓ Admin user created (username: ${adminUsername})`);
 
   // ============================================================================
   // DONE
