@@ -8,6 +8,7 @@
 // Bundled by scripts/build-vitrine3d.mjs into dist/vitrine3d.js (three.js, MIT).
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import GLYPHS from './glyphs.json';
 
 const TAU = Math.PI * 2;
 const MOBILE = typeof matchMedia === 'function' && (matchMedia('(pointer: coarse)').matches || innerWidth < 760);
@@ -485,6 +486,162 @@ function buildRoyalOak() {
   return { group: g, radius: 32 };
 }
 
+// 0 · Audemars Piguet Royal Oak Flying Tourbillon, steel, salmon dial with Eastern Arabic
+// numerals — the hero piece. Built to the photograph His Highness was seen wearing:
+// polar "tunnel" guilloché, applied numerals cut from the Amiri font, and a flying
+// tourbillon at six whose cage turns once a minute while the balance beats at 3 Hz.
+function glyphShapes(ch, size) {
+  const G = GLYPHS[ch], k = size / 1000, sp = new THREE.ShapePath(), tok = G.d.match(/[MLQCZ]|-?[\d.]+/g); let i = 0, c = 'M';
+  const n = () => +tok[i++] * k, ny = () => -tok[i++] * k;
+  while (i < tok.length) {
+    if (/[MLQCZ]/.test(tok[i])) c = tok[i++];
+    if (c === 'M') sp.moveTo(n(), ny()); else if (c === 'L') sp.lineTo(n(), ny());
+    else if (c === 'Q') sp.quadraticCurveTo(n(), ny(), n(), ny());
+    else if (c === 'C') sp.bezierCurveTo(n(), ny(), n(), ny(), n(), ny());
+    else if (c === 'Z') { const sub = sp.currentPath; if (sub) sub.autoClose = true; }
+  }
+  return { shapes: sp.toShapes(true), w: (G.bb[2] - G.bb[0]) * k, x0: G.bb[0] * k, cy: -(G.bb[1] + G.bb[3]) / 2 * k };
+}
+// a numeral in applied, polished metal; digits run left to right
+function numeral(str, size, mat) {
+  const g = new THREE.Group(), parts = [...str].map(ch => glyphShapes(ch, size)), gap = size * .06;
+  let x = 0; const total = parts.reduce((s, p) => s + p.w, 0) + gap * (parts.length - 1);
+  for (const p of parts) {
+    const geo = new THREE.ExtrudeGeometry(p.shapes, { depth: .26, bevelEnabled: true, bevelThickness: .1, bevelSize: .055, bevelSegments: 3, curveSegments: 10 });
+    geo.translate(-total / 2 + x - p.x0, -p.cy, 0); geo.computeVertexNormals();
+    g.add(new THREE.Mesh(geo, mat)); x += p.w + gap;
+  }
+  return g;
+}
+function gearShape(r, teeth, depth = .32, holes = []) {
+  const pts = []; for (let i = 0; i < teeth * 4; i++) { const a = i * TAU / (teeth * 4), q = i % 4; const rr = q === 1 || q === 2 ? r : r - depth; pts.push(V2(Math.cos(a) * rr, Math.sin(a) * rr)); }
+  return shapeOf(pts, holes);
+}
+function buildRoyalOakTourbillon() {
+  const g = new THREE.Group(), pol = metal('steel', 'polished'), br = metal('steel', 'brushed', [1 / 4, 1 / 4]);
+  // ——— case, gasket, bezel, screws (41 mm)
+  const pts = [...circlePts(19.5, 64), V2(13.4, 23), V2(-13.4, 23), V2(13.4, -23), V2(-13.4, -23), V2(15.5, 17), V2(-15.5, 17), V2(15.5, -17), V2(-15.5, -17)];
+  g.add(slab(chaikin(hull(pts), 1), -4.6, 5, [br, pol], { bevel: .6, holes: [circlePts(15.6, 160)] }));
+  g.add(slab(circlePts(17.5, 96), -5.5, 1.2, [pol, pol], { bevel: .4 }));
+  const mvt = new THREE.Mesh(new THREE.CircleGeometry(15.7, 96), new THREE.MeshPhysicalMaterial({ color: 0x24262a, metalness: .8, roughness: .45 })); mvt.position.z = -3.3; g.add(mvt);
+  g.add(lathe([[15.65, -3.3], [15.65, .5]], new THREE.MeshPhysicalMaterial({ color: 0x1a1b1e, metalness: .6, roughness: .5 }), 160));
+  g.add(slab(polyFlat(8, 18.9, 0), .2, .5, [0, 0].map(() => new THREE.MeshPhysicalMaterial({ color: 0x1c1d20, roughness: .55, metalness: .2 })), { bevel: .1, holes: [circlePts(15.3, 128)] }));
+  g.add(slab(polyFlat(8, 18.4, 0), .7, 1.6, [br, pol], { bevel: .55, holes: [circlePts(15.1, 128)], segs: 5 }));
+  for (let i = 0; i < 8; i++) {
+    const a = (i + .5) * TAU / 8, R = 16.9 / Math.cos(Math.PI / 8) * .93, s = new THREE.Group();
+    const head = new THREE.Mesh(new THREE.CylinderGeometry(1.05, 1.1, .5, 6), pol); head.rotation.x = Math.PI / 2; head.rotation.y = a; s.add(head);
+    const slot = new THREE.Mesh(new THREE.BoxGeometry(1.15, .16, .2), blackMat(.6)); slot.position.z = .2; slot.rotation.z = -a; s.add(slot);
+    s.position.set(Math.sin(a) * R, Math.cos(a) * R, 2.5); g.add(s);
+  }
+  // crown with flutes, and its guard collar
+  const crown = new THREE.Group(); const cb = cyl(2.7, 3, pol, 10); cb.rotation.y = Math.PI / 2; crown.add(cb);
+  const tube = cyl(1.4, 2, pol, 32); tube.rotation.y = Math.PI / 2; tube.position.x = -2.2; crown.add(tube);
+  crown.position.set(21.2, 0, -1.6); g.add(crown);
+  // ——— dial: polar "tunnel" guilloché, salmon, with the tourbillon aperture at six
+  const R = 15.1, AX = 0, AY = -7.8, AR = 5.6;
+  const SZ = MOBILE ? 1536 : 3072, N = 48, Q = 1 + TAU / N;
+  const hCan = canvas(SZ), hc = hCan.getContext('2d'), hd = hc.createImageData(SZ, SZ), cCan = canvas(SZ), cc = cCan.getContext('2d'), cd = cc.createImageData(SZ, SZ);
+  for (let py = 0; py < SZ; py++) for (let px = 0; px < SZ; px++) {
+    const x = (px + .5) / SZ * 2 * R - R, y = R - (py + .5) / SZ * 2 * R, r = Math.hypot(x, y), i = (py * SZ + px) * 4;
+    let hgt = 0, lit = 0;
+    if (r > .9 && r < 13.9) {
+      const u = (Math.atan2(y, x) / TAU * N + N) % 1, v = (Math.log(r / .9) / Math.log(Q)) % 1;
+      const e = Math.min(u, 1 - u, v, 1 - v); hgt = Math.min(1, Math.max(0, (e - .06) / .14)); lit = e;
+    } else if (r >= 13.9) hgt = .55;
+    const hv = hgt * 255 | 0; hd.data[i] = hd.data[i + 1] = hd.data[i + 2] = hv; hd.data[i + 3] = 255;
+    // colour: warm salmon, grooves a shade deeper, a soft bloom toward the centre
+    const bloom = Math.max(0, 1 - r / 15) * 18, groove = hgt < .5 ? 22 * (1 - hgt * 2) : 0;
+    cd.data[i] = Math.min(255, 226 + bloom - groove * .6); cd.data[i + 1] = Math.min(255, 150 + bloom * .7 - groove); cd.data[i + 2] = Math.min(255, 118 + bloom * .5 - groove); cd.data[i + 3] = 255;
+  }
+  hc.putImageData(hd, 0, 0); cc.putImageData(cd, 0, 0);
+  cc.save(); cc.setTransform(SZ / (2 * R), 0, 0, SZ / (2 * R), SZ / 2, SZ / 2);
+  cc.strokeStyle = 'rgba(120,70,48,.55)'; cc.lineWidth = .05; cc.beginPath(); cc.arc(0, 0, 14.05, 0, TAU); cc.stroke();
+  for (let k = 0; k < 60; k++) { const a = k * TAU / 60; cc.lineWidth = k % 5 ? .05 : .09; cc.beginPath(); cc.moveTo(...at(14.15, a)); cc.lineTo(...at(k % 5 ? 14.6 : 14.85, a)); cc.stroke(); }
+  cc.fillStyle = 'rgba(95,55,38,.8)'; cc.font = '500 .55px "Helvetica Neue", Arial'; cc.textAlign = 'center'; cc.fillText('SWISS MADE', 0, 14.55 - .05);
+  cc.restore();
+  const hTex = (() => { // height → normal
+    const src = hd.data, out = hc.createImageData(SZ, SZ), o = out.data, H = (x, y) => src[(Math.min(SZ - 1, Math.max(0, y)) * SZ + Math.min(SZ - 1, Math.max(0, x))) * 4] / 255, s = 2.2;
+    for (let y = 0; y < SZ; y++) for (let x = 0; x < SZ; x++) { const dx = (H(x + 1, y) - H(x - 1, y)) * s, dy = (H(x, y + 1) - H(x, y - 1)) * s, l = Math.hypot(dx, dy, 1), i = (y * SZ + x) * 4; o[i] = (-dx / l * .5 + .5) * 255; o[i + 1] = (dy / l * .5 + .5) * 255; o[i + 2] = (1 / l * .5 + .5) * 255; o[i + 3] = 255; }
+    hc.putImageData(out, 0, 0); return toTex(hCan, { srgb: false });
+  })();
+  const dshape = shapeOf(circlePts(R, 192), [circlePts(AR, 96, AX, AY)]), dgeo = new THREE.ShapeGeometry(dshape, 24);
+  fixRingUV(dgeo, R);
+  const dialMat = new THREE.MeshPhysicalMaterial({ map: toTex(cCan), normalMap: hTex, normalScale: new THREE.Vector2(1.1, 1.1), roughness: .3, metalness: .45, clearcoat: .55, clearcoatRoughness: .12, sheen: .3, sheenColor: 0xffd2b0 });
+  const dial = new THREE.Mesh(dgeo, dialMat); dial.position.z = .55; g.add(dial);
+  // polished flange between dial and bezel
+  g.add(lathe([[14.95, .55], [15.25, 1.3], [15.35, 1.3]], pol, 160));
+  // ——— applied Eastern Arabic numerals, upright; six and seven give way to the tourbillon
+  const wg = metal('whiteGold', 'polished');
+  const nums = new THREE.Group(); nums.position.z = .56;
+  const AR_D = '٠١٢٣٤٥٦٧٨٩', toAr = n => String(n).replace(/\d/g, d => AR_D[d]);
+  for (let hr = 1; hr <= 12; hr++) {
+    if (hr === 6) continue;
+    const side = hr === 5 || hr === 7, a = hr / 12 * TAU + (hr === 5 ? -.1 : hr === 7 ? .1 : 0), rr = side ? 12.5 : 11.55, m = numeral(toAr(hr), side ? 3.1 : hr >= 10 ? 3.5 : 3.7, wg);
+    m.position.set(Math.sin(a) * rr, Math.cos(a) * rr, 0); nums.add(m);
+  }
+  g.add(nums);
+  // ——— hands: faceted batons in white gold, at the catalogue's ten past ten
+  const faceted = (L, w, tail) => { const s = shapeOf([V2(0, L + .4), V2(w / 2, L - .3), V2(w / 2, 0), V2(w * .35, -tail), V2(-w * .35, -tail), V2(-w / 2, 0), V2(-w / 2, L - .3)]); const geo = new THREE.ExtrudeGeometry(s, { depth: .12, bevelEnabled: true, bevelThickness: .16, bevelSize: w * .42, bevelSegments: 1, curveSegments: 4 }); geo.computeVertexNormals(); return geo; };
+  const hh = { h: new THREE.Group().add(new THREE.Mesh(faceted(8.4, 1.25, 1.5), wg)), m: new THREE.Group().add(new THREE.Mesh(faceted(12.9, 1.05, 1.6), wg)) };
+  hh.h.position.z = 1.25; hh.m.position.z = 1.6; setTime(10, 10, 0, hh); g.add(hh.h, hh.m, capCyl(wg, .95, 1.95));
+  // ——— movement visible through the aperture
+  const plateMat = new THREE.MeshPhysicalMaterial({ color: 0x2c2e33, metalness: .85, roughness: .38, normalMap: normalTex(512, (h2, s2) => { for (let k = 0; k < 900; k++) { const x = rnd() * s2, y = rnd() * s2, r = 10 + rnd() * 8, grd = h2.createRadialGradient(x, y, 0, x, y, r); grd.addColorStop(0, '#9a9a9a'); grd.addColorStop(.8, '#6a6a6a'); grd.addColorStop(1, 'rgba(128,128,128,0)'); h2.fillStyle = grd; h2.beginPath(); h2.arc(x, y, r, 0, TAU); h2.fill(); } }, 2, { repeat: [1 / 6, 1 / 6] }) });
+  const well = lathe([[AR + .05, .55], [AR + .05, -3.2], [0, -3.2]], plateMat, 96); well.position.set(AX, AY, 0); g.add(well);
+  const bevelRing = lathe([[AR - .02, .56], [AR + .45, .95], [AR + .6, .95]], pol, 128); bevelRing.position.set(AX, AY, 0); g.add(bevelRing);
+  const gold = new THREE.MeshPhysicalMaterial({ color: 0xe8c78c, metalness: 1, roughness: .18 });
+  const fixedWheel = new THREE.Mesh(new THREE.ExtrudeGeometry(gearShape(5.3, 74, .22, [circlePts(4.6, 120)]), { depth: .35, bevelEnabled: false, curveSegments: 4 }), gold);
+  fixedWheel.position.set(AX, AY, -2.2); g.add(fixedWheel);
+  // the cage: lower frame, three polished arms (flying — no bridge above), balance, escapement
+  const cage = new THREE.Group(); cage.position.set(AX, AY, -1.2); g.add(cage);
+  const steelPol = metal('steel', 'polished'), ruby = new THREE.MeshPhysicalMaterial({ color: 0xd81b55, roughness: .05, metalness: 0, transmission: .35, thickness: .5, clearcoat: 1, emissive: 0x3a0010 });
+  cage.scale.setScalar(.9);
+  cage.add(lathe([[4.25, -.9], [4.6, -.9], [4.6, -.55], [4.25, -.55]], steelPol, 96));
+  for (let k = 0; k < 3; k++) {
+    const a = k * TAU / 3 + Math.PI / 2, armG = new THREE.Group(); armG.rotation.z = a;
+    const arm = slab(chaikin([V2(0, -.42), V2(4.9, -.3), V2(5.25, 0), V2(4.9, .3), V2(0, .42)], 2), 1.15, .38, [steelPol, steelPol], { bevel: .12 }); armG.add(arm);
+    const pad = cyl(.62, .4, steelPol, 32); pad.position.set(4.95, 0, 1.34); armG.add(pad);
+    const scr = cyl(.36, .28, steelPol, 24); scr.position.set(4.95, 0, 1.6); armG.add(scr);
+    const slot = new THREE.Mesh(new THREE.BoxGeometry(.55, .09, .1), blackMat(.7)); slot.position.set(4.95, 0, 1.75); slot.rotation.z = k; armG.add(slot);
+    const post = cyl(.26, 2.1, steelPol, 16); post.position.set(4.42, 0, .25); armG.add(post);
+    cage.add(armG);
+  }
+  const hub = cyl(1.05, .5, steelPol, 48); hub.position.z = 1.4; cage.add(hub);
+  const jewel = new THREE.Mesh(new THREE.SphereGeometry(.42, 32, 16, 0, TAU, 0, Math.PI / 2), ruby); jewel.rotation.x = Math.PI / 2; jewel.position.z = 1.62; cage.add(jewel);
+  // balance wheel: gold rim with two arms and eight timing screws; blued hairspring
+  const balance = new THREE.Group(); balance.position.z = .15; cage.add(balance);
+  balance.add(new THREE.Mesh(new THREE.TorusGeometry(3.25, .2, 12, 96), gold));
+  for (const a of [0, Math.PI]) { const b = new THREE.Mesh(new THREE.BoxGeometry(6.4, .34, .18), gold); b.rotation.z = a / 2; balance.add(b); }
+  for (let k = 0; k < 8; k++) { const a = k * TAU / 8, sc = cyl(.22, .34, gold, 12); sc.rotation.z = a; sc.rotation.y = Math.PI / 2; sc.position.set(Math.cos(a) * 3.5, Math.sin(a) * 3.5, 0); balance.add(sc); }
+  const springPts = []; for (let k = 0; k <= 520; k++) { const t = k / 520, a = t * 11 * TAU, r = .45 + t * 1.55; springPts.push(new THREE.Vector3(Math.cos(a) * r, Math.sin(a) * r, .32)); }
+  const spring = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(springPts), 1200, .022, 5, false), new THREE.MeshPhysicalMaterial({ color: 0x33427a, metalness: .9, roughness: .3 }));
+  cage.add(spring);
+  const esc = new THREE.Mesh(new THREE.ExtrudeGeometry(gearShape(1.15, 15, .3, [circlePts(.6, 24)]), { depth: .2, bevelEnabled: false }), steelPol); esc.position.set(-2.4, -1.4, -.5); cage.add(esc);
+  const fork = slab([V2(-.2, -1.5), V2(.2, -1.5), V2(.25, 1.5), V2(-.25, 1.5)], -.2, .18, [steelPol, steelPol], { bevel: 0 }); fork.position.set(-1.2, -.9, 0); fork.rotation.z = .9; cage.add(fork);
+  // ——— crystal
+  g.add(lathe([[0, 2.45], [15.2, 2.42], [15.3, 2]], glassMat(), 96));
+  // ——— bracelet
+  const loop = wristLoop({ lugY: 22.4, lugZ: -2.3, ry: 27, rz: 21.5 });
+  g.add(chain(loop, 6.6, (i, n, k) => {
+    const L = new THREE.Group(), taper = 1 - (1 - Math.abs(k - .5) * 2) * .32, w = Math.round(26.5 * taper * 4) / 4;
+    const b = new THREE.Mesh(rbox(w, 4.6, 3.1, .8), br); b.position.y = .8; L.add(b);
+    for (const sx of [-1, 1]) { const s2 = new THREE.Mesh(rbox(w * .3, 1.7, 2.3, .6), pol); s2.position.set(sx * w * .27, -2.45, -.25); L.add(s2); }
+    return L;
+  }, { start: .5, end: .5 }));
+  g.add(claspBlock(loop, 17, br, pol));
+  g.scale.setScalar(41 / 39);
+  // ——— motion: cage turns once a minute; balance at 21,600 vph (3 Hz); escape wheel steps with it
+  let t0 = null;
+  const tick = t => {
+    if (t0 === null) t0 = t; const s = t - t0;
+    cage.rotation.z = -s / 60 * TAU;
+    balance.rotation.z = 1.75 * Math.sin(s * TAU * 3);
+    spring.rotation.z = balance.rotation.z * .55; spring.scale.setScalar(1 + .025 * Math.sin(s * TAU * 3));
+    esc.rotation.z = -Math.floor(s * 6) / 15 * TAU / 2;
+    fork.rotation.z = .9 + .12 * Math.sign(Math.sin(s * TAU * 3));
+  };
+  return { group: g, radius: 33, tick };
+}
+
 // 5 · Richard Mille RM 67-02 — Quartz TPT tonneau, skeleton calibre, rubber strap
 function tonneau(a, b, n = 3.2, N = 160, bulge = .06) {
   return Array.from({ length: N }, (_, i) => { const t = i * TAU / N, c = Math.cos(t), s = Math.sin(t); const x = a * Math.sign(c) * Math.abs(c) ** (2 / n) * (1 + bulge * (1 - s * s)), y = b * Math.sign(s) * Math.abs(s) ** (2 / n); return V2(x, y); });
@@ -540,6 +697,7 @@ function buildRM() {
 }
 
 export const PIECES = [
+  { id: 60005, key: 'royal-oak-tourbillon', build: buildRoyalOakTourbillon },
   { id: 60020, key: 'nautilus', build: buildNautilus },
   { id: 60006, key: 'royal-oak', build: buildRoyalOak },
   { id: 60011, key: 'paul-newman', build: buildPaulNewman },
@@ -586,8 +744,9 @@ export function mount(stage, { background = 0xf4f2ee, onReady, onSelect, reduced
 
   // pixel budget: interactive frames light, the resting frame supersampled toward 4K
   const DPR = devicePixelRatio || 1, liveDPR = Math.min(DPR, MOBILE ? 1.5 : 1.25), maxPixels = 3840 * 2160 * 1.15;
+  let animDPR = Math.min(DPR, MOBILE ? 1.6 : 2);
   let w = 1, h = 1, hiDPR = Math.min(DPR * (MOBILE ? 1 : 1.5), 3), rest = true;
-  function resize() { const r = stage.getBoundingClientRect(); w = Math.max(1, r.width); h = Math.max(1, r.height); hiDPR = Math.min(DPR * (MOBILE ? 1 : 1.5), 3, Math.sqrt(maxPixels / (w * h))); renderer.setPixelRatio(rest ? hiDPR : liveDPR); renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); fit(); dirty(); }
+  function resize() { const r = stage.getBoundingClientRect(); w = Math.max(1, r.width); h = Math.max(1, r.height); hiDPR = Math.min(DPR * (MOBILE ? 1 : 1.5), 3, Math.sqrt(maxPixels / (w * h))); animDPR = Math.min(DPR, MOBILE ? 1.6 : 2, Math.sqrt(2560 * 1600 / (w * h))); renderer.setPixelRatio(rest ? (current && current.tick && !reduced ? animDPR : hiDPR) : liveDPR); renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); fit(); dirty(); }
 
   // camera distance fitted to the piece; zoom is a multiplier on it
   let dist = 120, zoom = 1, zoomGoal = 1;
@@ -603,13 +762,20 @@ export function mount(stage, { background = 0xf4f2ee, onReady, onSelect, reduced
   let raf = 0, last = 0, hiTimer = 0;
   function dirty() { rest = false; clearTimeout(hiTimer); hiTimer = 0; if (renderer.getPixelRatio() !== liveDPR) { renderer.setPixelRatio(liveDPR); draw(); } if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } }
   function settle() { clearTimeout(hiTimer); hiTimer = setTimeout(() => { hiTimer = 0; rest = true; renderer.setPixelRatio(hiDPR); renderer.setSize(w, h, false); draw(); }, 140); }
-  function draw() { holder.quaternion.copy(q); camera.position.set(0, 0, dist * zoom); camera.lookAt(0, 0, 0); renderer.render(scene, camera); }
+  const target = new THREE.Vector3();
+  function draw() { holder.quaternion.copy(q); camera.position.set(target.x, target.y, dist * zoom); camera.lookAt(target); renderer.render(scene, camera); }
   function frame(now) {
     const dt = Math.min(.05, (now - last) / 1000); last = now; raf = 0; let moving = false;
     if (!dragging && vel.lengthSq() > 1e-6) { turn(vel.x * dt, vel.y * dt); const k = Math.exp(-dt * 3.4); vel.multiplyScalar(k); moving = vel.lengthSq() > 1e-5; if (!moving) vel.set(0, 0); }
     if (Math.abs(zoomGoal - zoom) > 1e-4) { zoom += (zoomGoal - zoom) * (1 - Math.exp(-dt * 9)); moving = true; } else zoom = zoomGoal;
     if (homing) { homing.t = Math.min(1, homing.t + dt / .9); const e = 1 - (1 - homing.t) ** 3; q.slerpQuaternions(homing.from, HOME, e); if (homing.t < 1) moving = true; else homing = null; }
     if (dragging) moving = true;
+    const ticking = !!(current && current.tick && !reduced && !window.__vitrineManualClock);
+    if (ticking) current.tick(now / 1000);
+    if (!moving && ticking) { // the movement is alive: keep drawing, at the resting resolution
+      if (!rest) { rest = true; renderer.setPixelRatio(animDPR); renderer.setSize(w, h, false); }
+      draw(); raf = requestAnimationFrame(frame); return;
+    }
     draw();
     if (moving) raf = requestAnimationFrame(frame); else settle();
   }
@@ -675,6 +841,7 @@ export function mount(stage, { background = 0xf4f2ee, onReady, onSelect, reduced
 
   const ro = new ResizeObserver(resize); ro.observe(stage); resize();
   onReady && onReady();
+  function tickAt(t) { if (current && current.tick) current.tick(t); draw(); }
   function pose(x, y, z = 0, zm = 1) { homing = null; vel.set(0, 0); q.setFromEuler(new THREE.Euler(x, y, z)); zoom = zoomGoal = zm; draw(); }
-  return { get velocity() { return [vel.x, vel.y]; }, get orientation() { return q.toArray().map(v => +v.toFixed(3)); }, get zoom() { return +zoom.toFixed(3); }, show, home, thumbnail, restoreView, pose, zoomBy: f => { zoomGoal = THREE.MathUtils.clamp(zoomGoal * f, ZMIN, ZMAX); dirty(); }, renderer, dispose() { ro.disconnect(); renderer.dispose(); } };
+  return { get velocity() { return [vel.x, vel.y]; }, get orientation() { return q.toArray().map(v => +v.toFixed(3)); }, get zoom() { return +zoom.toFixed(3); }, show, home, thumbnail, restoreView, pose, tickAt, aim(x, y) { target.set(x, y, 0); draw(); }, zoomBy: f => { zoomGoal = THREE.MathUtils.clamp(zoomGoal * f, ZMIN, ZMAX); dirty(); }, renderer, dispose() { ro.disconnect(); renderer.dispose(); } };
 }

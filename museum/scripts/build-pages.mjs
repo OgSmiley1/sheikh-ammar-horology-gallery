@@ -679,26 +679,38 @@ ${b('p', 'المعرفة لا تُذهب الدهشة؛ بل تجعل التفا
 const vitrine = shell({
   page: 'vitrine', route: '/vitrine/',
   titleAr: 'بين يديك | الشيخ عمّار بن حميد النعيمي', titleEn: 'In Your Hands | Sheikh Ammar bin Humaid Al Nuaimi',
-  descAr: 'القطع التي ارتداها صاحب السمو، بأبعادها الثلاثة: أدِرها وقرّبها وتأمّل تفاصيلها.',
-  main: `<section class="v-room" aria-labelledby="vTitle">
+  descAr: 'الساعات التي ارتداها صاحب السمو، بأبعادها الثلاثة: أديروها وقرّبوها وتأمّلوا أدق تفاصيلها.',
+  main: `<section class="v-film" aria-labelledby="vFilmTitle">
+<video class="v-film-media" id="vFilm" autoplay muted loop playsinline preload="metadata" poster="/assets/vitrine/film-poster.jpg" aria-hidden="true"><source src="/assets/vitrine/film.mp4" type="video/mp4"></video>
+<div class="v-film-copy">
+<a class="v-film-down" href="#vitrine" aria-label="انتقلوا إلى العرض" data-label-ar="انتقلوا إلى العرض" data-label-en="Go to the vitrine">▾</a>
+${b('p', 'مجموعة بين يديك', 'The In Your Hands Collection', 'class="v-film-eyebrow"')}
+${b('h1', 'كل ساعة ارتداها صاحب السمو، بأبعادها الثلاثة', 'Every watch His Highness has worn, in three dimensions', 'id="vFilmTitle" class="v-film-title"')}
+</div>
+<button type="button" class="v-film-pause" id="vFilmPause" aria-pressed="false" data-label-ar="إيقاف الفيلم مؤقتًا" data-label-en="Pause the film" aria-label="إيقاف الفيلم مؤقتًا">❚❚</button>
+</section>
+<section class="v-room" id="vitrine" aria-labelledby="vTitle">
 <div class="v-stage" id="vStage"><p class="v-veil" id="vVeil" aria-hidden="true"></p></div>
-<nav class="v-rail" id="vRail" aria-label="القطع" data-label-ar="القطع" data-label-en="The pieces"></nav>
+<nav class="v-rail" id="vRail" aria-label="الساعات" data-label-ar="الساعات" data-label-en="The watches"></nav>
 <div class="v-caption" aria-live="polite">
-${b('p', 'بين يديك', 'In Your Hands', 'class="label"')}
 <p class="v-maison" id="vMaison"></p>
-<h1 class="v-title" id="vTitle"></h1>
-<p class="v-ref" id="vRef" dir="ltr"></p>
-<figure class="v-worn" id="vWorn"><img id="vWornImg" src="/images/sheikh/sheikh-portrait-2.jpg" alt="" width="96" height="96" loading="lazy">${b('figcaption', 'صاحب السمو بهذه القطعة', 'His Highness wearing this piece')}</figure>
-<button type="button" class="v-record link" id="vRecord">${b('span', 'السجل الكامل', 'The full record')}${arrow}</button>
+<h2 class="v-title" id="vTitle"></h2>
+<p class="v-ref" id="vRef"></p>
+<figure class="v-worn" id="vWorn"><img id="vWornImg" src="/images/sheikh/sheikh-portrait-2.jpg" alt="" width="96" height="96" loading="lazy">${b('figcaption', 'صاحب السمو مرتديًا هذه الساعة', 'His Highness wearing this watch')}</figure>
+<button type="button" class="v-record link" id="vRecord">${b('span', 'اكتشفوا المزيد', 'Discover more')}${arrow}</button>
 </div>
 <div class="v-tools">
-<button type="button" id="vZoomIn" aria-label="قرّب" data-label-ar="قرّب" data-label-en="Look closer">+</button>
-<button type="button" id="vZoomOut" aria-label="أبعِد" data-label-ar="أبعِد" data-label-en="Step back">−</button>
-<button type="button" id="vHome" aria-label="العودة إلى الواجهة" data-label-ar="العودة إلى الواجهة" data-label-en="Return to the front">⟲</button>
+<button type="button" id="vZoomIn" aria-label="صورة مقرّبة" data-label-ar="صورة مقرّبة" data-label-en="Close-up">+</button>
+<button type="button" id="vZoomOut" aria-label="عرض أوسع" data-label-ar="عرض أوسع" data-label-en="Wider view">−</button>
+<button type="button" id="vHome" aria-label="عرض أمامي" data-label-ar="عرض أمامي" data-label-en="Front view">⟲</button>
 </div>
-${b('p', 'اسحب لتُدير القطعة · قرّب بإصبعين أو بالعجلة · انقر مرتين للعودة', 'Drag to turn · pinch or scroll to look closer · double-tap to return', 'class="v-hint" id="vHint"')}
-${b('p', 'نماذج دراسية ثلاثية الأبعاد صنعها المتحف بنفسه، لا ملفات الدور، ولا تحمل شعاراتها.', 'Three-dimensional study models made by the museum — not the maisons’ files, and without their marks.', 'class="v-note"')}
-<noscript>${b('p', 'يحتاج هذا العرض إلى JavaScript وWebGL.', 'This view needs JavaScript and WebGL.', 'class="v-note"')}</noscript>
+${b('p', 'اسحبوا لتدوير الساعة · قرّبوا بإصبعين أو بالعجلة · انقروا مرتين للعرض الأمامي', 'Drag to turn the watch · pinch or scroll for a close-up · double-tap for the front view', 'class="v-hint" id="vHint"')}
+</section>
+<section class="v-specs" aria-labelledby="vSpecsTitle">
+${b('h2', 'مواصفات الساعة', 'Watch specifications', 'id="vSpecsTitle" class="v-specs-title"')}
+<dl class="v-specs-list" id="vSpecs"></dl>
+${b('p', 'نماذج ثلاثية الأبعاد أعدّها المتحف للدراسة، وليست ملفات الدور الصانعة، ولا تحمل شعاراتها.', 'Three-dimensional study models prepared by the museum — not the maisons’ own files, and without their marks.', 'class="v-note"')}
+<noscript>${b('p', 'يتطلّب هذا العرض JavaScript وWebGL.', 'This view requires JavaScript and WebGL.', 'class="v-note"')}</noscript>
 </section>
 <script type="module" src="/vitrine.js"></script>`
 });

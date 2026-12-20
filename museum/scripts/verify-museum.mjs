@@ -20,7 +20,12 @@ for (const [route, doc] of Object.entries(html)) {
   // Royal rules — see CLAUDE.md and the owner's 24 Sept 2026 directive.
   const header = doc.slice(doc.indexOf('<header'), doc.indexOf('</header>'));
   if (/[▶►]|ambientPause|play/i.test(header)) fail(`${route}: the header must carry no play control`);
-  if (/youtube|<video|<iframe/i.test(doc)) fail(`${route}: no raw video player or YouTube embed on a royal page`);
+  if (/youtube|<iframe/i.test(doc)) fail(`${route}: no YouTube embed or iframe on a royal page`);
+  // The owner's 20 Dec 2026 directive allows one ambient film, on /vitrine/ only: our own render,
+  // muted, looping, no native controls, served from this site.
+  const videos = doc.match(/<video\b[^>]*>[\s\S]*?<\/video>/gi) || [];
+  if (videos.length && route !== 'dist/vitrine/index.html') fail(`${route}: a film is allowed on /vitrine/ only`);
+  for (const v of videos) if (!/\bmuted\b/.test(v) || /\bcontrols\b/.test(v) || /src="(?!\/assets\/vitrine\/)/.test(v)) fail(`${route}: the vitrine film must be muted, without controls, from /assets/vitrine/`);
   for (const [, src] of doc.matchAll(/<img[^>]+src="([^"]+)"/g))
     if (!/^\/(images\/sheikh|images\/sheikh-examining-watches|assets\/royal)\b/.test(src)) fail(`${route}: image ${src} is not a photograph of His Highness`);
   if (doc.includes('watchmaking-event.webp')) fail(`${route}: watchmaking-event.webp is truncated and must not be published until re-supplied`);

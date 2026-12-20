@@ -854,3 +854,26 @@ picture{display:contents}
   .v-tools button{width:38px;height:38px}
 }
 @media (prefers-reduced-motion:reduce){.v-stage canvas,.v-hint,.v-rail button{transition:none}}
+
+/* ————— In Your Hands: the opening film, in the manner of the maisons' collection pages ————— */
+.v-film{position:relative;height:calc(100svh - var(--header));min-height:520px;overflow:hidden;background:#101114;color:#f4f1ea;isolation:isolate}
+.v-film-media{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%;z-index:-2}
+.v-film::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(10,10,12,.3) 0%,rgba(10,10,12,0) 26%,rgba(10,10,12,0) 44%,rgba(10,10,12,.55) 66%,rgba(10,10,12,.86) 100%)}
+.v-film-copy{position:absolute;inset-inline:var(--gutter);bottom:clamp(2.5rem,8vh,5.5rem);display:flex;flex-direction:column;align-items:center;text-align:center}
+.v-film-down{color:inherit;text-decoration:none;font-size:1.1rem;line-height:1;margin-bottom:1.1rem;opacity:.9;animation:vNudge 2.6s var(--ease-ambient) infinite}
+.v-film-eyebrow{margin:0 0 .9rem;font:400 .92rem/1.4 var(--sans);letter-spacing:.04em;opacity:.92}
+.v-film-title{margin:0;max-width:26ch;font:400 clamp(1.8rem,3.8vw,3.3rem)/1.22 var(--serif);text-wrap:balance;text-shadow:0 1px 24px rgba(0,0,0,.35)}
+html[lang="en"] .v-film-eyebrow{letter-spacing:.16em;text-transform:uppercase;font-size:.74rem}
+.v-film-pause{position:absolute;inset-inline-end:var(--gutter);bottom:1.4rem;width:36px;height:36px;border-radius:50%;border:1px solid rgba(244,241,234,.45);background:rgba(16,17,20,.25);color:inherit;font:400 .7rem/1 var(--sans);cursor:pointer}
+.v-film-pause:focus-visible,.v-film-down:focus-visible{outline:2px solid #f4f1ea;outline-offset:3px}
+@keyframes vNudge{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+.v-room{scroll-margin-top:var(--header)}
+.v-specs{max-width:56rem;margin:0 auto;padding:clamp(3rem,8vh,5.5rem) var(--gutter) 3rem}
+.v-specs-title{margin:0 0 1.6rem;font:400 clamp(1.5rem,2.6vw,2.2rem)/1.2 var(--serif);color:var(--ink)}
+.v-specs-list{margin:0;border-top:1px solid var(--hair)}
+.v-specs-list div{display:grid;grid-template-columns:minmax(8rem,14rem) 1fr;gap:1.5rem;padding:1rem 0;border-bottom:1px solid var(--hair)}
+.v-specs-list dt{font:500 .82rem/1.6 var(--sans);color:var(--ink-2)}
+.v-specs-list dd{margin:0;font:400 .98rem/1.7 var(--sans);color:var(--ink)}
+.v-specs .v-note{position:static;transform:none;width:auto;margin-top:1.4rem;text-align:start}
+@media (max-width:760px){.v-film-media{object-position:50% 60%}.v-specs-list div{grid-template-columns:1fr;gap:.25rem}}
+@media (prefers-reduced-motion:reduce){.v-film-down{animation:none}}
