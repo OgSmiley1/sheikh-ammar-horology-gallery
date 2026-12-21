@@ -170,6 +170,8 @@ runs 192 checks in a real browser: 6 pages, both languages, 8 viewports, both mo
       and from the Sept 2026 set — **Breitling** Avenger Blackbird (a 9th maison),
       Rolex **Day-Date "Puzzle"**, Patek ref. **1463 "Tasti Tondi"**,
       and a **Cartier** Tank, salmon dial, plus a second steel Tank (a 10th maison).
+      The September ledger (`museum/docs/SIGHTING_LEADS.md`) adds a Patek **5016P-018**, a
+      **Greubel Forsey** GMT Sport and an F.P. Journe **Chronographe FB**.
       `patron.jpg`'s own caption also named a **Cartier Crash** the ledger has never held.
       Treat every one as a lead, not a provenance (§8).
 - [ ] `docs/assets/emblem.png` — an authentic official Ajman emblem. Never generate one.
