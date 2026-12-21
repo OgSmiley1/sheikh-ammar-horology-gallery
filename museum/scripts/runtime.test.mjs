@@ -70,7 +70,9 @@ test('every rendered timepiece image shows His Highness', async () => {
     const { dom, doc } = await mount(route, 'ar');
     const srcs = [...doc.querySelectorAll('main img')].map(i => i.getAttribute('src'));
     assert.ok(srcs.length > 0);
-    for (const src of srcs) assert.match(src, /^\/(images\/sheikh|images\/sheikh-examining-watches|assets\/royal\/)/, `${route}: ${src}`);
+    // the makers' macro photographs are allowed only beside his own photograph with the piece
+    for (const src of srcs.filter(s => !s.startsWith('/assets/studio/light-'))) assert.match(src, /^\/(images\/sheikh|images\/sheikh-examining-watches|assets\/royal\/)/, `${route}: ${src}`);
+    for (const img of doc.querySelectorAll('main img[src^="/assets/studio/"]')) assert.ok(img.closest('.light-scene')?.querySelector('.light-open img[src^="/assets/royal/"]'), img.getAttribute('src'));
     dom.window.close();
   }
 });
@@ -421,6 +423,23 @@ test('six crown pieces, each shown with His Highness and numbered in the reading
   assert.match(doc.querySelector('#crownPieces').textContent, /The rarity of survival/);
   doc.querySelectorAll('#crownPieces .crown-stage')[3].click();
   assert.equal(doc.querySelector('#detailTitle').textContent, data.watches.find(x => x.slug === crowns[3]).nameEn);
+  dom.window.close();
+});
+
+test('a folio leads with his photograph, then offers the maker views, credited', async () => {
+  const { dom, doc } = await mount('collection', 'en');
+  doc.querySelector('[data-watch="patek-philippe-nautilus-perpetual-calendar-5740"]').click();
+  const views = [...doc.querySelectorAll('#views .view')];
+  assert.equal(views.length, 5);
+  assert.equal(views[0].getAttribute('aria-pressed'), 'true');
+  assert.match(doc.querySelector('#zoom img').getAttribute('src'), /^\/assets\/royal\//);
+  views[2].click();
+  assert.match(doc.querySelector('#zoom img').getAttribute('src'), /studio\/patek-philippe-nautilus-perpetual-calendar-5740-dial-1600\.webp$/);
+  assert.match(doc.querySelector('#viewCredit').textContent, /Patek Philippe/);
+  assert.equal(views[2].getAttribute('aria-pressed'), 'true');
+  views[0].click();
+  assert.match(doc.querySelector('#zoom img').getAttribute('src'), /^\/assets\/royal\//);
+  assert.doesNotMatch(doc.querySelector('#viewCredit').textContent, /Patek/);
   dom.window.close();
 });
 

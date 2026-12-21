@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "updated": "2026-09-24",
-  "rule": "Every timepiece is shown with H.H. Sheikh Ammar. No watch-only image is rendered anywhere on the public site. His face is never retouched.",
+  "updated": "2026-12-21",
+  "rule": "Every timepiece is shown with H.H. Sheikh Ammar. His photograph with the piece always leads. The maker's own photographs of the same reference may follow it on a folio, or stand beside it in the home sequence, credited to the maker (21 Dec 2026, scripts/build_studio_media.py). His face is never retouched.",
   "royalImages": {
     "builder": "museum/scripts/build_royal_media.py",
     "output": "museum/dist/assets/royal/<slug>.webp (800x800)",
@@ -82,5 +82,25 @@
       "editorialUse": "none until re-supplied",
       "notes": "Truncated: RIFF header declares 89,836 bytes, the file holds 15,009. It was rendering broken. The original JPEG (1000094550.jpg) is not in the repository."
     }
-  ]
+  ],
+  "officialPhotographs": {
+    "output": "museum/dist/images/sheikh/official/",
+    "builder": "museum/scripts/build_official_media.py",
+    "source": "https://www.ammarbinhumaid.ae/en/media-gallery-photos",
+    "files": [
+      "21.webp",
+      "40.webp",
+      "3.webp",
+      "26.webp",
+      "14.webp",
+      "11.webp"
+    ],
+    "treatment": "Cropped and scaled only."
+  },
+  "makerPhotographs": {
+    "output": "museum/dist/assets/studio/",
+    "builder": "museum/scripts/build_studio_media.py",
+    "rights": "Copyright of each maker; shown with credit, for reference.",
+    "sources": "the studio.source field of each record in dist/watches.json"
+  }
 }

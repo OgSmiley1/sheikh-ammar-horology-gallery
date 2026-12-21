@@ -26,12 +26,30 @@ for (const [route, doc] of Object.entries(html)) {
   const videos = doc.match(/<video\b[^>]*>[\s\S]*?<\/video>/gi) || [];
   if (videos.length && route !== 'dist/vitrine/index.html') fail(`${route}: a film is allowed on /vitrine/ only`);
   for (const v of videos) if (!/\bmuted\b/.test(v) || /\bcontrols\b/.test(v) || /src="(?!\/assets\/vitrine\/)/.test(v)) fail(`${route}: the vitrine film must be muted, without controls, from /assets/vitrine/`);
+  // The makers' own photographs may stand on a page only in «في الضوء», and only in a scene
+  // that also carries his photograph with that same piece (checked below).
   for (const [, src] of doc.matchAll(/<img[^>]+src="([^"]+)"/g))
-    if (!/^\/(images\/sheikh|images\/sheikh-examining-watches|assets\/royal)\b/.test(src)) fail(`${route}: image ${src} is not a photograph of His Highness`);
+    if (!/^\/assets\/studio\/light-\d-/.test(src) && !/^\/(images\/sheikh|images\/sheikh-examining-watches|assets\/royal)\b/.test(src)) fail(`${route}: image ${src} is not a photograph of His Highness`);
   if (doc.includes('watchmaking-event.webp')) fail(`${route}: watchmaking-event.webp is truncated and must not be published until re-supplied`);
 }
 
+// «في الضوء»: every scene shows His Highness wearing the piece it magnifies, credits the
+// maker, and opens that piece's folio.
+{
+  const scenes = html['dist/index.html'].split('<li class="light-scene">').slice(1).map(s => s.split('</li>')[0]);
+  if (scenes.length !== 7) fail(`home: expected 7 light scenes, found ${scenes.length}`);
+  if ((html['dist/index.html'].match(/\/assets\/studio\/light-\d-wide-1200\.webp"/g) || []).length !== scenes.length) fail('home: a maker photograph stands outside the light scenes');
+  for (const s of scenes) {
+    const slug = s.match(/data-watch="([^"]+)"/)?.[1];
+    if (!slug || !s.includes(`/assets/royal/v/${slug}-400.webp`)) fail(`home: light scene ${slug} must show His Highness with the piece`);
+    if (!/class="light-credit"/.test(s)) fail(`home: light scene ${slug} must credit the maker`);
+  }
+  for (const [route, doc] of Object.entries(html)) if (route !== 'dist/index.html' && doc.includes('/assets/studio/')) fail(`${route}: maker photographs belong to the home sequence and the folios only`);
+}
+
 const app = read('dist/app.js');
+// A folio opens on his photograph; the maker's views come after it, credited, never first.
+if (!/thumb\(0, `\/assets\/royal\/v\/\$\{w\.slug\}-400\.webp`, t\('withHim'\)\)/.test(app)) fail('app.js: his photograph must lead the folio views');
 for (const token of ['applyLanguage', 'changeLanguage', 'openDetail', 'renderFeatured', 'initScreen', 'initExhibition', 'prefers-reduced-motion', 'royalImage'])
   if (!app.includes(token)) fail(`app.js: missing runtime feature ${token}`);
 // Films (owner direction, 29 Sep 2026): «المجموعة بعدسة الإعلام» on the Collection page only.
@@ -226,6 +244,13 @@ const referenced = new Set();
 for (const file of served) {
   if (!/\.(html|js|css|json|xml|webmanifest|svg)$/i.test(file)) continue;
   for (const [ref] of readFileSync(file, 'utf8').matchAll(/[\w./-]+\.(?:webp|jpe?g|png|mp4)/gi)) referenced.add(path.basename(ref));
+}
+for (const w of data.watches || data) for (const v of w.studio?.views || []) {
+  if (w.studio.maker !== w.brand || !/^https:\/\//.test(w.studio.source) || !v.ar || !v.en) fail(`${w.slug}: maker views need the maker, its page and both languages`);
+  for (const f of ['160.webp', '800.webp', '800.avif', '1600.webp', '1600.avif']) {
+    if (!existsSync(path.join(root, 'dist/assets/studio', `${w.slug}-${v.key}-${f}`))) fail(`${w.slug}: studio view ${v.key}-${f} missing`);
+    referenced.add(`${w.slug}-${v.key}-${f}`);
+  }
 }
 const orphans = served.filter(f => /\.(webp|jpe?g|png|mp4)$/i.test(f) && !referenced.has(path.basename(f)))
   .map(f => path.relative(path.join(root, 'dist'), f));

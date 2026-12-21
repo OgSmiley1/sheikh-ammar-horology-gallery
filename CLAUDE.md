@@ -63,9 +63,9 @@ house's provenance essay crossed with an Islamic manuscript.
 - **9** maisons: Rolex (12), Patek Philippe (10), Audemars Piguet (5), F.P. Journe (4),
   Richard Mille (3), Artisans de Genève (2), H. Moser & Cie (1), Lederer (1),
   Xhevdet Rexhepi (1)
-- **1954 – 2025**; 3 pieces undated
+- **1954 – 2025**; 2 pieces undated
 - **39** photographs of His Highness wearing the piece · **0** portrait pairings
-- **7** further records wait in `museum/source-media/awaiting-photograph.json` (§5)
+- **8** further records wait in `museum/source-media/awaiting-photograph.json` (§5)
 
 > **There is no Tudor in this collection.** The post naming one shows a different man.
 > Earlier drafts of this file claimed 33 pieces and 9 maisons including Tudor — a different,
@@ -80,7 +80,7 @@ house's provenance essay crossed with an Islamic manuscript.
 ```bash
 cd museum
 npm ci
-npm test                 # gates + 49 unit tests — must be green before any push
+npm test                 # gates + 50 unit tests — must be green before any push
 npm start                # serves dist/ on :3000
 node scripts/build-pages.mjs        # regenerates the six HTML pages from one template
 MUSEUM_URL=http://127.0.0.1:3000 npm run test:rendered   # 192 real-browser checks
@@ -97,6 +97,13 @@ MUSEUM_URL=http://127.0.0.1:3000 npm run test:rendered   # 192 real-browser chec
   the page without it. One WebGL context is moved between stages, never duplicated.
 - **`.paper` keeps `opacity:.999`.** At exactly 1 the compositor paints a frozen black band behind
   the sticky bar. The gate checks it. The grain's strength lives in `grain.png`, not in CSS.
+- **The makers' photographs** (`dist/assets/studio/`, built by `scripts/build_studio_media.py`) come second, always:
+  on a folio they are the thumbnails after his photograph, and on the home page («في الضوء», `#light`) every
+  scene carries his photograph with that same piece. Only an exact-reference match is listed, credited to the
+  maker. They are the makers' copyright; remove one if its maker asks. The script also re-sets the watch half
+  of ten royal images at 1600 px from the maker's file; his half is only enlarged.
+- **His official photographs** (`dist/images/sheikh/official/`, `scripts/build_official_media.py`) come from
+  ammarbinhumaid.ae. Only photographs of him alone; never name a watch seen in one without identifying it.
 - Royal imagery is built by `scripts/build_royal_media.py` into `dist/assets/royal/`; then
   `scripts/build-essays.mjs` (complication essays), `scripts/build-variants.mjs` (phone-sized
   AVIF/WebP, `royalSrcset`), `scripts/build-pages.mjs`. Fonts: `scripts/build-fonts.mjs`.
@@ -116,14 +123,14 @@ MUSEUM_URL=http://127.0.0.1:3000 npm run test:rendered   # 192 real-browser chec
   specific refused photographs, blocked by SHA-256 so a rename does not slip past; and any
   wear claim without a photograph of His Highness.
 - **Every piece shown in a photograph of His Highness wearing it** (owner, 21 Dec 2026): one photograph per piece, never shared between pieces, never an official portrait beside a watch he is not wearing. Pieces without such a photograph live in `museum/source-media/awaiting-photograph.json` until one is found.
-  The 21 Dec 2026 hunt (`checked` in that file) found none for the seven withdrawn records: the McLaren W1 and
+  The 21 Dec 2026 hunt (`checked` in that file) found none for the seven records withdrawn then: the McLaren W1 and
   lineSport posts show other men, the FFC post's wrist watch is too small to identify, and the shell cannot download
   from Instagram. Restore a record only from a clear photograph of him wearing that exact watch, with a credit.
 - **3D stages own the wheel** — every 3D stage (`#watchStage`, `#vStage`, `#sheet3dWrap`) carries `data-lenis-prevent`; without it the
   smooth-scroll library scrolls the page while the wheel zooms the watch. The sheet's photo and 3D stage are sized from the window height
   so the "View in 3D" button never sits under the bottom bar.
 - **Arabic numerals** — years, dates and measurements in Arabic text use Eastern Arabic digits (٤١ مم); reference and calibre codes stay Latin.
-- **The technical record** — `SPEC_GAPS` (11) must equal the number of folios without a power reserve or
+- **The technical record** — `SPEC_GAPS` (10) must equal the number of folios without a power reserve or
   complications line. Fill a gap only from the maker's own figure, then lower the number.
 - **Arabic-first**, RTL, both registers present on every page.
 - **WCAG AAA contrast**, including against the marbled-paper shader's darkest vein.
@@ -154,10 +161,10 @@ runs 192 checks in a real browser: 6 pages, both languages, 8 viewports, both mo
 ## 7. OPEN — NEEDS THE OWNER
 
 - [ ] **Say whether `feat/one-salon` goes to `main`**, and then to the live snapshot.
-- [ ] **11 folios still have a gap** in power reserve or complications: the vintage Daytonas, the
+- [ ] **10 folios still have a gap** in power reserve or complications: the vintage Daytonas, the
       Day-Date 18239 (published as both 44 and 48 hours), the customised pieces, the Rolex 6100,
-      the RM 67-02 (time only) and the Royal Oak Tourbillon, whose reference is not recorded.
-- [ ] A photograph of him wearing each of the 7 withdrawn pieces, if one exists.
+      and the RM 67-02 (time only).
+- [ ] A photograph of him wearing each of the 8 waiting pieces, if one exists.
 - [ ] Retire the `MOATH123` password (§6).
 - [ ] The `…-6264-green-strap` and `…-6241-john-player-special` images look like one watch;
       both carry `identityReview`. Needs his word, or an expert's.

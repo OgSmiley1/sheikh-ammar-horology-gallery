@@ -17,6 +17,7 @@ const words = {
     failure: 'تعذّر فتح المجموعة. يُرجى المحاولة مرة أخرى.',
     count: (n, total) => `${n} من ${total} قطعة`,
     zoom: 'تكبير الصورة', zoomOut: 'تصغير الصورة', zoomHint: 'اضغط على الصورة للتكبير، واسحبها لتحريكها',
+    views: 'صور القطعة', withHim: 'مع سموّه', makerPhoto: 'المرجع نفسه، من تصوير',
     view3d: 'عرض ثلاثي الأبعاد', viewPhoto: 'العودة إلى الصورة', zoomIn3d: 'تكبير', zoomOut3d: 'تصغير', reset3d: 'إعادة الوضع',
     hint3d: 'اسحب لتدوير الساعة، وباعد بين إصبعيك لتكبيرها، وانقر مرتين للعودة.',
     note3d: 'نموذجٌ ثلاثي الأبعاد أعدّه المتحف للدراسة، وليس ملف الدار الصانعة.',
@@ -43,6 +44,7 @@ const words = {
     failure: 'The collection could not be opened. Please try again.',
     count: (n, total) => `${n} of ${total} timepieces`,
     zoom: 'Enlarge image', zoomOut: 'Reduce image', zoomHint: 'Select the image to enlarge it, then drag to move it',
+    views: 'Views of the timepiece', withHim: 'With him', makerPhoto: 'The same reference, photographed by',
     view3d: 'View in 3D', viewPhoto: 'Back to the photograph', zoomIn3d: 'Zoom in', zoomOut3d: 'Zoom out', reset3d: 'Reset the view',
     hint3d: 'Drag to turn the watch, pinch to zoom, double-tap to return.',
     note3d: 'A three-dimensional study prepared by the museum — not the maison’s own file.',
@@ -278,6 +280,28 @@ function spec(w, k) {
   if (k === 'yearReleased') return state.ar ? indic(v) : String(v);
   return state.ar ? normaliseArabic(materialAr[v] || v) : normaliseEnglish(v);
 }
+// The folio's views: his photograph with the piece always leads; after it, the maker's own
+// photographs of the same reference (build_studio_media.py), credited, fetched when chosen.
+const studioPic = (w, v, size) => `/assets/studio/${w.slug}-${v.key}-${size}`;
+function viewStrip(w) {
+  const s = w.studio;
+  if (!s) return '';
+  const thumb = (i, src, label) => `<button type="button" class="view" data-view="${i}" aria-pressed="${i === 0}"><img src="${esc(src)}" alt="" width="56" height="56" decoding="async"><span>${esc(label)}</span></button>`;
+  return `<div class="views" id="views" role="group" aria-label="${esc(t('views'))}">${thumb(0, `/assets/royal/v/${w.slug}-400.webp`, t('withHim'))}${s.views.map((v, i) => thumb(i + 1, studioPic(w, v, 160) + '.webp', state.ar ? v.ar : v.en)).join('')}</div>`;
+}
+function showView(w, i) {
+  const v = i ? w.studio.views[i - 1] : null, pic = $('#zoomPic'), zoom = $('#zoom');
+  if (state.view3d) hide3d();
+  if (zoom.getAttribute('aria-pressed') === 'true') { zoom.setAttribute('aria-pressed', 'false'); zoom.setAttribute('aria-label', t('zoom')); }
+  const alt = v ? `${local(w, 'name')} — ${state.ar ? v.ar : v.en}` : t('royalAlt')(local(w, 'name'));
+  // a phone takes the 800 px file until it is worth more; everything else takes the full one
+  const sizes = '(max-width: 700px) 100vw, 1600px', f = x => [800, 1600].map(n => `${esc(studioPic(w, v, n))}.${x} ${n}w`).join(', ');
+  pic.innerHTML = v
+    ? `<source type="image/avif" srcset="${f('avif')}" sizes="${sizes}"><img src="${esc(studioPic(w, v, 1600))}.webp" srcset="${f('webp')}" sizes="${sizes}" alt="${esc(alt)}" width="800" height="800">`
+    : `<img src="${esc(royalImage(w))}" alt="${esc(alt)}" width="800" height="800">`;
+  $$('#views .view').forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.view) === i)));
+  $('#viewCredit').innerHTML = v ? `${esc(t('makerPhoto'))} <span dir="ltr" lang="en">${esc(w.studio.maker)}</span>` : esc(t('zoomHint'));
+}
 function renderDetail() {
   const w = state.selected;
   if (!w) return;
@@ -287,7 +311,7 @@ function renderDetail() {
   const specs = ['reference', 'material', 'caseSize', 'movement', 'powerReserve', 'complications', 'yearReleased']
     .map(k => [k, k === 'reference' ? reference(w) : spec(w, k)]).filter(([, v]) => v);
   $('#detailContent').innerHTML = `<div class="sheet-layout">
-<div class="sheet-visual"><div><button type="button" id="zoom" class="zoom" aria-pressed="false" aria-label="${esc(t('zoom'))}"><img src="${esc(royalImage(w))}" alt="${esc(t('royalAlt')(local(w, 'name')))}" width="800" height="800"></button><p class="zoom-hint">${esc(t('zoomHint'))}</p>${has3d ? `<button type="button" id="view3d" class="view3d" aria-pressed="false" aria-controls="sheet3d"><span>${esc(t('view3d'))}</span></button>
+<div class="sheet-visual${w.studio ? ' has-views' : ''}"><div><button type="button" id="zoom" class="zoom" aria-pressed="false" aria-label="${esc(t('zoom'))}"><picture id="zoomPic"><img src="${esc(royalImage(w))}" alt="${esc(t('royalAlt')(local(w, 'name')))}" width="800" height="800"></picture></button>${viewStrip(w)}<p class="zoom-hint" id="viewCredit" aria-live="polite">${esc(t('zoomHint'))}</p>${has3d ? `<button type="button" id="view3d" class="view3d" aria-pressed="false" aria-controls="sheet3d"><span>${esc(t('view3d'))}</span></button>
 <div class="sheet-3d-wrap" id="sheet3dWrap" hidden data-lenis-prevent><div class="sheet-3d" id="sheet3d"></div><div class="sheet-3d-tools" role="group" aria-label="${esc(t('view3d'))}"><button type="button" id="s3In" aria-label="${esc(t('zoomIn3d'))}">+</button><button type="button" id="s3Out" aria-label="${esc(t('zoomOut3d'))}">−</button><button type="button" id="s3Home" aria-label="${esc(t('reset3d'))}">↺</button></div></div>
 <p class="zoom-hint sheet-3d-hint" id="sheet3dHint" hidden>${esc(t('hint3d'))}</p><p class="zoom-hint sheet-3d-hint" id="sheet3dNote" hidden>${esc(t('note3d'))}</p>` : ''}</div></div>
 <div class="sheet-copy">
@@ -311,6 +335,7 @@ ${complicationEssays(w)}
   attachLoupe(zoom);
   attachPan(zoom);
   if (has3d) { $('#view3d').onclick = () => toggle3d(w); if (keep3d) show3d(w); }
+  $$('#views .view').forEach(b => { b.onclick = () => showView(w, Number(b.dataset.view)); });
   zoom.onclick = e => {
     if (zoom._dragged) { zoom._dragged = false; return; }
     const on = zoom.getAttribute('aria-pressed') !== 'true';
@@ -1231,7 +1256,6 @@ function initDial() {
 
 // ————— the loupe: a jeweller's lens over the royal image —————
 function attachLoupe(zoom) {
-  const img = zoom.querySelector('img');
   const lens = document.createElement('span');
   lens.className = 'loupe'; lens.setAttribute('aria-hidden', 'true');
   zoom.append(lens);
@@ -1241,6 +1265,7 @@ function attachLoupe(zoom) {
     const r = zoom.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, size = lens.offsetWidth || 180;
     lens.style.left = (x - size / 2) + 'px';
     lens.style.top = (y - size / 2) + 'px';
+    const img = zoom.querySelector('img');   // the view may have changed
     lens.style.backgroundImage = `url("${img.currentSrc || img.src}")`;
     lens.style.backgroundSize = `${r.width * power}px ${r.height * power}px`;
     lens.style.backgroundPosition = `${-(x * power - size / 2)}px ${-(y * power - size / 2)}px`;

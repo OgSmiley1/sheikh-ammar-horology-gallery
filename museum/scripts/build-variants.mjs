@@ -7,7 +7,8 @@
 // It never invents resolution: no variant is larger than its source. Writes royalSrcset
 // into watches.json, so every file it makes is referenced by name.
 // sharp: Apache-2.0. Installed into a temp dir, as build-watch3d.mjs does with its tools.
-//   node scripts/build-variants.mjs
+//   node scripts/build-variants.mjs            every record
+//   node scripts/build-variants.mjs <slug> …   only these (the rest keep the files they have)
 import { execFileSync } from 'node:child_process';
 import { mkdtempSync, rmSync, mkdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -31,7 +32,9 @@ const make = async (src, out, width, fmt) => {
   img = fmt === 'avif' ? img.avif({ quality: 52, effort: 6 }) : img.webp({ quality: 80, effort: 6 });
   await img.toFile(out);
 };
+const only = process.argv.slice(2);
 for (const w of data.watches) {
+  if (only.length && !only.includes(w.slug)) continue;
   const src = path.join(dist, w.royalImage.slice(1)), slug = w.slug, v = `/assets/royal/v/${slug}`;
   // the master is 800 for the archive collages and 1200 where the original source
   // carried the detail, so the widths are read rather than assumed

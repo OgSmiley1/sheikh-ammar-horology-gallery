@@ -95,8 +95,34 @@
         }
       ],
       "royalSrcset": {
-        "webp": "/assets/royal/v/patek-philippe-perpetual-calendar-5270p-green-400.webp 400w, /assets/royal/v/patek-philippe-perpetual-calendar-5270p-green-600.webp 600w, /assets/royal/patek-philippe-perpetual-calendar-5270p-green.webp 800w",
-        "avif": "/assets/royal/v/patek-philippe-perpetual-calendar-5270p-green-400.avif 400w, /assets/royal/v/patek-philippe-perpetual-calendar-5270p-green-600.avif 600w, /assets/royal/v/patek-philippe-perpetual-calendar-5270p-green-800.avif 800w"
+        "webp": "/assets/royal/v/patek-philippe-perpetual-calendar-5270p-green-400.webp 400w, /assets/royal/v/patek-philippe-perpetual-calendar-5270p-green-600.webp 600w, /assets/royal/v/patek-philippe-perpetual-calendar-5270p-green-800.webp 800w, /assets/royal/patek-philippe-perpetual-calendar-5270p-green.webp 1600w",
+        "avif": "/assets/royal/v/patek-philippe-perpetual-calendar-5270p-green-400.avif 400w, /assets/royal/v/patek-philippe-perpetual-calendar-5270p-green-600.avif 600w, /assets/royal/v/patek-philippe-perpetual-calendar-5270p-green-800.avif 800w, /assets/royal/v/patek-philippe-perpetual-calendar-5270p-green-1600.avif 1600w"
+      },
+      "studio": {
+        "maker": "Patek Philippe",
+        "source": "https://www.patek.com/en/collection/grand-complications/5270p-014",
+        "views": [
+          {
+            "key": "front",
+            "ar": "الساعة",
+            "en": "The watch"
+          },
+          {
+            "key": "dial",
+            "ar": "الميناء",
+            "en": "The dial"
+          },
+          {
+            "key": "moon",
+            "ar": "أطوار القمر",
+            "en": "The moon"
+          },
+          {
+            "key": "movement",
+            "ar": "الحركة",
+            "en": "The movement"
+          }
+        ]
       }
     },
     {
@@ -192,8 +218,34 @@
         }
       ],
       "royalSrcset": {
-        "webp": "/assets/royal/v/patek-philippe-nautilus-perpetual-calendar-5740-400.webp 400w, /assets/royal/v/patek-philippe-nautilus-perpetual-calendar-5740-600.webp 600w, /assets/royal/patek-philippe-nautilus-perpetual-calendar-5740.webp 800w",
-        "avif": "/assets/royal/v/patek-philippe-nautilus-perpetual-calendar-5740-400.avif 400w, /assets/royal/v/patek-philippe-nautilus-perpetual-calendar-5740-600.avif 600w, /assets/royal/v/patek-philippe-nautilus-perpetual-calendar-5740-800.avif 800w"
+        "webp": "/assets/royal/v/patek-philippe-nautilus-perpetual-calendar-5740-400.webp 400w, /assets/royal/v/patek-philippe-nautilus-perpetual-calendar-5740-600.webp 600w, /assets/royal/v/patek-philippe-nautilus-perpetual-calendar-5740-800.webp 800w, /assets/royal/patek-philippe-nautilus-perpetual-calendar-5740.webp 1600w",
+        "avif": "/assets/royal/v/patek-philippe-nautilus-perpetual-calendar-5740-400.avif 400w, /assets/royal/v/patek-philippe-nautilus-perpetual-calendar-5740-600.avif 600w, /assets/royal/v/patek-philippe-nautilus-perpetual-calendar-5740-800.avif 800w, /assets/royal/v/patek-philippe-nautilus-perpetual-calendar-5740-1600.avif 1600w"
+      },
+      "studio": {
+        "maker": "Patek Philippe",
+        "source": "https://www.patek.com/en/collection/nautilus/5740-1g-001",
+        "views": [
+          {
+            "key": "front",
+            "ar": "الساعة",
+            "en": "The watch"
+          },
+          {
+            "key": "dial",
+            "ar": "الميناء",
+            "en": "The dial"
+          },
+          {
+            "key": "moon",
+            "ar": "أطوار القمر",
+            "en": "The moon"
+          },
+          {
+            "key": "movement",
+            "ar": "الحركة",
+            "en": "The movement"
+          }
+        ]
       }
     },
     {
@@ -756,6 +808,17 @@
       "royalSrcset": {
         "webp": "/assets/royal/v/richard-mille-rm-68-01-tourbillon-cyril-kongo-400.webp 400w, /assets/royal/v/richard-mille-rm-68-01-tourbillon-cyril-kongo-600.webp 600w, /assets/royal/richard-mille-rm-68-01-tourbillon-cyril-kongo.webp 800w",
         "avif": "/assets/royal/v/richard-mille-rm-68-01-tourbillon-cyril-kongo-400.avif 400w, /assets/royal/v/richard-mille-rm-68-01-tourbillon-cyril-kongo-600.avif 600w, /assets/royal/v/richard-mille-rm-68-01-tourbillon-cyril-kongo-800.avif 800w"
+      },
+      "studio": {
+        "maker": "Richard Mille",
+        "source": "https://www.richardmille.com/historical-models/rm-68-01-tourbillon-cyril-kongo",
+        "views": [
+          {
+            "key": "front",
+            "ar": "الساعة",
+            "en": "The watch"
+          }
+        ]
       }
     },
     {
@@ -835,6 +898,17 @@
       "royalSrcset": {
         "webp": "/assets/royal/v/richard-mille-rm-26-02-tourbillon-evil-eye-400.webp 400w, /assets/royal/v/richard-mille-rm-26-02-tourbillon-evil-eye-600.webp 600w, /assets/royal/richard-mille-rm-26-02-tourbillon-evil-eye.webp 800w",
         "avif": "/assets/royal/v/richard-mille-rm-26-02-tourbillon-evil-eye-400.avif 400w, /assets/royal/v/richard-mille-rm-26-02-tourbillon-evil-eye-600.avif 600w, /assets/royal/v/richard-mille-rm-26-02-tourbillon-evil-eye-800.avif 800w"
+      },
+      "studio": {
+        "maker": "Richard Mille",
+        "source": "https://www.richardmille.com/historical-models/rm-26-02-tourbillon-evil-eye",
+        "views": [
+          {
+            "key": "dial",
+            "ar": "عين النار",
+            "en": "The eye of fire"
+          }
+        ]
       }
     },
     {
@@ -1081,8 +1155,24 @@
         }
       ],
       "royalSrcset": {
-        "webp": "/assets/royal/v/audemars-piguet-royal-oak-perpetual-calendar-white-ceramic-26579cb-400.webp 400w, /assets/royal/v/audemars-piguet-royal-oak-perpetual-calendar-white-ceramic-26579cb-600.webp 600w, /assets/royal/audemars-piguet-royal-oak-perpetual-calendar-white-ceramic-26579cb.webp 800w",
-        "avif": "/assets/royal/v/audemars-piguet-royal-oak-perpetual-calendar-white-ceramic-26579cb-400.avif 400w, /assets/royal/v/audemars-piguet-royal-oak-perpetual-calendar-white-ceramic-26579cb-600.avif 600w, /assets/royal/v/audemars-piguet-royal-oak-perpetual-calendar-white-ceramic-26579cb-800.avif 800w"
+        "webp": "/assets/royal/v/audemars-piguet-royal-oak-perpetual-calendar-white-ceramic-26579cb-400.webp 400w, /assets/royal/v/audemars-piguet-royal-oak-perpetual-calendar-white-ceramic-26579cb-600.webp 600w, /assets/royal/v/audemars-piguet-royal-oak-perpetual-calendar-white-ceramic-26579cb-800.webp 800w, /assets/royal/audemars-piguet-royal-oak-perpetual-calendar-white-ceramic-26579cb.webp 1600w",
+        "avif": "/assets/royal/v/audemars-piguet-royal-oak-perpetual-calendar-white-ceramic-26579cb-400.avif 400w, /assets/royal/v/audemars-piguet-royal-oak-perpetual-calendar-white-ceramic-26579cb-600.avif 600w, /assets/royal/v/audemars-piguet-royal-oak-perpetual-calendar-white-ceramic-26579cb-800.avif 800w, /assets/royal/v/audemars-piguet-royal-oak-perpetual-calendar-white-ceramic-26579cb-1600.avif 1600w"
+      },
+      "studio": {
+        "maker": "Audemars Piguet",
+        "source": "https://www.audemarspiguet.com/us/en/watch-collection/royal-oak/26579CB.OO.1225CB.01",
+        "views": [
+          {
+            "key": "front",
+            "ar": "الساعة",
+            "en": "The watch"
+          },
+          {
+            "key": "dial",
+            "ar": "الميناء",
+            "en": "The dial"
+          }
+        ]
       }
     },
     {
@@ -1234,8 +1324,24 @@
         }
       ],
       "royalSrcset": {
-        "webp": "/assets/royal/v/audemars-piguet-royal-oak-jumbo-openworked-16204st-400.webp 400w, /assets/royal/v/audemars-piguet-royal-oak-jumbo-openworked-16204st-600.webp 600w, /assets/royal/audemars-piguet-royal-oak-jumbo-openworked-16204st.webp 800w",
-        "avif": "/assets/royal/v/audemars-piguet-royal-oak-jumbo-openworked-16204st-400.avif 400w, /assets/royal/v/audemars-piguet-royal-oak-jumbo-openworked-16204st-600.avif 600w, /assets/royal/v/audemars-piguet-royal-oak-jumbo-openworked-16204st-800.avif 800w"
+        "webp": "/assets/royal/v/audemars-piguet-royal-oak-jumbo-openworked-16204st-400.webp 400w, /assets/royal/v/audemars-piguet-royal-oak-jumbo-openworked-16204st-600.webp 600w, /assets/royal/v/audemars-piguet-royal-oak-jumbo-openworked-16204st-800.webp 800w, /assets/royal/audemars-piguet-royal-oak-jumbo-openworked-16204st.webp 1600w",
+        "avif": "/assets/royal/v/audemars-piguet-royal-oak-jumbo-openworked-16204st-400.avif 400w, /assets/royal/v/audemars-piguet-royal-oak-jumbo-openworked-16204st-600.avif 600w, /assets/royal/v/audemars-piguet-royal-oak-jumbo-openworked-16204st-800.avif 800w, /assets/royal/v/audemars-piguet-royal-oak-jumbo-openworked-16204st-1600.avif 1600w"
+      },
+      "studio": {
+        "maker": "Audemars Piguet",
+        "source": "https://www.audemarspiguet.com/us/en/watch-collection/royal-oak/16204ST.OO.1240ST.01",
+        "views": [
+          {
+            "key": "front",
+            "ar": "الساعة",
+            "en": "The watch"
+          },
+          {
+            "key": "dial",
+            "ar": "الحركة المفرّغة",
+            "en": "The openwork"
+          }
+        ]
       }
     },
     {
@@ -1414,8 +1520,34 @@
         }
       ],
       "royalSrcset": {
-        "webp": "/assets/royal/v/patek-philippe-perpetual-calendar-5271p-blue-sapphire-400.webp 400w, /assets/royal/v/patek-philippe-perpetual-calendar-5271p-blue-sapphire-600.webp 600w, /assets/royal/patek-philippe-perpetual-calendar-5271p-blue-sapphire.webp 800w",
-        "avif": "/assets/royal/v/patek-philippe-perpetual-calendar-5271p-blue-sapphire-400.avif 400w, /assets/royal/v/patek-philippe-perpetual-calendar-5271p-blue-sapphire-600.avif 600w, /assets/royal/v/patek-philippe-perpetual-calendar-5271p-blue-sapphire-800.avif 800w"
+        "webp": "/assets/royal/v/patek-philippe-perpetual-calendar-5271p-blue-sapphire-400.webp 400w, /assets/royal/v/patek-philippe-perpetual-calendar-5271p-blue-sapphire-600.webp 600w, /assets/royal/v/patek-philippe-perpetual-calendar-5271p-blue-sapphire-800.webp 800w, /assets/royal/patek-philippe-perpetual-calendar-5271p-blue-sapphire.webp 1600w",
+        "avif": "/assets/royal/v/patek-philippe-perpetual-calendar-5271p-blue-sapphire-400.avif 400w, /assets/royal/v/patek-philippe-perpetual-calendar-5271p-blue-sapphire-600.avif 600w, /assets/royal/v/patek-philippe-perpetual-calendar-5271p-blue-sapphire-800.avif 800w, /assets/royal/v/patek-philippe-perpetual-calendar-5271p-blue-sapphire-1600.avif 1600w"
+      },
+      "studio": {
+        "maker": "Patek Philippe",
+        "source": "https://www.patek.com/en/collection/grand-complications/5271-11p-010",
+        "views": [
+          {
+            "key": "front",
+            "ar": "الساعة",
+            "en": "The watch"
+          },
+          {
+            "key": "dial",
+            "ar": "الميناء",
+            "en": "The dial"
+          },
+          {
+            "key": "case",
+            "ar": "الياقوت الأزرق",
+            "en": "The sapphires"
+          },
+          {
+            "key": "movement",
+            "ar": "الحركة",
+            "en": "The movement"
+          }
+        ]
       }
     },
     {
@@ -1875,6 +2007,32 @@
       "royalSrcset": {
         "webp": "/assets/royal/v/patek-philippe-grand-complications-minute-repeater-400.webp 400w, /assets/royal/v/patek-philippe-grand-complications-minute-repeater-600.webp 600w, /assets/royal/v/patek-philippe-grand-complications-minute-repeater-800.webp 800w, /assets/royal/patek-philippe-grand-complications-minute-repeater.webp 1200w",
         "avif": "/assets/royal/v/patek-philippe-grand-complications-minute-repeater-400.avif 400w, /assets/royal/v/patek-philippe-grand-complications-minute-repeater-600.avif 600w, /assets/royal/v/patek-philippe-grand-complications-minute-repeater-800.avif 800w, /assets/royal/v/patek-philippe-grand-complications-minute-repeater-1200.avif 1200w"
+      },
+      "studio": {
+        "maker": "Patek Philippe",
+        "source": "https://www.patek.com/en/collection/grand-complications/5178g-012",
+        "views": [
+          {
+            "key": "front",
+            "ar": "الساعة",
+            "en": "The watch"
+          },
+          {
+            "key": "dial",
+            "ar": "الميناء",
+            "en": "The dial"
+          },
+          {
+            "key": "case",
+            "ar": "الغيوشيه",
+            "en": "The guilloché"
+          },
+          {
+            "key": "movement",
+            "ar": "الحركة",
+            "en": "The movement"
+          }
+        ]
       }
     },
     {
@@ -1952,8 +2110,24 @@
         }
       ],
       "royalSrcset": {
-        "webp": "/assets/royal/v/rolex-gmt-master-ii-pepsi-meteorite-126719-400.webp 400w, /assets/royal/v/rolex-gmt-master-ii-pepsi-meteorite-126719-600.webp 600w, /assets/royal/rolex-gmt-master-ii-pepsi-meteorite-126719.webp 800w",
-        "avif": "/assets/royal/v/rolex-gmt-master-ii-pepsi-meteorite-126719-400.avif 400w, /assets/royal/v/rolex-gmt-master-ii-pepsi-meteorite-126719-600.avif 600w, /assets/royal/v/rolex-gmt-master-ii-pepsi-meteorite-126719-800.avif 800w"
+        "webp": "/assets/royal/v/rolex-gmt-master-ii-pepsi-meteorite-126719-400.webp 400w, /assets/royal/v/rolex-gmt-master-ii-pepsi-meteorite-126719-600.webp 600w, /assets/royal/v/rolex-gmt-master-ii-pepsi-meteorite-126719-800.webp 800w, /assets/royal/rolex-gmt-master-ii-pepsi-meteorite-126719.webp 1600w",
+        "avif": "/assets/royal/v/rolex-gmt-master-ii-pepsi-meteorite-126719-400.avif 400w, /assets/royal/v/rolex-gmt-master-ii-pepsi-meteorite-126719-600.avif 600w, /assets/royal/v/rolex-gmt-master-ii-pepsi-meteorite-126719-800.avif 800w, /assets/royal/v/rolex-gmt-master-ii-pepsi-meteorite-126719-1600.avif 1600w"
+      },
+      "studio": {
+        "maker": "Rolex",
+        "source": "https://www.rolex.com/watches/gmt-master-ii",
+        "views": [
+          {
+            "key": "front",
+            "ar": "الساعة",
+            "en": "The watch"
+          },
+          {
+            "key": "dial",
+            "ar": "ميناء النيزك",
+            "en": "The meteorite"
+          }
+        ]
       }
     },
     {
@@ -2031,8 +2205,24 @@
         }
       ],
       "royalSrcset": {
-        "webp": "/assets/royal/v/rolex-gmt-master-ii-pepsi-126710blro-400.webp 400w, /assets/royal/v/rolex-gmt-master-ii-pepsi-126710blro-600.webp 600w, /assets/royal/rolex-gmt-master-ii-pepsi-126710blro.webp 800w",
-        "avif": "/assets/royal/v/rolex-gmt-master-ii-pepsi-126710blro-400.avif 400w, /assets/royal/v/rolex-gmt-master-ii-pepsi-126710blro-600.avif 600w, /assets/royal/v/rolex-gmt-master-ii-pepsi-126710blro-800.avif 800w"
+        "webp": "/assets/royal/v/rolex-gmt-master-ii-pepsi-126710blro-400.webp 400w, /assets/royal/v/rolex-gmt-master-ii-pepsi-126710blro-600.webp 600w, /assets/royal/v/rolex-gmt-master-ii-pepsi-126710blro-800.webp 800w, /assets/royal/rolex-gmt-master-ii-pepsi-126710blro.webp 1600w",
+        "avif": "/assets/royal/v/rolex-gmt-master-ii-pepsi-126710blro-400.avif 400w, /assets/royal/v/rolex-gmt-master-ii-pepsi-126710blro-600.avif 600w, /assets/royal/v/rolex-gmt-master-ii-pepsi-126710blro-800.avif 800w, /assets/royal/v/rolex-gmt-master-ii-pepsi-126710blro-1600.avif 1600w"
+      },
+      "studio": {
+        "maker": "Rolex",
+        "source": "https://www.rolex.com/watches/gmt-master-ii",
+        "views": [
+          {
+            "key": "front",
+            "ar": "الساعة",
+            "en": "The watch"
+          },
+          {
+            "key": "dial",
+            "ar": "الميناء",
+            "en": "The dial"
+          }
+        ]
       }
     },
     {
@@ -2161,8 +2351,24 @@
         }
       ],
       "royalSrcset": {
-        "webp": "/assets/royal/v/audemars-piguet-royal-oak-extra-thin-jumbo-15202-400.webp 400w, /assets/royal/v/audemars-piguet-royal-oak-extra-thin-jumbo-15202-600.webp 600w, /assets/royal/audemars-piguet-royal-oak-extra-thin-jumbo-15202.webp 800w",
-        "avif": "/assets/royal/v/audemars-piguet-royal-oak-extra-thin-jumbo-15202-400.avif 400w, /assets/royal/v/audemars-piguet-royal-oak-extra-thin-jumbo-15202-600.avif 600w, /assets/royal/v/audemars-piguet-royal-oak-extra-thin-jumbo-15202-800.avif 800w"
+        "webp": "/assets/royal/v/audemars-piguet-royal-oak-extra-thin-jumbo-15202-400.webp 400w, /assets/royal/v/audemars-piguet-royal-oak-extra-thin-jumbo-15202-600.webp 600w, /assets/royal/v/audemars-piguet-royal-oak-extra-thin-jumbo-15202-800.webp 800w, /assets/royal/audemars-piguet-royal-oak-extra-thin-jumbo-15202.webp 1600w",
+        "avif": "/assets/royal/v/audemars-piguet-royal-oak-extra-thin-jumbo-15202-400.avif 400w, /assets/royal/v/audemars-piguet-royal-oak-extra-thin-jumbo-15202-600.avif 600w, /assets/royal/v/audemars-piguet-royal-oak-extra-thin-jumbo-15202-800.avif 800w, /assets/royal/v/audemars-piguet-royal-oak-extra-thin-jumbo-15202-1600.avif 1600w"
+      },
+      "studio": {
+        "maker": "Audemars Piguet",
+        "source": "https://www.audemarspiguet.com/us/en/watch-collection/royal-oak/15202BC.OO.1240BC.01",
+        "views": [
+          {
+            "key": "front",
+            "ar": "الساعة",
+            "en": "The watch"
+          },
+          {
+            "key": "dial",
+            "ar": "الميناء",
+            "en": "The dial"
+          }
+        ]
       }
     },
     {
@@ -2307,8 +2513,8 @@
         }
       ],
       "royalSrcset": {
-        "webp": "/assets/royal/v/fp-journe-chronometre-a-resonance-platinum-grey-400.webp 400w, /assets/royal/v/fp-journe-chronometre-a-resonance-platinum-grey-600.webp 600w, /assets/royal/fp-journe-chronometre-a-resonance-platinum-grey.webp 800w",
-        "avif": "/assets/royal/v/fp-journe-chronometre-a-resonance-platinum-grey-400.avif 400w, /assets/royal/v/fp-journe-chronometre-a-resonance-platinum-grey-600.avif 600w, /assets/royal/v/fp-journe-chronometre-a-resonance-platinum-grey-800.avif 800w"
+        "webp": "/assets/royal/v/fp-journe-chronometre-a-resonance-platinum-grey-400.webp 400w, /assets/royal/v/fp-journe-chronometre-a-resonance-platinum-grey-600.webp 600w, /assets/royal/v/fp-journe-chronometre-a-resonance-platinum-grey-800.webp 800w, /assets/royal/fp-journe-chronometre-a-resonance-platinum-grey.webp 1600w",
+        "avif": "/assets/royal/v/fp-journe-chronometre-a-resonance-platinum-grey-400.avif 400w, /assets/royal/v/fp-journe-chronometre-a-resonance-platinum-grey-600.avif 600w, /assets/royal/v/fp-journe-chronometre-a-resonance-platinum-grey-800.avif 800w, /assets/royal/v/fp-journe-chronometre-a-resonance-platinum-grey-1600.avif 1600w"
       },
       "complicationEssayAr": [
         {
@@ -2333,7 +2539,23 @@
           "title": "Dual time",
           "text": "Dual time shows two time zones at once: an extra hand circling once in twenty-four hours, read against a graduated bezel or ring, keeps home time present wherever one travels. Born in the age of intercontinental flight, it is the companion of those who move between capitals."
         }
-      ]
+      ],
+      "studio": {
+        "maker": "F.P. Journe",
+        "source": "https://www.fpjourne.com",
+        "views": [
+          {
+            "key": "front",
+            "ar": "الساعة",
+            "en": "The watch"
+          },
+          {
+            "key": "dial",
+            "ar": "الميناء",
+            "en": "The dial"
+          }
+        ]
+      }
     },
     {
       "id": 60023,
@@ -2518,8 +2740,34 @@
         }
       ],
       "royalSrcset": {
-        "webp": "/assets/royal/v/patek-philippe-calatrava-5326g-001-400.webp 400w, /assets/royal/v/patek-philippe-calatrava-5326g-001-600.webp 600w, /assets/royal/patek-philippe-calatrava-5326g-001.webp 800w",
-        "avif": "/assets/royal/v/patek-philippe-calatrava-5326g-001-400.avif 400w, /assets/royal/v/patek-philippe-calatrava-5326g-001-600.avif 600w, /assets/royal/v/patek-philippe-calatrava-5326g-001-800.avif 800w"
+        "webp": "/assets/royal/v/patek-philippe-calatrava-5326g-001-400.webp 400w, /assets/royal/v/patek-philippe-calatrava-5326g-001-600.webp 600w, /assets/royal/v/patek-philippe-calatrava-5326g-001-800.webp 800w, /assets/royal/patek-philippe-calatrava-5326g-001.webp 1600w",
+        "avif": "/assets/royal/v/patek-philippe-calatrava-5326g-001-400.avif 400w, /assets/royal/v/patek-philippe-calatrava-5326g-001-600.avif 600w, /assets/royal/v/patek-philippe-calatrava-5326g-001-800.avif 800w, /assets/royal/v/patek-philippe-calatrava-5326g-001-1600.avif 1600w"
+      },
+      "studio": {
+        "maker": "Patek Philippe",
+        "source": "https://www.patek.com/en/collection/complications/5326g-001",
+        "views": [
+          {
+            "key": "front",
+            "ar": "الساعة",
+            "en": "The watch"
+          },
+          {
+            "key": "dial",
+            "ar": "الميناء",
+            "en": "The dial"
+          },
+          {
+            "key": "case",
+            "ar": "العلبة",
+            "en": "The case"
+          },
+          {
+            "key": "movement",
+            "ar": "الحركة",
+            "en": "The movement"
+          }
+        ]
       }
     },
     {
@@ -2711,6 +2959,32 @@
       "royalSrcset": {
         "webp": "/assets/royal/v/patek-philippe-grand-complications-110th-second-monopusher-chronograph-400.webp 400w, /assets/royal/v/patek-philippe-grand-complications-110th-second-monopusher-chronograph-600.webp 600w, /assets/royal/v/patek-philippe-grand-complications-110th-second-monopusher-chronograph-800.webp 800w, /assets/royal/patek-philippe-grand-complications-110th-second-monopusher-chronograph.webp 1200w",
         "avif": "/assets/royal/v/patek-philippe-grand-complications-110th-second-monopusher-chronograph-400.avif 400w, /assets/royal/v/patek-philippe-grand-complications-110th-second-monopusher-chronograph-600.avif 600w, /assets/royal/v/patek-philippe-grand-complications-110th-second-monopusher-chronograph-800.avif 800w, /assets/royal/v/patek-philippe-grand-complications-110th-second-monopusher-chronograph-1200.avif 1200w"
+      },
+      "studio": {
+        "maker": "Patek Philippe",
+        "source": "https://www.patek.com/en/collection/grand-complications/5470p-001",
+        "views": [
+          {
+            "key": "front",
+            "ar": "الساعة",
+            "en": "The watch"
+          },
+          {
+            "key": "dial",
+            "ar": "الميناء",
+            "en": "The dial"
+          },
+          {
+            "key": "case",
+            "ar": "عُشر الثانية",
+            "en": "The tenth"
+          },
+          {
+            "key": "movement",
+            "ar": "الحركة",
+            "en": "The movement"
+          }
+        ]
       }
     },
     {

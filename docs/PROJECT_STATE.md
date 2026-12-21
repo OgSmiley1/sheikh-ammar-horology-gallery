@@ -2,6 +2,27 @@
 
 Updated: 21 December 2026
 
+## 21 December 2026 — the pictures (same branch)
+The owner asked for a different level of presentation and resolution, with pictures from the makers,
+and gave full permission to publish.
+- **In the light** (`#light`, home): seven full-screen macro photographs from the makers, each drawn
+  over the last by the page's scroll, each beside his own photograph with that piece.
+- **Folios**: fourteen pieces now carry the maker's own photographs of the same reference after his
+  (`studio` in `watches.json`, 38 views, loupe and zoom included).
+- **Ten royal images** had their watch half re-set from the maker's file, 800 px to 1600 px. His half
+  is the same photograph, enlarged only.
+- **His Highness page**: the studio portrait from ammarbinhumaid.ae opens it, and five official
+  photographs of him (horsemanship, falconry, the Arabian horse, photography, the desert) follow.
+- **Every folio was compared with its own picture.** Corrected: 60002 was described as the blue ceramic
+  26579CS but shows the steel openworked 16204ST (the 26579CS now waits for a photograph); 60005 is the
+  titanium 26530TI, not a 26522CE; 60012 and 60014 are yellow gold; 60013 has a cream dial; 60023 is
+  5230G-013; and the years of eight pieces. 26530TI's Middle East edition of 25 rests on one auction
+  listing, and 5230G-013 on a watch database. Incomplete folios: 10.
+- **Rule widened, on the owner's instruction:** the gate used to refuse every maker photograph. It now
+  accepts one only where his photograph with the same piece stands beside it or before it.
+- Not found at the makers any more: 6007A, 5230G, 5711/1300A, 5278, 26317BC, 26530TI, 116509.
+- Verified: `npm test` 50/50, `verify-rendered.mjs` 192/192.
+
 ## 21 December 2026 — one salon (branch `feat/one-salon`, from `main` @ `9ed4c59`)
 The 3D stage and vitrine work (`efdff0b`) was brought onto a new branch, reconciled and extended.
 - **Inside the watch**: a scroll film on The Craft. The study watch was rebuilt (rose gold,

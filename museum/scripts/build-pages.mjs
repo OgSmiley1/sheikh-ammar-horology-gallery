@@ -164,6 +164,36 @@ ${slides}
 </figure>`;
 })();
 
+// ————— In the light: seven details, as their makers photographed them —————
+// Every scene keeps his photograph with the piece beside the words (owner's directive: a
+// timepiece is shown with His Highness). The pictures are built by build_studio_media.py.
+const LIGHT = [
+  ['patek-philippe-nautilus-perpetual-calendar-5740', 'Patek Philippe', 'قمرٌ على ميناء نوتيلوس', 'A moon on the Nautilus dial', 'أطوار القمر في أرفع تقويمٍ دائم صنعته باتيك فيليب.', 'The phases of the moon, in the thinnest perpetual calendar Patek Philippe has made.'],
+  ['patek-philippe-perpetual-calendar-5270p-green', 'Patek Philippe', 'أخضرُ يحفظ الأيام', 'A green that keeps the days', 'ميناءٌ أخضر مطليٌّ باللك يغمق عند حافته، ونافذتان لليوم والشهر.', 'A lacquered green dial that darkens towards its edge, with two windows for the day and the month.'],
+  ['patek-philippe-grand-complications-minute-repeater', 'Patek Philippe', 'موجٌ تحت المينا', 'A wave beneath enamel', 'نقشٌ يدويّ على الذهب، تعلوه طبقةٌ من المينا الزرقاء الشفافة.', 'Hand-guilloched gold beneath a layer of translucent blue enamel.'],
+  ['richard-mille-rm-26-02-tourbillon-evil-eye', 'Richard Mille', 'عينٌ من نار', 'An eye of fire', 'ألسنةُ لهبٍ محفورة باليد في الذهب الأحمر، تحيط بعينٍ من المينا.', 'Flames carved by hand in red gold, around an eye of grand feu enamel.'],
+  ['patek-philippe-calatrava-5326g-001', 'Patek Philippe', 'ملمسُ الكاميرات القديمة', 'The grain of an old camera', 'ميناءٌ رماديّ فحميّ يستعيد ملمس علب الكاميرات القديمة.', 'A charcoal dial that recalls the texture of old camera cases.'],
+  ['patek-philippe-perpetual-calendar-5271p-blue-sapphire', 'Patek Philippe', 'طوقٌ من الياقوت الأزرق', 'A ring of blue sapphires', 'ياقوتٌ أزرق بقَطع الباغيت على البلاتين، حول ميناءٍ بلونه.', 'Baguette-cut blue sapphires set in platinum, around a dial of their own colour.'],
+  ['patek-philippe-grand-complications-110th-second-monopusher-chronograph', 'Patek Philippe', 'قلبٌ يعدّ أعشار الثانية', 'A heart that counts tenths', 'خمس ذبذباتٍ في كل ثانية، ليُقرأ عُشر الثانية على الميناء.', 'Five oscillations every second, so a tenth of a second can be read on the dial.']
+];
+const lightPic = (n, ar, en) => {
+  const s = `/assets/studio/light-${n}`, tall = '(max-aspect-ratio:1/1)';
+  return `<picture><source media="${tall}" type="image/avif" srcset="${s}-tall-640.avif 640w, ${s}-tall-1080.avif 1080w" sizes="100vw"><source media="${tall}" type="image/webp" srcset="${s}-tall-640.webp"><source type="image/avif" srcset="${s}-wide-1200.avif 1200w, ${s}-wide-1920.avif 1920w" sizes="100vw"><img src="${s}-wide-1200.webp" alt="${ar}" data-alt-ar="${ar}" data-alt-en="${en}" width="1200" height="675" loading="lazy" decoding="async"></picture>`;
+};
+const lightSection = `<section class="light on-night" id="light" aria-labelledby="lightTitle">
+<div class="inner center light-head">
+${b('p', 'في الضوء', 'In the light', 'class="label"')}
+${b('h2', 'اقترب. الحكاية في التفاصيل.', 'Come closer. The story is in the detail.', 'class="title" id="lightTitle"')}
+${b('p', 'سبع تفاصيل من مجموعة سموّه، كما صوّرتها دورُها.', 'Seven details from His Highness’s collection, as their makers photographed them.', 'class="body-2" style="margin-inline:auto"')}
+</div>
+<ol class="light-scenes">
+${LIGHT.map(([slug, maker, ar, en, pAr, pEn], i) => `<li class="light-scene"><div class="light-pic">${lightPic(i + 1, ar, en)}</div>
+<div class="light-words">${b('h3', ar, en)}${b('p', pAr, pEn, 'class="light-line"')}
+<button type="button" class="light-open" data-watch="${slug}"><img src="/assets/royal/v/${slug}-400.webp" alt="صاحب السمو الشيخ عمّار بن حميد النعيمي مرتديًا هذه الساعة" data-alt-ar="صاحب السمو الشيخ عمّار بن حميد النعيمي مرتديًا هذه الساعة" data-alt-en="His Highness Sheikh Ammar bin Humaid Al Nuaimi wearing this timepiece" width="400" height="400" loading="lazy" decoding="async">${b('span', 'اكتشف القطعة', 'Discover the timepiece')}</button>
+<p class="light-credit">${b('span', 'تصوير:', 'Photograph:')} <span dir="ltr" lang="en">${maker}</span></p></div></li>`).join('\n')}
+</ol>
+</section>`;
+
 const home = shell({
   page: 'home', route: '/',
   titleAr: 'الشيخ عمّار بن حميد النعيمي | مجموعة الساعات',
@@ -196,6 +226,8 @@ ${b('p', 'ليست المجموعة عرضاً للاقتناء، بل سجلٌ�
 ${b('p', 'يتحدّث عنها هواة الساعات في محافلهم — مجموعةٌ نادراً ما تجتمع عناصرها كاملةً عند شخصٍ واحد.', 'Collectors speak of it in horological circles — a collection whose full range rarely comes together under one name.', 'class="body-2 reveal"')}
 <a class="link" href="/his-highness/">${b('span', 'صاحب السمو', 'His Highness')}${arrow}</a>
 </section>
+
+${lightSection}
 
 <section class="section today" id="today" aria-labelledby="todayTitle">
 <div class="split">
@@ -409,12 +441,34 @@ const timeline = [
   [2026, 'برنامج عجمان للذكاء الاصطناعي', 'Ajman Artificial Intelligence Programme', '١٣ مايو — إطلاق البرنامج لتطوير الخدمات والقرار الحكومي، مع استهداف مئة مبادرة للذكاء الاصطناعي.', '13 May — launched to advance public services and government decisions, targeting one hundred AI initiatives.', ['https://www.wam.ae/en/article/c06xcpu-ammar-bin-humaid-chairs-executive-council-meeting', 'وكالة أنباء الإمارات', 'Emirates News Agency']],
   [2026, 'أجندة بلدية عجمان للمشاريع الثلاثين', 'Ajman Municipality AM30x30 Agenda', '٧ يوليو — إطلاق ثلاثين مشروعاً ضمن خمس حزم، بقيمة إجمالية ١٫٨ مليار درهم، لتطوير البنية التحتية وجودة الحياة.', '7 July — thirty projects in five packages, worth AED 1.8 billion in total, for infrastructure and quality of life.', ['https://www.wam.ae/en/article/c13o6u0-ammar-bin-humaid-launches-ajman-municipality', 'وكالة أنباء الإمارات', 'Emirates News Agency']]
 ];
+// His official photographs (build_official_media.py): sizes, never retouched, credited to his own site
+const official = (name, widths, w, h, ar, en, sizes, extra = 'loading="lazy" decoding="async"') => {
+  const s = `/images/sheikh/official/${name}`;
+  return `<picture><source type="image/avif" srcset="${widths.map(x => `${s}-${x}.avif ${x}w`).join(', ')}" sizes="${sizes}"><source type="image/webp" srcset="${widths.slice(1).map(x => `${s}-${x}.webp ${x}w`).join(', ')}" sizes="${sizes}"><img src="${s}-${widths[1]}.webp" alt="${ar}" data-alt-ar="${ar}" data-alt-en="${en}" width="${w}" height="${h}" ${extra}></picture>`;
+};
+const life = [
+  ['falcon', [1600, 1000, 560], 1000, 1244, 'الصقارة', 'Falconry', 'صاحب السمو يحمل صقراً تحت سماءٍ غائمة', 'His Highness with a falcon under a clouded sky'],
+  ['arabian', [1600, 1000, 560], 1000, 1244, 'الخيل العربية', 'The Arabian horse', 'صاحب السمو مع حصانٍ عربيّ أشهب', 'His Highness with a grey Arabian horse'],
+  ['snow', [1179, 800, 480], 800, 922, 'خلف العدسة', 'Behind the lens', 'صاحب السمو يحمل آلة تصوير بين الجبال الثلجية', 'His Highness with a camera among snow-covered mountains'],
+  ['camel', [1179, 800, 480], 800, 1000, 'في البرّ', 'In the desert', 'صاحب السمو مع جملٍ في الصحراء', 'His Highness with a camel in the desert']
+];
+const lifeSection = `<section class="life night" aria-labelledby="lifeTitle">
+<div class="inner center life-head">
+${b('p', 'بعيداً عن الميناء', 'Beyond the dial', 'class="label"')}
+${b('h2', 'حياةٌ أوسع من أن تُقاس بساعة.', 'A life wider than any watch can measure.', 'class="title" id="lifeTitle"')}
+</div>
+<figure class="life-wide"><div class="life-frame">${official('stallion', [2560, 1600, 800], 1600, 1014, 'صاحب السمو على صهوة حصانٍ أدهم', 'His Highness riding a rearing black horse', '100vw')}</div><figcaption>${b('span', 'الفروسية', 'Horsemanship')}</figcaption></figure>
+<div class="life-grid">
+${life.map(([n, ws, w, h, ar, en, altAr, altEn]) => `<figure class="life-${n} reveal"><div class="life-frame">${official(n, ws, w, h, altAr, altEn, '(max-width: 700px) 92vw, 46vw')}</div><figcaption>${b('span', ar, en)}</figcaption></figure>`).join('\n')}
+</div>
+<p class="life-credit">${b('span', 'الصور من المعرض الرسمي لسموّه', 'Photographs from His Highness’s official gallery')} <a class="link" href="https://www.ammarbinhumaid.ae/en/media-gallery-photos" target="_blank" rel="noopener"><span dir="ltr" lang="en">ammarbinhumaid.ae</span></a></p>
+</section>`;
 const highness = shell({
   page: 'biography', route: '/his-highness/',
   titleAr: 'صاحب السمو | الشيخ عمّار بن حميد النعيمي', titleEn: 'His Highness | Sheikh Ammar bin Humaid Al Nuaimi',
   descAr: 'سيرة صاحب السمو الشيخ عمّار بن حميد النعيمي، ولي عهد عجمان ورئيس المجلس التنفيذي.',
   main: `<section class="portrait-hero" id="biography" aria-labelledby="bioTitle">
-<figure><img src="/images/sheikh/sheikh-portrait-2.jpg" alt="صاحب السمو الشيخ عمّار بن حميد النعيمي" data-alt-ar="صاحب السمو الشيخ عمّار بن حميد النعيمي" data-alt-en="His Highness Sheikh Ammar bin Humaid Al Nuaimi" width="891" height="768" fetchpriority="high"></figure>
+<figure>${official('studio', [2000, 1200, 640], 1200, 1472, 'صاحب السمو الشيخ عمّار بن حميد النعيمي', 'His Highness Sheikh Ammar bin Humaid Al Nuaimi', '(max-width: 979px) 100vw, 50vw', 'fetchpriority="high"')}</figure>
 <div class="words">
 ${b('p', 'صاحب السمو', 'His Highness', 'class="label"')}
 ${b('h1', 'سمو الشيخ عمّار<br>بن حميد النعيمي', 'His Highness Sheikh Ammar<br>bin Humaid Al Nuaimi', 'class="display" id="bioTitle"')}
@@ -431,6 +485,7 @@ ${b('p', 'الوقت والقيادة', 'Time and leadership', 'class="label"')}
 </blockquote>
 </div>
 </section>
+${lifeSection}
 <section class="section" aria-labelledby="royalChaptersTitle">
 <div class="inner center">
 ${b('p', 'السيرة والإرث', 'Life and heritage', 'class="label"')}
