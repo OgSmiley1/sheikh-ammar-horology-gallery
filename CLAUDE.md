@@ -107,13 +107,14 @@ MUSEUM_URL=http://127.0.0.1:3000 npm run test:rendered   # 160 real-browser chec
   Rashid bin Humaid bin Rashid, the Tudor post, the "Time Keeper" publisher mark; three
   specific refused photographs, blocked by SHA-256 so a rename does not slip past; and any
   wear claim without a photograph of His Highness.
-- **Every piece shown with His Highness**, with a declared pairing and a provenance trail.
+- **Every piece shown in a photograph of His Highness wearing it** (owner, 21 Dec 2026): one photograph per piece, never shared between pieces, never an official portrait beside a watch he is not wearing. Pieces without such a photograph live in `museum/source-media/awaiting-photograph.json` until one is found.
 - **Arabic-first**, RTL, both registers present on every page.
 - **WCAG AAA contrast**, including against the marbled-paper shader's darkest vein.
 - **Three easing curves only**, the same in CSS and GSAP.
 - **Weight budgets** — page scripts ≤ 84 KB gzip; the 3D watch ≤ 160 KB, loaded on demand.
 - **The film rule** — one film, on the Collection page only, nothing from the video host
   loading until a visitor presses play.
+  Exception (owner, 20 Dec 2026): one ambient film of our own render on /vitrine/, muted, looping, no controls.
 
 `scripts/verify-language.mjs` guards the bilingual register. `scripts/verify-rendered.mjs`
 runs 160 checks in a real browser across both languages, 8 viewports and both motion modes.

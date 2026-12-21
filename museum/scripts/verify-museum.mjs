@@ -119,7 +119,7 @@ for (const part of ['case', 'bezel', 'crystal', 'dial', 'hands', 'crown', 'calib
   if (!new RegExp(`add\\('${part}'`).test(w3dSrc)) fail(`watch3d: the ${part} is not a 3D part`);
 
 const watchmaking = html['dist/watchmaking/index.html'];
-for (const tokenText of ['Timeless timepieces.', 'One of not many', 'Chronograph', 'Tourbillon', 'Dual Time &amp; GMT', 'Perpetual Calendar', 'Minute Repeater', 'Split-seconds Chronograph / Rattrapante', 'World Time', 'A turbine is not a tourbillon.'])
+for (const tokenText of ['Where time becomes craft.', 'One of not many', 'Chronograph', 'Tourbillon', 'Dual Time &amp; GMT', 'Perpetual Calendar', 'Minute Repeater', 'Split-seconds Chronograph / Rattrapante', 'World Time', 'A turbine is not a tourbillon.'])
   if (!watchmaking.includes(tokenText)) fail(`watchmaking guide: missing ${tokenText}`);
 if ((watchmaking.match(/<article>/g) || []).length !== 14) fail('watchmaking guide: expected 14 anatomy entries (12 parts + tourbillon cage + repeater gongs)');
 if ((watchmaking.match(/<article id="complication-/g) || []).length !== 9) fail('watchmaking guide: expected 9 complications');
@@ -131,7 +131,7 @@ for (const route of ['/collection/', '/exhibition/', '/watchmaking/', '/his-high
   if (!sitemap.includes(route)) fail(`sitemap missing ${route}`);
 
 const data = JSON.parse(read('dist/watches.json'));
-if (!Array.isArray(data.watches) || data.watches.length !== 46) fail('watches.json: expected exactly 46 records');
+if (!Array.isArray(data.watches) || data.watches.length !== 39) fail('watches.json: expected exactly 39 records');
 const ids = new Set();
 const isWebp = file => { const b = readFileSync(file); return b.length > 1000 && b.subarray(0, 4).toString('latin1') === 'RIFF' && b.subarray(8, 12).toString('latin1') === 'WEBP' && b.readUInt32LE(4) + 8 === b.length; };
 for (const watch of data.watches) {
@@ -238,7 +238,7 @@ if (!read('dist/vitrine.js').includes('wornClaim === true')) fail('vitrine.js: m
 // They are not filled from secondary sources, which disagree — the Rolex 4130 is
 // quoted at both 70 and 72 hours. This is a ratchet, so the debt can only shrink:
 // lower SPEC_GAPS as records are completed against a maker's own documentation.
-const SPEC_GAPS = 36;
+const SPEC_GAPS = 31;
 const specGaps = data.watches.filter(w => !w.powerReserveEn || !w.complicationsEn);
 if (specGaps.length > SPEC_GAPS)
   fail(`technical record: ${specGaps.length} folios lack a power reserve or complications (was ${SPEC_GAPS}) — ${specGaps.slice(0, 3).map(w => w.slug).join(', ')}…`);
@@ -248,9 +248,17 @@ if (specGaps.length < SPEC_GAPS)
 for (const w of data.watches)
   for (const k of ['powerReserve', 'complications', 'caseSize', 'material', 'movement'])
     if (!!w[k + 'En'] !== !!w[k + 'Ar']) fail(`${w.slug}: ${k} is present in one language only`);
+// Owner's directive, 21 Dec 2026: one photograph per piece, and only the piece on his wrist.
+const sources = new Map();
+for (const w of data.watches) {
+  if (w.royalPairing !== 'photograph') fail(`${w.slug}: every piece must be shown in a photograph of His Highness wearing it`);
+  const src = (w.provenance || []).map(p => p.source).join('|');
+  if (sources.has(src)) fail(`${w.slug}: shares its photograph with ${sources.get(src)}`);
+  sources.set(src, w.slug);
+}
 
 const royalFiles = readdirSync(path.join(root, 'dist/assets/royal')).filter(f => f.endsWith('.webp')); // responsive variants live in v/
-if (royalFiles.length !== 46) fail(`assets/royal: expected 46 images, found ${royalFiles.length}`);
+if (royalFiles.length !== 39) fail(`assets/royal: expected 39 images, found ${royalFiles.length}`);
 if (statSync(path.join(root, 'dist/images/sheikh/sheikh-portrait-1.webp')).size < 10000) fail('hero portrait missing');
 
 console.log(`Museum verification passed: ${routes.length} routes, ${data.watches.length} records, each shown with His Highness (${data.watches.filter(w => w.royalPairing === 'photograph').length} photographs, ${data.watches.filter(w => w.royalPairing === 'portrait').length} portrait pairings).`);

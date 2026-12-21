@@ -1544,8 +1544,8 @@
         }
       ],
       "royalSrcset": {
-        "webp": "/assets/royal/v/rolex-daytona-diw-motley-carbon-400.webp 400w, /assets/royal/v/rolex-daytona-diw-motley-carbon-600.webp 600w, /assets/royal/v/rolex-daytona-diw-motley-carbon-800.webp 800w, /assets/royal/rolex-daytona-diw-motley-carbon.webp 1200w",
-        "avif": "/assets/royal/v/rolex-daytona-diw-motley-carbon-400.avif 400w, /assets/royal/v/rolex-daytona-diw-motley-carbon-600.avif 600w, /assets/royal/v/rolex-daytona-diw-motley-carbon-800.avif 800w, /assets/royal/v/rolex-daytona-diw-motley-carbon-1200.avif 1200w"
+        "webp": "/assets/royal/v/rolex-daytona-diw-motley-carbon-400.webp 400w, /assets/royal/v/rolex-daytona-diw-motley-carbon-600.webp 600w, /assets/royal/rolex-daytona-diw-motley-carbon.webp 800w",
+        "avif": "/assets/royal/v/rolex-daytona-diw-motley-carbon-400.avif 400w, /assets/royal/v/rolex-daytona-diw-motley-carbon-600.avif 600w, /assets/royal/v/rolex-daytona-diw-motley-carbon-800.avif 800w"
       }
     },
     {
@@ -1858,8 +1858,8 @@
         }
       ],
       "royalSrcset": {
-        "webp": "/assets/royal/v/patek-philippe-grand-complications-minute-repeater-400.webp 400w, /assets/royal/v/patek-philippe-grand-complications-minute-repeater-600.webp 600w, /assets/royal/v/patek-philippe-grand-complications-minute-repeater-800.webp 800w, /assets/royal/patek-philippe-grand-complications-minute-repeater.webp 1200w",
-        "avif": "/assets/royal/v/patek-philippe-grand-complications-minute-repeater-400.avif 400w, /assets/royal/v/patek-philippe-grand-complications-minute-repeater-600.avif 600w, /assets/royal/v/patek-philippe-grand-complications-minute-repeater-800.avif 800w, /assets/royal/v/patek-philippe-grand-complications-minute-repeater-1200.avif 1200w"
+        "webp": "/assets/royal/v/patek-philippe-grand-complications-minute-repeater-400.webp 400w, /assets/royal/v/patek-philippe-grand-complications-minute-repeater-600.webp 600w, /assets/royal/patek-philippe-grand-complications-minute-repeater.webp 800w",
+        "avif": "/assets/royal/v/patek-philippe-grand-complications-minute-repeater-400.avif 400w, /assets/royal/v/patek-philippe-grand-complications-minute-repeater-600.avif 600w, /assets/royal/v/patek-philippe-grand-complications-minute-repeater-800.avif 800w"
       }
     },
     {
@@ -2581,97 +2581,8 @@
         }
       ],
       "royalSrcset": {
-        "webp": "/assets/royal/v/fp-journe-tourbillon-souverain-400.webp 400w, /assets/royal/v/fp-journe-tourbillon-souverain-600.webp 600w, /assets/royal/v/fp-journe-tourbillon-souverain-800.webp 800w, /assets/royal/fp-journe-tourbillon-souverain.webp 1200w",
-        "avif": "/assets/royal/v/fp-journe-tourbillon-souverain-400.avif 400w, /assets/royal/v/fp-journe-tourbillon-souverain-600.avif 600w, /assets/royal/v/fp-journe-tourbillon-souverain-800.avif 800w, /assets/royal/v/fp-journe-tourbillon-souverain-1200.avif 1200w"
-      }
-    },
-    {
-      "id": 90003,
-      "brandId": 2,
-      "referenceNumber": "RM65-01",
-      "nameEn": "RM 65-01 Automatic Split-Seconds Chronograph McLaren W1",
-      "nameAr": "كرونوغراف الثواني المنقسمة — ماكلارين W1",
-      "slug": "richard-mille-rm-65-01-automatic-split-seconds-chronograph-mclaren-w1",
-      "descriptionEn": "Richard Mille officially describes the RM 65-01 McLaren W1 as an automatic split-seconds chronograph inspired by the McLaren W1, with RMAC4 calibre and a 500-piece edition. This entry records verified model context; any public appearance remains separately source-linked.",
-      "descriptionAr": "تصف ريتشارد ميل ساعة RM 65-01 «ماكلارين دبليو 1» بأنها كرونوغراف الثواني المنقسمة (راترابانت) ذاتي التعبئة، مستوحى من سيارة ماكلارين دبليو 1، بالعيار RMAC4 وفي إصدارٍ من 500 قطعة. يسجّل هذا الإدخال سياق الطراز الموثّق؛ أمّا الظهور العام فمردّه إلى مصدرٍ مستقل.",
-      "storyEn": "Richard Mille officially describes the RM 65-01 McLaren W1 as an automatic split-seconds chronograph inspired by the McLaren W1, with RMAC4 calibre and a 500-piece edition. This entry records verified model context; any public appearance remains separately source-linked.",
-      "storyAr": "تصف ريتشارد ميل ساعة RM 65-01 «ماكلارين دبليو 1» بأنها كرونوغراف الثواني المنقسمة (راترابانت) ذاتي التعبئة، مستوحى من سيارة ماكلارين دبليو 1، بالعيار RMAC4 وفي إصدارٍ من 500 قطعة. يسجّل هذا الإدخال سياق الطراز الموثّق؛ أمّا الظهور العام فمردّه إلى مصدرٍ مستقل.",
-      "material": "Carbon TPT and Grade 5 Titanium",
-      "dialColor": null,
-      "caseSize": null,
-      "movement": "RMAC4, Automatic split-seconds chronograph",
-      "complications": "Split-seconds chronograph; date; rapid winding; function selector",
-      "waterResistance": null,
-      "powerReserve": "Around 60 hours",
-      "limitedEdition": false,
-      "productionQuantity": 500,
-      "yearReleased": 2024,
-      "rarity": "Limited edition (500)",
-      "mainImageUrl": null,
-      "displayOrder": 2,
-      "isActive": true,
-      "isFeatured": false,
-      "createdAt": "2026-03-30T14:29:54.000Z",
-      "updatedAt": "2026-08-26T05:50:23.000Z",
-      "brand": "Richard Mille",
-      "displayImage": "/assets/watches/richard-mille-rm-65-01-automatic-split-seconds-chronograph-mclaren-w1.webp",
-      "editorialAr": "تلتقي لغة ماكلارين W1 بكرونوغراف الثواني المنقسمة. تصميم ريتشارد ميل يضع الأداء الميكانيكي في واجهة المشهد.",
-      "editorialEn": "McLaren W1 design language meets a split-seconds chronograph. Richard Mille places mechanical performance at the forefront.",
-      "materialEn": "Carbon TPT and Grade 5 Titanium",
-      "materialAr": "كربون «تي بي تي» وتيتانيوم من الدرجة الخامسة",
-      "movementEn": "RMAC4, Automatic split-seconds chronograph",
-      "movementAr": "عيار RMAC4، كرونوغراف الثواني المنقسمة (راترابانت) ذاتي التعبئة",
-      "caseSizeEn": null,
-      "caseSizeAr": null,
-      "powerReserveEn": "Around 60 hours",
-      "powerReserveAr": "نحو 60 ساعة",
-      "complicationsEn": "Split-seconds chronograph; date; rapid winding; function selector",
-      "complicationsAr": "كرونوغراف بأجزاء الثانية المنقسمة؛ التاريخ؛ تعبئة سريعة؛ محدّد الوظائف",
-      "mediaNoteEn": "Richard Mille official model image",
-      "mediaNoteAr": "صورة مرجعية للطراز من مصدر مراجَع.",
-      "imageWidth": 749,
-      "imageHeight": 1000,
-      "royalImage": "/assets/royal/richard-mille-rm-65-01-automatic-split-seconds-chronograph-mclaren-w1.webp",
-      "royalPairing": "portrait",
-      "imageClass": "portrait_pair",
-      "wornClaim": false,
-      "provenance": [
-        {
-          "type": "owner_archive",
-          "subject": "portrait",
-          "source": "images/sheikh/sheikh-portrait-1.webp, images/sheikh/sheikh-portrait-2.jpg, images/sheikh-examining-watches.webp",
-          "url": null,
-          "date": null,
-          "permission": "gathered by the owner from public social media; owner-confirmed 26 Sep 2026",
-          "status": "owner-confirmed"
-        },
-        {
-          "type": "manufacturer",
-          "subject": "watch image",
-          "source": "Richard Mille official model image",
-          "url": null,
-          "date": null,
-          "permission": "maker publicity image; editorial use",
-          "status": "cited-no-url"
-        }
-      ],
-      "complicationEssayAr": [
-        {
-          "id": "rattrapante",
-          "title": "كرونوغراف الثواني المنقسمة (راترابانت)",
-          "text": "كرونوغراف الثواني المنقسمة (راترابانت) يضع عقربين متراكبين للثواني: ينطلقان معاً، ثم يُوقِف ضغطُ زرٍّ ثالث أحدَهما ليقيس زمناً وسيطاً أو زمنَ متسابقٍ ثانٍ، بينما يواصل الآخر سيره، فإذا ضُغط الزرّ ثانيةً «لحق» العقرب الموقوف برفيقه في لحظة. ويقتضي ذلك عجلةً عمودية ثانية ومكابح دقيقة تُضبط بكسور المليمتر؛ ولذلك يُعدّ من أصعب الكرونوغرافات صنعاً وأرفعها مقاماً."
-        }
-      ],
-      "complicationEssayEn": [
-        {
-          "id": "rattrapante",
-          "title": "The split-seconds chronograph",
-          "text": "The split-seconds chronograph (rattrapante) has two superimposed seconds hands. They start together; a third pusher halts one to record an intermediate or second time while the other runs on, and a further press makes it catch up in an instant. It demands a second column wheel and a brake adjusted to fractions of a millimetre — among the hardest chronographs to make, and the most esteemed."
-        }
-      ],
-      "royalSrcset": {
-        "webp": "/assets/royal/v/richard-mille-rm-65-01-automatic-split-seconds-chronograph-mclaren-w1-400.webp 400w, /assets/royal/v/richard-mille-rm-65-01-automatic-split-seconds-chronograph-mclaren-w1-600.webp 600w, /assets/royal/v/richard-mille-rm-65-01-automatic-split-seconds-chronograph-mclaren-w1-800.webp 800w, /assets/royal/richard-mille-rm-65-01-automatic-split-seconds-chronograph-mclaren-w1.webp 1200w",
-        "avif": "/assets/royal/v/richard-mille-rm-65-01-automatic-split-seconds-chronograph-mclaren-w1-400.avif 400w, /assets/royal/v/richard-mille-rm-65-01-automatic-split-seconds-chronograph-mclaren-w1-600.avif 600w, /assets/royal/v/richard-mille-rm-65-01-automatic-split-seconds-chronograph-mclaren-w1-800.avif 800w, /assets/royal/v/richard-mille-rm-65-01-automatic-split-seconds-chronograph-mclaren-w1-1200.avif 1200w"
+        "webp": "/assets/royal/v/fp-journe-tourbillon-souverain-400.webp 400w, /assets/royal/v/fp-journe-tourbillon-souverain-600.webp 600w, /assets/royal/fp-journe-tourbillon-souverain.webp 800w",
+        "avif": "/assets/royal/v/fp-journe-tourbillon-souverain-400.avif 400w, /assets/royal/v/fp-journe-tourbillon-souverain-600.avif 600w, /assets/royal/v/fp-journe-tourbillon-souverain-800.avif 800w"
       }
     },
     {
@@ -2759,249 +2670,8 @@
         }
       ],
       "royalSrcset": {
-        "webp": "/assets/royal/v/patek-philippe-grand-complications-110th-second-monopusher-chronograph-400.webp 400w, /assets/royal/v/patek-philippe-grand-complications-110th-second-monopusher-chronograph-600.webp 600w, /assets/royal/v/patek-philippe-grand-complications-110th-second-monopusher-chronograph-800.webp 800w, /assets/royal/patek-philippe-grand-complications-110th-second-monopusher-chronograph.webp 1200w",
-        "avif": "/assets/royal/v/patek-philippe-grand-complications-110th-second-monopusher-chronograph-400.avif 400w, /assets/royal/v/patek-philippe-grand-complications-110th-second-monopusher-chronograph-600.avif 600w, /assets/royal/v/patek-philippe-grand-complications-110th-second-monopusher-chronograph-800.avif 800w, /assets/royal/v/patek-philippe-grand-complications-110th-second-monopusher-chronograph-1200.avif 1200w"
-      }
-    },
-    {
-      "id": 90005,
-      "brandId": 2,
-      "referenceNumber": "RM35-03",
-      "nameEn": "RM 35-03 Automatic Rafael Nadal",
-      "nameAr": "إصدار رافائيل نادال",
-      "slug": "richard-mille-rm-35-03-automatic-rafael-nadal",
-      "descriptionEn": "Developed in collaboration with tennis legend Rafael Nadal, the RM 35-03 combines extreme durability with sophisticated watchmaking. The dual winding modes allow for optimal efficiency in both daily wear and sport modes. This is a watch built for champions.",
-      "descriptionAr": "ساعة ريتشارد ميل RM 35-03، ثمرة التعاون مع أسطورة التنس رافائيل نادال: متانةٌ عالية وصنعةٌ متقدّمة، وآليةُ تعبئةٍ ذات وضعين تتيح ضبط الدوّار بحسب نشاط المعصم.",
-      "storyEn": "Developed in collaboration with tennis legend Rafael Nadal, the RM 35-03 combines extreme durability with sophisticated watchmaking. The dual winding modes allow for optimal efficiency in both daily wear and sport modes. This is a watch built for champions.",
-      "storyAr": "ساعة ريتشارد ميل RM 35-03، ثمرة التعاون مع أسطورة التنس رافائيل نادال: متانةٌ عالية وصنعةٌ متقدّمة، وآليةُ تعبئةٍ ذات وضعين تتيح ضبط الدوّار بحسب نشاط المعصم.",
-      "material": "Carbon/Quartz TPT",
-      "dialColor": null,
-      "caseSize": null,
-      "movement": "Self-winding calibre RMAL2",
-      "complications": null,
-      "waterResistance": null,
-      "powerReserve": null,
-      "limitedEdition": false,
-      "productionQuantity": null,
-      "yearReleased": 2023,
-      "rarity": "Limited Production",
-      "mainImageUrl": null,
-      "displayOrder": 4,
-      "isActive": true,
-      "isFeatured": false,
-      "createdAt": "2026-03-30T14:29:54.000Z",
-      "updatedAt": "2026-08-26T05:50:23.000Z",
-      "brand": "Richard Mille",
-      "displayImage": "/assets/watches/richard-mille-rm-35-03-automatic-rafael-nadal.webp",
-      "editorialAr": "حركةٌ مكشوفة وشخصيةٌ رياضية. في إصدار رافائيل نادال، يتيح الدوّار الفراشي التحكم في تعبئة الساعة، وتكشف الجسور طبقات الصنعة.",
-      "editorialEn": "An open movement with a sporting character. In the RM 35-03 Rafael Nadal, the butterfly rotor gives the wearer control over winding, while the bridges reveal the craft in layers.",
-      "materialEn": "Carbon/Quartz TPT",
-      "materialAr": "كربون «تي بي تي» وكوارتز «تي بي تي»",
-      "movementEn": "Self-winding calibre RMAL2",
-      "movementAr": "عيار RMAL2، ذاتي التعبئة",
-      "caseSizeEn": null,
-      "caseSizeAr": null,
-      "powerReserveEn": null,
-      "powerReserveAr": null,
-      "complicationsEn": null,
-      "complicationsAr": null,
-      "mediaNoteEn": "Richard Mille official model image",
-      "mediaNoteAr": "صورة مرجعية للطراز من مصدر مراجَع.",
-      "imageWidth": 749,
-      "imageHeight": 1000,
-      "royalImage": "/assets/royal/richard-mille-rm-35-03-automatic-rafael-nadal.webp",
-      "royalPairing": "portrait",
-      "imageClass": "portrait_pair",
-      "wornClaim": false,
-      "provenance": [
-        {
-          "type": "owner_archive",
-          "subject": "portrait",
-          "source": "images/sheikh/sheikh-portrait-1.webp, images/sheikh/sheikh-portrait-2.jpg, images/sheikh-examining-watches.webp",
-          "url": null,
-          "date": null,
-          "permission": "gathered by the owner from public social media; owner-confirmed 26 Sep 2026",
-          "status": "owner-confirmed"
-        },
-        {
-          "type": "manufacturer",
-          "subject": "watch image",
-          "source": "Richard Mille official model image",
-          "url": null,
-          "date": null,
-          "permission": "maker publicity image; editorial use",
-          "status": "cited-no-url"
-        }
-      ],
-      "royalSrcset": {
-        "webp": "/assets/royal/v/richard-mille-rm-35-03-automatic-rafael-nadal-400.webp 400w, /assets/royal/v/richard-mille-rm-35-03-automatic-rafael-nadal-600.webp 600w, /assets/royal/v/richard-mille-rm-35-03-automatic-rafael-nadal-800.webp 800w, /assets/royal/richard-mille-rm-35-03-automatic-rafael-nadal.webp 1200w",
-        "avif": "/assets/royal/v/richard-mille-rm-35-03-automatic-rafael-nadal-400.avif 400w, /assets/royal/v/richard-mille-rm-35-03-automatic-rafael-nadal-600.avif 600w, /assets/royal/v/richard-mille-rm-35-03-automatic-rafael-nadal-800.avif 800w, /assets/royal/v/richard-mille-rm-35-03-automatic-rafael-nadal-1200.avif 1200w"
-      }
-    },
-    {
-      "id": 90006,
-      "brandId": 5,
-      "referenceNumber": "FFC",
-      "nameEn": "FFC (Francis Ford Coppola) Calibre 1300.3",
-      "nameAr": "«إف إف سي» — العيار 1300.3",
-      "slug": "fp-journe-ffc-francis-ford-coppola-calibre-13003",
-      "descriptionEn": "F.P. Journe identifies the FFC as Ref. FFC / Calibre 1300.3 in a 42 mm platinum case, with instantaneous digital hours indicated by animated fingers and minutes on a rotating dial. A public 16 January 2025 post by celebwatchspotter, tagging @aj.ammar, reports an appearance of a platinum FFC. This is a reported public appearance, not proof of private ownership; media from that post is not reproduced.",
-      "descriptionAr": "تعرّف إف بي جورن ساعة «إف إف سي» بالعيار 1300.3 في علبةٍ من البلاتين بقطر 42 مم؛ أصابعُ يدٍ متحرّكة تشير إلى الساعات، فيما تظهر الدقائق على قرصٍ دوّار. وتذكر تدوينةٌ عامة بتاريخ 16 يناير 2025، من حسابٍ متخصّص في رصد الساعات، ظهور النسخة البلاتينية. يورد السجل ظهوراً معلناً فحسب.",
-      "storyEn": "F.P. Journe identifies the FFC as Ref. FFC / Calibre 1300.3 in a 42 mm platinum case, with instantaneous digital hours indicated by animated fingers and minutes on a rotating dial. A public 16 January 2025 post by celebwatchspotter, tagging @aj.ammar, reports an appearance of a platinum FFC. This is a reported public appearance, not proof of private ownership; media from that post is not reproduced.",
-      "storyAr": "تعرّف إف بي جورن ساعة «إف إف سي» بالعيار 1300.3 في علبةٍ من البلاتين بقطر 42 مم؛ أصابعُ يدٍ متحرّكة تشير إلى الساعات، فيما تظهر الدقائق على قرصٍ دوّار. وتذكر تدوينةٌ عامة بتاريخ 16 يناير 2025، من حسابٍ متخصّص في رصد الساعات، ظهور النسخة البلاتينية. يورد السجل ظهوراً معلناً فحسب.",
-      "material": "Platinum",
-      "dialColor": null,
-      "caseSize": "42mm",
-      "movement": "Automatic",
-      "complications": null,
-      "waterResistance": null,
-      "powerReserve": null,
-      "limitedEdition": false,
-      "productionQuantity": null,
-      "yearReleased": 2021,
-      "rarity": "Limited Production",
-      "mainImageUrl": null,
-      "displayOrder": 5,
-      "isActive": true,
-      "isFeatured": false,
-      "createdAt": "2026-03-30T14:29:54.000Z",
-      "updatedAt": "2026-08-26T21:05:01.000Z",
-      "brand": "F.P. Journe",
-      "displayImage": "/assets/watches/fp-journe-ffc-francis-ford-coppola-calibre-13003.webp",
-      "editorialAr": "أصابع متحركة تشير إلى الساعات، وقرص دوّار للدقائق. تفتح إف إف سي بابًا مختلفًا تمامًا لقراءة الوقت.",
-      "editorialEn": "Moving fingers indicate the hours while a rotating disc shows the minutes. The FFC opens an entirely different way of reading time.",
-      "materialEn": "Platinum",
-      "materialAr": "بلاتين",
-      "movementEn": "Automatic",
-      "movementAr": "ذاتية التعبئة",
-      "caseSizeEn": "42mm",
-      "caseSizeAr": "42 مم",
-      "powerReserveEn": null,
-      "powerReserveAr": null,
-      "complicationsEn": null,
-      "complicationsAr": null,
-      "mediaNoteEn": "Waqt editorial product image",
-      "mediaNoteAr": "صورة مرجعية للطراز من مصدر مراجَع.",
-      "imageWidth": 1262,
-      "imageHeight": 835,
-      "royalImage": "/assets/royal/fp-journe-ffc-francis-ford-coppola-calibre-13003.webp",
-      "royalPairing": "portrait",
-      "imageClass": "portrait_pair",
-      "wornClaim": false,
-      "provenance": [
-        {
-          "type": "owner_archive",
-          "subject": "portrait",
-          "source": "images/sheikh/sheikh-portrait-1.webp, images/sheikh/sheikh-portrait-2.jpg, images/sheikh-examining-watches.webp",
-          "url": null,
-          "date": null,
-          "permission": "gathered by the owner from public social media; owner-confirmed 26 Sep 2026",
-          "status": "owner-confirmed"
-        },
-        {
-          "type": "manufacturer",
-          "subject": "watch image",
-          "source": "Waqt editorial product image",
-          "url": null,
-          "date": null,
-          "permission": "maker publicity image; editorial use",
-          "status": "cited-no-url"
-        }
-      ],
-      "royalSrcset": {
-        "webp": "/assets/royal/v/fp-journe-ffc-francis-ford-coppola-calibre-13003-400.webp 400w, /assets/royal/v/fp-journe-ffc-francis-ford-coppola-calibre-13003-600.webp 600w, /assets/royal/v/fp-journe-ffc-francis-ford-coppola-calibre-13003-800.webp 800w, /assets/royal/fp-journe-ffc-francis-ford-coppola-calibre-13003.webp 1200w",
-        "avif": "/assets/royal/v/fp-journe-ffc-francis-ford-coppola-calibre-13003-400.avif 400w, /assets/royal/v/fp-journe-ffc-francis-ford-coppola-calibre-13003-600.avif 600w, /assets/royal/v/fp-journe-ffc-francis-ford-coppola-calibre-13003-800.avif 800w, /assets/royal/v/fp-journe-ffc-francis-ford-coppola-calibre-13003-1200.avif 1200w"
-      }
-    },
-    {
-      "id": 90007,
-      "brandId": 5,
-      "referenceNumber": "Calibre 1518",
-      "nameEn": "lineSport Chronographe Rattrapante",
-      "nameAr": "لاينسبورت — كرونوغراف راترابانت",
-      "slug": "fp-journe-linesport-chronographe-rattrapante",
-      "descriptionEn": "The F.P. Journe Chronographe Rattrapante represents the pinnacle of split-seconds chronograph design. The Calibre 1518 features exceptional steelwork and the sophisticated rattrapante mechanism. The model is documented in titanium, red gold, and platinum executions, each reflecting Journe's technical language of haute horlogerie.",
-      "descriptionAr": "تمثّل كرونوغراف راترابانت من إف بي جورن ذروة تصميم كرونوغراف الثواني المنقسمة (راترابانت): العيار 1518 بتشطيبٍ استثنائي وآلية راترابانت متقدّمة. ويُعرف الطراز بتنفيذاتٍ من التيتانيوم والذهب الأحمر والبلاتين، تعكس كلٌّ منها لغة جورن التقنية في الصنعة الراقية.",
-      "storyEn": "The F.P. Journe Chronographe Rattrapante represents the pinnacle of split-seconds chronograph design. The Calibre 1518 features exceptional steelwork and the sophisticated rattrapante mechanism. The model is documented in titanium, red gold, and platinum executions, each reflecting Journe's technical language of haute horlogerie.",
-      "storyAr": "تمثّل كرونوغراف راترابانت من إف بي جورن ذروة تصميم كرونوغراف الثواني المنقسمة (راترابانت): العيار 1518 بتشطيبٍ استثنائي وآلية راترابانت متقدّمة. ويُعرف الطراز بتنفيذاتٍ من التيتانيوم والذهب الأحمر والبلاتين، تعكس كلٌّ منها لغة جورن التقنية في الصنعة الراقية.",
-      "material": "Titanium/Red Gold/Platinum",
-      "dialColor": null,
-      "caseSize": "44mm",
-      "movement": "Manual-winding calibre 1518",
-      "complications": null,
-      "waterResistance": null,
-      "powerReserve": null,
-      "limitedEdition": false,
-      "productionQuantity": null,
-      "yearReleased": 2020,
-      "rarity": "Limited Production",
-      "mainImageUrl": null,
-      "displayOrder": 6,
-      "isActive": true,
-      "isFeatured": false,
-      "createdAt": "2026-03-30T14:29:55.000Z",
-      "updatedAt": "2026-08-27T14:27:32.000Z",
-      "brand": "F.P. Journe",
-      "displayImage": "/assets/watches/fp-journe-linesport-chronographe-rattrapante.webp",
-      "editorialAr": "كرونوغراف للثواني المنقسمة من مجموعة لاين سبورت. ميكانيكا القياس الدقيق في تصميم إف بي جورن الرياضي.",
-      "editorialEn": "A split-seconds chronograph from the lineSport collection. Precision measurement in F.P. Journe’s sporting design language.",
-      "materialEn": "Titanium/Red Gold/Platinum",
-      "materialAr": "الطراز متاح بالتيتانيوم أو الذهب الأحمر أو البلاتين",
-      "movementEn": "Manual-winding calibre 1518",
-      "movementAr": "يدوية التعبئة عيار 1518",
-      "caseSizeEn": "44 mm × 12 mm",
-      "caseSizeAr": "٤٤ مم × ١٢ مم",
-      "powerReserveEn": "80 hours",
-      "powerReserveAr": "٨٠ ساعة",
-      "complicationsEn": "Monopusher split-seconds chronograph, large date",
-      "complicationsAr": "كرونوغراف أحادي الزر بعقرب منقسم، وتاريخ كبير",
-      "mediaNoteEn": "F.P. Journe official model image",
-      "mediaNoteAr": "صورة مرجعية للطراز من مصدر مراجَع.",
-      "imageWidth": 800,
-      "imageHeight": 800,
-      "royalImage": "/assets/royal/fp-journe-linesport-chronographe-rattrapante.webp",
-      "royalPairing": "portrait",
-      "referenceEn": "Calibre 1518",
-      "referenceAr": "العيار 1518",
-      "imageClass": "portrait_pair",
-      "wornClaim": false,
-      "provenance": [
-        {
-          "type": "owner_archive",
-          "subject": "portrait",
-          "source": "images/sheikh/sheikh-portrait-1.webp, images/sheikh/sheikh-portrait-2.jpg, images/sheikh-examining-watches.webp",
-          "url": null,
-          "date": null,
-          "permission": "gathered by the owner from public social media; owner-confirmed 26 Sep 2026",
-          "status": "owner-confirmed"
-        },
-        {
-          "type": "manufacturer",
-          "subject": "watch image",
-          "source": "F.P. Journe official model image",
-          "url": null,
-          "date": null,
-          "permission": "maker publicity image; editorial use",
-          "status": "cited-no-url"
-        }
-      ],
-      "complicationEssayAr": [
-        {
-          "id": "rattrapante",
-          "title": "كرونوغراف الثواني المنقسمة (راترابانت)",
-          "text": "كرونوغراف الثواني المنقسمة (راترابانت) يضع عقربين متراكبين للثواني: ينطلقان معاً، ثم يُوقِف ضغطُ زرٍّ ثالث أحدَهما ليقيس زمناً وسيطاً أو زمنَ متسابقٍ ثانٍ، بينما يواصل الآخر سيره، فإذا ضُغط الزرّ ثانيةً «لحق» العقرب الموقوف برفيقه في لحظة. ويقتضي ذلك عجلةً عمودية ثانية ومكابح دقيقة تُضبط بكسور المليمتر؛ ولذلك يُعدّ من أصعب الكرونوغرافات صنعاً وأرفعها مقاماً."
-        }
-      ],
-      "complicationEssayEn": [
-        {
-          "id": "rattrapante",
-          "title": "The split-seconds chronograph",
-          "text": "The split-seconds chronograph (rattrapante) has two superimposed seconds hands. They start together; a third pusher halts one to record an intermediate or second time while the other runs on, and a further press makes it catch up in an instant. It demands a second column wheel and a brake adjusted to fractions of a millimetre — among the hardest chronographs to make, and the most esteemed."
-        }
-      ],
-      "royalSrcset": {
-        "webp": "/assets/royal/v/fp-journe-linesport-chronographe-rattrapante-400.webp 400w, /assets/royal/v/fp-journe-linesport-chronographe-rattrapante-600.webp 600w, /assets/royal/v/fp-journe-linesport-chronographe-rattrapante-800.webp 800w, /assets/royal/fp-journe-linesport-chronographe-rattrapante.webp 1200w",
-        "avif": "/assets/royal/v/fp-journe-linesport-chronographe-rattrapante-400.avif 400w, /assets/royal/v/fp-journe-linesport-chronographe-rattrapante-600.avif 600w, /assets/royal/v/fp-journe-linesport-chronographe-rattrapante-800.avif 800w, /assets/royal/v/fp-journe-linesport-chronographe-rattrapante-1200.avif 1200w"
+        "webp": "/assets/royal/v/patek-philippe-grand-complications-110th-second-monopusher-chronograph-400.webp 400w, /assets/royal/v/patek-philippe-grand-complications-110th-second-monopusher-chronograph-600.webp 600w, /assets/royal/patek-philippe-grand-complications-110th-second-monopusher-chronograph.webp 800w",
+        "avif": "/assets/royal/v/patek-philippe-grand-complications-110th-second-monopusher-chronograph-400.avif 400w, /assets/royal/v/patek-philippe-grand-complications-110th-second-monopusher-chronograph-600.avif 600w, /assets/royal/v/patek-philippe-grand-complications-110th-second-monopusher-chronograph-800.avif 800w"
       }
     },
     {
@@ -3080,280 +2750,8 @@
         }
       ],
       "royalSrcset": {
-        "webp": "/assets/royal/v/patek-philippe-calatrava-400.webp 400w, /assets/royal/v/patek-philippe-calatrava-600.webp 600w, /assets/royal/v/patek-philippe-calatrava-800.webp 800w, /assets/royal/patek-philippe-calatrava.webp 1200w",
-        "avif": "/assets/royal/v/patek-philippe-calatrava-400.avif 400w, /assets/royal/v/patek-philippe-calatrava-600.avif 600w, /assets/royal/v/patek-philippe-calatrava-800.avif 800w, /assets/royal/v/patek-philippe-calatrava-1200.avif 1200w"
-      }
-    },
-    {
-      "id": 90009,
-      "brandId": 3,
-      "referenceNumber": "26586XT",
-      "nameEn": "Royal Oak Perpetual Calendar RD2 Ultra-Thin",
-      "nameAr": "رويال أوك بالتقويم الدائم فائقة النحافة",
-      "slug": "audemars-piguet-royal-oak-perpetual-calendar-rd2-ultra-thin",
-      "descriptionEn": "The Audemars Piguet Royal Oak 26586XT is a masterpiece of modern watchmaking. Limited to just 35 pieces, this Middle East Edition combines the iconic Royal Oak design with the world's thinnest automatic perpetual calendar movement. The titanium and bulk metallic glass case is both innovative and visually stunning.",
-      "descriptionAr": "رويال أوك 26586XT من أوديمار بيغيه تحفةٌ من تحف الصنعة الحديثة، في إصدارٍ من 35 قطعة: تجمع تصميم رويال أوك الأيقوني إلى أنحف حركة تقويمٍ دائم ذاتية التعبئة في العالم، في علبةٍ من التيتانيوم والزجاج المعدني الكتلي.",
-      "storyEn": "The Audemars Piguet Royal Oak 26586XT is a masterpiece of modern watchmaking. Limited to just 35 pieces, this Middle East Edition combines the iconic Royal Oak design with the world's thinnest automatic perpetual calendar movement. The titanium and bulk metallic glass case is both innovative and visually stunning.",
-      "storyAr": "رويال أوك 26586XT من أوديمار بيغيه تحفةٌ من تحف الصنعة الحديثة، في إصدارٍ من 35 قطعة: تجمع تصميم رويال أوك الأيقوني إلى أنحف حركة تقويمٍ دائم ذاتية التعبئة في العالم، في علبةٍ من التيتانيوم والزجاج المعدني الكتلي.",
-      "material": "Titanium & Bulk Metallic Glass (BMG)",
-      "dialColor": null,
-      "caseSize": "41mm",
-      "movement": "Automatic Perpetual Calendar",
-      "complications": null,
-      "waterResistance": null,
-      "powerReserve": null,
-      "limitedEdition": false,
-      "productionQuantity": null,
-      "yearReleased": 2023,
-      "rarity": "Ultra Limited 35",
-      "mainImageUrl": null,
-      "displayOrder": 8,
-      "isActive": true,
-      "isFeatured": false,
-      "createdAt": "2026-03-30T14:29:55.000Z",
-      "updatedAt": "2026-08-31T23:30:46.000Z",
-      "brand": "Audemars Piguet",
-      "displayImage": "/assets/watches/audemars-piguet-royal-oak-perpetual-calendar-rd2-ultra-thin.webp",
-      "editorialAr": "تقويم دائم داخل تكوين رشيق من رويال أوك. قراءة معاصرة في العلاقة بين تعقيد الحركة ونحافة العلبة.",
-      "editorialEn": "A perpetual calendar within a slender Royal Oak configuration. A contemporary exploration of mechanical complexity and a thin case.",
-      "materialEn": "Titanium & Bulk Metallic Glass (BMG)",
-      "materialAr": "تيتانيوم والزجاج المعدني الكتلي",
-      "movementEn": "Automatic Perpetual Calendar",
-      "movementAr": "ذاتية التعبئة تقويم دائم",
-      "caseSizeEn": "41mm",
-      "caseSizeAr": "41 مم",
-      "powerReserveEn": null,
-      "powerReserveAr": null,
-      "complicationsEn": null,
-      "complicationsAr": null,
-      "mediaNoteEn": "Audemars Piguet official model image",
-      "mediaNoteAr": "صورة مرجعية للطراز من مصدر مراجَع.",
-      "imageWidth": 1500,
-      "imageHeight": 1800,
-      "royalImage": "/assets/royal/audemars-piguet-royal-oak-perpetual-calendar-rd2-ultra-thin.webp",
-      "royalPairing": "portrait",
-      "imageClass": "portrait_pair",
-      "wornClaim": false,
-      "provenance": [
-        {
-          "type": "owner_archive",
-          "subject": "portrait",
-          "source": "images/sheikh/sheikh-portrait-1.webp, images/sheikh/sheikh-portrait-2.jpg, images/sheikh-examining-watches.webp",
-          "url": null,
-          "date": null,
-          "permission": "gathered by the owner from public social media; owner-confirmed 26 Sep 2026",
-          "status": "owner-confirmed"
-        },
-        {
-          "type": "manufacturer",
-          "subject": "watch image",
-          "source": "Audemars Piguet official model image",
-          "url": null,
-          "date": null,
-          "permission": "maker publicity image; editorial use",
-          "status": "cited-no-url"
-        }
-      ],
-      "complicationEssayAr": [
-        {
-          "id": "perpetual-calendar",
-          "title": "التقويم الدائم",
-          "text": "التقويم الدائم ذاكرةٌ ميكانيكية تعرف أطوال الشهور كلها، وتحسب السنة الكبيسة كل أربع سنوات، فتعرض التاريخ الصحيح دون تصحيحٍ يدوي حتى الأول من مارس عام 2100، حين تُسقط القواعد الغريغورية يوم الكبيسة. وفي قلبه عجلةٌ تُتمّ دورتها في أربع سنوات، تقرأ بمِجسّاتها نتوءات الشهور القصيرة والطويلة. لهذا يعدّه الجامعون من التعقيدات الكبرى: آلةٌ تحفظ التقويم قرناً كاملاً."
-        }
-      ],
-      "complicationEssayEn": [
-        {
-          "id": "perpetual-calendar",
-          "title": "The perpetual calendar",
-          "text": "The perpetual calendar is a mechanical memory: it knows the length of every month and the four-year leap cycle, and shows the correct date without correction until 1 March 2100, when the Gregorian rules skip a leap day. At its heart a wheel turning once in four years reads, with its feelers, the cams of the short and long months. Collectors count it among the grand complications: a machine that keeps the calendar for a century."
-        }
-      ],
-      "royalSrcset": {
-        "webp": "/assets/royal/v/audemars-piguet-royal-oak-perpetual-calendar-rd2-ultra-thin-400.webp 400w, /assets/royal/v/audemars-piguet-royal-oak-perpetual-calendar-rd2-ultra-thin-600.webp 600w, /assets/royal/v/audemars-piguet-royal-oak-perpetual-calendar-rd2-ultra-thin-800.webp 800w, /assets/royal/audemars-piguet-royal-oak-perpetual-calendar-rd2-ultra-thin.webp 1200w",
-        "avif": "/assets/royal/v/audemars-piguet-royal-oak-perpetual-calendar-rd2-ultra-thin-400.avif 400w, /assets/royal/v/audemars-piguet-royal-oak-perpetual-calendar-rd2-ultra-thin-600.avif 600w, /assets/royal/v/audemars-piguet-royal-oak-perpetual-calendar-rd2-ultra-thin-800.avif 800w, /assets/royal/v/audemars-piguet-royal-oak-perpetual-calendar-rd2-ultra-thin-1200.avif 1200w"
-      }
-    },
-    {
-      "id": 90010,
-      "brandId": 1,
-      "referenceNumber": "5167A",
-      "nameEn": "Aquanaut",
-      "nameAr": "أكوانوت",
-      "slug": "patek-philippe-aquanaut",
-      "descriptionEn": "The Patek Philippe Aquanaut represents the perfect balance between sport and elegance. This 40mm stainless steel timepiece features the reliable Caliber 324 S C movement and an integrated rubber strap. A versatile luxury watch suitable for any occasion.",
-      "descriptionAr": "تمثّل أكوانوت من باتيك فيليب التوازن الأمثل بين الروح الرياضية والأناقة: علبةٌ فولاذية بقطر 40 مم، والعيار الموثوق 324 S C، وسوارٌ مطاطي مدمج؛ قطعةٌ رفيعة تتّسع لمختلف المناسبات.",
-      "storyEn": "The Patek Philippe Aquanaut represents the perfect balance between sport and elegance. This 40mm stainless steel timepiece features the reliable Caliber 324 S C movement and an integrated rubber strap. A versatile luxury watch suitable for any occasion.",
-      "storyAr": "تمثّل أكوانوت من باتيك فيليب التوازن الأمثل بين الروح الرياضية والأناقة: علبةٌ فولاذية بقطر 40 مم، والعيار الموثوق 324 S C، وسوارٌ مطاطي مدمج؛ قطعةٌ رفيعة تتّسع لمختلف المناسبات.",
-      "material": "Stainless Steel",
-      "dialColor": null,
-      "caseSize": "40mm",
-      "movement": "Automatic",
-      "complications": null,
-      "waterResistance": null,
-      "powerReserve": null,
-      "limitedEdition": false,
-      "productionQuantity": null,
-      "yearReleased": 2023,
-      "rarity": "Limited Annual Production",
-      "mainImageUrl": null,
-      "displayOrder": 9,
-      "isActive": true,
-      "isFeatured": false,
-      "createdAt": "2026-03-30T14:29:55.000Z",
-      "updatedAt": "2026-08-26T05:50:23.000Z",
-      "brand": "Patek Philippe",
-      "displayImage": "/assets/watches/patek-philippe-aquanaut.webp",
-      "editorialAr": "خطوط مستديرة وميناء ذو نقش واضح وسوار رياضي. يقدّم أكوانوت 5167A لغة باتيك فيليب اليومية.",
-      "editorialEn": "Rounded lines, a textured dial and a sporting strap. The Aquanaut 5167A expresses Patek Philippe’s everyday design language.",
-      "materialEn": "Stainless Steel",
-      "materialAr": "فولاذ مقاوم للصدأ",
-      "movementEn": "Automatic",
-      "movementAr": "ذاتية التعبئة",
-      "caseSizeEn": "40mm",
-      "caseSizeAr": "40 مم",
-      "powerReserveEn": null,
-      "powerReserveAr": null,
-      "complicationsEn": null,
-      "complicationsAr": null,
-      "mediaNoteEn": "Patek Philippe official model image",
-      "mediaNoteAr": "صورة مرجعية للطراز من مصدر مراجَع.",
-      "imageWidth": 1285,
-      "imageHeight": 1800,
-      "royalImage": "/assets/royal/patek-philippe-aquanaut.webp",
-      "royalPairing": "portrait",
-      "imageClass": "portrait_pair",
-      "wornClaim": false,
-      "provenance": [
-        {
-          "type": "owner_archive",
-          "subject": "portrait",
-          "source": "images/sheikh/sheikh-portrait-1.webp, images/sheikh/sheikh-portrait-2.jpg, images/sheikh-examining-watches.webp",
-          "url": null,
-          "date": null,
-          "permission": "gathered by the owner from public social media; owner-confirmed 26 Sep 2026",
-          "status": "owner-confirmed"
-        },
-        {
-          "type": "manufacturer",
-          "subject": "watch image",
-          "source": "Patek Philippe official model image",
-          "url": null,
-          "date": null,
-          "permission": "maker publicity image; editorial use",
-          "status": "cited-no-url"
-        }
-      ],
-      "royalSrcset": {
-        "webp": "/assets/royal/v/patek-philippe-aquanaut-400.webp 400w, /assets/royal/v/patek-philippe-aquanaut-600.webp 600w, /assets/royal/v/patek-philippe-aquanaut-800.webp 800w, /assets/royal/patek-philippe-aquanaut.webp 1200w",
-        "avif": "/assets/royal/v/patek-philippe-aquanaut-400.avif 400w, /assets/royal/v/patek-philippe-aquanaut-600.avif 600w, /assets/royal/v/patek-philippe-aquanaut-800.avif 800w, /assets/royal/v/patek-philippe-aquanaut-1200.avif 1200w"
-      }
-    },
-    {
-      "id": 150001,
-      "brandId": 1,
-      "referenceNumber": "3939HP-001",
-      "nameEn": "Minute Repeater Tourbillon 3939HP",
-      "nameAr": "مُكرِّر الدقائق مع التوربيون",
-      "slug": "patek-philippe-minute-repeater-tourbillon-3939hp",
-      "descriptionEn": "Christie's auction catalogue identifies ref. 3939HP-001 as a 33.5 mm platinum, manual-wind minute-repeating tourbillon with a white enamel dial and Breguet numerals; its lot essay records the reference as introduced in 1993 and produced until 2009. A public 15 November 2025 post by watchleaderskw reports that Sheikh Ammar was wearing a Patek Philippe 3939HP. This is a reported public appearance, not proof of private ownership; post and auction media are not reproduced.",
-      "descriptionAr": "يحدّد كتالوج مزاد كريستيز المرجع 3939HP-001 ساعةً من البلاتين بقطر 33.5 مم، يدوية التعبئة، بمُكرِّر الدقائق والتوربيون، وميناءٍ من المينا الأبيض بأرقام بريغيه؛ ويذكر الكتالوج أن المرجع طُرح عام 1993 واستمر إنتاجه حتى 2009. وتذكر تدوينةٌ عامة بتاريخ 15 نوفمبر، من حسابٍ متخصّص في رصد الساعات، أن سموّ الشيخ عمّار ارتدى هذا المرجع.",
-      "storyEn": "Christie's auction catalogue identifies ref. 3939HP-001 as a 33.5 mm platinum, manual-wind minute-repeating tourbillon with a white enamel dial and Breguet numerals; its lot essay records the reference as introduced in 1993 and produced until 2009. A public 15 November 2025 post by watchleaderskw reports that Sheikh Ammar was wearing a Patek Philippe 3939HP. This is a reported public appearance, not proof of private ownership; post and auction media are not reproduced.",
-      "storyAr": "يحدّد كتالوج مزاد كريستيز المرجع 3939HP-001 ساعةً من البلاتين بقطر 33.5 مم، يدوية التعبئة، بمُكرِّر الدقائق والتوربيون، وميناءٍ من المينا الأبيض بأرقام بريغيه؛ ويذكر الكتالوج أن المرجع طُرح عام 1993 واستمر إنتاجه حتى 2009. وتذكر تدوينةٌ عامة بتاريخ 15 نوفمبر، من حسابٍ متخصّص في رصد الساعات، أن سموّ الشيخ عمّار ارتدى هذا المرجع.",
-      "material": "Platinum",
-      "dialColor": "White enamel",
-      "caseSize": "33.5mm",
-      "movement": "Manual-wind",
-      "complications": "Minute repeater; tourbillon",
-      "waterResistance": null,
-      "powerReserve": null,
-      "limitedEdition": false,
-      "productionQuantity": null,
-      "yearReleased": 1993,
-      "rarity": null,
-      "mainImageUrl": null,
-      "displayOrder": 10,
-      "isActive": true,
-      "isFeatured": false,
-      "createdAt": "2026-08-26T21:19:49.000Z",
-      "updatedAt": "2026-08-26T21:20:15.000Z",
-      "brand": "Patek Philippe",
-      "displayImage": "/assets/watches/patek-philippe-minute-repeater-tourbillon-3939hp.webp",
-      "editorialAr": "مكرر دقائق وتوربيون خلف مظهر كلاسيكي هادئ. يقدّم المرجع 3939HP-001 تعقيدًا ميكانيكيًا بلغة شديدة الاختصار.",
-      "editorialEn": "A minute repeater and tourbillon behind a quiet classical exterior. Reference 3939HP-001 expresses complexity with restraint.",
-      "materialEn": "Platinum",
-      "materialAr": "بلاتين",
-      "movementEn": "Manual-wind",
-      "movementAr": "يدوية التعبئة",
-      "caseSizeEn": "33.5mm",
-      "caseSizeAr": "33.5 مم",
-      "powerReserveEn": null,
-      "powerReserveAr": null,
-      "complicationsEn": "Minute repeater; tourbillon",
-      "complicationsAr": "مكرّر دقائق؛ توربيون",
-      "mediaNoteEn": "Patek Philippe model image",
-      "mediaNoteAr": "صورة مرجعية للطراز من مصدر مراجَع.",
-      "imageWidth": 1800,
-      "imageHeight": 1800,
-      "royalImage": "/assets/royal/patek-philippe-minute-repeater-tourbillon-3939hp.webp",
-      "royalPairing": "portrait",
-      "imageClass": "portrait_pair",
-      "wornClaim": false,
-      "provenance": [
-        {
-          "type": "owner_archive",
-          "subject": "portrait",
-          "source": "images/sheikh/sheikh-portrait-1.webp, images/sheikh/sheikh-portrait-2.jpg, images/sheikh-examining-watches.webp",
-          "url": null,
-          "date": null,
-          "permission": "gathered by the owner from public social media; owner-confirmed 26 Sep 2026",
-          "status": "owner-confirmed"
-        },
-        {
-          "type": "manufacturer",
-          "subject": "watch image",
-          "source": "Patek Philippe model image",
-          "url": null,
-          "date": null,
-          "permission": "maker publicity image; editorial use",
-          "status": "cited-no-url"
-        },
-        {
-          "type": "auction",
-          "subject": "identity",
-          "source": "Christie's catalogue (cited in record text)",
-          "url": null,
-          "date": null,
-          "permission": "public editorial reference",
-          "status": "cited-no-url"
-        }
-      ],
-      "complicationEssayAr": [
-        {
-          "id": "minute-repeater",
-          "title": "مُكرِّر الدقائق",
-          "text": "مُكرِّر الدقائق أسمى التعقيدات الصوتية: بضغطةٍ على مزلاجٍ في جانب العلبة تُشحن آليةٌ مستقلة، فتطرق مطرقتان دقيقتان جرسين فولاذيين ملتفّين حول الحركة، تعزفان الساعاتِ بنغمةٍ خفيضة، والأرباعَ بنغمتين متعاقبتين، والدقائقَ بنغمةٍ عالية. ويُضبط الصوت بالأذن قطعةً قطعة حتى تغدو العلبة صندوقَ رنينٍ صغيراً؛ لذلك يعدّه الجامعون ذروة الصنعة، إذ يجمع دقّة الميكانيكا إلى موهبة الموسيقي."
-        },
-        {
-          "id": "tourbillon",
-          "title": "التوربيون",
-          "text": "التوربيون قفصٌ دوّار يحمل عجلة الاتزان ونظام الإفلات معاً، ويُتمّ دورته عادةً كل ستين ثانية. سجّله أبراهام-لوي بريغيه عام 1801 ليبدّد أثر الجاذبية الأرضية على دقّة عجلة الاتزان حين تسكن الساعة في وضعٍ واحد، إذ يوزّع انحرافات الأوضاع على الدورة كلها فتتعادل. ويُصاغ القفص من أجزاءٍ لا يتجاوز وزنها جزءاً من الغرام؛ ولذلك صار شاهداً على براعة الصانع قبل أن يكون أداةً للدقة."
-        }
-      ],
-      "complicationEssayEn": [
-        {
-          "id": "minute-repeater",
-          "title": "The minute repeater",
-          "text": "The minute repeater is the summit of the striking complications. A slide on the case-band arms an independent mechanism: two tiny hammers strike coiled steel gongs, sounding the hours in a low tone, the quarters in a double tone and the minutes in a high one. Each is tuned by ear, the case made into a small sound-box — which is why collectors regard it as the crowning achievement of the art, mechanics and musicianship in one."
-        },
-        {
-          "id": "tourbillon",
-          "title": "The tourbillon",
-          "text": "The tourbillon is a rotating cage carrying the balance and escapement together, typically turning once a minute. Abraham-Louis Breguet patented it in 1801 to counter gravity’s effect on the balance when a watch rests in one position: by turning the whole regulating organ, positional errors average out over each rotation. The cage weighs a fraction of a gram — proof of the watchmaker’s hand as much as an instrument of precision."
-        }
-      ],
-      "royalSrcset": {
-        "webp": "/assets/royal/v/patek-philippe-minute-repeater-tourbillon-3939hp-400.webp 400w, /assets/royal/v/patek-philippe-minute-repeater-tourbillon-3939hp-600.webp 600w, /assets/royal/v/patek-philippe-minute-repeater-tourbillon-3939hp-800.webp 800w, /assets/royal/patek-philippe-minute-repeater-tourbillon-3939hp.webp 1200w",
-        "avif": "/assets/royal/v/patek-philippe-minute-repeater-tourbillon-3939hp-400.avif 400w, /assets/royal/v/patek-philippe-minute-repeater-tourbillon-3939hp-600.avif 600w, /assets/royal/v/patek-philippe-minute-repeater-tourbillon-3939hp-800.avif 800w, /assets/royal/v/patek-philippe-minute-repeater-tourbillon-3939hp-1200.avif 1200w"
+        "webp": "/assets/royal/v/patek-philippe-calatrava-400.webp 400w, /assets/royal/v/patek-philippe-calatrava-600.webp 600w, /assets/royal/patek-philippe-calatrava.webp 800w",
+        "avif": "/assets/royal/v/patek-philippe-calatrava-400.avif 400w, /assets/royal/v/patek-philippe-calatrava-600.avif 600w, /assets/royal/v/patek-philippe-calatrava-800.avif 800w"
       }
     },
     {
@@ -3418,8 +2816,8 @@
         }
       ],
       "royalSrcset": {
-        "webp": "/assets/royal/v/artisans-de-geneve-andrea-pirlo-rolex-submariner-400.webp 400w, /assets/royal/v/artisans-de-geneve-andrea-pirlo-rolex-submariner-600.webp 600w, /assets/royal/v/artisans-de-geneve-andrea-pirlo-rolex-submariner-800.webp 800w, /assets/royal/artisans-de-geneve-andrea-pirlo-rolex-submariner.webp 1200w",
-        "avif": "/assets/royal/v/artisans-de-geneve-andrea-pirlo-rolex-submariner-400.avif 400w, /assets/royal/v/artisans-de-geneve-andrea-pirlo-rolex-submariner-600.avif 600w, /assets/royal/v/artisans-de-geneve-andrea-pirlo-rolex-submariner-800.avif 800w, /assets/royal/v/artisans-de-geneve-andrea-pirlo-rolex-submariner-1200.avif 1200w"
+        "webp": "/assets/royal/v/artisans-de-geneve-andrea-pirlo-rolex-submariner-400.webp 400w, /assets/royal/v/artisans-de-geneve-andrea-pirlo-rolex-submariner-600.webp 600w, /assets/royal/artisans-de-geneve-andrea-pirlo-rolex-submariner.webp 800w",
+        "avif": "/assets/royal/v/artisans-de-geneve-andrea-pirlo-rolex-submariner-400.avif 400w, /assets/royal/v/artisans-de-geneve-andrea-pirlo-rolex-submariner-600.avif 600w, /assets/royal/v/artisans-de-geneve-andrea-pirlo-rolex-submariner-800.avif 800w"
       }
     },
     {
@@ -3463,8 +2861,8 @@
         }
       ],
       "royalSrcset": {
-        "webp": "/assets/royal/v/lederer-cic-39-inverto-titanium-400.webp 400w, /assets/royal/v/lederer-cic-39-inverto-titanium-600.webp 600w, /assets/royal/v/lederer-cic-39-inverto-titanium-800.webp 800w, /assets/royal/lederer-cic-39-inverto-titanium.webp 1200w",
-        "avif": "/assets/royal/v/lederer-cic-39-inverto-titanium-400.avif 400w, /assets/royal/v/lederer-cic-39-inverto-titanium-600.avif 600w, /assets/royal/v/lederer-cic-39-inverto-titanium-800.avif 800w, /assets/royal/v/lederer-cic-39-inverto-titanium-1200.avif 1200w"
+        "webp": "/assets/royal/v/lederer-cic-39-inverto-titanium-400.webp 400w, /assets/royal/v/lederer-cic-39-inverto-titanium-600.webp 600w, /assets/royal/lederer-cic-39-inverto-titanium.webp 800w",
+        "avif": "/assets/royal/v/lederer-cic-39-inverto-titanium-400.avif 400w, /assets/royal/v/lederer-cic-39-inverto-titanium-600.avif 600w, /assets/royal/v/lederer-cic-39-inverto-titanium-800.avif 800w"
       }
     },
     {
@@ -3553,8 +2951,8 @@
         }
       ],
       "royalSrcset": {
-        "webp": "/assets/royal/v/rolex-6100-chinese-dragon-cloisonne-400.webp 400w, /assets/royal/v/rolex-6100-chinese-dragon-cloisonne-600.webp 600w, /assets/royal/v/rolex-6100-chinese-dragon-cloisonne-800.webp 800w, /assets/royal/rolex-6100-chinese-dragon-cloisonne.webp 1200w",
-        "avif": "/assets/royal/v/rolex-6100-chinese-dragon-cloisonne-400.avif 400w, /assets/royal/v/rolex-6100-chinese-dragon-cloisonne-600.avif 600w, /assets/royal/v/rolex-6100-chinese-dragon-cloisonne-800.avif 800w, /assets/royal/v/rolex-6100-chinese-dragon-cloisonne-1200.avif 1200w"
+        "webp": "/assets/royal/v/rolex-6100-chinese-dragon-cloisonne-400.webp 400w, /assets/royal/v/rolex-6100-chinese-dragon-cloisonne-600.webp 600w, /assets/royal/rolex-6100-chinese-dragon-cloisonne.webp 800w",
+        "avif": "/assets/royal/v/rolex-6100-chinese-dragon-cloisonne-400.avif 400w, /assets/royal/v/rolex-6100-chinese-dragon-cloisonne-600.avif 600w, /assets/royal/v/rolex-6100-chinese-dragon-cloisonne-800.avif 800w"
       }
     },
     {
@@ -3628,8 +3026,8 @@
         }
       ],
       "royalSrcset": {
-        "webp": "/assets/royal/v/fp-journe-chronographe-monopoussoir-rattrapante-titanium-400.webp 400w, /assets/royal/v/fp-journe-chronographe-monopoussoir-rattrapante-titanium-600.webp 600w, /assets/royal/v/fp-journe-chronographe-monopoussoir-rattrapante-titanium-800.webp 800w, /assets/royal/fp-journe-chronographe-monopoussoir-rattrapante-titanium.webp 1200w",
-        "avif": "/assets/royal/v/fp-journe-chronographe-monopoussoir-rattrapante-titanium-400.avif 400w, /assets/royal/v/fp-journe-chronographe-monopoussoir-rattrapante-titanium-600.avif 600w, /assets/royal/v/fp-journe-chronographe-monopoussoir-rattrapante-titanium-800.avif 800w, /assets/royal/v/fp-journe-chronographe-monopoussoir-rattrapante-titanium-1200.avif 1200w"
+        "webp": "/assets/royal/v/fp-journe-chronographe-monopoussoir-rattrapante-titanium-400.webp 400w, /assets/royal/v/fp-journe-chronographe-monopoussoir-rattrapante-titanium-600.webp 600w, /assets/royal/fp-journe-chronographe-monopoussoir-rattrapante-titanium.webp 800w",
+        "avif": "/assets/royal/v/fp-journe-chronographe-monopoussoir-rattrapante-titanium-400.avif 400w, /assets/royal/v/fp-journe-chronographe-monopoussoir-rattrapante-titanium-600.avif 600w, /assets/royal/v/fp-journe-chronographe-monopoussoir-rattrapante-titanium-800.avif 800w"
       }
     },
     {
@@ -3722,8 +3120,8 @@
         }
       ],
       "royalSrcset": {
-        "webp": "/assets/royal/v/xhevdet-rexhepi-minute-inerte-400.webp 400w, /assets/royal/v/xhevdet-rexhepi-minute-inerte-600.webp 600w, /assets/royal/v/xhevdet-rexhepi-minute-inerte-800.webp 800w, /assets/royal/xhevdet-rexhepi-minute-inerte.webp 1200w",
-        "avif": "/assets/royal/v/xhevdet-rexhepi-minute-inerte-400.avif 400w, /assets/royal/v/xhevdet-rexhepi-minute-inerte-600.avif 600w, /assets/royal/v/xhevdet-rexhepi-minute-inerte-800.avif 800w, /assets/royal/v/xhevdet-rexhepi-minute-inerte-1200.avif 1200w"
+        "webp": "/assets/royal/v/xhevdet-rexhepi-minute-inerte-400.webp 400w, /assets/royal/v/xhevdet-rexhepi-minute-inerte-600.webp 600w, /assets/royal/xhevdet-rexhepi-minute-inerte.webp 800w",
+        "avif": "/assets/royal/v/xhevdet-rexhepi-minute-inerte-400.avif 400w, /assets/royal/v/xhevdet-rexhepi-minute-inerte-600.avif 600w, /assets/royal/v/xhevdet-rexhepi-minute-inerte-800.avif 800w"
       }
     }
   ]

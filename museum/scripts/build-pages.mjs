@@ -176,7 +176,7 @@ ${heroShow}
 <p class="invite" id="invite" hidden></p>
 ${b('p', 'عجمان · الإمارات العربية المتحدة', 'Ajman · United Arab Emirates', 'class="label"')}
 ${b('h1', 'للوقت قدر.<em>وللساعات حكاية.</em>', 'Time has its measure.<em>Every timepiece, its story.</em>', 'class="display" id="heroTitle"')}
-${b('p', 'الوقتُ سِرٌّ ما يُقاسُ بعقربٍ<br>لكنّه في كفِّ عمّارٍ يُصان', 'Time is a secret no hand can measure;<br>in Ammar’s keeping, it is kept safe.', 'class="hero-verse"')}
+${b('p', 'الوقتُ سِرٌّ ما يُقاسُ بعقربٍ<br>لكنّه في كفِّ عمّارٍ يُصان', 'Time is a secret no hand can measure;<br>in Ammar’s keeping, it is held in trust.', 'class="hero-verse"')}
 ${b('p', 'مجموعة ساعات صاحب السمو الشيخ عمّار بن حميد النعيمي، ولي عهد عجمان — حيث يُحتفى بالصنعة، ويُحفظ الوقت.', 'The horological collection of His Highness Sheikh Ammar bin Humaid Al Nuaimi, Crown Prince of Ajman — where craft is honoured and time is kept.', 'class="standfirst"')}
 <a class="button" href="/collection/">${b('span', 'اكتشف المجموعة', 'Discover the collection')}</a>
 <span class="scroll-cue" aria-hidden="true"></span>
@@ -225,7 +225,7 @@ ${b('p', 'ستُّ صورٍ للندرة في مجموعة سموّه، كما �
 <section class="section white" id="featured" aria-labelledby="featuredTitle">
 <div class="inner center">
 ${b('p', 'مختاراتٌ من المجموعة', 'Selected from the collection', 'class="label"')}
-${b('h2', 'ثلاث قطع. ثلاث لغات للوقت.', 'Three Timepieces. Three Expressions of Time.', 'class="title" id="featuredTitle"')}
+${b('h2', 'ثلاث قطع. ثلاث لغات للوقت.', 'Three timepieces. Three expressions of time.', 'class="title" id="featuredTitle"')}
 ${b('p', 'شخصية الميناء، وذكاء الحركة، وحضور التصميم — ثلاث قراءات في المهارة الحرفية وإرث صناعة الساعات.', 'Dial character, mechanical ingenuity and presence of design — three readings of craftsmanship and horological heritage.', 'class="body-2" style="margin-inline:auto"')}
 </div>
 <div class="featured-grid" id="featuredGrid" aria-busy="true"></div>
@@ -254,7 +254,7 @@ ${b('p', 'كل مؤشرٍ على هذا الميناء قطعةٌ من المج�
 </div>
 <div class="screen-caption">
 ${b('p', 'العرض', 'The Screening', 'class="label"')}
-${b('h2', 'حين تستحق اللحظة أن تطول.', 'When a Moment Deserves to Last.', 'class="title" id="filmTitle"')}
+${b('h2', 'حين تستحق اللحظة أن تطول.', 'When a moment deserves to last.', 'class="title" id="filmTitle"')}
 <p id="screenLine" aria-live="polite" data-ar="لقطاتٌ من حضور سموّه، وقطعٌ رافقته." data-en="Moments with His Highness, and the timepieces that accompanied him.">لقطاتٌ من حضور سموّه، وقطعٌ رافقته.</p>
 <button class="screen-trigger" id="screenPlay"><span class="ring" aria-hidden="true"></span>${b('span', 'شاهد العرض', 'Watch the screening')}</button>
 </div>
@@ -323,7 +323,7 @@ const collection = shell({
 ${b('p', 'المجموعة', 'The Collection', 'class="label"')}
 ${b('h1', 'للنفائس تفاصيلها.', 'Distinction is in the details.', 'class="display" id="collectionTitle"')}
 <span class="rule" aria-hidden="true"></span>
-${b('p', 'ستٌّ وأربعون قطعة من تسع دور، امتدّت عبر سبعة عقود — كلٌّ منها إلى جانب صاحب السمو، وكلٌّ منها حكايةٌ يعرفها هواة الصنعة.', 'Forty-six timepieces from nine maisons, spanning seven decades — each shown with His Highness, each a story the connoisseurs of the craft already know.', 'class="lede"')}
+${b('p', 'تسعٌ وثلاثون ساعة من تسع دور، امتدّت عبر سبعة عقود — كلٌّ منها في صورةٍ لصاحب السمو مرتديًا إياها، وكلٌّ منها حكايةٌ يعرفها هواة الصنعة.', 'Thirty-nine timepieces from nine maisons, spanning seven decades — each shown on the wrist of His Highness, each a story the connoisseurs of the craft already know.', 'class="lede"')}
 </section>
 <section class="films on-night" id="films" aria-labelledby="filmsTitle">
 <div class="inner center">
@@ -439,7 +439,7 @@ ${b('h2', 'من المكان، إلى ما يبقى.', 'A place. A life. A lasti
 <div class="records">
 <article><span class="index" aria-hidden="true">01</span>${b('h3', 'التعلّم والخدمة', 'Learning and service')}${b('p', 'من مدارس عجمان إلى الدفعة الأولى من كلية الشرطة، ثم التدريب المتخصص في المملكة المتحدة؛ محطاتٌ تسبق مسيرة سموّه في الخدمة العامة.', 'Schools in Ajman, the inaugural Police College cohort, then specialist training in the United Kingdom: an education preceding a life of public service.')}</article>
 <article><span class="index" aria-hidden="true">02</span>${b('h3', 'إرثٌ حيّ', 'A living heritage')}${b('p', 'تُوثّق السيرة الرسمية اهتمام سموّه بالفروسية والصقارة؛ حضورٌ للتراث الإماراتي في الممارسة، إلى جانب اهتمامه بالرياضة المعاصرة.', 'The official biography records his devotion to horsemanship and falconry: Emirati heritage in practice, alongside contemporary sport.')}</article>
-<article><span class="index" aria-hidden="true">03</span>${b('h3', 'عينٌ على الحِرفة', 'An eye for craft')}${b('p', 'وتسجّل السيرة ذاتها اهتمامه بصناعة الساعات والمهارة الحرفية. من هنا تعبر الزيارة إلى الميناء والحركة، والتفاصيل التي تمنح كل قطعة هويتها. ذائقةٌ يعرفها هواة الصنعة ويقدّرونها، ومجموعةٌ تضع اسمه بين قلّةٍ جمعوا مثلها.', 'The same biography records an interest in horology and craftsmanship. From here the visit continues through dials, movements and the details that give each timepiece its identity. A discernment the craft’s connoisseurs recognise and admire — a collection that places his name among the very few who have assembled one like it.')}</article>
+<article><span class="index" aria-hidden="true">03</span>${b('h3', 'عينٌ على الحِرفة', 'An eye for craft')}${b('p', 'وتسجّل السيرة ذاتها اهتمامه بصناعة الساعات والمهارة الحرفية. من هنا تعبر الزيارة إلى الميناء والحركة، والتفاصيل التي تمنح كل قطعة هويتها. ذائقةٌ يعرفها هواة الصنعة ويقدّرونها، ومجموعةٌ تضع اسمه بين قلّةٍ جمعوا مثلها.', 'The same biography records an interest in horology and craftsmanship. From here the visit continues through dials, movements and the details that give each timepiece its identity. A discernment that connoisseurs of the craft recognise.')}</article>
 </div>
 </section>
 <section class="section white" aria-labelledby="milestonesTitle">
@@ -611,7 +611,7 @@ const watchmaking = shell({
 <canvas class="dust" id="tmDust" aria-hidden="true"></canvas>
 <div class="craft-words">
 ${b('p', 'فن صناعة الساعات', 'The Art of Watchmaking', 'class="label"')}
-${b('h1', 'قطعٌ تتجاوز الزمن.', 'Timeless timepieces.', 'class="display" id="craftTitle"')}
+${b('h1', 'قطعٌ تتجاوز الزمن.', 'Where time becomes craft.', 'class="display" id="craftTitle"')}
 <p class="craft-manifesto" data-ar="واحدةٌ من قِلّة." data-en="One of not many">واحدةٌ من قِلّة.</p>
 ${b('p', 'من الميناء إلى نظام الإفلات، ومن التوربيون إلى مُكرِّر الدقائق: دليلٌ يعيدك إلى كل قطعة بعينٍ أدقّ.', 'From dial to escapement, from tourbillon to minute repeater: a guide that returns you to each timepiece with a keener eye.', 'class="body-2"')}
 <a class="link" href="#anatomy">${b('span', 'اكتشف تشريح القطعة', 'Discover the anatomy')}<span aria-hidden="true">↓</span></a>
@@ -664,7 +664,7 @@ ${anatomy.map(([ar, en, pAr, pEn, part], i) => `<article><button type="button" c
 <div class="inner center">
 ${b('p', '02 — التعقيدات والآليات', '02 — Complications & mechanisms', 'class="label"')}
 ${b('h2', 'حين يفيض الإتقان عن حدود الوقت.', 'Where mastery exceeds the measure of time.', 'class="title" id="complicationsTitle"')}
-${b('p', 'في صناعة الساعات الراقية، التعقيد فنٌّ يتجاوز عدّ الساعات والدقائق والثواني إلى ما هو أدقّ من الزمن ذاته. ويضمّ هذا الفصل أيضاً آلياتٍ تنظيميةً، كالتوربيون، تُعدّ من أرفع ما تتداوله محافل صناعة الساعات الراقية.', 'In Haute Horlogerie, a complication is an art that reaches beyond the counting of hours, minutes and seconds, toward something finer than time itself. This chapter also gathers regulating mechanisms, such as the tourbillon — among the most exalted subjects in the conversation of fine watchmaking.', 'class="body-2" style="margin-inline:auto"')}
+${b('p', 'في صناعة الساعات الراقية، التعقيد فنٌّ يتجاوز عدّ الساعات والدقائق والثواني إلى ما هو أدقّ من الزمن ذاته. ويضمّ هذا الفصل أيضاً آلياتٍ تنظيميةً، كالتوربيون، تُعدّ من أرفع ما تتداوله محافل صناعة الساعات الراقية.', 'In Haute Horlogerie, a complication is an art that reaches beyond the counting of hours, minutes and seconds, toward something finer than time itself. This chapter also gathers regulating mechanisms, such as the tourbillon — among the most celebrated achievements of fine watchmaking.', 'class="body-2" style="margin-inline:auto"')}
 </div>
 <nav class="complication-index" aria-label="اختر تعقيداً" data-label-ar="اختر تعقيداً" data-label-en="Choose a complication">
 ${complications.map(([id, , ar, en]) => b('a', ar, en, `href="#complication-${id}"`)).join('')}
@@ -718,7 +718,7 @@ const vitrine = shell({
 <video class="v-film-media" id="vFilm" autoplay muted loop playsinline preload="metadata" poster="/assets/vitrine/film-poster.jpg" aria-hidden="true"><source src="/assets/vitrine/film.mp4" type="video/mp4"></video>
 <div class="v-film-copy">
 <a class="v-film-down" href="#vitrine" aria-label="انتقلوا إلى العرض" data-label-ar="انتقلوا إلى العرض" data-label-en="Go to the vitrine">▾</a>
-${b('p', 'مجموعة بين يديك', 'The In Your Hands Collection', 'class="v-film-eyebrow"')}
+${b('p', 'مجموعة بين يديك', 'In Your Hands', 'class="v-film-eyebrow"')}
 ${b('h1', 'كل ساعة ارتداها صاحب السمو، بأبعادها الثلاثة', 'Every watch His Highness has worn, in three dimensions', 'id="vFilmTitle" class="v-film-title"')}
 </div>
 <button type="button" class="v-film-pause" id="vFilmPause" aria-pressed="false" data-label-ar="إيقاف الفيلم مؤقتًا" data-label-en="Pause the film" aria-label="إيقاف الفيلم مؤقتًا">❚❚</button>
