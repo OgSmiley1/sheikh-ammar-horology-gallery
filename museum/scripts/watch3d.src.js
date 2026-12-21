@@ -277,6 +277,7 @@ export function mount(stage, { reduced = false, onPick } = {}) {
   };
   const view = { yaw: VIEWS.overview.yaw, pitch: VIEWS.overview.pitch, zoom: 1, at: new Vector3() };
   let goal = { ...VIEWS.overview }, picked = null, rotorAngle = .4, rotorGoal = null, last = performance.now(), dragging = false;
+  let userZoom = 1;
   const lifts = new Map([[bezel, 0], [crystal, 0]]);
   const glow = new Color(0x9a7430), hoverGlow = new Color(0x3d2e12), none = new Color(0);
   // exploded view: each layer slides along the watch's axis; dial side forward, movement side back
@@ -297,10 +298,16 @@ export function mount(stage, { reduced = false, onPick } = {}) {
       if (!m.material?.emissive) continue;
       if (!m.material.userData.cloned) { m.material = m.material.clone(); m.material.userData.cloned = true; }
       m.material.emissive.copy(name === picked ? glow : name === hovered ? hoverGlow : none);
-      // what is not chosen steps back a little, so the chosen part reads first
+      // one part at a time: what is not chosen steps back and turns to glass, so the
+      // chosen part stands alone instead of competing with the rest of the movement.
       const c = m.material.color; if (!c) continue;
-      if (!m.material.userData.base) m.material.userData.base = c.clone();
-      c.copy(m.material.userData.base).multiplyScalar(!picked || name === picked || name === 'crystal' ? 1 : .6);
+      const d = m.material.userData;
+      if (!d.base) { d.base = c.clone(); d.baseOpacity = m.material.opacity; d.baseTransparent = m.material.transparent; }
+      const aside = picked && name !== picked && name !== 'crystal';
+      c.copy(d.base).multiplyScalar(aside ? .42 : 1);
+      m.material.opacity = aside ? .26 : d.baseOpacity;
+      m.material.transparent = aside ? true : d.baseTransparent;
+      m.material.depthWrite = aside ? false : true;
     }
   }
   function select(part) {
@@ -322,16 +329,32 @@ export function mount(stage, { reduced = false, onPick } = {}) {
   // ————— drag to turn; a tap picks the part under the finger —————
   const ray = new Raycaster(), ndc = new V2();
   let px = 0, py = 0, moved = 0, vx = 0, vy = 0;
-  canvas.addEventListener('pointerdown', e => { dragging = true; moved = 0; px = e.clientX; py = e.clientY; canvas.setPointerCapture(e.pointerId); wake(); });
-  const pick = e => {
+  canvas.addEventListener('pointerdown', e => { dragging = true; moved = 0; px = e.clientX; py = e.clientY; try { canvas.setPointerCapture(e.pointerId); } catch {} pinchDown(e); wake(); });
+  // the part under a point. A tag may sit on a group (the cage, the crown, a hammer),
+  // so walk up from the mesh the ray struck until a tag appears.
+  const tagOf = o => { for (let n = o; n; n = n.parent) if (n.userData.part) return n.userData.part; return null; };
+  const at2 = (cx, cy) => {
     const r = canvas.getBoundingClientRect();
-    ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+    ndc.set(((cx - r.left) / r.width) * 2 - 1, -((cy - r.top) / r.height) * 2 + 1);
     ray.setFromCamera(ndc, camera);
-    const hits = ray.intersectObject(watch, true).filter(h => h.object.userData.part && h.object.material);
-    return (hits.find(h => h.object.userData.part !== 'crystal') || hits[0])?.object.userData.part || null;
+    const hits = ray.intersectObject(watch, true).filter(h => h.object.material && tagOf(h.object));
+    // the crystal covers everything in front; prefer whatever lies under it
+    return (hits.find(h => tagOf(h.object) !== 'crystal') || hits[0])?.object;
+  };
+  // thin parts — the seconds hand is a fifth of a millimetre wide on screen — are easy
+  // to miss by a pixel, so a near miss searches a small ring around the point.
+  const pick = e => {
+    const direct = at2(e.clientX, e.clientY);
+    if (direct) return tagOf(direct);
+    for (const rad of [6, 12]) for (let i = 0; i < 8; i++) {
+      const a = i * TAU / 8, o = at2(e.clientX + Math.cos(a) * rad, e.clientY + Math.sin(a) * rad);
+      if (o) return tagOf(o);
+    }
+    return null;
   };
   let hoverQueued = false;
   canvas.addEventListener('pointermove', e => {
+    if (pinchMove(e)) return;
     if (!dragging && e.pointerType === 'mouse' && !hoverQueued) {
       hoverQueued = true;
       requestAnimationFrame(() => { hoverQueued = false; const h = pick(e); if (h !== hovered) { hovered = h; canvas.style.cursor = h ? 'pointer' : 'grab'; paint(); wake(); } });
@@ -341,13 +364,68 @@ export function mount(stage, { reduced = false, onPick } = {}) {
     vx = dx * .01; vy = dy * .01; goal.yaw += vx; goal.pitch = Math.max(-1.3, Math.min(1.3, goal.pitch + vy)); view.yaw = goal.yaw; view.pitch = goal.pitch; wake();
   });
   canvas.addEventListener('pointerup', e => {
-    dragging = false;
+    dragging = false; pinchUp(e);
+    if (touches.size) return;
     if (moved > 6) return;
     const part = pick(e);
     if (part && onPick) onPick(part);
   });
-  canvas.addEventListener('pointercancel', () => { dragging = false; });
+  canvas.addEventListener('pointercancel', e => { dragging = false; pinchUp(e); });
   canvas.addEventListener('pointerleave', () => { if (hovered) { hovered = null; paint(); wake(); } });
+
+  // ————— the loupe: the visitor's own magnification, on top of the view's —————
+  // A chosen view sets how close the watch is held; this is the visitor leaning in.
+  const ZMIN = 1, ZMAX = 6;
+  // the canvas tells a screen reader how close the watch is being held
+  const say = () => { canvas.setAttribute('aria-label', (document.documentElement.lang === 'ar' ? 'منصة الساعة ثلاثية الأبعاد — تكبير ×' : 'Three-dimensional watch stage — magnification ×') + userZoom.toFixed(1)); };
+  const setZoom = (z, announce = true) => {
+    const next = Math.max(ZMIN, Math.min(ZMAX, z));
+    if (Math.abs(next - userZoom) < 1e-4) return false;
+    userZoom = next;
+    // Lenis owns the page's wheel; hold it off the stage while the watch is held close,
+    // and give it back at rest so the page still scrolls past the stage.
+    canvas.toggleAttribute('data-lenis-prevent', userZoom > ZMIN);
+    if (announce) say();
+    wake(); return true;
+  };
+  // wheel magnifies — but at rest, a downward wheel is the visitor scrolling the page,
+  // so it is left alone rather than trapping the page under the stage.
+  canvas.addEventListener('wheel', e => {
+    if (userZoom <= ZMIN && e.deltaY > 0) return;
+    e.preventDefault();
+    setZoom(userZoom * Math.exp(-e.deltaY * (e.deltaMode === 1 ? .08 : .0016)));
+  }, { passive: false });
+  // two fingers: pinch
+  const touches = new Map(); let pinch0 = 0, zoom0 = 1;
+  const span = () => { const [a, b] = [...touches.values()]; return Math.hypot(a.x - b.x, a.y - b.y); };
+  function pinchDown(e) {
+    if (e.pointerType !== 'touch') return;
+    touches.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (touches.size === 2) { pinch0 = span(); zoom0 = userZoom; dragging = false; canvas.style.touchAction = 'none'; }
+  }
+  function pinchMove(e) {
+    if (!touches.has(e.pointerId)) return false;
+    touches.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (touches.size !== 2 || !pinch0) return false;
+    setZoom(zoom0 * span() / pinch0, false); return true;
+  }
+  function pinchUp(e) { if (touches.delete(e.pointerId) && touches.size < 2) { pinch0 = 0; if (!touches.size) canvas.style.touchAction = ''; } }
+  // keyboard, for anyone not using a pointer
+  canvas.tabIndex = 0;
+  canvas.addEventListener('keydown', e => {
+    const step = { '+': 1.3, '=': 1.3, '-': 1 / 1.3, _: 1 / 1.3 }[e.key];
+    if (step) { e.preventDefault(); setZoom(userZoom * step); }
+    else if (e.key === '0') { e.preventDefault(); setZoom(1); }
+    // ← → step through the parts one at a time, which is the whole point of the stage
+    else if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+      e.preventDefault();
+      const names = Object.keys(parts).filter(n => VIEWS[n]);
+      const i = names.indexOf(picked), d = e.key === 'ArrowRight' ? 1 : -1;
+      const next = names[((i < 0 ? (d > 0 ? -1 : 0) : i) + d + names.length) % names.length];
+      select(next); if (onPick) onPick(next);
+    } else if (e.key === 'Escape' && picked) { e.preventDefault(); select(null); if (onPick) onPick(null); }
+  });
+  canvas.addEventListener('dblclick', e => { e.preventDefault(); setZoom(userZoom > 2 ? 1 : 3); });
 
   // ————— the loop runs only while the stage is on screen —————
   let raf = 0, visible = true;
@@ -387,7 +465,7 @@ export function mount(stage, { reduced = false, onPick } = {}) {
     watch.rotation.set(view.pitch, view.yaw, 0, 'YXZ');
     const off = view.at.clone().applyEuler(watch.rotation);
     watch.position.copy(off.multiplyScalar(-1));
-    camera.zoom = view.zoom * (stage.clientWidth < 600 ? .82 : 1) * (1 - explode * .3); camera.updateProjectionMatrix();
+    camera.zoom = view.zoom * userZoom * (stage.clientWidth < 600 ? .82 : 1) * (1 - explode * .3); camera.updateProjectionMatrix();
     renderer.render(scene, camera);
     const settled = Math.abs(goal.yaw - view.yaw) + Math.abs(goal.pitch - view.pitch) + Math.abs(goal.zoom - view.zoom) + Math.abs(explodeGoal - explode) < .001;
     if (visible && !document.hidden && (!reduced || playing || !settled)) raf = requestAnimationFrame(frame);
@@ -408,7 +486,9 @@ export function mount(stage, { reduced = false, onPick } = {}) {
     setSpeed(x) { speed = x; wake(); },
     // 0 = assembled, 1 = every layer apart; turned to a three-quarter view so the stack reads
     setExplode(x) { explodeGoal = Math.max(0, Math.min(1, x)); if (x > 0 && !picked && !dragging) Object.assign(goal, { yaw: -.75, pitch: 1.0 }); if (reduced) snap(); wake(); },
-    reset() { explodeGoal = 0; hovered = null; select(null); },
+    reset() { explodeGoal = 0; hovered = null; setZoom(1); select(null); },
+    zoomBy(f) { setZoom(userZoom * f); return userZoom; },
+    getZoom() { return userZoom; },
     parts: Object.keys(parts)
   };
 }

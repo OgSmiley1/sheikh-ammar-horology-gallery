@@ -641,11 +641,16 @@ ${b('p', 'من الميناء والعقارب إلى العيار ونظام ا
 <div class="anatomy-layout">
 <div class="stage-col">
 ${watchStage}
-${b('p', 'اسحب لتدوير الساعة، أو المس جزءاً منها.', 'Drag to turn the watch, or touch one of its parts.', 'class="stage-hint"')}
+${b('p', 'اسحب لتدوير الساعة · المس جزءاً منها · قرّب بإصبعين أو بالعجلة', 'Drag to turn the watch · touch one of its parts · pinch or scroll to look closer', 'class="stage-hint"')}
 <div class="stage-controls" id="stageControls" role="group" aria-label="التحكم في الحركة" data-label-ar="التحكم في الحركة" data-label-en="Movement controls" hidden>
 <button type="button" id="mvPlay" aria-pressed="true">${b('span', 'إيقاف الحركة', 'Pause the movement')}</button>
 <button type="button" id="mvSlow" aria-pressed="false">${b('span', 'حركة بطيئة ×٠٫٢٥', 'Slow motion ×0.25')}</button>
 <label class="explode">${b('span', 'تفكيك الطبقات', 'Exploded view')}<input type="range" id="mvExplode" min="0" max="100" step="1" value="0"></label>
+<span class="loupe" role="group" aria-label="التكبير" data-label-ar="التكبير" data-label-en="Magnification">
+<button type="button" id="mvZoomOut" aria-label="إبعاد" data-label-ar="إبعاد" data-label-en="Zoom out"><span aria-hidden="true">−</span></button>
+<output id="mvZoomNow" aria-live="off">×1.0</output>
+<button type="button" id="mvZoomIn" aria-label="تقريب" data-label-ar="تقريب" data-label-en="Zoom in"><span aria-hidden="true">+</span></button>
+</span>
 <button type="button" id="mvReset">${b('span', 'إعادة الضبط', 'Reset')}</button>
 </div>
 <p class="stage-caption" id="stageCaption" aria-live="polite"></p>

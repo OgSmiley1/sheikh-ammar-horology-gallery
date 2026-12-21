@@ -151,11 +151,16 @@
 </g>
 <g class="hotspots"><g class="hotspot" data-part="calibre" data-n="7" transform="translate(200 336)"><circle class="hot-hit" r="24"/><circle class="hot-dot" r="12"/><text y="4.5" data-num="7">7</text></g><g class="hotspot" data-part="escapement" data-n="8" transform="translate(196 246)"><circle class="hot-hit" r="24"/><circle class="hot-dot" r="12"/><text y="4.5" data-num="8">8</text></g><g class="hotspot" data-part="balance" data-n="9" transform="translate(138 262)"><circle class="hot-hit" r="24"/><circle class="hot-dot" r="12"/><text y="4.5" data-num="9">9</text></g><g class="hotspot" data-part="barrel" data-n="10" transform="translate(262 146)"><circle class="hot-hit" r="24"/><circle class="hot-dot" r="12"/><text y="4.5" data-num="10">10</text></g><g class="hotspot" data-part="rotor" data-n="11" transform="translate(286 214)"><circle class="hot-hit" r="24"/><circle class="hot-dot" r="12"/><text y="4.5" data-num="11">11</text></g><g class="hotspot" data-part="bridges" data-n="12" transform="translate(158 108)"><circle class="hot-hit" r="24"/><circle class="hot-dot" r="12"/><text y="4.5" data-num="12">12</text></g></g>
 </svg></div></div>
-<p class="stage-hint" data-ar="اسحب لتدوير الساعة، أو المس جزءاً منها." data-en="Drag to turn the watch, or touch one of its parts.">اسحب لتدوير الساعة، أو المس جزءاً منها.</p>
+<p class="stage-hint" data-ar="اسحب لتدوير الساعة · المس جزءاً منها · قرّب بإصبعين أو بالعجلة" data-en="Drag to turn the watch · touch one of its parts · pinch or scroll to look closer">اسحب لتدوير الساعة · المس جزءاً منها · قرّب بإصبعين أو بالعجلة</p>
 <div class="stage-controls" id="stageControls" role="group" aria-label="التحكم في الحركة" data-label-ar="التحكم في الحركة" data-label-en="Movement controls" hidden>
 <button type="button" id="mvPlay" aria-pressed="true"><span data-ar="إيقاف الحركة" data-en="Pause the movement">إيقاف الحركة</span></button>
 <button type="button" id="mvSlow" aria-pressed="false"><span data-ar="حركة بطيئة ×٠٫٢٥" data-en="Slow motion ×0.25">حركة بطيئة ×٠٫٢٥</span></button>
 <label class="explode"><span data-ar="تفكيك الطبقات" data-en="Exploded view">تفكيك الطبقات</span><input type="range" id="mvExplode" min="0" max="100" step="1" value="0"></label>
+<span class="loupe" role="group" aria-label="التكبير" data-label-ar="التكبير" data-label-en="Magnification">
+<button type="button" id="mvZoomOut" aria-label="إبعاد" data-label-ar="إبعاد" data-label-en="Zoom out"><span aria-hidden="true">−</span></button>
+<output id="mvZoomNow" aria-live="off">×1.0</output>
+<button type="button" id="mvZoomIn" aria-label="تقريب" data-label-ar="تقريب" data-label-en="Zoom in"><span aria-hidden="true">+</span></button>
+</span>
 <button type="button" id="mvReset"><span data-ar="إعادة الضبط" data-en="Reset">إعادة الضبط</span></button>
 </div>
 <p class="stage-caption" id="stageCaption" aria-live="polite"></p>

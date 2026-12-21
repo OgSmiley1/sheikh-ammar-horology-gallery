@@ -547,6 +547,18 @@ function initMovementControls(w3d) {
   if (!bar) return;
   bar.hidden = false;
   const play = $('#mvPlay'), slow = $('#mvSlow'), range = $('#mvExplode');
+  // the loupe: the same magnification the wheel and pinch reach, for anyone who
+  // would never think to scroll on a picture of a watch
+  const zIn = $('#mvZoomIn'), zOut = $('#mvZoomOut'), zNow = $('#mvZoomNow');
+  const showZoom = z => {
+    if (!zNow) return;
+    zNow.dataset.ar = '×' + indic(z.toFixed(1));
+    zNow.dataset.en = '×' + z.toFixed(1);
+    zNow.textContent = state.ar ? zNow.dataset.ar : zNow.dataset.en;
+  };
+  if (zIn) zIn.onclick = () => showZoom(w3d.zoomBy(1.4));
+  if (zOut) zOut.onclick = () => showZoom(w3d.zoomBy(1 / 1.4));
+  showZoom(1);
   const label = (btn, ar, en) => { const t = btn.querySelector('span'); t.dataset.ar = ar; t.dataset.en = en; t.textContent = state.ar ? ar : en; };
   const setPlay = on => { const v = w3d.setPlaying(on); play.setAttribute('aria-pressed', String(v)); label(play, v ? 'إيقاف الحركة' : 'تشغيل الحركة', v ? 'Pause the movement' : 'Run the movement'); };
   setPlay(!reduceMotion());
@@ -554,7 +566,7 @@ function initMovementControls(w3d) {
   slow.onclick = () => { const on = slow.getAttribute('aria-pressed') !== 'true'; slow.setAttribute('aria-pressed', String(on)); w3d.setSpeed(on ? .25 : 1); if (on) setPlay(true); };
   range.oninput = () => w3d.setExplode(range.value / 100);
   $('#mvReset').onclick = () => {
-    range.value = 0; slow.setAttribute('aria-pressed', 'false'); w3d.setSpeed(1); w3d.reset();
+    range.value = 0; slow.setAttribute('aria-pressed', 'false'); w3d.setSpeed(1); w3d.reset(); showZoom(1);
     $$('.anatomy-card').forEach(b => b.setAttribute('aria-pressed', 'false'));
     $('#watchStage')?.classList.remove('picked'); $('#stageInner')?.classList.remove('flipped');
     const cap = $('#stageCaption'); if (cap) { cap.innerHTML = ''; cap.dataset.ar = ''; cap.dataset.en = ''; }
