@@ -232,6 +232,18 @@ for (const [id, key] of vitrineIds) {
   if (!existsSync(path.join(root, 'dist/assets/vitrine', key + '.webp'))) fail(`vitrine: thumbnail for ${key} missing`);
 }
 if (!read('dist/vitrine.js').includes('wornClaim === true')) fail('vitrine.js: must filter to worn pieces');
+// The detail sheet may open the same study model on request: one on-demand import, with WebGL,
+// and only for the pieces the viewer actually has.
+if ((app.match(/import\('\/vitrine3d\.js'\)/g) || []).length !== 1) fail('app.js: the detail sheet fetches the 3D engine in exactly one place, on request');
+const sheetIds = ((app.match(/MODEL_IDS = new Set\(\[([\d,\s]+)\]\)/) || [])[1] || '').split(',').map(x => +x.trim()).filter(Boolean).sort((a, b) => a - b);
+if (sheetIds.join() !== vitrineIds.map(([id]) => id).sort((a, b) => a - b).join()) fail(`app.js: MODEL_IDS (${sheetIds}) must match the viewer's pieces (${vitrineIds.map(([id]) => id)})`);
+if (!/has3d = MODEL_IDS\.has\(w\.id\) && !!window\.WebGL2RenderingContext/.test(app)) fail('app.js: the 3D button needs WebGL and a model');
+// The page's smooth-scroll library takes the wheel unless a stage opts out: without the attribute the
+// mouse wheel zooms the watch and scrolls the page at once (found 21 Dec 2026).
+for (const [route, id] of [['dist/watchmaking/index.html', 'watchStage'], ['dist/vitrine/index.html', 'vStage']]) {
+  if (!new RegExp(`id="${id}"[^>]*data-lenis-prevent`).test(read(route))) fail(`${route}: #${id} must carry data-lenis-prevent so the wheel zooms the watch instead of scrolling the page`);
+}
+if (!/id="sheet3dWrap"[^>]*data-lenis-prevent/.test(app)) fail('app.js: #sheet3dWrap must carry data-lenis-prevent');
 
 // Owner's directive, 21 Dec 2026: one photograph per piece, and only the piece on his wrist.
 const sources = new Map();

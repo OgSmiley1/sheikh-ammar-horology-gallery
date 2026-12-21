@@ -72,9 +72,9 @@ async function start() {
     const p = pieces[index], w = p.w, name = ar() ? w.nameAr : w.nameEn;
     $('vMaison').textContent = ar() ? (MAISON_AR[w.brand] || w.brand) : w.brand;
     $('vTitle').textContent = name;
-    const S = SPECS[p.key] || {}, L = ar() ? 0 : 1, size = S.size?.[L] || (ar() ? w.caseSizeAr : w.caseSizeEn), mat = S.material?.[L] || (ar() ? w.materialAr : w.materialEn);
+    const S = SPECS[p.key] || {}, L = ar() ? 0 : 1, size = digits(S.size?.[L] || (ar() ? w.caseSizeAr : w.caseSizeEn)), mat = S.material?.[L] || (ar() ? w.materialAr : w.materialEn);
     $('vRef').textContent = [w.referenceNumber, [size, mat].filter(Boolean).join(' - ')].filter(Boolean).join(' · ');
-    const rows = [[['الرقم المرجعي', 'Reference'], w.referenceNumber], [['القطر', 'Diameter'], size], [['المادة', 'Material'], mat], [['وصف الميناء', 'Dial'], S.dial?.[L]], [['الوظائف', 'Functions'], S.functions?.[L]], [['مادة السوار', 'Bracelet'], S.bracelet?.[L]], [['سنة الإصدار', 'Year'], w.yearReleased && digits(w.yearReleased)]];
+    const rows = [[['الرقم المرجعي', 'Reference'], w.referenceNumber], [['القطر', 'Diameter'], size], [['المادة', 'Material'], mat], [['وصف الميناء', 'Dial'], S.dial?.[L] && digits(S.dial[L])], [['الوظائف', 'Functions'], S.functions?.[L]], [['مادة السوار', 'Bracelet'], S.bracelet?.[L]], [['سنة الإصدار', 'Year'], w.yearReleased && digits(w.yearReleased)]];
     $('vSpecs').innerHTML = rows.filter(r => r[1]).map(([k, v]) => `<div><dt>${k[L]}</dt><dd${k[1] === 'Reference' ? ' dir="ltr"' : ''}>${String(v).replace(/[<&]/g, c => c === '<' ? '&lt;' : '&amp;')}</dd></div>`).join('');
     const img = $('vWornImg'); img.src = w.royalImage; img.alt = ar() ? `صاحب السمو مرتديًا ساعة ${name}` : `His Highness wearing the ${name}`;
     if (w.royalSrcset?.webp) { img.srcset = w.royalSrcset.webp; img.sizes = '96px'; }

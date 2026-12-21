@@ -7,7 +7,7 @@
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const reduceMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const page = document.body.dataset.page;
-const state = { ar: true, all: [], filter: 'all', query: '', list: [], selected: null, loading: true, error: false };
+const state = { ar: true, all: [], filter: 'all', query: '', list: [], selected: null, view3d: null, loading: true, error: false };
 try { state.ar = localStorage.getItem('museum-language') !== 'en'; } catch {}
 
 const words = {
@@ -16,7 +16,10 @@ const words = {
     empty: 'لم نجد قطعة بهذه الكلمات. جرّب اسم الدار أو رقم المرجع.',
     failure: 'تعذّر فتح المجموعة. يُرجى المحاولة مرة أخرى.',
     count: (n, total) => `${n} من ${total} قطعة`,
-    zoom: 'تكبير الصورة', zoomOut: 'تصغير الصورة', zoomHint: 'اضغط على الصورة للتكبير',
+    zoom: 'تكبير الصورة', zoomOut: 'تصغير الصورة', zoomHint: 'اضغط على الصورة للتكبير، واسحبها لتحريكها',
+    view3d: 'عرض ثلاثي الأبعاد', viewPhoto: 'العودة إلى الصورة', zoomIn3d: 'تكبير', zoomOut3d: 'تصغير', reset3d: 'إعادة الوضع',
+    hint3d: 'اسحب لتدوير الساعة، وباعد بين إصبعيك لتكبيرها، وانقر مرتين للعودة.',
+    note3d: 'نموذجٌ ثلاثي الأبعاد أعدّه المتحف للدراسة، وليس ملف الدار الصانعة.',
     reference: 'المرجع', material: 'مادة العلبة', movement: 'العيار / الحركة', caseSize: 'أبعاد العلبة',
     powerReserve: 'احتياطي الطاقة', complications: 'التعقيدات', yearReleased: 'عام طرح الطراز',
     editorialRecord: 'حكاية القطعة', technicalRecord: 'السجل التقني', understandCraft: 'اكتشف العيار والتعقيدات', essayTitle: 'الصنعة في هذه القطعة',
@@ -39,7 +42,10 @@ const words = {
     empty: 'No timepiece matches those words. Try a maison or a reference number.',
     failure: 'The collection could not be opened. Please try again.',
     count: (n, total) => `${n} of ${total} timepieces`,
-    zoom: 'Enlarge image', zoomOut: 'Reduce image', zoomHint: 'Select the image to enlarge it',
+    zoom: 'Enlarge image', zoomOut: 'Reduce image', zoomHint: 'Select the image to enlarge it, then drag to move it',
+    view3d: 'View in 3D', viewPhoto: 'Back to the photograph', zoomIn3d: 'Zoom in', zoomOut3d: 'Zoom out', reset3d: 'Reset the view',
+    hint3d: 'Drag to turn the watch, pinch to zoom, double-tap to return.',
+    note3d: 'A three-dimensional study prepared by the museum — not the maison’s own file.',
     reference: 'Reference', material: 'Case material', movement: 'Calibre', caseSize: 'Case dimensions',
     powerReserve: 'Power reserve', complications: 'Complications', yearReleased: 'Year of introduction',
     editorialRecord: 'The story of the timepiece', technicalRecord: 'Technical record', understandCraft: 'Explore the calibre and complications', essayTitle: 'The complications, explained',
@@ -253,14 +259,15 @@ function complicationEssays(w) {
   return `<section class="essays" aria-label="${esc(t('essayTitle'))}"><h3 class="specs-title">${esc(t('essayTitle'))}</h3>${list.map(e => `<article class="essay"><h4>${esc(e.title)}</h4><p>${esc(state.ar ? indicText(e.text) : e.text)}</p></article>`).join('')}</section>`;
 }
 function normaliseEnglish(v) {
-  return String(v).replace(/\bCaliber\b/g, 'Calibre').replace(/\bAutomatic Chronograph\b/gi, 'Self-winding chronograph')
+  return String(v).replace(/(\d)\s?mm\b/g, '$1 mm').replace(/\bCaliber\b/g, 'Calibre').replace(/\bAutomatic Chronograph\b/gi, 'Self-winding chronograph')
     .replace(/\bAutomatic\b/gi, 'Self-winding').replace(/\bManual Chronograph\b/gi, 'Manual-winding chronograph')
     .replace(/\bManual Tourbillon\b/gi, 'Manual-winding tourbillon').replace(/\bManual\b(?=\s+[A-Z0-9])/g, 'Manual-winding')
     .replace(/\bSplit Seconds\b/gi, 'Split-seconds').replace(/power-reserve/gi, 'power reserve');
 }
 const materialAr = { 'Platinum': 'بلاتين', 'White Gold': 'ذهب أبيض', '18k White Gold': 'ذهب أبيض عيار 18', 'Stainless Steel': 'فولاذ مقاوم للصدأ', 'Steel': 'فولاذ', 'Titanium': 'تيتانيوم', 'White Ceramic': 'سيراميك أبيض', 'Blue Ceramic': 'سيراميك أزرق', 'Sapphire': 'زجاج الياقوت (السافير)', 'Sapphire Crystal': 'زجاج الياقوت (السافير)', 'Yellow Gold': 'ذهب أصفر', 'Carbon': 'كربون' };
 function normaliseArabic(v) {
-  return String(v).replace(/,\s*/g, '، ').replace(/;\s*/g, ' · ').replace(/(\d(?:\.\d+)?)مم/g, '$1 مم')
+  return String(v).replace(/,\s*/g, '، ').replace(/;\s*/g, ' · ').replace(/(\d(?:\.\d+)?)\s*(مم|ساعة|ساعات)/g, (m, n, u) => indic(n).replace('.', '٫') + ' ' + u)
+    .replace(/(ذهب(?: \S+)? عيار) (\d{2})(?!\d)/g, (m, a, n) => `${a} ${indic(n)}`)
     .replace(/^ذاتية التعبئة$/, 'حركة ذاتية التعبئة').replace(/^يدوية التعبئة$/, 'حركة يدوية التعبئة')
     .replace(/مكرر الدقائق|مكرّر الدقائق/g, 'مُكرِّر الدقائق');
 }
@@ -275,10 +282,14 @@ function renderDetail() {
   const w = state.selected;
   if (!w) return;
   const i = state.list.indexOf(w);
+  const keep3d = state.view3d === w.id; if (!keep3d) state.view3d = null; dispose3d();
+  const has3d = MODEL_IDS.has(w.id) && !!window.WebGL2RenderingContext;
   const specs = ['reference', 'material', 'caseSize', 'movement', 'powerReserve', 'complications', 'yearReleased']
     .map(k => [k, k === 'reference' ? reference(w) : spec(w, k)]).filter(([, v]) => v);
   $('#detailContent').innerHTML = `<div class="sheet-layout">
-<div class="sheet-visual"><div><button type="button" id="zoom" class="zoom" aria-pressed="false" aria-label="${esc(t('zoom'))}"><img src="${esc(royalImage(w))}" alt="${esc(t('royalAlt')(local(w, 'name')))}" width="800" height="800"></button><p class="zoom-hint">${esc(t('zoomHint'))}</p></div></div>
+<div class="sheet-visual"><div><button type="button" id="zoom" class="zoom" aria-pressed="false" aria-label="${esc(t('zoom'))}"><img src="${esc(royalImage(w))}" alt="${esc(t('royalAlt')(local(w, 'name')))}" width="800" height="800"></button><p class="zoom-hint">${esc(t('zoomHint'))}</p>${has3d ? `<button type="button" id="view3d" class="view3d" aria-pressed="false" aria-controls="sheet3d"><span>${esc(t('view3d'))}</span></button>
+<div class="sheet-3d-wrap" id="sheet3dWrap" hidden data-lenis-prevent><div class="sheet-3d" id="sheet3d"></div><div class="sheet-3d-tools" role="group" aria-label="${esc(t('view3d'))}"><button type="button" id="s3In" aria-label="${esc(t('zoomIn3d'))}">+</button><button type="button" id="s3Out" aria-label="${esc(t('zoomOut3d'))}">−</button><button type="button" id="s3Home" aria-label="${esc(t('reset3d'))}">↺</button></div></div>
+<p class="zoom-hint sheet-3d-hint" id="sheet3dHint" hidden>${esc(t('hint3d'))}</p><p class="zoom-hint sheet-3d-hint" id="sheet3dNote" hidden>${esc(t('note3d'))}</p>` : ''}</div></div>
 <div class="sheet-copy">
 <span class="maison">${esc(maison(w))}</span>
 <h2 id="detailTitle" tabindex="-1">${esc(local(w, 'name'))}</h2>
@@ -298,7 +309,10 @@ ${complicationEssays(w)}
   $('#detailNext').disabled = i < 0 || i >= state.list.length - 1;
   const zoom = $('#zoom');
   attachLoupe(zoom);
+  attachPan(zoom);
+  if (has3d) { $('#view3d').onclick = () => toggle3d(w); if (keep3d) show3d(w); }
   zoom.onclick = e => {
+    if (zoom._dragged) { zoom._dragged = false; return; }
     const on = zoom.getAttribute('aria-pressed') !== 'true';
     if (on && e.clientX) {
       const r = zoom.getBoundingClientRect();
@@ -308,6 +322,59 @@ ${complicationEssays(w)}
     zoom.setAttribute('aria-pressed', String(on));
     zoom.setAttribute('aria-label', t(on ? 'zoomOut' : 'zoom'));
   };
+}
+// ————— the sheet in three dimensions: the In Your Hands engine, fetched only when asked —————
+// The six pieces that have a study model. Kept in step with scripts/vitrine3d.src.js by the museum gate.
+const MODEL_IDS = new Set([60005, 60020, 60006, 60011, 60009, 60026]);
+let sheet3d = null;
+function dispose3d() { if (sheet3d) { try { sheet3d.viewer?.dispose(); } catch {} sheet3d = null; } }
+function toggle3d(w) { if (state.view3d === w.id) hide3d(); else show3d(w); }
+function hide3d() {
+  state.view3d = null; dispose3d();
+  const wrap = $('#sheet3dWrap'); if (wrap) { wrap.hidden = true; $('#sheet3d').replaceChildren(); }
+  $$('.sheet-3d-hint').forEach(el => { el.hidden = true; });
+  const z = $('#zoom'); if (z) { z.hidden = false; z.parentElement.querySelector('.zoom-hint:not(.sheet-3d-hint)').hidden = false; }
+  const b = $('#view3d'); if (b) { b.setAttribute('aria-pressed', 'false'); b.firstElementChild.textContent = t('view3d'); }
+}
+async function show3d(w) {
+  const btn = $('#view3d'), wrap = $('#sheet3dWrap'), stage = $('#sheet3d'), photo = $('#zoom');
+  if (!btn || !wrap || !photo) return;
+  state.view3d = w.id; dispose3d();
+  photo.hidden = true; photo.parentElement.querySelector('.zoom-hint:not(.sheet-3d-hint)').hidden = true;
+  wrap.hidden = false; $$('.sheet-3d-hint').forEach(el => { el.hidden = false; });
+  btn.setAttribute('aria-pressed', 'true'); btn.firstElementChild.textContent = t('viewPhoto');
+  stage.replaceChildren();
+  try {
+    const m = await import('/vitrine3d.js');
+    if (state.selected !== w || state.view3d !== w.id || !stage.isConnected) return;
+    const piece = m.PIECES.find(p => p.id === w.id);
+    const viewer = m.mount(stage, { reduced: reduceMotion() });
+    sheet3d = { viewer };
+    $('#s3In').onclick = () => viewer.zoomBy(.8);
+    $('#s3Out').onclick = () => viewer.zoomBy(1.25);
+    $('#s3Home').onclick = () => viewer.home();
+    await viewer.show(piece, { intro: !reduceMotion() });
+  } catch { if (state.selected === w) hide3d(); }
+}
+// when the photograph is enlarged, a finger or the mouse slides it about
+function attachPan(zoom) {
+  const SCALE = 1.9; let drag = null;
+  zoom.addEventListener('pointerdown', e => {
+    if (zoom.getAttribute('aria-pressed') !== 'true') return;
+    const r = zoom.getBoundingClientRect();
+    drag = { id: e.pointerId, x: e.clientX, y: e.clientY, ox: parseFloat(zoom.style.getPropertyValue('--zx')) || 50, oy: parseFloat(zoom.style.getPropertyValue('--zy')) || 50, w: r.width, h: r.height, moved: 0 };
+  });
+  zoom.addEventListener('pointermove', e => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const dx = e.clientX - drag.x, dy = e.clientY - drag.y; drag.moved = Math.max(drag.moved, Math.abs(dx) + Math.abs(dy));
+    if (drag.moved < 6) return;
+    if (!zoom.classList.contains('panning')) { zoom.classList.add('panning'); try { zoom.setPointerCapture(e.pointerId); } catch {} }
+    const k = 100 / (SCALE - 1);
+    zoom.style.setProperty('--zx', Math.max(0, Math.min(100, drag.ox - dx / drag.w * k)) + '%');
+    zoom.style.setProperty('--zy', Math.max(0, Math.min(100, drag.oy - dy / drag.h * k)) + '%');
+  });
+  const end = e => { if (!drag || e.pointerId !== drag.id) return; if (drag.moved >= 6) zoom._dragged = true; drag = null; zoom.classList.remove('panning'); };
+  zoom.addEventListener('pointerup', end); zoom.addEventListener('pointercancel', end);
 }
 function openDetail(w) {
   if (!w) return;
@@ -331,6 +398,7 @@ function initDetail() {
   $('#detailPrev').onclick = () => stepDetail(-1);
   $('#detailNext').onclick = () => stepDetail(1);
   d.addEventListener('close', () => {
+    dispose3d(); state.view3d = null;
     const slug = state.selected?.slug;
     state.selected = null;
     const back = state.opener?.isConnected && state.opener !== document.body ? state.opener : $$('[data-watch]').find(el => el.dataset.watch === slug);
@@ -553,8 +621,10 @@ function initMovementControls(w3d) {
   play.onclick = () => setPlay(play.getAttribute('aria-pressed') !== 'true');
   slow.onclick = () => { const on = slow.getAttribute('aria-pressed') !== 'true'; slow.setAttribute('aria-pressed', String(on)); w3d.setSpeed(on ? .25 : 1); if (on) setPlay(true); };
   range.oninput = () => w3d.setExplode(range.value / 100);
+  $('#mvZoomIn').onclick = () => w3d.zoomBy(1.3);
+  $('#mvZoomOut').onclick = () => w3d.zoomBy(1 / 1.3);
   $('#mvReset').onclick = () => {
-    range.value = 0; slow.setAttribute('aria-pressed', 'false'); w3d.setSpeed(1); w3d.reset();
+    range.value = 0; slow.setAttribute('aria-pressed', 'false'); w3d.setSpeed(1); w3d.reset(); w3d.resetZoom();
     $$('.anatomy-card').forEach(b => b.setAttribute('aria-pressed', 'false'));
     $('#watchStage')?.classList.remove('picked'); $('#stageInner')?.classList.remove('flipped');
     const cap = $('#stageCaption'); if (cap) { cap.innerHTML = ''; cap.dataset.ar = ''; cap.dataset.en = ''; }

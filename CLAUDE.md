@@ -108,6 +108,13 @@ MUSEUM_URL=http://127.0.0.1:3000 npm run test:rendered   # 160 real-browser chec
   specific refused photographs, blocked by SHA-256 so a rename does not slip past; and any
   wear claim without a photograph of His Highness.
 - **Every piece shown in a photograph of His Highness wearing it** (owner, 21 Dec 2026): one photograph per piece, never shared between pieces, never an official portrait beside a watch he is not wearing. Pieces without such a photograph live in `museum/source-media/awaiting-photograph.json` until one is found.
+  The 21 Dec 2026 hunt (`checked` in that file) found none for the seven withdrawn records: the McLaren W1 and
+  lineSport posts show other men, the FFC post's wrist watch is too small to identify, and the shell cannot download
+  from Instagram. Restore a record only from a clear photograph of him wearing that exact watch, with a credit.
+- **3D stages own the wheel** — every 3D stage (`#watchStage`, `#vStage`, `#sheet3dWrap`) carries `data-lenis-prevent`; without it the
+  smooth-scroll library scrolls the page while the wheel zooms the watch. The sheet's photo and 3D stage are sized from the window height
+  so the "View in 3D" button never sits under the bottom bar.
+- **Arabic numerals** — years, dates and measurements in Arabic text use Eastern Arabic digits (٤١ مم); reference and calibre codes stay Latin.
 - **Arabic-first**, RTL, both registers present on every page.
 - **WCAG AAA contrast**, including against the marbled-paper shader's darkest vein.
 - **Three easing curves only**, the same in CSS and GSAP.
