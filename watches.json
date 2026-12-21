@@ -3,7 +3,7 @@
     {
       "id": 60021,
       "brandId": 1,
-      "referenceNumber": "5270P",
+      "referenceNumber": "5270P-014",
       "nameEn": "Perpetual Calendar Chronograph",
       "nameAr": "كرونوغراف بالتقويم الدائم",
       "slug": "patek-philippe-perpetual-calendar-5270p-green",
@@ -12,15 +12,15 @@
       "storyEn": "The reference 5270 represents the pinnacle of Patek Philippe's chronograph perpetual calendar watches. This green dial variant showcases Patek Philippe's willingness to experiment with color while maintaining classical proportions and finishing. The combination of perpetual calendar and chronograph functions in a single watch represents the height of horological complexity.",
       "storyAr": "يقف المرجع 5270 في ذروة ما قدّمته باتيك فيليب من كرونوغرافات التقويم الدائم. وفي هذا الميناء الأخضر تجرّب الدار اللون دون أن تمسّ اتزان النِّسَب الكلاسيكية ولا رهافة التشطيب؛ فاجتماع التقويم الدائم والكرونوغراف في قطعةٍ واحدة من أرفع ما تبلغه الصنعة تعقيداً.",
       "material": "Platinum",
-      "dialColor": null,
+      "dialColor": "Green",
       "caseSize": "41mm",
       "movement": "Caliber CH 29-535 PS Q, Manual Chronograph Perpetual Calendar",
-      "complications": null,
+      "complications": "Chronograph; perpetual calendar; moon phase; day/night and leap-year indication",
       "waterResistance": null,
-      "powerReserve": null,
+      "powerReserve": "55–65 hours",
       "limitedEdition": false,
       "productionQuantity": null,
-      "yearReleased": 2020,
+      "yearReleased": 2022,
       "rarity": "Rare",
       "mainImageUrl": "/watches/patek-perpetual-calendar-green-1681913811529_800x.webp",
       "displayOrder": 0,
@@ -38,10 +38,10 @@
       "movementAr": "عيار CH 29-535 PS Q، كرونوغراف بحركة يدوية التعبئة وتقويم دائم",
       "caseSizeEn": "41mm",
       "caseSizeAr": "41 مم",
-      "powerReserveEn": null,
-      "powerReserveAr": null,
-      "complicationsEn": null,
-      "complicationsAr": null,
+      "powerReserveEn": "55–65 hours",
+      "powerReserveAr": "من 55 إلى 65 ساعة",
+      "complicationsEn": "Chronograph; perpetual calendar; moon phase; day/night and leap-year indication",
+      "complicationsAr": "كرونوغراف؛ تقويم دائم؛ أطوار القمر؛ مؤشرا الليل والنهار والسنة الكبيسة",
       "detailImage": "/sheikh-ammar-horology-gallery/assets/plates/patek-philippe-perpetual-calendar-5270p-green.webp",
       "imageWidth": 800,
       "imageHeight": 800,
@@ -67,6 +67,11 @@
           "text": "التقويم الدائم ذاكرةٌ ميكانيكية تعرف أطوال الشهور كلها، وتحسب السنة الكبيسة كل أربع سنوات، فتعرض التاريخ الصحيح دون تصحيحٍ يدوي حتى الأول من مارس عام 2100، حين تُسقط القواعد الغريغورية يوم الكبيسة. وفي قلبه عجلةٌ تُتمّ دورتها في أربع سنوات، تقرأ بمِجسّاتها نتوءات الشهور القصيرة والطويلة. لهذا يعدّه الجامعون من التعقيدات الكبرى: آلةٌ تحفظ التقويم قرناً كاملاً."
         },
         {
+          "id": "moon-phase",
+          "title": "أطوار القمر الفلكية",
+          "text": "أطوار القمر الفلكية ترسم على الميناء قمراً يكتمل ويغيب على إيقاع الشهر القمري، ومدّته تسعة وعشرون يوماً واثنتا عشرة ساعة وأربعٌ وأربعون دقيقة. والآلية الشائعة تقرّبه بعجلةٍ من 59 سنّاً تنحرف يوماً كل سنتين وثمانية أشهر تقريباً، أما الآليات الفلكية الأدقّ فلا تنحرف يوماً إلا كل 122 عاماً أو أكثر. ويحبّه الجامعون لأنه شِعرُ الصنعة: السماء على المعصم."
+        },
+        {
           "id": "chronograph",
           "title": "الكرونوغراف",
           "text": "الكرونوغراف آليةٌ مستقلة لقياس الأزمنة القصيرة، تنطلق وتتوقف وتعود إلى الصفر بأزرارٍ على جانب العلبة، فيما تواصل الساعة عرض الوقت دون انقطاع. تحكم تعشيقَه عجلةٌ عمودية أو كامة، وتسجّل عدّاداته الفرعية الدقائق والساعات المنقضية. ولأنه رفيق السباقات والطيران منذ أوائل القرن العشرين، صار من أحبّ التعقيدات إلى الجامعين وأغناها تاريخاً."
@@ -79,14 +84,45 @@
           "text": "The perpetual calendar is a mechanical memory: it knows the length of every month and the four-year leap cycle, and shows the correct date without correction until 1 March 2100, when the Gregorian rules skip a leap day. At its heart a wheel turning once in four years reads, with its feelers, the cams of the short and long months. Collectors count it among the grand complications: a machine that keeps the calendar for a century."
         },
         {
+          "id": "moon-phase",
+          "title": "The moon phase",
+          "text": "The moon phase shows a moon waxing and waning to the rhythm of the lunar month — twenty-nine days, twelve hours and forty-four minutes. The common 59-tooth wheel drifts by a day roughly every two years and eight months; finer astronomical trains err by a day only once in 122 years or more. Collectors love it as the poetry of the craft: the sky on the wrist."
+        },
+        {
           "id": "chronograph",
           "title": "The chronograph",
           "text": "The chronograph is an independent mechanism for timing short intervals: it starts, stops and returns to zero by pushers on the case-band while the watch keeps the time without pause. A column wheel or cam governs its coupling, and sub-counters record elapsed minutes and hours. Companion of racing and aviation since the early twentieth century, it is among the most beloved — and storied — complications."
         }
       ],
       "royalSrcset": {
-        "webp": "/sheikh-ammar-horology-gallery/assets/royal/v/patek-philippe-perpetual-calendar-5270p-green-400.webp 400w, /sheikh-ammar-horology-gallery/assets/royal/v/patek-philippe-perpetual-calendar-5270p-green-600.webp 600w, /sheikh-ammar-horology-gallery/assets/royal/patek-philippe-perpetual-calendar-5270p-green.webp 800w",
-        "avif": "/sheikh-ammar-horology-gallery/assets/royal/v/patek-philippe-perpetual-calendar-5270p-green-400.avif 400w, /sheikh-ammar-horology-gallery/assets/royal/v/patek-philippe-perpetual-calendar-5270p-green-600.avif 600w, /sheikh-ammar-horology-gallery/assets/royal/v/patek-philippe-perpetual-calendar-5270p-green-800.avif 800w"
+        "webp": "/sheikh-ammar-horology-gallery/assets/royal/v/patek-philippe-perpetual-calendar-5270p-green-400.webp 400w, /sheikh-ammar-horology-gallery/assets/royal/v/patek-philippe-perpetual-calendar-5270p-green-600.webp 600w, /sheikh-ammar-horology-gallery/assets/royal/v/patek-philippe-perpetual-calendar-5270p-green-800.webp 800w, /sheikh-ammar-horology-gallery/assets/royal/patek-philippe-perpetual-calendar-5270p-green.webp 1600w",
+        "avif": "/sheikh-ammar-horology-gallery/assets/royal/v/patek-philippe-perpetual-calendar-5270p-green-400.avif 400w, /sheikh-ammar-horology-gallery/assets/royal/v/patek-philippe-perpetual-calendar-5270p-green-600.avif 600w, /sheikh-ammar-horology-gallery/assets/royal/v/patek-philippe-perpetual-calendar-5270p-green-800.avif 800w, /sheikh-ammar-horology-gallery/assets/royal/v/patek-philippe-perpetual-calendar-5270p-green-1600.avif 1600w"
+      },
+      "studio": {
+        "maker": "Patek Philippe",
+        "source": "https://www.patek.com/en/collection/grand-complications/5270p-014",
+        "views": [
+          {
+            "key": "front",
+            "ar": "الساعة",
+            "en": "The watch"
+          },
+          {
+            "key": "dial",
+            "ar": "الميناء",
+            "en": "The dial"
+          },
+          {
+            "key": "moon",
+            "ar": "أطوار القمر",
+            "en": "The moon"
+          },
+          {
+            "key": "movement",
+            "ar": "الحركة",
+            "en": "The movement"
+          }
+        ]
       }
     },
     {
@@ -106,7 +142,7 @@
       "movement": "Caliber 240 Q, Ultra-Thin Perpetual Calendar",
       "complications": null,
       "waterResistance": null,
-      "powerReserve": null,
+      "powerReserve": "38–48 hours",
       "limitedEdition": false,
       "productionQuantity": null,
       "yearReleased": 2018,
@@ -127,8 +163,8 @@
       "movementAr": "عيار 240 Q، حركة فائقة النحافة بتقويم دائم",
       "caseSizeEn": "40mm",
       "caseSizeAr": "40 مم",
-      "powerReserveEn": null,
-      "powerReserveAr": null,
+      "powerReserveEn": "38–48 hours",
+      "powerReserveAr": "من 38 إلى 48 ساعة",
       "complicationsEn": "Perpetual calendar; moon phase; 24-hour indication",
       "complicationsAr": "تقويم دائم؛ أطوار القمر؛ مؤشر الأربع والعشرين ساعة",
       "imageWidth": 800,
@@ -182,8 +218,34 @@
         }
       ],
       "royalSrcset": {
-        "webp": "/sheikh-ammar-horology-gallery/assets/royal/v/patek-philippe-nautilus-perpetual-calendar-5740-400.webp 400w, /sheikh-ammar-horology-gallery/assets/royal/v/patek-philippe-nautilus-perpetual-calendar-5740-600.webp 600w, /sheikh-ammar-horology-gallery/assets/royal/patek-philippe-nautilus-perpetual-calendar-5740.webp 800w",
-        "avif": "/sheikh-ammar-horology-gallery/assets/royal/v/patek-philippe-nautilus-perpetual-calendar-5740-400.avif 400w, /sheikh-ammar-horology-gallery/assets/royal/v/patek-philippe-nautilus-perpetual-calendar-5740-600.avif 600w, /sheikh-ammar-horology-gallery/assets/royal/v/patek-philippe-nautilus-perpetual-calendar-5740-800.avif 800w"
+        "webp": "/sheikh-ammar-horology-gallery/assets/royal/v/patek-philippe-nautilus-perpetual-calendar-5740-400.webp 400w, /sheikh-ammar-horology-gallery/assets/royal/v/patek-philippe-nautilus-perpetual-calendar-5740-600.webp 600w, /sheikh-ammar-horology-gallery/assets/royal/v/patek-philippe-nautilus-perpetual-calendar-5740-800.webp 800w, /sheikh-ammar-horology-gallery/assets/royal/patek-philippe-nautilus-perpetual-calendar-5740.webp 1600w",
+        "avif": "/sheikh-ammar-horology-gallery/assets/royal/v/patek-philippe-nautilus-perpetual-calendar-5740-400.avif 400w, /sheikh-ammar-horology-gallery/assets/royal/v/patek-philippe-nautilus-perpetual-calendar-5740-600.avif 600w, /sheikh-ammar-horology-gallery/assets/royal/v/patek-philippe-nautilus-perpetual-calendar-5740-800.avif 800w, /sheikh-ammar-horology-gallery/assets/royal/v/patek-philippe-nautilus-perpetual-calendar-5740-1600.avif 1600w"
+      },
+      "studio": {
+        "maker": "Patek Philippe",
+        "source": "https://www.patek.com/en/collection/nautilus/5740-1g-001",
+        "views": [
+          {
+            "key": "front",
+            "ar": "الساعة",
+            "en": "The watch"
+          },
+          {
+            "key": "dial",
+            "ar": "الميناء",
+            "en": "The dial"
+          },
+          {
+            "key": "moon",
+            "ar": "أطوار القمر",
+            "en": "The moon"
+          },
+          {
+            "key": "movement",
+            "ar": "الحركة",
+            "en": "The movement"
+          }
+        ]
       }
     },
     {
@@ -201,7 +263,7 @@
       "dialColor": null,
       "caseSize": "40mm",
       "movement": "Modified Rolex Caliber 4130",
-      "complications": null,
+      "complications": "Chronograph",
       "waterResistance": null,
       "powerReserve": null,
       "limitedEdition": false,
@@ -226,8 +288,8 @@
       "caseSizeAr": "40 مم",
       "powerReserveEn": null,
       "powerReserveAr": null,
-      "complicationsEn": null,
-      "complicationsAr": null,
+      "complicationsEn": "Chronograph",
+      "complicationsAr": "كرونوغراف",
       "detailImage": "/sheikh-ammar-horology-gallery/assets/plates/artisans-de-geneve-la-montoya-platinum-challenge.webp",
       "imageWidth": 800,
       "imageHeight": 800,
@@ -282,12 +344,12 @@
       "dialColor": null,
       "caseSize": "38mm",
       "movement": "Caliber 2385, Automatic Chronograph",
-      "complications": null,
+      "complications": "Chronograph; date",
       "waterResistance": null,
-      "powerReserve": null,
-      "limitedEdition": false,
-      "productionQuantity": null,
-      "yearReleased": 2018,
+      "powerReserve": "40 hours",
+      "limitedEdition": true,
+      "productionQuantity": 100,
+      "yearReleased": 2020,
       "rarity": "Ultra Rare - Limited Edition",
       "mainImageUrl": "/watches/royal-oak-chronograph-ice-blue-dial-1674203067787_800x.webp",
       "displayOrder": 0,
@@ -305,10 +367,10 @@
       "movementAr": "عيار 2385, ذاتية التعبئة كرونوغراف",
       "caseSizeEn": "38mm",
       "caseSizeAr": "38 مم",
-      "powerReserveEn": null,
-      "powerReserveAr": null,
-      "complicationsEn": null,
-      "complicationsAr": null,
+      "powerReserveEn": "40 hours",
+      "powerReserveAr": "40 ساعة",
+      "complicationsEn": "Chronograph; date",
+      "complicationsAr": "كرونوغراف؛ التاريخ",
       "detailImage": "/sheikh-ammar-horology-gallery/assets/plates/audemars-piguet-royal-oak-chronograph-ice-blue-26317bc.webp",
       "imageWidth": 800,
       "imageHeight": 800,
@@ -349,23 +411,23 @@
     {
       "id": 60005,
       "brandId": 3,
-      "referenceNumber": null,
-      "nameEn": "Royal Oak Tourbillon",
-      "nameAr": "رويال أوك توربيون",
-      "slug": "audemars-piguet-royal-oak-flying-tourbillon-salmon-26522ce",
-      "descriptionEn": "A source-reviewed Royal Oak study: a salmon-toned dial, Eastern Arabic numerals and a tourbillon at six. The exact reference is intentionally left open where the available image does not establish it.",
-      "descriptionAr": "دراسة موثقة المصدر من رويال أوك: ميناء بلون السلمون، وأرقام عربية شرقية، وتوربيون عند السادسة. تُترك هوية المرجع مفتوحة عمداً لأن الصورة المتاحة لا تثبتها.",
+      "referenceNumber": "26530TI",
+      "nameEn": "Royal Oak Flying Tourbillon",
+      "nameAr": "رويال أوك بالتوربيون الطائر",
+      "slug": "audemars-piguet-royal-oak-flying-tourbillon-salmon-26530ti",
+      "descriptionEn": "The Royal Oak Selfwinding Flying Tourbillon in titanium, in the edition of 25 made for the Middle East: a salmon dial whose tapisserie radiates from the tourbillon, and applied Eastern Arabic numerals.",
+      "descriptionAr": "رويال أوك بالتوربيون الطائر ذاتي التعبئة من التيتانيوم، في إصدار الشرق الأوسط من 25 قطعة: ميناءٌ بلون السلمون ينبعث نقش «تابيسري» فيه من التوربيون، وأرقامٌ عربية مشرقية مثبّتة.",
       "storyEn": "Among the rarest Royal Oaks: a salmon dial with Eastern Arabic numerals and a tourbillon at six, its tapisserie radiating from the cage — a configuration associated with the Middle East and instantly recognised by collectors.",
       "storyAr": "من أندر ما ظهر من رويال أوك: ميناءٌ بلون السلمون بأرقامٍ عربية مشرقية، وتوربيونٌ عند السادسة تنبعث من قفصه زخارف التابيسري. تكوينٌ ارتبط بمنطقة الشرق الأوسط، فصار علامةً يعرفها الهواة من النظرة الأولى.",
-      "material": null,
+      "material": "Titanium",
       "dialColor": null,
       "caseSize": "41mm",
-      "movement": null,
-      "complications": null,
+      "movement": "Calibre 2950, self-winding flying tourbillon",
+      "complications": "Flying tourbillon",
       "waterResistance": null,
-      "powerReserve": null,
-      "limitedEdition": false,
-      "productionQuantity": null,
+      "powerReserve": "65 hours",
+      "limitedEdition": true,
+      "productionQuantity": 25,
       "yearReleased": 2020,
       "rarity": "Ultra Rare - Middle East Exclusive",
       "mainImageUrl": "/watches/royal-oak-salmon-dial-tourbillon-1674208549211_800x.webp",
@@ -378,20 +440,20 @@
       "displayImage": "/sheikh-ammar-horology-gallery/assets/watches/royal-oak-salmon-dial-tourbillon-1674208549211_800x.webp",
       "editorialAr": "ميناء بلون السلمون، وأرقام عربية شرقية، وتوربيون عند السادسة. داخل الإطار الثماني لرويال أوك، تمنح هذه التفاصيل القطعة حضوراً خاصاً.",
       "editorialEn": "A salmon-toned dial, Eastern Arabic numerals and a tourbillon at six. Within the Royal Oak’s octagonal frame, these details give the timepiece its distinctive presence.",
-      "materialEn": null,
-      "materialAr": null,
-      "movementEn": null,
-      "movementAr": null,
+      "materialEn": "Titanium",
+      "materialAr": "تيتانيوم",
+      "movementEn": "Calibre 2950, self-winding flying tourbillon",
+      "movementAr": "عيار 2950، توربيون طائر ذاتي التعبئة",
       "caseSizeEn": "41mm",
       "caseSizeAr": "41 مم",
-      "powerReserveEn": null,
-      "powerReserveAr": null,
-      "complicationsEn": null,
-      "complicationsAr": null,
-      "detailImage": "/sheikh-ammar-horology-gallery/assets/plates/audemars-piguet-royal-oak-flying-tourbillon-salmon-26522ce.webp",
+      "powerReserveEn": "65 hours",
+      "powerReserveAr": "65 ساعة",
+      "complicationsEn": "Flying tourbillon",
+      "complicationsAr": "توربيون طائر",
+      "detailImage": "/sheikh-ammar-horology-gallery/assets/plates/audemars-piguet-royal-oak-flying-tourbillon-salmon-26530ti.webp",
       "imageWidth": 800,
       "imageHeight": 800,
-      "royalImage": "/sheikh-ammar-horology-gallery/assets/royal/audemars-piguet-royal-oak-flying-tourbillon-salmon-26522ce.webp",
+      "royalImage": "/sheikh-ammar-horology-gallery/assets/royal/audemars-piguet-royal-oak-flying-tourbillon-salmon-26530ti.webp",
       "royalPairing": "photograph",
       "imageClass": "wrist",
       "wornClaim": true,
@@ -421,8 +483,8 @@
         }
       ],
       "royalSrcset": {
-        "webp": "/sheikh-ammar-horology-gallery/assets/royal/v/audemars-piguet-royal-oak-flying-tourbillon-salmon-26522ce-400.webp 400w, /sheikh-ammar-horology-gallery/assets/royal/v/audemars-piguet-royal-oak-flying-tourbillon-salmon-26522ce-600.webp 600w, /sheikh-ammar-horology-gallery/assets/royal/audemars-piguet-royal-oak-flying-tourbillon-salmon-26522ce.webp 800w",
-        "avif": "/sheikh-ammar-horology-gallery/assets/royal/v/audemars-piguet-royal-oak-flying-tourbillon-salmon-26522ce-400.avif 400w, /sheikh-ammar-horology-gallery/assets/royal/v/audemars-piguet-royal-oak-flying-tourbillon-salmon-26522ce-600.avif 600w, /sheikh-ammar-horology-gallery/assets/royal/v/audemars-piguet-royal-oak-flying-tourbillon-salmon-26522ce-800.avif 800w"
+        "webp": "/sheikh-ammar-horology-gallery/assets/royal/v/audemars-piguet-royal-oak-flying-tourbillon-salmon-26530ti-400.webp 400w, /sheikh-ammar-horology-gallery/assets/royal/v/audemars-piguet-royal-oak-flying-tourbillon-salmon-26530ti-600.webp 600w, /sheikh-ammar-horology-gallery/assets/royal/audemars-piguet-royal-oak-flying-tourbillon-salmon-26530ti.webp 800w",
+        "avif": "/sheikh-ammar-horology-gallery/assets/royal/v/audemars-piguet-royal-oak-flying-tourbillon-salmon-26530ti-400.avif 400w, /sheikh-ammar-horology-gallery/assets/royal/v/audemars-piguet-royal-oak-flying-tourbillon-salmon-26530ti-600.avif 600w, /sheikh-ammar-horology-gallery/assets/royal/v/audemars-piguet-royal-oak-flying-tourbillon-salmon-26530ti-800.avif 800w"
       }
     },
     {
@@ -440,9 +502,9 @@
       "dialColor": null,
       "caseSize": "40mm",
       "movement": "Caliber 1403, Manual Tourbillon with Remontoire",
-      "complications": null,
+      "complications": "Tourbillon; constant-force remontoire; power-reserve display; dead-beat seconds",
       "waterResistance": null,
-      "powerReserve": null,
+      "powerReserve": "Circa 42 hours",
       "limitedEdition": false,
       "productionQuantity": null,
       "yearReleased": 2010,
@@ -463,10 +525,10 @@
       "movementAr": "عيار 1403, توربيون يدوي التعبئة مع آلية قوة ثابتة",
       "caseSizeEn": "40mm",
       "caseSizeAr": "40 مم",
-      "powerReserveEn": null,
-      "powerReserveAr": null,
-      "complicationsEn": null,
-      "complicationsAr": null,
+      "powerReserveEn": "Circa 42 hours",
+      "powerReserveAr": "نحو 42 ساعة",
+      "complicationsEn": "Tourbillon; constant-force remontoire; power-reserve display; dead-beat seconds",
+      "complicationsAr": "توربيون؛ آلية القوة الثابتة (ريمونتوار)؛ مؤشر احتياطي الطاقة؛ الثواني الميتة",
       "detailImage": "/sheikh-ammar-horology-gallery/assets/plates/fp-journe-tourbillon-souverain-red-dial.webp",
       "imageWidth": 800,
       "imageHeight": 800,
@@ -523,21 +585,21 @@
       "nameEn": "Day-Date",
       "nameAr": "داي ديت",
       "slug": "rolex-day-date-18239-coral-red",
-      "descriptionEn": "A source-linked public-appearance lead for Rolex Day-Date ref. 18239. Specialist reference material corroborates the white-gold Day-Date model family and calibre 3155; the reported coral-red dial configuration remains unverified. This record does not assert collection ownership.",
-      "descriptionAr": "سجلٌّ قائم على ظهورٍ عام منسوب لساعة رولكس داي-ديت المرجع 18239. تؤكّد مراجع متخصّصة عائلة داي-ديت من الذهب الأبيض والعيار 3155، فيما يبقى وصف الميناء بالمرجان الأحمر غير موثّق.",
+      "descriptionEn": "The Rolex Day-Date ref. 18239: the white-gold President, 36 mm, with the self-winding calibre 3155 and the day written in full at twelve.",
+      "descriptionAr": "رولكس داي-ديت المرجع 18239: من الذهب الأبيض بقطر 36 مم، بالعيار 3155 ذاتي التعبئة، ويُكتب اسم اليوم كاملاً عند الثانية عشرة.",
       "storyEn": "This Day-Date is described with a red coral dial, among the rarest configurations of the line: natural coral is scarce because its harvesting is restricted, and authentic examples are seldom seen. Its warm, organic tone answers the white gold case.",
       "storyAr": "تُوصف هذه الداي-ديت بميناءٍ من المرجان الأحمر، وهو من أندر تكوينات السلسلة؛ فالمرجان الطبيعي شحيحٌ بفعل القيود على جَنيه، والأصيل منه قليل الظهور. ودفءُ لونه العضوي يتألّق في مقابل علبة الذهب الأبيض.",
       "material": "18k White Gold",
       "dialColor": null,
       "caseSize": "36mm",
       "movement": "Calibre 3155, Automatic",
-      "complications": null,
+      "complications": "Day and date",
       "waterResistance": null,
       "powerReserve": null,
       "limitedEdition": false,
       "productionQuantity": null,
       "yearReleased": 1990,
-      "rarity": "Source-reviewed appearance lead",
+      "rarity": null,
       "mainImageUrl": "/watches/326048239_936601320719759_2450602950051524580_n-1674200911447_800x.webp",
       "displayOrder": 0,
       "isActive": true,
@@ -556,8 +618,8 @@
       "caseSizeAr": "36 مم",
       "powerReserveEn": null,
       "powerReserveAr": null,
-      "complicationsEn": null,
-      "complicationsAr": null,
+      "complicationsEn": "Day and date",
+      "complicationsAr": "اليوم والتاريخ",
       "detailImage": "/sheikh-ammar-horology-gallery/assets/plates/rolex-day-date-18239-coral-red.webp",
       "imageWidth": 800,
       "imageHeight": 800,
@@ -588,8 +650,8 @@
       "nameEn": "Daytona “Quraysh Hawk Dial”",
       "nameAr": "دايتونا «صقر قريش»",
       "slug": "rolex-daytona-6263-quraysh-hawk",
-      "descriptionEn": "A Sotheby’s auction catalogue identifies an example of Rolex Daytona ref. 6263 in stainless steel with a UAE Quraysh Hawk dial, made for Mohammed bin Rashid Al Maktoum circa 1975. This entry records auction model provenance only; it does not establish a particular wearer, a public appearance, or private ownership.",
-      "descriptionAr": "يوثّق كتالوج مزاد سوذبيز مثالاً لرولكس دايتونا المرجع 6263 من الفولاذ بميناء صقر قريش، صُنع لمحمد بن راشد آل مكتوم نحو عام 1975. يسجّل هذا السرد مصدر الطراز في المزاد فحسب.",
+      "descriptionEn": "A Sotheby’s auction catalogue identifies an example of Rolex Daytona ref. 6263 in stainless steel with a UAE Quraysh Hawk dial, made for Mohammed bin Rashid Al Maktoum circa 1975.",
+      "descriptionAr": "يوثّق كتالوج مزاد سوذبيز مثالاً لرولكس دايتونا المرجع 6263 من الفولاذ بميناء صقر قريش، صُنع لمحمد بن راشد آل مكتوم نحو عام 1975.",
       "storyEn": "The United Arab Emirates began ordering timepieces from Rolex to present to distinguished guests around the beginning of the 1970s. On this dial the hawk's feet rest above the signature of Mohammed bin Rashid Al Maktoum, and the name appears again above six o'clock — a piece of the Emirates' history, and of its horological heritage.",
       "storyAr": "بدأت دولة الإمارات مطلع السبعينيات تطلب من رولكس ساعاتٍ تُهدى إلى كبار الضيوف. وعلى هذا الميناء يستقرّ صقر قريش فوق توقيع محمد بن راشد آل مكتوم، ويرد الاسم ثانيةً فوق السادسة؛ قطعةٌ تحمل صفحةً من تاريخ الإمارات وإرثها في الصنعة.",
       "material": "Stainless Steel",
@@ -601,7 +663,7 @@
       "powerReserve": null,
       "limitedEdition": false,
       "productionQuantity": null,
-      "yearReleased": 1970,
+      "yearReleased": 1971,
       "rarity": "Ultra Rare - UAE Royal Commission",
       "mainImageUrl": "/watches/rolex-daytona-6263-quraysh-1674202164605_800x.webp",
       "displayOrder": 0,
@@ -676,19 +738,19 @@
       "nameEn": "RM 68-01 Tourbillon Cyril Kongo",
       "nameAr": "توربيون سيريل كونغو",
       "slug": "richard-mille-rm-68-01-tourbillon-cyril-kongo",
-      "descriptionEn": "Richard Mille identifies the RM 68-01 Tourbillon Cyril Kongo as a 2016 historical model with a manual-winding tourbillon calibre. An attributed public source is required before this archive can describe a public appearance or any private ownership.",
-      "descriptionAr": "تعرّف ريتشارد ميل طراز RM 68-01 توربيون سيريل كونغو بوصفه طرازاً تاريخياً من عام 2016، مزوّداً بحركة توربيون تعبأ يدوياً. ويتطلب وصف أي ظهور علني أو ملكية خاصة مصدراً علنياً منسوباً.",
-      "storyEn": "Maison context: Richard Mille lists Calibre RM68-01 as a manual-winding tourbillon movement with hours and minutes, released in a limited edition of 30 pieces. Supplied composite imagery is not used by this archive to establish a wearer, ownership, inventory, or availability.",
-      "storyAr": "سياق الدار: تدرج ريتشارد ميل عيار RM68-01 بوصفه حركة توربيون تعبأ يدوياً تعرض الساعات والدقائق، وقد صدر الطراز في إصدار محدود من 30 قطعة. ولا يستخدم هذا الأرشيف الصور المركبة المرسلة لإثبات مرتدٍ للساعة أو ملكية أو جرد أو توافر.",
-      "material": "Titanium",
+      "descriptionEn": "The RM 68-01 Tourbillon Cyril Kongo, presented in 2016: a manual-winding tourbillon showing hours and minutes, in a limited edition of 30 pieces.",
+      "descriptionAr": "توربيون سيريل كونغو RM 68-01، قُدّم عام 2016: توربيونٌ يدوي التعبئة يعرض الساعات والدقائق، في إصدارٍ محدود من 30 قطعة.",
+      "storyEn": "Cyril Kongo came from the walls of the street to the bridges of a tourbillon. With Richard Mille he learned to lay colour by hand onto parts a few millimetres long, where a drop too much would upset the movement, so that the calibre itself became the canvas.",
+      "storyAr": "جاء سيريل كونغو من جدران الشارع إلى جسور التوربيون. ومع ريتشارد ميل تعلّم أن يضع اللون باليد على أجزاءٍ لا يتجاوز طولها بضعة مليمترات، حيث تُخلّ قطرةٌ زائدة بتوازن الحركة، فصار العيار نفسه لوحته.",
+      "material": "Carbon TPT and black ceramic",
       "dialColor": null,
-      "caseSize": "38.7mm × 47.25mm",
+      "caseSize": "42.7mm × 50.24mm × 15.84mm",
       "movement": "Caliber RM68-01, Manual Tourbillon",
-      "complications": null,
+      "complications": "Tourbillon",
       "waterResistance": null,
-      "powerReserve": null,
-      "limitedEdition": false,
-      "productionQuantity": null,
+      "powerReserve": "Circa 42 hours",
+      "limitedEdition": true,
+      "productionQuantity": 30,
       "yearReleased": 2016,
       "rarity": "Ultra Rare - Artist Collaboration",
       "mainImageUrl": null,
@@ -701,16 +763,16 @@
       "displayImage": "/sheikh-ammar-horology-gallery/assets/watches/rm-cyril-kongo-1674216610713_800x.webp",
       "editorialAr": "تحوّل ألوان سيريل كونغو أجزاء الحركة إلى مساحة فنية. يجمع هذا التوربيون بين الرسم وميكانيكا ريتشارد ميل.",
       "editorialEn": "Cyril Kongo’s colours turn the movement into an artistic canvas. This tourbillon brings painting into Richard Mille’s mechanical world.",
-      "materialEn": "Titanium",
-      "materialAr": "تيتانيوم",
+      "materialEn": "Carbon TPT and black ceramic",
+      "materialAr": "كربون TPT وسيراميك أسود",
       "movementEn": "Caliber RM68-01, Manual Tourbillon",
       "movementAr": "عيار RM68-01، توربيون يدوي التعبئة",
-      "caseSizeEn": "38.7mm × 47.25mm",
-      "caseSizeAr": "38.7 مم × 47.25 مم",
-      "powerReserveEn": null,
-      "powerReserveAr": null,
-      "complicationsEn": null,
-      "complicationsAr": null,
+      "caseSizeEn": "42.7mm × 50.24mm × 15.84mm",
+      "caseSizeAr": "42.7 مم × 50.24 مم × 15.84 مم",
+      "powerReserveEn": "Circa 42 hours",
+      "powerReserveAr": "نحو 42 ساعة",
+      "complicationsEn": "Tourbillon",
+      "complicationsAr": "توربيون",
       "detailImage": "/sheikh-ammar-horology-gallery/assets/plates/richard-mille-rm-68-01-tourbillon-cyril-kongo.webp",
       "imageWidth": 800,
       "imageHeight": 800,
@@ -746,6 +808,17 @@
       "royalSrcset": {
         "webp": "/sheikh-ammar-horology-gallery/assets/royal/v/richard-mille-rm-68-01-tourbillon-cyril-kongo-400.webp 400w, /sheikh-ammar-horology-gallery/assets/royal/v/richard-mille-rm-68-01-tourbillon-cyril-kongo-600.webp 600w, /sheikh-ammar-horology-gallery/assets/royal/richard-mille-rm-68-01-tourbillon-cyril-kongo.webp 800w",
         "avif": "/sheikh-ammar-horology-gallery/assets/royal/v/richard-mille-rm-68-01-tourbillon-cyril-kongo-400.avif 400w, /sheikh-ammar-horology-gallery/assets/royal/v/richard-mille-rm-68-01-tourbillon-cyril-kongo-600.avif 600w, /sheikh-ammar-horology-gallery/assets/royal/v/richard-mille-rm-68-01-tourbillon-cyril-kongo-800.avif 800w"
+      },
+      "studio": {
+        "maker": "Richard Mille",
+        "source": "https://www.richardmille.com/historical-models/rm-68-01-tourbillon-cyril-kongo",
+        "views": [
+          {
+            "key": "front",
+            "ar": "الساعة",
+            "en": "The watch"
+          }
+        ]
       }
     },
     {
@@ -755,20 +828,20 @@
       "nameEn": "RM 26-02 Tourbillon Evil Eye",
       "nameAr": "توربيون «عين الشرّ»",
       "slug": "richard-mille-rm-26-02-tourbillon-evil-eye",
-      "descriptionEn": "Richard Mille identifies the RM 26-02 Tourbillon Evil Eye as a manual-winding tourbillon with hours, minutes, and power-reserve display. Its hand-carved and grand-feu enamelled eye-and-flame motif is realised in a 25-piece series. This entry records manufacturer-confirmed model context only and does not assert a public appearance or private ownership.",
+      "descriptionEn": "The RM 26-02 Tourbillon Evil Eye is a manual-winding tourbillon showing hours, minutes and power reserve. Its eye-and-flame motif is carved by hand and fired in grand feu enamel, in a series of 25 pieces.",
       "descriptionAr": "تعرّف ريتشارد ميل «العين» RM 26-02 توربيوناً يدوي التعبئة يعرض الساعات والدقائق واحتياطي الطاقة، وتُنفَّذ فيه العين واللهب بالنقش اليدوي ومينا «غران فو» في إصدارٍ من 25 قطعة.",
       "storyEn": "The RM 26-02 Evil Eye is among Richard Mille's most artistic creations: an eye and a flame, hand-engraved and fired in grand feu enamel around a hand-wound tourbillon, in a limited series. The meeting of haute horlogerie and the miniaturist's art makes it one of the house's most sought-after pieces.",
       "storyAr": "«العين» RM 26-02 من أكثر ابتكارات ريتشارد ميل فنّاً: عينٌ ولهبٌ يُنقشان باليد ويُصهران بمينا «غران فو» حول توربيونٍ يدوي التعبئة، في إصدارٍ محدود. ولقاءُ الصنعة الراقية بفن المنمنمات يجعلها من أكثر طُرُز الدار طلباً.",
-      "material": "White Gold with Gemstones",
+      "material": "Black ceramic and red gold",
       "dialColor": null,
-      "caseSize": "38mm × 47.77mm",
+      "caseSize": "40.1mm × 48.15mm × 13.1mm",
       "movement": "Manual tourbillon with power-reserve display",
       "complications": "Tourbillon; power-reserve display",
       "waterResistance": null,
       "powerReserve": "Circa 50 hours",
       "limitedEdition": true,
       "productionQuantity": 25,
-      "yearReleased": 2018,
+      "yearReleased": 2015,
       "rarity": "Ultra Rare - Limited Edition",
       "mainImageUrl": "/watches/rm26-02-1674211731885_800x.webp",
       "displayOrder": 0,
@@ -780,12 +853,12 @@
       "displayImage": "/sheikh-ammar-horology-gallery/assets/watches/rm26-02-1674211731885_800x.webp",
       "editorialAr": "عينٌ تتوسّط المشهد ولهبٌ يحيط بها. يلتقي النحت والمينا الفنية بميكانيكا التوربيون في المرجع RM 26-02.",
       "editorialEn": "An eye framed by flame. Sculpture and enamel work meet tourbillon mechanics in the RM 26-02.",
-      "materialEn": "White Gold with Gemstones",
-      "materialAr": "ذهب أبيض وأحجار كريمة",
+      "materialEn": "Black ceramic and red gold",
+      "materialAr": "سيراميك أسود وذهب أحمر",
       "movementEn": "Manual tourbillon with power-reserve display",
       "movementAr": "توربيون يدوي التعبئة مع مؤشر احتياطي الطاقة",
-      "caseSizeEn": "38mm × 47.77mm",
-      "caseSizeAr": "38 مم × 47.77 مم",
+      "caseSizeEn": "40.1mm × 48.15mm × 13.1mm",
+      "caseSizeAr": "40.1 مم × 48.15 مم × 13.1 مم",
       "powerReserveEn": "Circa 50 hours",
       "powerReserveAr": "نحو 50 ساعة",
       "complicationsEn": "Tourbillon; power-reserve display",
@@ -825,6 +898,17 @@
       "royalSrcset": {
         "webp": "/sheikh-ammar-horology-gallery/assets/royal/v/richard-mille-rm-26-02-tourbillon-evil-eye-400.webp 400w, /sheikh-ammar-horology-gallery/assets/royal/v/richard-mille-rm-26-02-tourbillon-evil-eye-600.webp 600w, /sheikh-ammar-horology-gallery/assets/royal/richard-mille-rm-26-02-tourbillon-evil-eye.webp 800w",
         "avif": "/sheikh-ammar-horology-gallery/assets/royal/v/richard-mille-rm-26-02-tourbillon-evil-eye-400.avif 400w, /sheikh-ammar-horology-gallery/assets/royal/v/richard-mille-rm-26-02-tourbillon-evil-eye-600.avif 600w, /sheikh-ammar-horology-gallery/assets/royal/v/richard-mille-rm-26-02-tourbillon-evil-eye-800.avif 800w"
+      },
+      "studio": {
+        "maker": "Richard Mille",
+        "source": "https://www.richardmille.com/historical-models/rm-26-02-tourbillon-evil-eye",
+        "views": [
+          {
+            "key": "dial",
+            "ar": "عين النار",
+            "en": "The eye of fire"
+          }
+        ]
       }
     },
     {
@@ -842,12 +926,12 @@
       "dialColor": null,
       "caseSize": "37mm",
       "movement": "Caliber 722, Manual Chronograph",
-      "complications": null,
+      "complications": "Chronograph",
       "waterResistance": null,
       "powerReserve": null,
       "limitedEdition": false,
       "productionQuantity": null,
-      "yearReleased": 1960,
+      "yearReleased": 1963,
       "rarity": "Ultra Rare",
       "mainImageUrl": "/watches/rolex-daytona-6239-paul-newman-1681913854878_800x.webp",
       "displayOrder": 0,
@@ -867,8 +951,8 @@
       "caseSizeAr": "37 مم",
       "powerReserveEn": null,
       "powerReserveAr": null,
-      "complicationsEn": null,
-      "complicationsAr": null,
+      "complicationsEn": "Chronograph",
+      "complicationsAr": "كرونوغراف",
       "detailImage": "/sheikh-ammar-horology-gallery/assets/plates/rolex-daytona-paul-newman-6239.webp",
       "imageWidth": 800,
       "imageHeight": 800,
@@ -917,11 +1001,11 @@
       "descriptionAr": "رولكس دايتونا نادرة بالمرجع 6264 وميناء «بول نيومان»، على سوارٍ جلديٍّ أخضر يمنح هذا الكرونوغراف الأسطوري طابعاً فريداً.",
       "storyEn": "The reference 6264 belongs to the transitional generation of the Daytona, with pump pushers and the higher-beat calibre 727. This example's Paul Newman dial, on an unusual green leather strap, gives it a striking presence among vintage Daytonas.",
       "storyAr": "ينتمي المرجع 6264 إلى الجيل الانتقالي في سلالة دايتونا، بأزرارٍ ضاغطة غير ملولبة والعيار 727 الأعلى تردداً. وميناء «بول نيومان» في هذه القطعة، على سوارٍ جلديٍّ أخضر غير مألوف، يمنحها حضوراً لافتاً بين دايتونات الحقبة العتيقة.",
-      "material": "Stainless Steel",
+      "material": "Yellow gold",
       "dialColor": null,
       "caseSize": "37mm",
       "movement": "Caliber 727, Manual Chronograph",
-      "complications": null,
+      "complications": "Chronograph",
       "waterResistance": null,
       "powerReserve": null,
       "limitedEdition": false,
@@ -938,16 +1022,16 @@
       "displayImage": "/sheikh-ammar-horology-gallery/assets/watches/rolex-daytona-6264-1681913860634_800x.webp",
       "editorialAr": "ميناء بول نيومان وسوار أخضر يضيفان نبرة لونية خاصة. يقدّم المرجع 6264 قراءة مختلفة في دايتونا الكلاسيكية.",
       "editorialEn": "A Paul Newman dial paired with a green strap. Reference 6264 offers an individual reading of the vintage Daytona.",
-      "materialEn": "Stainless Steel",
-      "materialAr": "فولاذ مقاوم للصدأ",
+      "materialEn": "Yellow gold",
+      "materialAr": "ذهب أصفر",
       "movementEn": "Caliber 727, Manual Chronograph",
       "movementAr": "عيار 727, كرونوغراف يدوي التعبئة",
       "caseSizeEn": "37mm",
       "caseSizeAr": "37 مم",
       "powerReserveEn": null,
       "powerReserveAr": null,
-      "complicationsEn": null,
-      "complicationsAr": null,
+      "complicationsEn": "Chronograph",
+      "complicationsAr": "كرونوغراف",
       "detailImage": "/sheikh-ammar-horology-gallery/assets/plates/rolex-daytona-paul-newman-6264-green-strap.webp",
       "imageWidth": 800,
       "imageHeight": 800,
@@ -1001,9 +1085,9 @@
       "dialColor": null,
       "caseSize": "41mm × 9.5mm",
       "movement": "Caliber 5134, Perpetual Calendar",
-      "complications": null,
+      "complications": "Perpetual calendar; week of the year; astronomical moon; leap year",
       "waterResistance": null,
-      "powerReserve": null,
+      "powerReserve": "40 hours",
       "limitedEdition": false,
       "productionQuantity": null,
       "yearReleased": 2019,
@@ -1024,10 +1108,10 @@
       "movementAr": "عيار 5134, تقويم دائم",
       "caseSizeEn": "41mm × 9.5mm",
       "caseSizeAr": "41 مم × 9.5 مم",
-      "powerReserveEn": null,
-      "powerReserveAr": null,
-      "complicationsEn": null,
-      "complicationsAr": null,
+      "powerReserveEn": "40 hours",
+      "powerReserveAr": "40 ساعة",
+      "complicationsEn": "Perpetual calendar; week of the year; astronomical moon; leap year",
+      "complicationsAr": "تقويم دائم؛ رقم الأسبوع في السنة؛ القمر الفلكي؛ السنة الكبيسة",
       "detailImage": "/sheikh-ammar-horology-gallery/assets/plates/audemars-piguet-royal-oak-perpetual-calendar-white-ceramic-26579cb.webp",
       "imageWidth": 800,
       "imageHeight": 800,
@@ -1051,6 +1135,11 @@
           "id": "perpetual-calendar",
           "title": "التقويم الدائم",
           "text": "التقويم الدائم ذاكرةٌ ميكانيكية تعرف أطوال الشهور كلها، وتحسب السنة الكبيسة كل أربع سنوات، فتعرض التاريخ الصحيح دون تصحيحٍ يدوي حتى الأول من مارس عام 2100، حين تُسقط القواعد الغريغورية يوم الكبيسة. وفي قلبه عجلةٌ تُتمّ دورتها في أربع سنوات، تقرأ بمِجسّاتها نتوءات الشهور القصيرة والطويلة. لهذا يعدّه الجامعون من التعقيدات الكبرى: آلةٌ تحفظ التقويم قرناً كاملاً."
+        },
+        {
+          "id": "moon-phase",
+          "title": "أطوار القمر الفلكية",
+          "text": "أطوار القمر الفلكية ترسم على الميناء قمراً يكتمل ويغيب على إيقاع الشهر القمري، ومدّته تسعة وعشرون يوماً واثنتا عشرة ساعة وأربعٌ وأربعون دقيقة. والآلية الشائعة تقرّبه بعجلةٍ من 59 سنّاً تنحرف يوماً كل سنتين وثمانية أشهر تقريباً، أما الآليات الفلكية الأدقّ فلا تنحرف يوماً إلا كل 122 عاماً أو أكثر. ويحبّه الجامعون لأنه شِعرُ الصنعة: السماء على المعصم."
         }
       ],
       "complicationEssayEn": [
@@ -1058,11 +1147,32 @@
           "id": "perpetual-calendar",
           "title": "The perpetual calendar",
           "text": "The perpetual calendar is a mechanical memory: it knows the length of every month and the four-year leap cycle, and shows the correct date without correction until 1 March 2100, when the Gregorian rules skip a leap day. At its heart a wheel turning once in four years reads, with its feelers, the cams of the short and long months. Collectors count it among the grand complications: a machine that keeps the calendar for a century."
+        },
+        {
+          "id": "moon-phase",
+          "title": "The moon phase",
+          "text": "The moon phase shows a moon waxing and waning to the rhythm of the lunar month — twenty-nine days, twelve hours and forty-four minutes. The common 59-tooth wheel drifts by a day roughly every two years and eight months; finer astronomical trains err by a day only once in 122 years or more. Collectors love it as the poetry of the craft: the sky on the wrist."
         }
       ],
       "royalSrcset": {
-        "webp": "/sheikh-ammar-horology-gallery/assets/royal/v/audemars-piguet-royal-oak-perpetual-calendar-white-ceramic-26579cb-400.webp 400w, /sheikh-ammar-horology-gallery/assets/royal/v/audemars-piguet-royal-oak-perpetual-calendar-white-ceramic-26579cb-600.webp 600w, /sheikh-ammar-horology-gallery/assets/royal/audemars-piguet-royal-oak-perpetual-calendar-white-ceramic-26579cb.webp 800w",
-        "avif": "/sheikh-ammar-horology-gallery/assets/royal/v/audemars-piguet-royal-oak-perpetual-calendar-white-ceramic-26579cb-400.avif 400w, /sheikh-ammar-horology-gallery/assets/royal/v/audemars-piguet-royal-oak-perpetual-calendar-white-ceramic-26579cb-600.avif 600w, /sheikh-ammar-horology-gallery/assets/royal/v/audemars-piguet-royal-oak-perpetual-calendar-white-ceramic-26579cb-800.avif 800w"
+        "webp": "/sheikh-ammar-horology-gallery/assets/royal/v/audemars-piguet-royal-oak-perpetual-calendar-white-ceramic-26579cb-400.webp 400w, /sheikh-ammar-horology-gallery/assets/royal/v/audemars-piguet-royal-oak-perpetual-calendar-white-ceramic-26579cb-600.webp 600w, /sheikh-ammar-horology-gallery/assets/royal/v/audemars-piguet-royal-oak-perpetual-calendar-white-ceramic-26579cb-800.webp 800w, /sheikh-ammar-horology-gallery/assets/royal/audemars-piguet-royal-oak-perpetual-calendar-white-ceramic-26579cb.webp 1600w",
+        "avif": "/sheikh-ammar-horology-gallery/assets/royal/v/audemars-piguet-royal-oak-perpetual-calendar-white-ceramic-26579cb-400.avif 400w, /sheikh-ammar-horology-gallery/assets/royal/v/audemars-piguet-royal-oak-perpetual-calendar-white-ceramic-26579cb-600.avif 600w, /sheikh-ammar-horology-gallery/assets/royal/v/audemars-piguet-royal-oak-perpetual-calendar-white-ceramic-26579cb-800.avif 800w, /sheikh-ammar-horology-gallery/assets/royal/v/audemars-piguet-royal-oak-perpetual-calendar-white-ceramic-26579cb-1600.avif 1600w"
+      },
+      "studio": {
+        "maker": "Audemars Piguet",
+        "source": "https://www.audemarspiguet.com/us/en/watch-collection/royal-oak/26579CB.OO.1225CB.01",
+        "views": [
+          {
+            "key": "front",
+            "ar": "الساعة",
+            "en": "The watch"
+          },
+          {
+            "key": "dial",
+            "ar": "الميناء",
+            "en": "The dial"
+          }
+        ]
       }
     },
     {
@@ -1072,21 +1182,21 @@
       "nameEn": "Daytona, ref. 6241",
       "nameAr": "دايتونا المرجع ٦٢٤١",
       "slug": "rolex-daytona-6241-john-player-special",
-      "descriptionEn": "A source-linked public-appearance lead for Rolex Daytona ref. 6241. Sotheby's auction research documents a 14k yellow-gold 6241 example and the vintage reference family, but does not establish that the reported appearance is that example or confirm its dial configuration. This record documents model context only.",
-      "descriptionAr": "سجلٌّ قائم على ظهورٍ عام منسوب لرولكس دايتونا المرجع 6241. توثّق أبحاث مزاد سوذبيز مثالاً لهذا المرجع بعلبةٍ من الذهب الأصفر عيار 14 قيراطاً، دون أن تثبت أنه القطعة نفسها أو تؤكّد تكوين الميناء.",
+      "descriptionEn": "The Rolex Daytona ref. 6241 in yellow gold: a black Paul Newman dial with champagne counters, a black acrylic bezel, and pump pushers.",
+      "descriptionAr": "رولكس دايتونا المرجع 6241 من الذهب الأصفر: ميناء «بول نيومان» أسود بعدّاداتٍ ذهبية، وإطارٌ أسود من الأكريليك، وأزرارٌ ضاغطة غير ملولبة.",
       "storyEn": "The 'John Player Special' name comes from the black and gold livery of the Lotus Formula 1 cars of the 1970s. These yellow gold Daytonas with black Paul Newman dials are among the rarest vintage Rolex chronographs.",
       "storyAr": "يأتي لقب «جون بلاير سبيشال» من تناغم الأسود والذهبي الذي عُرفت به سيارات لوتس في سباقات الفورمولا 1 خلال السبعينيات. ودايتونات الذهب الأصفر بميناء «بول نيومان» الأسود من أندر كرونوغرافات رولكس العتيقة.",
-      "material": null,
+      "material": "Yellow gold",
       "dialColor": null,
       "caseSize": "37mm",
       "movement": "Manual chronograph, calibre 722 family",
-      "complications": null,
+      "complications": "Chronograph",
       "waterResistance": null,
       "powerReserve": null,
       "limitedEdition": false,
       "productionQuantity": null,
-      "yearReleased": 1960,
-      "rarity": "Source-reviewed appearance lead",
+      "yearReleased": 1966,
+      "rarity": null,
       "mainImageUrl": "/watches/rolex-daytona-john-player-special-1681913884253_800x.webp",
       "displayOrder": 0,
       "isActive": true,
@@ -1097,16 +1207,16 @@
       "displayImage": "/sheikh-ammar-horology-gallery/assets/watches/rolex-daytona-john-player-special-1681913884253_800x.webp",
       "editorialAr": "من ملامح دايتونا التاريخية: إطار التاكيمتر وثلاثة عدّادات متوازنة. يحفظ المرجع 6241 لغة الكرونوغراف الرياضية.",
       "editorialEn": "A tachymeter bezel and three balanced counters express the historical Daytona. Reference 6241 preserves its sporting chronograph language.",
-      "materialEn": null,
-      "materialAr": null,
+      "materialEn": "Yellow gold",
+      "materialAr": "ذهب أصفر",
       "movementEn": "Manual chronograph, calibre 722 family",
       "movementAr": "كرونوغراف بحركة يدوية التعبئة، من عائلة العيار 722",
       "caseSizeEn": "37mm",
       "caseSizeAr": "37 مم",
       "powerReserveEn": null,
       "powerReserveAr": null,
-      "complicationsEn": null,
-      "complicationsAr": null,
+      "complicationsEn": "Chronograph",
+      "complicationsAr": "كرونوغراف",
       "detailImage": "/sheikh-ammar-horology-gallery/assets/plates/rolex-daytona-6241-john-player-special.webp",
       "imageWidth": 800,
       "imageHeight": 800,
@@ -1157,25 +1267,25 @@
     {
       "id": 60002,
       "brandId": 3,
-      "referenceNumber": "26579CS",
-      "nameEn": "Royal Oak Perpetual Calendar",
-      "nameAr": "رويال أوك بالتقويم الدائم",
-      "slug": "audemars-piguet-royal-oak-perpetual-calendar-blue-ceramic-26579cs",
-      "descriptionEn": "Entirely dressed in blue, the new 41mm Royal Oak Perpetual Calendar presents a case and bracelet fully crafted in blue ceramic for the first time. The blue dial features a 'Grande Tapisserie' pattern with blue counters, white gold applied hour-markers and Royal Oak hands with luminescent coating.",
-      "descriptionAr": "رويال أوك ذات التقويم الدائم بقطر 41 مم، بعلبةٍ وسوارٍ من السيراميك الأزرق بالكامل لأوّل مرة، وميناءٍ أزرق بنقش «غراند تابيسري» ومؤشرات ميناءٍ من الذهب الأبيض.",
-      "storyEn": "Released in September 2022, this groundbreaking timepiece marks the first time Audemars Piguet has created a Royal Oak Perpetual Calendar entirely in blue ceramic. The achievement represents years of research into ceramic manufacturing and finishing techniques. Paired with a blue ceramic bracelet with an AP folding clasp in blackened polished steel, the blue watch has a 41mm case and a 9.5mm in height.",
-      "storyAr": "أُطلقت في سبتمبر 2022، فكانت أوّل رويال أوك بتقويمٍ دائم تُصاغ علبتها وسوارها بالكامل من السيراميك الأزرق، ثمرةَ سنواتٍ من البحث في تصنيع السيراميك وتشطيبه: علبةٌ بقطر 41 مم وسماكة 9.5 مم، ومشبكٌ قابلٌ للطيّ من الفولاذ المسوَّد المصقول.",
-      "material": "Blue Ceramic",
-      "dialColor": null,
-      "caseSize": "41mm × 9.5mm",
-      "movement": "Caliber 5134, Perpetual Calendar",
-      "complications": null,
+      "referenceNumber": "16204ST",
+      "nameEn": "Royal Oak ‘Jumbo’ Extra-Thin Openworked, 50th Anniversary",
+      "nameAr": "رويال أوك «جامبو» فائقة النحافة المفرّغة، الذكرى الخمسون",
+      "slug": "audemars-piguet-royal-oak-jumbo-openworked-16204st",
+      "descriptionEn": "The Royal Oak ‘Jumbo’ Extra-Thin Openworked, ref. 16204ST, made for the fiftieth anniversary of the Royal Oak in 2022: a 39 mm steel case only 8.1 mm thick, an openworked rhodium-toned dial, and pink-gold hour-markers and hands.",
+      "descriptionAr": "رويال أوك «جامبو» فائقة النحافة المفرّغة، المرجع 16204ST، صُنعت للذكرى الخمسين لرويال أوك عام 2022: علبةٌ من الفولاذ بقطر 39 مم لا تتجاوز سماكتها 8.1 مم، وميناءٌ مفرّغ بلون الروديوم، ومؤشراتٌ وعقاربُ من الذهب الوردي.",
+      "storyEn": "To openwork a movement is to remove everything it can live without, then finish by hand every edge that remains. Here the calibre 7124, a mere 2.7 mm thick, is cut away until the light passes through it and the barrel, the wheels and the balance stand in plain view.",
+      "storyAr": "تفريغ الحركة أن يُزال منها كل ما تستطيع العيش من دونه، ثم تُشطَّب باليد كل حافةٍ بقيت. وهنا يُفرَّغ العيار 7124، ولا تتجاوز سماكته 2.7 مم، حتى ينفذ الضوء من خلاله، فيظهر برميل النابض والتروس والميزان للعين.",
+      "material": "Stainless steel",
+      "dialColor": "Openworked, rhodium-toned",
+      "caseSize": "39mm × 8.1mm",
+      "movement": "Calibre 7124, self-winding, openworked",
+      "complications": "Openworked movement; hours and minutes",
       "waterResistance": null,
-      "powerReserve": null,
+      "powerReserve": "52 hours",
       "limitedEdition": false,
       "productionQuantity": null,
       "yearReleased": 2022,
-      "rarity": "Ultra Rare - First Full Blue Ceramic",
+      "rarity": null,
       "mainImageUrl": "/watches/278694984_1021506258792161_7433008742422839721_n-1681913736827_800x.webp",
       "displayOrder": 0,
       "isActive": true,
@@ -1184,22 +1294,21 @@
       "updatedAt": "2026-08-31T23:31:12.000Z",
       "brand": "Audemars Piguet",
       "displayImage": "/sheikh-ammar-horology-gallery/assets/watches/278694984_1021506258792161_7433008742422839721_n-1681913736827_800x.webp",
-      "editorialAr": "يستمر الأزرق من الميناء إلى العلبة والسوار السيراميكيين. وحدة لونية تمنح التقويم الدائم حضورًا معاصرًا.",
-      "editorialEn": "Blue continues from the dial through the ceramic case and bracelet. A unified colour gives the perpetual calendar a contemporary presence.",
-      "materialEn": "Blue Ceramic",
-      "materialAr": "سيراميك أزرق",
-      "movementEn": "Caliber 5134, Perpetual Calendar",
-      "movementAr": "عيار 5134, تقويم دائم",
-      "caseSizeEn": "41mm × 9.5mm",
-      "caseSizeAr": "41 مم × 9.5 مم",
-      "powerReserveEn": null,
-      "powerReserveAr": null,
-      "complicationsEn": null,
-      "complicationsAr": null,
-      "detailImage": "/sheikh-ammar-horology-gallery/assets/watches-verified/ap-royal-oak-26579cs-blue.jpg",
+      "editorialAr": "لا شيء محجوب: برميل النابض والتروس والميزان هي الميناء نفسه. علبة جامبو الرشيقة تحمل حركةً مفتوحة للضوء.",
+      "editorialEn": "Nothing is hidden: the barrel, the wheels and the balance are the dial. The Jumbo’s slender case holds a movement opened to the light.",
+      "materialEn": "Stainless steel",
+      "materialAr": "فولاذ مقاوم للصدأ",
+      "movementEn": "Calibre 7124, self-winding, openworked",
+      "movementAr": "عيار 7124، ذاتي التعبئة، مفرّغ",
+      "caseSizeEn": "39mm × 8.1mm",
+      "caseSizeAr": "39 مم × 8.1 مم",
+      "powerReserveEn": "52 hours",
+      "powerReserveAr": "52 ساعة",
+      "complicationsEn": "Openworked movement; hours and minutes",
+      "complicationsAr": "حركة مفرّغة؛ الساعات والدقائق",
       "imageWidth": 800,
       "imageHeight": 800,
-      "royalImage": "/sheikh-ammar-horology-gallery/assets/royal/audemars-piguet-royal-oak-perpetual-calendar-blue-ceramic-26579cs.webp",
+      "royalImage": "/sheikh-ammar-horology-gallery/assets/royal/audemars-piguet-royal-oak-jumbo-openworked-16204st.webp",
       "royalPairing": "photograph",
       "imageClass": "wrist",
       "wornClaim": true,
@@ -1214,23 +1323,25 @@
           "status": "owner-confirmed"
         }
       ],
-      "complicationEssayAr": [
-        {
-          "id": "perpetual-calendar",
-          "title": "التقويم الدائم",
-          "text": "التقويم الدائم ذاكرةٌ ميكانيكية تعرف أطوال الشهور كلها، وتحسب السنة الكبيسة كل أربع سنوات، فتعرض التاريخ الصحيح دون تصحيحٍ يدوي حتى الأول من مارس عام 2100، حين تُسقط القواعد الغريغورية يوم الكبيسة. وفي قلبه عجلةٌ تُتمّ دورتها في أربع سنوات، تقرأ بمِجسّاتها نتوءات الشهور القصيرة والطويلة. لهذا يعدّه الجامعون من التعقيدات الكبرى: آلةٌ تحفظ التقويم قرناً كاملاً."
-        }
-      ],
-      "complicationEssayEn": [
-        {
-          "id": "perpetual-calendar",
-          "title": "The perpetual calendar",
-          "text": "The perpetual calendar is a mechanical memory: it knows the length of every month and the four-year leap cycle, and shows the correct date without correction until 1 March 2100, when the Gregorian rules skip a leap day. At its heart a wheel turning once in four years reads, with its feelers, the cams of the short and long months. Collectors count it among the grand complications: a machine that keeps the calendar for a century."
-        }
-      ],
       "royalSrcset": {
-        "webp": "/sheikh-ammar-horology-gallery/assets/royal/v/audemars-piguet-royal-oak-perpetual-calendar-blue-ceramic-26579cs-400.webp 400w, /sheikh-ammar-horology-gallery/assets/royal/v/audemars-piguet-royal-oak-perpetual-calendar-blue-ceramic-26579cs-600.webp 600w, /sheikh-ammar-horology-gallery/assets/royal/audemars-piguet-royal-oak-perpetual-calendar-blue-ceramic-26579cs.webp 800w",
-        "avif": "/sheikh-ammar-horology-gallery/assets/royal/v/audemars-piguet-royal-oak-perpetual-calendar-blue-ceramic-26579cs-400.avif 400w, /sheikh-ammar-horology-gallery/assets/royal/v/audemars-piguet-royal-oak-perpetual-calendar-blue-ceramic-26579cs-600.avif 600w, /sheikh-ammar-horology-gallery/assets/royal/v/audemars-piguet-royal-oak-perpetual-calendar-blue-ceramic-26579cs-800.avif 800w"
+        "webp": "/sheikh-ammar-horology-gallery/assets/royal/v/audemars-piguet-royal-oak-jumbo-openworked-16204st-400.webp 400w, /sheikh-ammar-horology-gallery/assets/royal/v/audemars-piguet-royal-oak-jumbo-openworked-16204st-600.webp 600w, /sheikh-ammar-horology-gallery/assets/royal/v/audemars-piguet-royal-oak-jumbo-openworked-16204st-800.webp 800w, /sheikh-ammar-horology-gallery/assets/royal/audemars-piguet-royal-oak-jumbo-openworked-16204st.webp 1600w",
+        "avif": "/sheikh-ammar-horology-gallery/assets/royal/v/audemars-piguet-royal-oak-jumbo-openworked-16204st-400.avif 400w, /sheikh-ammar-horology-gallery/assets/royal/v/audemars-piguet-royal-oak-jumbo-openworked-16204st-600.avif 600w, /sheikh-ammar-horology-gallery/assets/royal/v/audemars-piguet-royal-oak-jumbo-openworked-16204st-800.avif 800w, /sheikh-ammar-horology-gallery/assets/royal/v/audemars-piguet-royal-oak-jumbo-openworked-16204st-1600.avif 1600w"
+      },
+      "studio": {
+        "maker": "Audemars Piguet",
+        "source": "https://www.audemarspiguet.com/us/en/watch-collection/royal-oak/16204ST.OO.1240ST.01",
+        "views": [
+          {
+            "key": "front",
+            "ar": "الساعة",
+            "en": "The watch"
+          },
+          {
+            "key": "dial",
+            "ar": "الحركة المفرّغة",
+            "en": "The openwork"
+          }
+        ]
       }
     },
     {
@@ -1248,9 +1359,9 @@
       "dialColor": null,
       "caseSize": "40mm",
       "movement": "Caliber 4130, Automatic Chronograph",
-      "complications": null,
+      "complications": "Chronograph",
       "waterResistance": null,
-      "powerReserve": null,
+      "powerReserve": "Circa 72 hours",
       "limitedEdition": false,
       "productionQuantity": null,
       "yearReleased": 2020,
@@ -1271,10 +1382,10 @@
       "movementAr": "عيار 4130، كرونوغراف ذاتي التعبئة",
       "caseSizeEn": "40mm",
       "caseSizeAr": "40 مم",
-      "powerReserveEn": null,
-      "powerReserveAr": null,
-      "complicationsEn": null,
-      "complicationsAr": null,
+      "powerReserveEn": "Circa 72 hours",
+      "powerReserveAr": "نحو 72 ساعة",
+      "complicationsEn": "Chronograph",
+      "complicationsAr": "كرونوغراف",
       "detailImage": "/sheikh-ammar-horology-gallery/assets/plates/rolex-cosmograph-daytona-abu-dhabi-aet-remould.webp",
       "imageWidth": 800,
       "imageHeight": 800,
@@ -1321,17 +1432,17 @@
       "nameEn": "Perpetual Calendar Chronograph, Blue Sapphires",
       "nameAr": "كرونوغراف التقويم الدائم بالياقوت الأزرق",
       "slug": "patek-philippe-perpetual-calendar-5271p-blue-sapphire",
-      "descriptionEn": "Patek Philippe officially lists ref. 5271/11P-010 as a platinum, manually wound perpetual-calendar chronograph with a lacquered blue dial, black-gradient rim, sapphire-set bezel, CH 29-535 PS Q calibre, and 65-hour power reserve. A public 20 May Instagram report by royale.dxb states that Sheikh Ammar was wearing a Patek Philippe 5271/11P Grand Complications perpetual-calendar chronograph with sapphire-set bezel. This is a reported public appearance, not proof of private ownership; post media is not reproduced.",
-      "descriptionAr": "تُدرج باتيك فيليب المرجع 5271/11P-010 كرونوغرافاً يدوي التعبئة بتقويمٍ دائم من البلاتين، بميناءٍ أزرق مطليّ وحافةٍ متدرّجة إلى الأسود، وإطارٍ مرصّع بالياقوت الأزرق، والعيار CH 29-535 PS Q واحتياطي طاقة 65 ساعة. وتذكر تدوينةٌ عامة من حسابٍ متخصّص في رصد الساعات أن سموّ الشيخ عمّار ارتدى هذا المرجع.",
+      "descriptionEn": "Patek Philippe’s ref. 5271/11P-010 is a platinum, manually wound perpetual-calendar chronograph: a lacquered blue dial with a black-gradient rim, a bezel set with blue sapphires, and the calibre CH 29-535 PS Q.",
+      "descriptionAr": "المرجع 5271/11P-010 من باتيك فيليب كرونوغرافٌ يدوي التعبئة بتقويمٍ دائم من البلاتين: ميناءٌ أزرق مطليّ وحافةٌ متدرّجة إلى الأسود، وإطارٌ مرصّع بالياقوت الأزرق، والعيار CH 29-535 PS Q.",
       "storyEn": "Released late in 2022 alongside a red version set with rubies, the 5271P is a summit of Patek Philippe's perpetual calendar craft, joining a grand complication to high jewellery: baguette-cut sapphires set by hand over many hours by master gem-setters.",
       "storyAr": "أُطلقت أواخر عام 2022 إلى جانب نسخةٍ مرصّعة بالياقوت الأحمر، ويقف المرجع 5271P في ذروة صنعة التقويم الدائم لدى باتيك فيليب، إذ تلتقي التعقيدات الكبرى بفن المجوهرات الرفيع: ياقوتٌ أزرق بقَطع الباغيت يُرصَّع باليد في ساعاتٍ طويلة من عمل كبار المرصِّعين.",
       "material": "Platinum with Baguette Sapphires",
       "dialColor": null,
       "caseSize": "41mm",
       "movement": "Manual CH 29-535 PS Q",
-      "complications": "Chronograph; perpetual calendar",
+      "complications": "Chronograph; perpetual calendar; moon phase; day/night and leap-year indication",
       "waterResistance": null,
-      "powerReserve": "65 hours",
+      "powerReserve": "55–65 hours",
       "limitedEdition": false,
       "productionQuantity": null,
       "yearReleased": 2022,
@@ -1352,10 +1463,10 @@
       "movementAr": "عيار CH 29-535 PS Q، يدوي التعبئة",
       "caseSizeEn": "41mm",
       "caseSizeAr": "41 مم",
-      "powerReserveEn": "65 hours",
-      "powerReserveAr": "65 ساعة",
-      "complicationsEn": "Chronograph; perpetual calendar",
-      "complicationsAr": "كرونوغراف؛ تقويم دائم",
+      "powerReserveEn": "55–65 hours",
+      "powerReserveAr": "من 55 إلى 65 ساعة",
+      "complicationsEn": "Chronograph; perpetual calendar; moon phase; day/night and leap-year indication",
+      "complicationsAr": "كرونوغراف؛ تقويم دائم؛ أطوار القمر؛ مؤشرا الليل والنهار والسنة الكبيسة",
       "detailImage": "/sheikh-ammar-horology-gallery/assets/plates/patek-philippe-perpetual-calendar-5271p-blue-sapphire.webp",
       "imageWidth": 800,
       "imageHeight": 800,
@@ -1381,6 +1492,11 @@
           "text": "التقويم الدائم ذاكرةٌ ميكانيكية تعرف أطوال الشهور كلها، وتحسب السنة الكبيسة كل أربع سنوات، فتعرض التاريخ الصحيح دون تصحيحٍ يدوي حتى الأول من مارس عام 2100، حين تُسقط القواعد الغريغورية يوم الكبيسة. وفي قلبه عجلةٌ تُتمّ دورتها في أربع سنوات، تقرأ بمِجسّاتها نتوءات الشهور القصيرة والطويلة. لهذا يعدّه الجامعون من التعقيدات الكبرى: آلةٌ تحفظ التقويم قرناً كاملاً."
         },
         {
+          "id": "moon-phase",
+          "title": "أطوار القمر الفلكية",
+          "text": "أطوار القمر الفلكية ترسم على الميناء قمراً يكتمل ويغيب على إيقاع الشهر القمري، ومدّته تسعة وعشرون يوماً واثنتا عشرة ساعة وأربعٌ وأربعون دقيقة. والآلية الشائعة تقرّبه بعجلةٍ من 59 سنّاً تنحرف يوماً كل سنتين وثمانية أشهر تقريباً، أما الآليات الفلكية الأدقّ فلا تنحرف يوماً إلا كل 122 عاماً أو أكثر. ويحبّه الجامعون لأنه شِعرُ الصنعة: السماء على المعصم."
+        },
+        {
           "id": "chronograph",
           "title": "الكرونوغراف",
           "text": "الكرونوغراف آليةٌ مستقلة لقياس الأزمنة القصيرة، تنطلق وتتوقف وتعود إلى الصفر بأزرارٍ على جانب العلبة، فيما تواصل الساعة عرض الوقت دون انقطاع. تحكم تعشيقَه عجلةٌ عمودية أو كامة، وتسجّل عدّاداته الفرعية الدقائق والساعات المنقضية. ولأنه رفيق السباقات والطيران منذ أوائل القرن العشرين، صار من أحبّ التعقيدات إلى الجامعين وأغناها تاريخاً."
@@ -1393,20 +1509,51 @@
           "text": "The perpetual calendar is a mechanical memory: it knows the length of every month and the four-year leap cycle, and shows the correct date without correction until 1 March 2100, when the Gregorian rules skip a leap day. At its heart a wheel turning once in four years reads, with its feelers, the cams of the short and long months. Collectors count it among the grand complications: a machine that keeps the calendar for a century."
         },
         {
+          "id": "moon-phase",
+          "title": "The moon phase",
+          "text": "The moon phase shows a moon waxing and waning to the rhythm of the lunar month — twenty-nine days, twelve hours and forty-four minutes. The common 59-tooth wheel drifts by a day roughly every two years and eight months; finer astronomical trains err by a day only once in 122 years or more. Collectors love it as the poetry of the craft: the sky on the wrist."
+        },
+        {
           "id": "chronograph",
           "title": "The chronograph",
           "text": "The chronograph is an independent mechanism for timing short intervals: it starts, stops and returns to zero by pushers on the case-band while the watch keeps the time without pause. A column wheel or cam governs its coupling, and sub-counters record elapsed minutes and hours. Companion of racing and aviation since the early twentieth century, it is among the most beloved — and storied — complications."
         }
       ],
       "royalSrcset": {
-        "webp": "/sheikh-ammar-horology-gallery/assets/royal/v/patek-philippe-perpetual-calendar-5271p-blue-sapphire-400.webp 400w, /sheikh-ammar-horology-gallery/assets/royal/v/patek-philippe-perpetual-calendar-5271p-blue-sapphire-600.webp 600w, /sheikh-ammar-horology-gallery/assets/royal/patek-philippe-perpetual-calendar-5271p-blue-sapphire.webp 800w",
-        "avif": "/sheikh-ammar-horology-gallery/assets/royal/v/patek-philippe-perpetual-calendar-5271p-blue-sapphire-400.avif 400w, /sheikh-ammar-horology-gallery/assets/royal/v/patek-philippe-perpetual-calendar-5271p-blue-sapphire-600.avif 600w, /sheikh-ammar-horology-gallery/assets/royal/v/patek-philippe-perpetual-calendar-5271p-blue-sapphire-800.avif 800w"
+        "webp": "/sheikh-ammar-horology-gallery/assets/royal/v/patek-philippe-perpetual-calendar-5271p-blue-sapphire-400.webp 400w, /sheikh-ammar-horology-gallery/assets/royal/v/patek-philippe-perpetual-calendar-5271p-blue-sapphire-600.webp 600w, /sheikh-ammar-horology-gallery/assets/royal/v/patek-philippe-perpetual-calendar-5271p-blue-sapphire-800.webp 800w, /sheikh-ammar-horology-gallery/assets/royal/patek-philippe-perpetual-calendar-5271p-blue-sapphire.webp 1600w",
+        "avif": "/sheikh-ammar-horology-gallery/assets/royal/v/patek-philippe-perpetual-calendar-5271p-blue-sapphire-400.avif 400w, /sheikh-ammar-horology-gallery/assets/royal/v/patek-philippe-perpetual-calendar-5271p-blue-sapphire-600.avif 600w, /sheikh-ammar-horology-gallery/assets/royal/v/patek-philippe-perpetual-calendar-5271p-blue-sapphire-800.avif 800w, /sheikh-ammar-horology-gallery/assets/royal/v/patek-philippe-perpetual-calendar-5271p-blue-sapphire-1600.avif 1600w"
+      },
+      "studio": {
+        "maker": "Patek Philippe",
+        "source": "https://www.patek.com/en/collection/grand-complications/5271-11p-010",
+        "views": [
+          {
+            "key": "front",
+            "ar": "الساعة",
+            "en": "The watch"
+          },
+          {
+            "key": "dial",
+            "ar": "الميناء",
+            "en": "The dial"
+          },
+          {
+            "key": "case",
+            "ar": "الياقوت الأزرق",
+            "en": "The sapphires"
+          },
+          {
+            "key": "movement",
+            "ar": "الحركة",
+            "en": "The movement"
+          }
+        ]
       }
     },
     {
       "id": 60020,
       "brandId": 1,
-      "referenceNumber": "5711/1300A",
+      "referenceNumber": "5711/1300A-001",
       "nameEn": "Nautilus",
       "nameAr": "نوتيلوس",
       "slug": "patek-philippe-nautilus-5711-1300a-olive-green",
@@ -1415,12 +1562,12 @@
       "storyEn": "The final iteration of the legendary 5711A before its discontinuation, this olive-green dial variant was released in 2021 and immediately became one of the most desirable watches in the world. The sunburst olive-green dial paired with the integrated bracelet creates an iconic silhouette that has defined luxury sports watches for decades.",
       "storyAr": "آخر فصول المرجع الأسطوري 5711A قبل توقّفه؛ صدرت بالميناء الأخضر الزيتوني عام 2021 فغدت فوراً من أكثر الساعات طلباً في العالم. ميناءٌ شعاعيّ اللمعة وسوارٌ مدمج يرسمان خطّاً أيقونياً عرّف الساعة الرياضية الفاخرة لعقود.",
       "material": "Stainless Steel",
-      "dialColor": null,
+      "dialColor": "Olive green",
       "caseSize": "40mm",
       "movement": "Caliber 26-330 S C, Automatic",
-      "complications": null,
+      "complications": "Date",
       "waterResistance": null,
-      "powerReserve": null,
+      "powerReserve": "35–45 hours",
       "limitedEdition": false,
       "productionQuantity": null,
       "yearReleased": 2021,
@@ -1441,10 +1588,10 @@
       "movementAr": "عيار 26-330 S C، ذاتية التعبئة",
       "caseSizeEn": "40mm",
       "caseSizeAr": "40 مم",
-      "powerReserveEn": null,
-      "powerReserveAr": null,
-      "complicationsEn": null,
-      "complicationsAr": null,
+      "powerReserveEn": "35–45 hours",
+      "powerReserveAr": "من 35 إلى 45 ساعة",
+      "complicationsEn": "Date",
+      "complicationsAr": "التاريخ",
       "detailImage": "/sheikh-ammar-horology-gallery/assets/plates/patek-philippe-nautilus-5711-1300a-olive-green.webp",
       "imageWidth": 800,
       "imageHeight": 800,
@@ -1477,7 +1624,7 @@
       "slug": "rolex-daytona-diw-motley-carbon",
       "descriptionEn": "A bespoke DIW / Designa Individual interpretation based on a Rolex Daytona. The 40 mm carbon-fibre case frames a black paint-splash dial with vivid green, yellow and red chronograph counters, creating a daring contemporary expression of a motorsport icon.",
       "descriptionAr": "قطعةٌ مخصّصة من «دي آي دبليو» تنطلق من رولكس دايتونا: علبةٌ من ألياف الكربون بقطر 40 مم تؤطّر ميناءً أسود بلمساتٍ لونية فنية، وعدّاداتٍ تنبض بالأخضر والأصفر والأحمر.",
-      "storyEn": "The watch is catalogued as a DIW Motley Carbon Daytona. Comparable published specifications describe a Rolex calibre 4130 automatic chronograph, an approximately 72-hour power reserve, 50 m water resistance, a hand-made nylon NATO strap and a 49.97 g carbon-fibre configuration. DIW is an independent customisation service and is not affiliated with Rolex S.A.; the personalised case and dial are not Rolex-manufactured components. This archive record provides editorial model context only and does not state a price, valuation, availability, or offer.",
+      "storyEn": "This is the DIW Motley Carbon Daytona. Comparable published specifications describe a Rolex calibre 4130 automatic chronograph, an approximately 72-hour power reserve, 50 m water resistance, a hand-made nylon NATO strap and a 49.97 g carbon-fibre configuration. DIW is an independent customisation service and is not affiliated with Rolex S.A.; the personalised case and dial are not Rolex-manufactured components.",
       "storyAr": "تُفهرس هذه القطعة باسم «دايتونا موتلي كاربون» من «دي آي دبليو». وتذكر المواصفات المنشورة لنسخٍ مماثلة حركة رولكس للكرونوغراف ذاتية التعبئة بالعيار 4130، واحتياطيَّ طاقةٍ يقارب 72 ساعة، ومقاومةً للماء حتى 50 متراً، وسواراً من النايلون مصنوعاً يدوياً، ووزناً يقارب 49.97 غراماً في تكوينٍ من ألياف الكربون. و«دي آي دبليو» جهةٌ مستقلة للتخصيص لا تتبع رولكس؛ فالعلبة والميناء المخصّصان ليسا من صنع رولكس.",
       "material": "Carbon fibre — DIW custom case",
       "dialColor": "Black paint-splash dial with green, yellow and red chronograph counters",
@@ -1544,31 +1691,31 @@
         }
       ],
       "royalSrcset": {
-        "webp": "/sheikh-ammar-horology-gallery/assets/royal/v/rolex-daytona-diw-motley-carbon-400.webp 400w, /sheikh-ammar-horology-gallery/assets/royal/v/rolex-daytona-diw-motley-carbon-600.webp 600w, /sheikh-ammar-horology-gallery/assets/royal/rolex-daytona-diw-motley-carbon.webp 800w",
-        "avif": "/sheikh-ammar-horology-gallery/assets/royal/v/rolex-daytona-diw-motley-carbon-400.avif 400w, /sheikh-ammar-horology-gallery/assets/royal/v/rolex-daytona-diw-motley-carbon-600.avif 600w, /sheikh-ammar-horology-gallery/assets/royal/v/rolex-daytona-diw-motley-carbon-800.avif 800w"
+        "webp": "/sheikh-ammar-horology-gallery/assets/royal/v/rolex-daytona-diw-motley-carbon-400.webp 400w, /sheikh-ammar-horology-gallery/assets/royal/v/rolex-daytona-diw-motley-carbon-600.webp 600w, /sheikh-ammar-horology-gallery/assets/royal/v/rolex-daytona-diw-motley-carbon-800.webp 800w, /sheikh-ammar-horology-gallery/assets/royal/rolex-daytona-diw-motley-carbon.webp 1200w",
+        "avif": "/sheikh-ammar-horology-gallery/assets/royal/v/rolex-daytona-diw-motley-carbon-400.avif 400w, /sheikh-ammar-horology-gallery/assets/royal/v/rolex-daytona-diw-motley-carbon-600.avif 600w, /sheikh-ammar-horology-gallery/assets/royal/v/rolex-daytona-diw-motley-carbon-800.avif 800w, /sheikh-ammar-horology-gallery/assets/royal/v/rolex-daytona-diw-motley-carbon-1200.avif 1200w"
       }
     },
     {
       "id": 60013,
       "brandId": 4,
       "referenceNumber": "6265",
-      "nameEn": "Daytona",
-      "nameAr": "دايتونا",
-      "slug": "rolex-daytona-6265-black-dial",
-      "descriptionEn": "The Rolex Daytona 6265 with black dial represents one of the most desirable vintage Daytona configurations, featuring screw-down pushers and the robust Valjoux 727 movement.",
-      "descriptionAr": "تمثل ساعة رولكس دايتونا ٦٢٦٥ ذات المينا السوداء إحدى أكثر تكوينات دايتونا العتيقة رغبة، وتتميز بأزرار ضغط ملولبة وحركة فالجوه ٧٢٧ المتينة.",
-      "storyEn": "Produced from the 1970s into the 1980s, the reference 6265 is regarded by many collectors as the ultimate vintage Daytona. The black dial is especially sought after for its sporting character and clear legibility.",
-      "storyAr": "أُنتج المرجع 6265 بين السبعينيات والثمانينيات، ويراه كثيرٌ من الجامعين ذروةَ دايتونا العتيقة. والميناء الأسود فيه مطلوبٌ لطابعه الرياضي ووضوح قراءته.",
+      "nameEn": "Daytona Paul Newman, ref. 6265",
+      "nameAr": "دايتونا بول نيومان، المرجع 6265",
+      "slug": "rolex-daytona-6265-paul-newman",
+      "descriptionEn": "The Rolex Daytona ref. 6265 in steel, with a cream Paul Newman dial, black counters, an engraved steel bezel and screw-down pushers.",
+      "descriptionAr": "رولكس دايتونا المرجع 6265 من الفولاذ، بميناء «بول نيومان» بلون الكريم وعدّاداتٍ سوداء، وإطارٍ فولاذي محفور، وأزرارٍ ملولبة.",
+      "storyEn": "Produced from 1971 into the 1980s, the reference 6265 brought the screw-down pusher to the steel Daytona. Time has warmed this dial from white towards cream, and the black counters stand out all the more against it.",
+      "storyAr": "أُنتج المرجع 6265 منذ عام 1971 حتى الثمانينيات، وجاء إلى دايتونا الفولاذية بالأزرار الملولبة. وقد دفّأ الزمن بياض هذا الميناء حتى مال إلى الكريم، فازدادت عدّاداته السوداء وضوحاً.",
       "material": "Stainless Steel",
-      "dialColor": null,
+      "dialColor": "Cream with black counters",
       "caseSize": "37mm",
       "movement": "Caliber 727, Manual Chronograph",
-      "complications": null,
+      "complications": "Chronograph",
       "waterResistance": null,
       "powerReserve": null,
       "limitedEdition": false,
       "productionQuantity": null,
-      "yearReleased": null,
+      "yearReleased": 1971,
       "rarity": "Rare",
       "mainImageUrl": "/watches/rolex-daytona-6265-1681913867168_800x.webp",
       "displayOrder": 0,
@@ -1578,8 +1725,8 @@
       "updatedAt": "2026-08-27T23:58:55.000Z",
       "brand": "Rolex",
       "displayImage": "/sheikh-ammar-horology-gallery/assets/watches/rolex-daytona-6265-1681913867168_800x.webp",
-      "editorialAr": "ميناء أسود وعدّادات متباينة وأزرار ملولبة. يقدّم المرجع 6265 شخصية دايتونا الميكانيكية المباشرة.",
-      "editorialEn": "A black dial, contrasting counters and screw-down pushers. Reference 6265 expresses the direct mechanical character of the Daytona.",
+      "editorialAr": "ميناءٌ بلون الكريم وعدّاداتٌ سوداء وأزرارٌ ملولبة. يحمل المرجع 6265 سنواته ظاهرةً، فتزيده جمالاً.",
+      "editorialEn": "A cream dial, black counters and screw-down pushers. Reference 6265 wears its years openly, and is the finer for them.",
       "materialEn": "Stainless Steel",
       "materialAr": "فولاذ مقاوم للصدأ",
       "movementEn": "Caliber 727, Manual Chronograph",
@@ -1588,12 +1735,12 @@
       "caseSizeAr": "37 مم",
       "powerReserveEn": null,
       "powerReserveAr": null,
-      "complicationsEn": null,
-      "complicationsAr": null,
-      "detailImage": "/sheikh-ammar-horology-gallery/assets/plates/rolex-daytona-6265-black-dial.webp",
+      "complicationsEn": "Chronograph",
+      "complicationsAr": "كرونوغراف",
+      "detailImage": "/sheikh-ammar-horology-gallery/assets/plates/rolex-daytona-6265-paul-newman.webp",
       "imageWidth": 800,
       "imageHeight": 800,
-      "royalImage": "/sheikh-ammar-horology-gallery/assets/royal/rolex-daytona-6265-black-dial.webp",
+      "royalImage": "/sheikh-ammar-horology-gallery/assets/royal/rolex-daytona-6265-paul-newman.webp",
       "royalPairing": "photograph",
       "yearLabelEn": "1970s",
       "yearLabelAr": "سبعينيات القرن العشرين",
@@ -1625,8 +1772,8 @@
         }
       ],
       "royalSrcset": {
-        "webp": "/sheikh-ammar-horology-gallery/assets/royal/v/rolex-daytona-6265-black-dial-400.webp 400w, /sheikh-ammar-horology-gallery/assets/royal/v/rolex-daytona-6265-black-dial-600.webp 600w, /sheikh-ammar-horology-gallery/assets/royal/rolex-daytona-6265-black-dial.webp 800w",
-        "avif": "/sheikh-ammar-horology-gallery/assets/royal/v/rolex-daytona-6265-black-dial-400.avif 400w, /sheikh-ammar-horology-gallery/assets/royal/v/rolex-daytona-6265-black-dial-600.avif 600w, /sheikh-ammar-horology-gallery/assets/royal/v/rolex-daytona-6265-black-dial-800.avif 800w"
+        "webp": "/sheikh-ammar-horology-gallery/assets/royal/v/rolex-daytona-6265-paul-newman-400.webp 400w, /sheikh-ammar-horology-gallery/assets/royal/v/rolex-daytona-6265-paul-newman-600.webp 600w, /sheikh-ammar-horology-gallery/assets/royal/rolex-daytona-6265-paul-newman.webp 800w",
+        "avif": "/sheikh-ammar-horology-gallery/assets/royal/v/rolex-daytona-6265-paul-newman-400.avif 400w, /sheikh-ammar-horology-gallery/assets/royal/v/rolex-daytona-6265-paul-newman-600.avif 600w, /sheikh-ammar-horology-gallery/assets/royal/v/rolex-daytona-6265-paul-newman-800.avif 800w"
       }
     },
     {
@@ -1644,9 +1791,9 @@
       "dialColor": null,
       "caseSize": "40mm",
       "movement": "Caliber 324 S C, Automatic",
-      "complications": null,
+      "complications": "Date",
       "waterResistance": null,
-      "powerReserve": null,
+      "powerReserve": "35–45 hours",
       "limitedEdition": false,
       "productionQuantity": null,
       "yearReleased": 2020,
@@ -1667,10 +1814,10 @@
       "movementAr": "عيار 324 S C، ذاتية التعبئة",
       "caseSizeEn": "40mm",
       "caseSizeAr": "40 مم",
-      "powerReserveEn": null,
-      "powerReserveAr": null,
-      "complicationsEn": null,
-      "complicationsAr": null,
+      "powerReserveEn": "35–45 hours",
+      "powerReserveAr": "من 35 إلى 45 ساعة",
+      "complicationsEn": "Date",
+      "complicationsAr": "التاريخ",
       "detailImage": "/sheikh-ammar-horology-gallery/assets/plates/patek-philippe-calatrava-6007a-gray-blue.webp",
       "imageWidth": 800,
       "imageHeight": 800,
@@ -1701,7 +1848,7 @@
       "nameEn": "Endeavour Tourbillon Concept Vantablack",
       "nameAr": "إنديفر توربيون كونسبت · فانتابلاك",
       "slug": "h-moser-endeavour-tourbillon-vantablack-1804-0212",
-      "descriptionEn": "A source-linked public-appearance lead for the Endeavour Tourbillon Concept Vantablack ref. 1804-0212. Specialist model data identifies a 42 mm white-gold automatic tourbillon with a Vantablack dial, HMC 804 calibre, and 72-hour power reserve. This record documents model context, not a private-collection ownership claim.",
+      "descriptionEn": "The Endeavour Tourbillon Concept Vantablack, ref. 1804-0212: a 42 mm white-gold case, a self-winding flying tourbillon, a Vantablack dial, and the calibre HMC 804 with a 72-hour power reserve.",
       "descriptionAr": "«إنديفر توربيون كونسبت فانتابلاك» المرجع 1804-0212: علبةٌ من الذهب الأبيض بقطر 42 مم، وتوربيون ذاتي التعبئة، وميناء «فانتابلاك»، والعيار HMC 804 واحتياطي طاقة 72 ساعة.",
       "storyEn": "H. Moser & Cie has always been known for pushing boundaries in watchmaking. The Endeavour Tourbillon Concept Vantablack represents the ultimate expression of minimalism, featuring a dial coated in Vantablack®, one of the darkest substances known to science. This material absorbs 99.965% of visible light, creating an almost surreal visual effect.",
       "storyAr": "عُرفت إتش موزر وشركاه بتجاوز المألوف، وفي «إنديفر توربيون كونسبت فانتابلاك» يبلغ التجريد غايته: ميناءٌ مكسوٌّ بمادة «فانتابلاك»، من أشدّ المواد سواداً عرفها العلم، تمتصّ 99.965% من الضوء المرئي، فيبدو التوربيون معلّقاً في فراغٍ يكاد لا يُصدَّق.",
@@ -1709,12 +1856,12 @@
       "dialColor": null,
       "caseSize": "42mm",
       "movement": "HMC 804, Automatic Tourbillon",
-      "complications": null,
+      "complications": "Flying tourbillon",
       "waterResistance": null,
       "powerReserve": "72 hours",
       "limitedEdition": false,
       "productionQuantity": 50,
-      "yearReleased": 2020,
+      "yearReleased": 2019,
       "rarity": "Limited edition (50)",
       "mainImageUrl": "/watches/h-moser-1674217667237_800x.webp",
       "displayOrder": 0,
@@ -1734,8 +1881,8 @@
       "caseSizeAr": "42 مم",
       "powerReserveEn": "72 hours",
       "powerReserveAr": "72 ساعة",
-      "complicationsEn": null,
-      "complicationsAr": null,
+      "complicationsEn": "Flying tourbillon",
+      "complicationsAr": "توربيون طائر",
       "detailImage": "/sheikh-ammar-horology-gallery/assets/plates/h-moser-endeavour-tourbillon-vantablack-1804-0212.webp",
       "imageWidth": 800,
       "imageHeight": 800,
@@ -1780,10 +1927,10 @@
       "nameEn": "Grand Complications Minute Repeater",
       "nameAr": "التعقيدات الكبرى — مُكرِّر الدقائق",
       "slug": "patek-philippe-grand-complications-minute-repeater",
-      "descriptionEn": "Patek Philippe officially lists ref. 5178G-012 as a white-gold self-winding minute repeater with two cathedral gongs, a blue Grand Feu flinque enamel dial, and 40 mm case. This entry preserves official model context; any reported public appearance remains separately source-linked.",
+      "descriptionEn": "Patek Philippe’s ref. 5178G-012 is a white-gold self-winding minute repeater with two cathedral gongs, a blue Grand Feu flinqué enamel dial, and a 40 mm case.",
       "descriptionAr": "تُدرج باتيك فيليب المرجع 5178G-012 ساعةً بمُكرِّر الدقائق ذاتية التعبئة من الذهب الأبيض، بجرسين من طراز الكاتدرائية، وميناءٍ أزرق من مينا «غران فو» بنقش «فلينكيه»، وعلبةٍ بقطر 40 مم.",
-      "storyEn": "Patek Philippe officially lists ref. 5178G-012 as a white-gold self-winding minute repeater with two cathedral gongs, a blue Grand Feu flinque enamel dial, and 40 mm case. This entry preserves official model context; any reported public appearance remains separately source-linked.",
-      "storyAr": "تُدرج باتيك فيليب المرجع 5178G-012 ساعةً بمُكرِّر الدقائق ذاتية التعبئة من الذهب الأبيض، بجرسين من طراز الكاتدرائية، وميناءٍ أزرق من مينا «غران فو» بنقش «فلينكيه»، وعلبةٍ بقطر 40 مم. يحفظ هذا السجل سياق الطراز كما تنشره الدار؛ أمّا الظهور العام فمردّه إلى مصدرٍ مستقل.",
+      "storyEn": "Cathedral gongs are longer than ordinary ones and circle the movement almost twice, so the note is deeper and lingers. Here they sound the hours, quarters and minutes on demand, beneath a dial of translucent blue enamel fired over an engine-turned pattern that catches the light like water.",
+      "storyAr": "جرسا الكاتدرائية أطول من المألوف، يلتفّان حول الحركة نحو مرّتين، فتأتي النغمة أعمق وأبقى صدى. وهما هنا يطرقان الساعات والأرباع والدقائق عند الطلب، تحت ميناءٍ من المينا الزرقاء الشفافة صُهرت فوق نقشٍ «فلينكيه» يلتقط الضوء كما يلتقطه الماء.",
       "material": "White Gold",
       "dialColor": null,
       "caseSize": "40mm",
@@ -1858,8 +2005,34 @@
         }
       ],
       "royalSrcset": {
-        "webp": "/sheikh-ammar-horology-gallery/assets/royal/v/patek-philippe-grand-complications-minute-repeater-400.webp 400w, /sheikh-ammar-horology-gallery/assets/royal/v/patek-philippe-grand-complications-minute-repeater-600.webp 600w, /sheikh-ammar-horology-gallery/assets/royal/patek-philippe-grand-complications-minute-repeater.webp 800w",
-        "avif": "/sheikh-ammar-horology-gallery/assets/royal/v/patek-philippe-grand-complications-minute-repeater-400.avif 400w, /sheikh-ammar-horology-gallery/assets/royal/v/patek-philippe-grand-complications-minute-repeater-600.avif 600w, /sheikh-ammar-horology-gallery/assets/royal/v/patek-philippe-grand-complications-minute-repeater-800.avif 800w"
+        "webp": "/sheikh-ammar-horology-gallery/assets/royal/v/patek-philippe-grand-complications-minute-repeater-400.webp 400w, /sheikh-ammar-horology-gallery/assets/royal/v/patek-philippe-grand-complications-minute-repeater-600.webp 600w, /sheikh-ammar-horology-gallery/assets/royal/v/patek-philippe-grand-complications-minute-repeater-800.webp 800w, /sheikh-ammar-horology-gallery/assets/royal/patek-philippe-grand-complications-minute-repeater.webp 1200w",
+        "avif": "/sheikh-ammar-horology-gallery/assets/royal/v/patek-philippe-grand-complications-minute-repeater-400.avif 400w, /sheikh-ammar-horology-gallery/assets/royal/v/patek-philippe-grand-complications-minute-repeater-600.avif 600w, /sheikh-ammar-horology-gallery/assets/royal/v/patek-philippe-grand-complications-minute-repeater-800.avif 800w, /sheikh-ammar-horology-gallery/assets/royal/v/patek-philippe-grand-complications-minute-repeater-1200.avif 1200w"
+      },
+      "studio": {
+        "maker": "Patek Philippe",
+        "source": "https://www.patek.com/en/collection/grand-complications/5178g-012",
+        "views": [
+          {
+            "key": "front",
+            "ar": "الساعة",
+            "en": "The watch"
+          },
+          {
+            "key": "dial",
+            "ar": "الميناء",
+            "en": "The dial"
+          },
+          {
+            "key": "case",
+            "ar": "الغيوشيه",
+            "en": "The guilloché"
+          },
+          {
+            "key": "movement",
+            "ar": "الحركة",
+            "en": "The movement"
+          }
+        ]
       }
     },
     {
@@ -1877,9 +2050,9 @@
       "dialColor": null,
       "caseSize": "40mm",
       "movement": "Caliber 3285, Automatic GMT",
-      "complications": null,
+      "complications": "Second time zone; date",
       "waterResistance": null,
-      "powerReserve": null,
+      "powerReserve": "Circa 70 hours",
       "limitedEdition": false,
       "productionQuantity": null,
       "yearReleased": 2019,
@@ -1900,10 +2073,10 @@
       "movementAr": "عيار 3285, ذاتية التعبئة توقيت ثانٍ",
       "caseSizeEn": "40mm",
       "caseSizeAr": "40 مم",
-      "powerReserveEn": null,
-      "powerReserveAr": null,
-      "complicationsEn": null,
-      "complicationsAr": null,
+      "powerReserveEn": "Circa 70 hours",
+      "powerReserveAr": "نحو 70 ساعة",
+      "complicationsEn": "Second time zone; date",
+      "complicationsAr": "منطقة زمنية ثانية؛ التاريخ",
       "detailImage": "/sheikh-ammar-horology-gallery/assets/plates/rolex-gmt-master-ii-pepsi-meteorite-126719.webp",
       "imageWidth": 800,
       "imageHeight": 800,
@@ -1937,8 +2110,24 @@
         }
       ],
       "royalSrcset": {
-        "webp": "/sheikh-ammar-horology-gallery/assets/royal/v/rolex-gmt-master-ii-pepsi-meteorite-126719-400.webp 400w, /sheikh-ammar-horology-gallery/assets/royal/v/rolex-gmt-master-ii-pepsi-meteorite-126719-600.webp 600w, /sheikh-ammar-horology-gallery/assets/royal/rolex-gmt-master-ii-pepsi-meteorite-126719.webp 800w",
-        "avif": "/sheikh-ammar-horology-gallery/assets/royal/v/rolex-gmt-master-ii-pepsi-meteorite-126719-400.avif 400w, /sheikh-ammar-horology-gallery/assets/royal/v/rolex-gmt-master-ii-pepsi-meteorite-126719-600.avif 600w, /sheikh-ammar-horology-gallery/assets/royal/v/rolex-gmt-master-ii-pepsi-meteorite-126719-800.avif 800w"
+        "webp": "/sheikh-ammar-horology-gallery/assets/royal/v/rolex-gmt-master-ii-pepsi-meteorite-126719-400.webp 400w, /sheikh-ammar-horology-gallery/assets/royal/v/rolex-gmt-master-ii-pepsi-meteorite-126719-600.webp 600w, /sheikh-ammar-horology-gallery/assets/royal/v/rolex-gmt-master-ii-pepsi-meteorite-126719-800.webp 800w, /sheikh-ammar-horology-gallery/assets/royal/rolex-gmt-master-ii-pepsi-meteorite-126719.webp 1600w",
+        "avif": "/sheikh-ammar-horology-gallery/assets/royal/v/rolex-gmt-master-ii-pepsi-meteorite-126719-400.avif 400w, /sheikh-ammar-horology-gallery/assets/royal/v/rolex-gmt-master-ii-pepsi-meteorite-126719-600.avif 600w, /sheikh-ammar-horology-gallery/assets/royal/v/rolex-gmt-master-ii-pepsi-meteorite-126719-800.avif 800w, /sheikh-ammar-horology-gallery/assets/royal/v/rolex-gmt-master-ii-pepsi-meteorite-126719-1600.avif 1600w"
+      },
+      "studio": {
+        "maker": "Rolex",
+        "source": "https://www.rolex.com/watches/gmt-master-ii",
+        "views": [
+          {
+            "key": "front",
+            "ar": "الساعة",
+            "en": "The watch"
+          },
+          {
+            "key": "dial",
+            "ar": "ميناء النيزك",
+            "en": "The meteorite"
+          }
+        ]
       }
     },
     {
@@ -1948,7 +2137,7 @@
       "nameEn": "GMT-Master II 'Pepsi'",
       "nameAr": "جي إم تي-ماستر ٢ «بيبسي»",
       "slug": "rolex-gmt-master-ii-pepsi-126710blro",
-      "descriptionEn": "Model context for the Rolex GMT-Master II, ref. 126710BLRO: an Oystersteel GMT-Master II with a black dial and a red-and-blue Cerachrom bezel. Any reported public appearance requires an attributed source and does not establish private ownership.",
+      "descriptionEn": "The Rolex GMT-Master II, ref. 126710BLRO: Oystersteel, a black dial, and a Cerachrom bezel in red and blue.",
       "descriptionAr": "رولكس جي إم تي-ماستر الثانية المرجع 126710BLRO: فولاذ «أويستر ستيل» وميناءٌ أسود وإطار «سيراكروم» بالأحمر والأزرق.",
       "storyEn": "Designed to show the time in two different time zones simultaneously during intercontinental flights, the GMT-Master II has come to be recognized for its robustness and versatile appearance. The iconic 'Pepsi' bezel has become one of the most recognizable designs in all of watchmaking.",
       "storyAr": "صُمّمت جي إم تي-ماستر الثانية لقراءة الوقت في منطقتين زمنيتين معاً خلال الرحلات العابرة للقارات، فعُرفت بمتانتها وتعدّد أحوالها. وإطار «بيبسي» بالأحمر والأزرق صار من أشهر التصاميم في تاريخ الصنعة.",
@@ -1956,13 +2145,13 @@
       "dialColor": null,
       "caseSize": "40mm",
       "movement": "Caliber 3285, Automatic GMT",
-      "complications": null,
+      "complications": "Second time zone; date",
       "waterResistance": null,
-      "powerReserve": null,
+      "powerReserve": "Circa 70 hours",
       "limitedEdition": false,
       "productionQuantity": null,
       "yearReleased": 2018,
-      "rarity": "Common Luxury",
+      "rarity": null,
       "mainImageUrl": "/watches/rolex-pepsi-1674209935187_800x.webp",
       "displayOrder": 0,
       "isActive": true,
@@ -1979,10 +2168,10 @@
       "movementAr": "عيار 3285, ذاتية التعبئة توقيت ثانٍ",
       "caseSizeEn": "40mm",
       "caseSizeAr": "40 مم",
-      "powerReserveEn": null,
-      "powerReserveAr": null,
-      "complicationsEn": null,
-      "complicationsAr": null,
+      "powerReserveEn": "Circa 70 hours",
+      "powerReserveAr": "نحو 70 ساعة",
+      "complicationsEn": "Second time zone; date",
+      "complicationsAr": "منطقة زمنية ثانية؛ التاريخ",
       "detailImage": "/sheikh-ammar-horology-gallery/assets/plates/rolex-gmt-master-ii-pepsi-126710blro.webp",
       "imageWidth": 800,
       "imageHeight": 800,
@@ -2016,8 +2205,24 @@
         }
       ],
       "royalSrcset": {
-        "webp": "/sheikh-ammar-horology-gallery/assets/royal/v/rolex-gmt-master-ii-pepsi-126710blro-400.webp 400w, /sheikh-ammar-horology-gallery/assets/royal/v/rolex-gmt-master-ii-pepsi-126710blro-600.webp 600w, /sheikh-ammar-horology-gallery/assets/royal/rolex-gmt-master-ii-pepsi-126710blro.webp 800w",
-        "avif": "/sheikh-ammar-horology-gallery/assets/royal/v/rolex-gmt-master-ii-pepsi-126710blro-400.avif 400w, /sheikh-ammar-horology-gallery/assets/royal/v/rolex-gmt-master-ii-pepsi-126710blro-600.avif 600w, /sheikh-ammar-horology-gallery/assets/royal/v/rolex-gmt-master-ii-pepsi-126710blro-800.avif 800w"
+        "webp": "/sheikh-ammar-horology-gallery/assets/royal/v/rolex-gmt-master-ii-pepsi-126710blro-400.webp 400w, /sheikh-ammar-horology-gallery/assets/royal/v/rolex-gmt-master-ii-pepsi-126710blro-600.webp 600w, /sheikh-ammar-horology-gallery/assets/royal/v/rolex-gmt-master-ii-pepsi-126710blro-800.webp 800w, /sheikh-ammar-horology-gallery/assets/royal/rolex-gmt-master-ii-pepsi-126710blro.webp 1600w",
+        "avif": "/sheikh-ammar-horology-gallery/assets/royal/v/rolex-gmt-master-ii-pepsi-126710blro-400.avif 400w, /sheikh-ammar-horology-gallery/assets/royal/v/rolex-gmt-master-ii-pepsi-126710blro-600.avif 600w, /sheikh-ammar-horology-gallery/assets/royal/v/rolex-gmt-master-ii-pepsi-126710blro-800.avif 800w, /sheikh-ammar-horology-gallery/assets/royal/v/rolex-gmt-master-ii-pepsi-126710blro-1600.avif 1600w"
+      },
+      "studio": {
+        "maker": "Rolex",
+        "source": "https://www.rolex.com/watches/gmt-master-ii",
+        "views": [
+          {
+            "key": "front",
+            "ar": "الساعة",
+            "en": "The watch"
+          },
+          {
+            "key": "dial",
+            "ar": "الميناء",
+            "en": "The dial"
+          }
+        ]
       }
     },
     {
@@ -2033,11 +2238,11 @@
       "storyAr": "صُمّمت RM 67-02 لبطل التزلّج الألبي الفرنسي أليكسيس بينتورو: ساعةٌ ذاتية التعبئة فائقة الخفّة، بُنيت لتحتمل تسارعات المنحدرات العنيفة. وحركتها المفرّغة بالكامل وألوانها الزاهية تجمع البراعة التقنية إلى روح الرياضة.",
       "material": "Carbon TPT and Quartz TPT",
       "dialColor": null,
-      "caseSize": "38.7mm × 47.25mm",
+      "caseSize": "38.7mm × 47.52mm × 7.8mm",
       "movement": "Caliber CRMA7, Automatic",
       "complications": null,
       "waterResistance": null,
-      "powerReserve": null,
+      "powerReserve": "Circa 50 hours",
       "limitedEdition": false,
       "productionQuantity": null,
       "yearReleased": 2018,
@@ -2056,10 +2261,10 @@
       "materialAr": "كربون «تي بي تي» وكوارتز «تي بي تي»",
       "movementEn": "Caliber CRMA7, Automatic",
       "movementAr": "عيار CRMA7، ذاتي التعبئة",
-      "caseSizeEn": "38.7mm × 47.25mm",
-      "caseSizeAr": "38.7 مم × 47.25 مم",
-      "powerReserveEn": null,
-      "powerReserveAr": null,
+      "caseSizeEn": "38.7mm × 47.52mm × 7.8mm",
+      "caseSizeAr": "38.7 مم × 47.52 مم × 7.8 مم",
+      "powerReserveEn": "Circa 50 hours",
+      "powerReserveAr": "نحو 50 ساعة",
       "complicationsEn": null,
       "complicationsAr": null,
       "detailImage": "/sheikh-ammar-horology-gallery/assets/plates/richard-mille-rm-67-02-alexis-pinturault.webp",
@@ -2100,12 +2305,12 @@
       "dialColor": null,
       "caseSize": "39mm × 8.1mm",
       "movement": "Caliber 2121, Ultra-Thin Automatic",
-      "complications": null,
+      "complications": "Date",
       "waterResistance": null,
-      "powerReserve": null,
+      "powerReserve": "40 hours",
       "limitedEdition": false,
       "productionQuantity": null,
-      "yearReleased": 2021,
+      "yearReleased": 2019,
       "rarity": "Rare",
       "mainImageUrl": "/watches/royal-oak-jumbo-15202bc-1681913914790_800x.webp",
       "displayOrder": 0,
@@ -2123,10 +2328,10 @@
       "movementAr": "عيار 2121, فائقة النحافة ذاتية التعبئة",
       "caseSizeEn": "39mm × 8.1mm",
       "caseSizeAr": "39 مم × 8.1 مم",
-      "powerReserveEn": null,
-      "powerReserveAr": null,
-      "complicationsEn": null,
-      "complicationsAr": null,
+      "powerReserveEn": "40 hours",
+      "powerReserveAr": "40 ساعة",
+      "complicationsEn": "Date",
+      "complicationsAr": "التاريخ",
       "detailImage": "/sheikh-ammar-horology-gallery/assets/plates/audemars-piguet-royal-oak-extra-thin-jumbo-15202.webp",
       "imageWidth": 800,
       "imageHeight": 800,
@@ -2146,8 +2351,24 @@
         }
       ],
       "royalSrcset": {
-        "webp": "/sheikh-ammar-horology-gallery/assets/royal/v/audemars-piguet-royal-oak-extra-thin-jumbo-15202-400.webp 400w, /sheikh-ammar-horology-gallery/assets/royal/v/audemars-piguet-royal-oak-extra-thin-jumbo-15202-600.webp 600w, /sheikh-ammar-horology-gallery/assets/royal/audemars-piguet-royal-oak-extra-thin-jumbo-15202.webp 800w",
-        "avif": "/sheikh-ammar-horology-gallery/assets/royal/v/audemars-piguet-royal-oak-extra-thin-jumbo-15202-400.avif 400w, /sheikh-ammar-horology-gallery/assets/royal/v/audemars-piguet-royal-oak-extra-thin-jumbo-15202-600.avif 600w, /sheikh-ammar-horology-gallery/assets/royal/v/audemars-piguet-royal-oak-extra-thin-jumbo-15202-800.avif 800w"
+        "webp": "/sheikh-ammar-horology-gallery/assets/royal/v/audemars-piguet-royal-oak-extra-thin-jumbo-15202-400.webp 400w, /sheikh-ammar-horology-gallery/assets/royal/v/audemars-piguet-royal-oak-extra-thin-jumbo-15202-600.webp 600w, /sheikh-ammar-horology-gallery/assets/royal/v/audemars-piguet-royal-oak-extra-thin-jumbo-15202-800.webp 800w, /sheikh-ammar-horology-gallery/assets/royal/audemars-piguet-royal-oak-extra-thin-jumbo-15202.webp 1600w",
+        "avif": "/sheikh-ammar-horology-gallery/assets/royal/v/audemars-piguet-royal-oak-extra-thin-jumbo-15202-400.avif 400w, /sheikh-ammar-horology-gallery/assets/royal/v/audemars-piguet-royal-oak-extra-thin-jumbo-15202-600.avif 600w, /sheikh-ammar-horology-gallery/assets/royal/v/audemars-piguet-royal-oak-extra-thin-jumbo-15202-800.avif 800w, /sheikh-ammar-horology-gallery/assets/royal/v/audemars-piguet-royal-oak-extra-thin-jumbo-15202-1600.avif 1600w"
+      },
+      "studio": {
+        "maker": "Audemars Piguet",
+        "source": "https://www.audemarspiguet.com/us/en/watch-collection/royal-oak/15202BC.OO.1240BC.01",
+        "views": [
+          {
+            "key": "front",
+            "ar": "الساعة",
+            "en": "The watch"
+          },
+          {
+            "key": "dial",
+            "ar": "الميناء",
+            "en": "The dial"
+          }
+        ]
       }
     },
     {
@@ -2165,13 +2386,13 @@
       "dialColor": null,
       "caseSize": "40mm",
       "movement": "Caliber 4130, Automatic Chronograph",
-      "complications": null,
+      "complications": "Chronograph",
       "waterResistance": null,
-      "powerReserve": null,
+      "powerReserve": "Circa 72 hours",
       "limitedEdition": false,
       "productionQuantity": null,
-      "yearReleased": 2010,
-      "rarity": "Common Luxury",
+      "yearReleased": 2016,
+      "rarity": null,
       "mainImageUrl": "/watches/rolex-daytona-white-gold-1681913899487_800x.webp",
       "displayOrder": 0,
       "isActive": true,
@@ -2188,10 +2409,10 @@
       "movementAr": "عيار 4130, ذاتية التعبئة كرونوغراف",
       "caseSizeEn": "40mm",
       "caseSizeAr": "40 مم",
-      "powerReserveEn": null,
-      "powerReserveAr": null,
-      "complicationsEn": null,
-      "complicationsAr": null,
+      "powerReserveEn": "Circa 72 hours",
+      "powerReserveAr": "نحو 72 ساعة",
+      "complicationsEn": "Chronograph",
+      "complicationsAr": "كرونوغراف",
       "detailImage": "/sheikh-ammar-horology-gallery/assets/plates/rolex-cosmograph-daytona-116509-white-gold.webp",
       "imageWidth": 800,
       "imageHeight": 800,
@@ -2244,9 +2465,9 @@
       "dialColor": null,
       "caseSize": "40mm",
       "movement": "Caliber 1499.3, Manual with Resonance",
-      "complications": null,
+      "complications": "Twin balances in resonance; two time zones; power-reserve display",
       "waterResistance": null,
-      "powerReserve": null,
+      "powerReserve": "Circa 40 hours",
       "limitedEdition": false,
       "productionQuantity": null,
       "yearReleased": 2010,
@@ -2267,10 +2488,10 @@
       "movementAr": "عيار 1499.3, يدوية التعبئة بتقنية الرنين",
       "caseSizeEn": "40mm",
       "caseSizeAr": "40 مم",
-      "powerReserveEn": null,
-      "powerReserveAr": null,
-      "complicationsEn": null,
-      "complicationsAr": null,
+      "powerReserveEn": "Circa 40 hours",
+      "powerReserveAr": "نحو 40 ساعة",
+      "complicationsEn": "Twin balances in resonance; two time zones; power-reserve display",
+      "complicationsAr": "ميزانان متناغمان بالرنين؛ منطقتان زمنيتان؛ مؤشر احتياطي الطاقة",
       "detailImage": "/sheikh-ammar-horology-gallery/assets/plates/fp-journe-chronometre-a-resonance-platinum-grey.webp",
       "imageWidth": 800,
       "imageHeight": 800,
@@ -2292,31 +2513,71 @@
         }
       ],
       "royalSrcset": {
-        "webp": "/sheikh-ammar-horology-gallery/assets/royal/v/fp-journe-chronometre-a-resonance-platinum-grey-400.webp 400w, /sheikh-ammar-horology-gallery/assets/royal/v/fp-journe-chronometre-a-resonance-platinum-grey-600.webp 600w, /sheikh-ammar-horology-gallery/assets/royal/fp-journe-chronometre-a-resonance-platinum-grey.webp 800w",
-        "avif": "/sheikh-ammar-horology-gallery/assets/royal/v/fp-journe-chronometre-a-resonance-platinum-grey-400.avif 400w, /sheikh-ammar-horology-gallery/assets/royal/v/fp-journe-chronometre-a-resonance-platinum-grey-600.avif 600w, /sheikh-ammar-horology-gallery/assets/royal/v/fp-journe-chronometre-a-resonance-platinum-grey-800.avif 800w"
+        "webp": "/sheikh-ammar-horology-gallery/assets/royal/v/fp-journe-chronometre-a-resonance-platinum-grey-400.webp 400w, /sheikh-ammar-horology-gallery/assets/royal/v/fp-journe-chronometre-a-resonance-platinum-grey-600.webp 600w, /sheikh-ammar-horology-gallery/assets/royal/v/fp-journe-chronometre-a-resonance-platinum-grey-800.webp 800w, /sheikh-ammar-horology-gallery/assets/royal/fp-journe-chronometre-a-resonance-platinum-grey.webp 1600w",
+        "avif": "/sheikh-ammar-horology-gallery/assets/royal/v/fp-journe-chronometre-a-resonance-platinum-grey-400.avif 400w, /sheikh-ammar-horology-gallery/assets/royal/v/fp-journe-chronometre-a-resonance-platinum-grey-600.avif 600w, /sheikh-ammar-horology-gallery/assets/royal/v/fp-journe-chronometre-a-resonance-platinum-grey-800.avif 800w, /sheikh-ammar-horology-gallery/assets/royal/v/fp-journe-chronometre-a-resonance-platinum-grey-1600.avif 1600w"
+      },
+      "complicationEssayAr": [
+        {
+          "id": "resonance",
+          "title": "الرنين",
+          "text": "الرنين أن يتآلف جسمان متذبذبان متجاوران فينبضا معاً. لاحظه كريستيان هويغنز في القرن السابع عشر بين ساعتَي بندولٍ معلّقتين على عارضةٍ واحدة، ثم سخّره أنتيد جانفييه وأبراهام-لوي بريغيه. وفي ساعة اليد يتجاور ميزانان مستقلان لا يمسّ أحدهما الآخر، فيتناغمان ويصحّح كلٌّ منهما انحراف صاحبه. وبلوغ ذلك يقتضي ضبط الميزانين على إيقاعٍ يكاد يتطابق قبل أن يلتقيا."
+        },
+        {
+          "id": "dual-time",
+          "title": "التوقيت المزدوج",
+          "text": "التوقيت المزدوج يتيح قراءة منطقتين زمنيتين في آنٍ واحد: عقربٌ إضافي يُتمّ دورته في أربعٍ وعشرين ساعة، يُقرأ على إطارٍ أو حلقةٍ مدرّجة، فيبقى وقت الموطن حاضراً أينما حلّ المسافر. وُلد في عصر الرحلات العابرة للقارات، فصار رفيقَ من يتنقّل بين العواصم."
+        }
+      ],
+      "complicationEssayEn": [
+        {
+          "id": "resonance",
+          "title": "Resonance",
+          "text": "Resonance is the meeting of two neighbouring oscillators that fall into step. Christiaan Huygens noticed it in the seventeenth century between two pendulum clocks hung from one beam; Antide Janvier and Abraham-Louis Breguet later put it to work. In a wristwatch two independent balances sit side by side without touching, settle into the same beat, and each steadies the other’s errors. It asks that both be regulated to almost the same rate before they are allowed to meet."
+        },
+        {
+          "id": "dual-time",
+          "title": "Dual time",
+          "text": "Dual time shows two time zones at once: an extra hand circling once in twenty-four hours, read against a graduated bezel or ring, keeps home time present wherever one travels. Born in the age of intercontinental flight, it is the companion of those who move between capitals."
+        }
+      ],
+      "studio": {
+        "maker": "F.P. Journe",
+        "source": "https://www.fpjourne.com",
+        "views": [
+          {
+            "key": "front",
+            "ar": "الساعة",
+            "en": "The watch"
+          },
+          {
+            "key": "dial",
+            "ar": "الميناء",
+            "en": "The dial"
+          }
+        ]
       }
     },
     {
       "id": 60023,
       "brandId": 1,
-      "referenceNumber": "5230G-011",
+      "referenceNumber": "5230G-013",
       "nameEn": "World Time",
       "nameAr": "التوقيت العالمي",
-      "slug": "patek-philippe-world-time-5230g-011-manama",
-      "descriptionEn": "The Patek Philippe World Time 5230G-011 Manama in White Gold - a special edition featuring Manama as one of the 24 time zone cities on the dial.",
-      "descriptionAr": "التوقيت العالمي 5230G-011 «المنامة» من باتيك فيليب بالذهب الأبيض: إصدارٌ خاص يضع المنامة بين المدن الأربع والعشرين لمناطق التوقيت على الميناء.",
+      "slug": "patek-philippe-world-time-5230g-013-manama",
+      "descriptionEn": "The Patek Philippe World Time 5230G-013 Manama in White Gold - a special edition featuring Manama as one of the 24 time zone cities on the dial.",
+      "descriptionAr": "التوقيت العالمي 5230G-013 «المنامة» من باتيك فيليب بالذهب الأبيض: إصدارٌ خاص يضع المنامة بين المدن الأربع والعشرين لمناطق التوقيت على الميناء.",
       "storyEn": "This special edition World Time watch honors Manama, the capital of Bahrain, by featuring it as one of the 24 cities representing the world's time zones. The World Time complication, invented by Louis Cottier and perfected by Patek Philippe, allows the wearer to read the time in all 24 time zones simultaneously with a simple glance at the dial.",
       "storyAr": "إصدارٌ خاص من التوقيت العالمي يكرّم المنامة، عاصمة البحرين، فيضعها بين المدن الأربع والعشرين التي تمثّل مناطق التوقيت حول العالم. وتعقيد التوقيت العالمي — الذي ابتكره لويس كوتييه وأتقنته باتيك فيليب — يتيح قراءة أوقات المناطق جميعها بنظرةٍ واحدة إلى الميناء.",
       "material": "White Gold",
       "dialColor": null,
       "caseSize": "38.5mm",
       "movement": "Caliber 240 HU, Automatic World Time",
-      "complications": null,
+      "complications": "World time, 24 time zones; day/night indication",
       "waterResistance": null,
-      "powerReserve": null,
+      "powerReserve": "At least 48 hours",
       "limitedEdition": false,
       "productionQuantity": null,
-      "yearReleased": 2020,
+      "yearReleased": 2018,
       "rarity": "Rare - Special Edition",
       "mainImageUrl": "/watches/patek-world-time-manama-1681913828669_800x.webp",
       "displayOrder": 0,
@@ -2326,22 +2587,22 @@
       "updatedAt": "2026-08-27T23:58:33.000Z",
       "brand": "Patek Philippe",
       "displayImage": "/sheikh-ammar-horology-gallery/assets/watches/patek-world-time-manama-1681913828669_800x.webp",
-      "editorialAr": "تظهر المنامة ضمن حلقة مدن التوقيت العالمي. يحتفظ المرجع 5230G-011 بلمسة خليجية داخل عرض يجمع مناطق العالم.",
-      "editorialEn": "Manama appears on the world-time city ring. Reference 5230G-011 brings a Gulf connection to a display spanning the globe.",
+      "editorialAr": "تظهر المنامة ضمن حلقة مدن التوقيت العالمي. يحتفظ المرجع 5230G-013 بلمسة خليجية داخل عرض يجمع مناطق العالم.",
+      "editorialEn": "Manama appears on the world-time city ring. Reference 5230G-013 brings a Gulf connection to a display spanning the globe.",
       "materialEn": "White Gold",
       "materialAr": "ذهب أبيض",
       "movementEn": "Caliber 240 HU, Automatic World Time",
       "movementAr": "عيار 240 HU، توقيت عالمي ذاتي التعبئة",
       "caseSizeEn": "38.5mm",
       "caseSizeAr": "38.5 مم",
-      "powerReserveEn": null,
-      "powerReserveAr": null,
-      "complicationsEn": null,
-      "complicationsAr": null,
-      "detailImage": "/sheikh-ammar-horology-gallery/assets/plates/patek-philippe-world-time-5230g-011-manama.webp",
+      "powerReserveEn": "At least 48 hours",
+      "powerReserveAr": "48 ساعة على الأقل",
+      "complicationsEn": "World time, 24 time zones; day/night indication",
+      "complicationsAr": "التوقيت العالمي لأربعٍ وعشرين منطقة؛ مؤشر الليل والنهار",
+      "detailImage": "/sheikh-ammar-horology-gallery/assets/plates/patek-philippe-world-time-5230g-013-manama.webp",
       "imageWidth": 800,
       "imageHeight": 800,
-      "royalImage": "/sheikh-ammar-horology-gallery/assets/royal/patek-philippe-world-time-5230g-011-manama.webp",
+      "royalImage": "/sheikh-ammar-horology-gallery/assets/royal/patek-philippe-world-time-5230g-013-manama.webp",
       "royalPairing": "photograph",
       "imageClass": "wrist",
       "wornClaim": true,
@@ -2371,8 +2632,8 @@
         }
       ],
       "royalSrcset": {
-        "webp": "/sheikh-ammar-horology-gallery/assets/royal/v/patek-philippe-world-time-5230g-011-manama-400.webp 400w, /sheikh-ammar-horology-gallery/assets/royal/v/patek-philippe-world-time-5230g-011-manama-600.webp 600w, /sheikh-ammar-horology-gallery/assets/royal/patek-philippe-world-time-5230g-011-manama.webp 800w",
-        "avif": "/sheikh-ammar-horology-gallery/assets/royal/v/patek-philippe-world-time-5230g-011-manama-400.avif 400w, /sheikh-ammar-horology-gallery/assets/royal/v/patek-philippe-world-time-5230g-011-manama-600.avif 600w, /sheikh-ammar-horology-gallery/assets/royal/v/patek-philippe-world-time-5230g-011-manama-800.avif 800w"
+        "webp": "/sheikh-ammar-horology-gallery/assets/royal/v/patek-philippe-world-time-5230g-013-manama-400.webp 400w, /sheikh-ammar-horology-gallery/assets/royal/v/patek-philippe-world-time-5230g-013-manama-600.webp 600w, /sheikh-ammar-horology-gallery/assets/royal/patek-philippe-world-time-5230g-013-manama.webp 800w",
+        "avif": "/sheikh-ammar-horology-gallery/assets/royal/v/patek-philippe-world-time-5230g-013-manama-400.avif 400w, /sheikh-ammar-horology-gallery/assets/royal/v/patek-philippe-world-time-5230g-013-manama-600.avif 600w, /sheikh-ammar-horology-gallery/assets/royal/v/patek-philippe-world-time-5230g-013-manama-800.avif 800w"
       }
     },
     {
@@ -2392,7 +2653,7 @@
       "movement": "Calibre 31-260 PS QA LU FUS 24H, self-winding",
       "complications": null,
       "waterResistance": null,
-      "powerReserve": null,
+      "powerReserve": "38–48 hours",
       "limitedEdition": false,
       "productionQuantity": null,
       "yearReleased": 2022,
@@ -2413,8 +2674,8 @@
       "movementAr": "عيار 31-260 PS QA LU FUS 24H، ذاتي التعبئة",
       "caseSizeEn": "41mm",
       "caseSizeAr": "41 مم",
-      "powerReserveEn": null,
-      "powerReserveAr": null,
+      "powerReserveEn": "38–48 hours",
+      "powerReserveAr": "من 38 إلى 48 ساعة",
       "complicationsEn": "Annual calendar; travel time (second time zone); moon phase; day/night indication",
       "complicationsAr": "تقويم سنوي؛ توقيت السفر (منطقة زمنية ثانية)؛ أطوار القمر؛ مؤشر الليل والنهار",
       "detailImage": "/sheikh-ammar-horology-gallery/assets/plates/patek-philippe-calatrava-5326g-001.webp",
@@ -2479,8 +2740,34 @@
         }
       ],
       "royalSrcset": {
-        "webp": "/sheikh-ammar-horology-gallery/assets/royal/v/patek-philippe-calatrava-5326g-001-400.webp 400w, /sheikh-ammar-horology-gallery/assets/royal/v/patek-philippe-calatrava-5326g-001-600.webp 600w, /sheikh-ammar-horology-gallery/assets/royal/patek-philippe-calatrava-5326g-001.webp 800w",
-        "avif": "/sheikh-ammar-horology-gallery/assets/royal/v/patek-philippe-calatrava-5326g-001-400.avif 400w, /sheikh-ammar-horology-gallery/assets/royal/v/patek-philippe-calatrava-5326g-001-600.avif 600w, /sheikh-ammar-horology-gallery/assets/royal/v/patek-philippe-calatrava-5326g-001-800.avif 800w"
+        "webp": "/sheikh-ammar-horology-gallery/assets/royal/v/patek-philippe-calatrava-5326g-001-400.webp 400w, /sheikh-ammar-horology-gallery/assets/royal/v/patek-philippe-calatrava-5326g-001-600.webp 600w, /sheikh-ammar-horology-gallery/assets/royal/v/patek-philippe-calatrava-5326g-001-800.webp 800w, /sheikh-ammar-horology-gallery/assets/royal/patek-philippe-calatrava-5326g-001.webp 1600w",
+        "avif": "/sheikh-ammar-horology-gallery/assets/royal/v/patek-philippe-calatrava-5326g-001-400.avif 400w, /sheikh-ammar-horology-gallery/assets/royal/v/patek-philippe-calatrava-5326g-001-600.avif 600w, /sheikh-ammar-horology-gallery/assets/royal/v/patek-philippe-calatrava-5326g-001-800.avif 800w, /sheikh-ammar-horology-gallery/assets/royal/v/patek-philippe-calatrava-5326g-001-1600.avif 1600w"
+      },
+      "studio": {
+        "maker": "Patek Philippe",
+        "source": "https://www.patek.com/en/collection/complications/5326g-001",
+        "views": [
+          {
+            "key": "front",
+            "ar": "الساعة",
+            "en": "The watch"
+          },
+          {
+            "key": "dial",
+            "ar": "الميناء",
+            "en": "The dial"
+          },
+          {
+            "key": "case",
+            "ar": "العلبة",
+            "en": "The case"
+          },
+          {
+            "key": "movement",
+            "ar": "الحركة",
+            "en": "The movement"
+          }
+        ]
       }
     },
     {
@@ -2490,17 +2777,17 @@
       "nameEn": "Tourbillon Souverain",
       "nameAr": "توربيون سوفران",
       "slug": "fp-journe-tourbillon-souverain",
-      "descriptionEn": "A Phillips auction reference documents a 2015 platinum 40 mm Tourbillon Souverain with a special-request green jade dial, manual calibre 1403, constant-force remontoire, power reserve, and dead-beat seconds. This is model provenance only, not an assertion that the auction watch appears in a private collection.",
-      "descriptionAr": "توثّق سجلات مزاد فيليبس توربيون سوفران من البلاتين بقطر 40 مم يعود إلى عام 2015، بميناءٍ من اليشم الأخضر صُنع بطلبٍ خاص، وعيارٍ يدوي التعبئة 1403، وآلية القوة الثابتة (ريمونتوار)، ومؤشر احتياطي الطاقة، والثواني الميتة. يبيّن هذا السجل مصدر الطراز فحسب.",
-      "storyEn": "A Phillips auction reference documents a 2015 platinum 40 mm Tourbillon Souverain with a special-request green jade dial, manual calibre 1403, constant-force remontoire, power reserve, and dead-beat seconds. This is model provenance only, not an assertion that the auction watch appears in a private collection.",
-      "storyAr": "توثّق سجلات مزاد فيليبس توربيون سوفران من البلاتين بقطر 40 مم يعود إلى عام 2015، بميناءٍ من اليشم الأخضر صُنع بطلبٍ خاص، وعيارٍ يدوي التعبئة 1403، وآلية القوة الثابتة (ريمونتوار)، ومؤشر احتياطي الطاقة، والثواني الميتة. يبيّن هذا السجل مصدر الطراز فحسب.",
+      "descriptionEn": "A platinum 40 mm Tourbillon Souverain with a green jade dial: manual calibre 1403, constant-force remontoire, power reserve, and dead-beat seconds. Phillips has documented a 2015 example whose jade dial was made by special request.",
+      "descriptionAr": "توربيون سوفران من البلاتين بقطر 40 مم بميناءٍ من اليشم الأخضر: عيارٌ يدوي التعبئة 1403، وآلية القوة الثابتة (ريمونتوار)، ومؤشر احتياطي الطاقة، والثواني الميتة. وقد وثّقت دار فيليبس مثالاً من عام 2015 صُنع ميناؤه من اليشم بطلبٍ خاص.",
+      "storyEn": "Between the mainspring and the tourbillon, Journe places a small blade spring that is rewound once a second, so the balance receives the same impulse from the first hour to the last. The seconds hand answers in single, exact steps, over a dial cut from natural stone.",
+      "storyAr": "بين النابض الرئيس والتوربيون يضع جورن نابضاً صغيراً يُعاد شحنه كل ثانية، فيتلقّى الميزان الدفعة نفسها من أول ساعةٍ إلى آخرها. ويجيبه عقرب الثواني بخطواتٍ مفردة محكمة، فوق ميناءٍ مقطوعٍ من حجرٍ طبيعي.",
       "material": "Platinum",
       "dialColor": null,
       "caseSize": "40mm",
       "movement": "Manual calibre 1403",
       "complications": "Tourbillon; constant-force remontoire; power reserve; dead-beat seconds",
       "waterResistance": null,
-      "powerReserve": null,
+      "powerReserve": "Circa 42 hours",
       "limitedEdition": false,
       "productionQuantity": null,
       "yearReleased": 2020,
@@ -2521,8 +2808,8 @@
       "movementAr": "يدوية التعبئة عيار 1403",
       "caseSizeEn": "40mm",
       "caseSizeAr": "40 مم",
-      "powerReserveEn": null,
-      "powerReserveAr": null,
+      "powerReserveEn": "Circa 42 hours",
+      "powerReserveAr": "نحو 42 ساعة",
       "complicationsEn": "Tourbillon; constant-force remontoire; power reserve; dead-beat seconds",
       "complicationsAr": "توربيون؛ آلية قوة ثابتة؛ احتياطي الطاقة؛ ثوانٍ قافزة",
       "mediaNoteEn": "Public appearance crop; product details remain source-reviewed",
@@ -2581,97 +2868,8 @@
         }
       ],
       "royalSrcset": {
-        "webp": "/sheikh-ammar-horology-gallery/assets/royal/v/fp-journe-tourbillon-souverain-400.webp 400w, /sheikh-ammar-horology-gallery/assets/royal/v/fp-journe-tourbillon-souverain-600.webp 600w, /sheikh-ammar-horology-gallery/assets/royal/fp-journe-tourbillon-souverain.webp 800w",
-        "avif": "/sheikh-ammar-horology-gallery/assets/royal/v/fp-journe-tourbillon-souverain-400.avif 400w, /sheikh-ammar-horology-gallery/assets/royal/v/fp-journe-tourbillon-souverain-600.avif 600w, /sheikh-ammar-horology-gallery/assets/royal/v/fp-journe-tourbillon-souverain-800.avif 800w"
-      }
-    },
-    {
-      "id": 90003,
-      "brandId": 2,
-      "referenceNumber": "RM65-01",
-      "nameEn": "RM 65-01 Automatic Split-Seconds Chronograph McLaren W1",
-      "nameAr": "كرونوغراف الثواني المنقسمة — ماكلارين W1",
-      "slug": "richard-mille-rm-65-01-automatic-split-seconds-chronograph-mclaren-w1",
-      "descriptionEn": "Richard Mille officially describes the RM 65-01 McLaren W1 as an automatic split-seconds chronograph inspired by the McLaren W1, with RMAC4 calibre and a 500-piece edition. This entry records verified model context; any public appearance remains separately source-linked.",
-      "descriptionAr": "تصف ريتشارد ميل ساعة RM 65-01 «ماكلارين دبليو 1» بأنها كرونوغراف الثواني المنقسمة (راترابانت) ذاتي التعبئة، مستوحى من سيارة ماكلارين دبليو 1، بالعيار RMAC4 وفي إصدارٍ من 500 قطعة. يسجّل هذا الإدخال سياق الطراز الموثّق؛ أمّا الظهور العام فمردّه إلى مصدرٍ مستقل.",
-      "storyEn": "Richard Mille officially describes the RM 65-01 McLaren W1 as an automatic split-seconds chronograph inspired by the McLaren W1, with RMAC4 calibre and a 500-piece edition. This entry records verified model context; any public appearance remains separately source-linked.",
-      "storyAr": "تصف ريتشارد ميل ساعة RM 65-01 «ماكلارين دبليو 1» بأنها كرونوغراف الثواني المنقسمة (راترابانت) ذاتي التعبئة، مستوحى من سيارة ماكلارين دبليو 1، بالعيار RMAC4 وفي إصدارٍ من 500 قطعة. يسجّل هذا الإدخال سياق الطراز الموثّق؛ أمّا الظهور العام فمردّه إلى مصدرٍ مستقل.",
-      "material": "Carbon TPT and Grade 5 Titanium",
-      "dialColor": null,
-      "caseSize": null,
-      "movement": "RMAC4, Automatic split-seconds chronograph",
-      "complications": "Split-seconds chronograph; date; rapid winding; function selector",
-      "waterResistance": null,
-      "powerReserve": "Around 60 hours",
-      "limitedEdition": false,
-      "productionQuantity": 500,
-      "yearReleased": 2024,
-      "rarity": "Limited edition (500)",
-      "mainImageUrl": null,
-      "displayOrder": 2,
-      "isActive": true,
-      "isFeatured": false,
-      "createdAt": "2026-03-30T14:29:54.000Z",
-      "updatedAt": "2026-08-26T05:50:23.000Z",
-      "brand": "Richard Mille",
-      "displayImage": "/sheikh-ammar-horology-gallery/assets/watches/richard-mille-rm-65-01-automatic-split-seconds-chronograph-mclaren-w1.webp",
-      "editorialAr": "تلتقي لغة ماكلارين W1 بكرونوغراف الثواني المنقسمة. تصميم ريتشارد ميل يضع الأداء الميكانيكي في واجهة المشهد.",
-      "editorialEn": "McLaren W1 design language meets a split-seconds chronograph. Richard Mille places mechanical performance at the forefront.",
-      "materialEn": "Carbon TPT and Grade 5 Titanium",
-      "materialAr": "كربون «تي بي تي» وتيتانيوم من الدرجة الخامسة",
-      "movementEn": "RMAC4, Automatic split-seconds chronograph",
-      "movementAr": "عيار RMAC4، كرونوغراف الثواني المنقسمة (راترابانت) ذاتي التعبئة",
-      "caseSizeEn": null,
-      "caseSizeAr": null,
-      "powerReserveEn": "Around 60 hours",
-      "powerReserveAr": "نحو 60 ساعة",
-      "complicationsEn": "Split-seconds chronograph; date; rapid winding; function selector",
-      "complicationsAr": "كرونوغراف بأجزاء الثانية المنقسمة؛ التاريخ؛ تعبئة سريعة؛ محدّد الوظائف",
-      "mediaNoteEn": "Richard Mille official model image",
-      "mediaNoteAr": "صورة مرجعية للطراز من مصدر مراجَع.",
-      "imageWidth": 749,
-      "imageHeight": 1000,
-      "royalImage": "/sheikh-ammar-horology-gallery/assets/royal/richard-mille-rm-65-01-automatic-split-seconds-chronograph-mclaren-w1.webp",
-      "royalPairing": "portrait",
-      "imageClass": "portrait_pair",
-      "wornClaim": false,
-      "provenance": [
-        {
-          "type": "owner_archive",
-          "subject": "portrait",
-          "source": "images/sheikh/sheikh-portrait-1.webp, images/sheikh/sheikh-portrait-2.jpg, images/sheikh-examining-watches.webp",
-          "url": null,
-          "date": null,
-          "permission": "gathered by the owner from public social media; owner-confirmed 26 Sep 2026",
-          "status": "owner-confirmed"
-        },
-        {
-          "type": "manufacturer",
-          "subject": "watch image",
-          "source": "Richard Mille official model image",
-          "url": null,
-          "date": null,
-          "permission": "maker publicity image; editorial use",
-          "status": "cited-no-url"
-        }
-      ],
-      "complicationEssayAr": [
-        {
-          "id": "rattrapante",
-          "title": "كرونوغراف الثواني المنقسمة (راترابانت)",
-          "text": "كرونوغراف الثواني المنقسمة (راترابانت) يضع عقربين متراكبين للثواني: ينطلقان معاً، ثم يُوقِف ضغطُ زرٍّ ثالث أحدَهما ليقيس زمناً وسيطاً أو زمنَ متسابقٍ ثانٍ، بينما يواصل الآخر سيره، فإذا ضُغط الزرّ ثانيةً «لحق» العقرب الموقوف برفيقه في لحظة. ويقتضي ذلك عجلةً عمودية ثانية ومكابح دقيقة تُضبط بكسور المليمتر؛ ولذلك يُعدّ من أصعب الكرونوغرافات صنعاً وأرفعها مقاماً."
-        }
-      ],
-      "complicationEssayEn": [
-        {
-          "id": "rattrapante",
-          "title": "The split-seconds chronograph",
-          "text": "The split-seconds chronograph (rattrapante) has two superimposed seconds hands. They start together; a third pusher halts one to record an intermediate or second time while the other runs on, and a further press makes it catch up in an instant. It demands a second column wheel and a brake adjusted to fractions of a millimetre — among the hardest chronographs to make, and the most esteemed."
-        }
-      ],
-      "royalSrcset": {
-        "webp": "/sheikh-ammar-horology-gallery/assets/royal/v/richard-mille-rm-65-01-automatic-split-seconds-chronograph-mclaren-w1-400.webp 400w, /sheikh-ammar-horology-gallery/assets/royal/v/richard-mille-rm-65-01-automatic-split-seconds-chronograph-mclaren-w1-600.webp 600w, /sheikh-ammar-horology-gallery/assets/royal/richard-mille-rm-65-01-automatic-split-seconds-chronograph-mclaren-w1.webp 800w",
-        "avif": "/sheikh-ammar-horology-gallery/assets/royal/v/richard-mille-rm-65-01-automatic-split-seconds-chronograph-mclaren-w1-400.avif 400w, /sheikh-ammar-horology-gallery/assets/royal/v/richard-mille-rm-65-01-automatic-split-seconds-chronograph-mclaren-w1-600.avif 600w, /sheikh-ammar-horology-gallery/assets/royal/v/richard-mille-rm-65-01-automatic-split-seconds-chronograph-mclaren-w1-800.avif 800w"
+        "webp": "/sheikh-ammar-horology-gallery/assets/royal/v/fp-journe-tourbillon-souverain-400.webp 400w, /sheikh-ammar-horology-gallery/assets/royal/v/fp-journe-tourbillon-souverain-600.webp 600w, /sheikh-ammar-horology-gallery/assets/royal/v/fp-journe-tourbillon-souverain-800.webp 800w, /sheikh-ammar-horology-gallery/assets/royal/fp-journe-tourbillon-souverain.webp 1200w",
+        "avif": "/sheikh-ammar-horology-gallery/assets/royal/v/fp-journe-tourbillon-souverain-400.avif 400w, /sheikh-ammar-horology-gallery/assets/royal/v/fp-journe-tourbillon-souverain-600.avif 600w, /sheikh-ammar-horology-gallery/assets/royal/v/fp-journe-tourbillon-souverain-800.avif 800w, /sheikh-ammar-horology-gallery/assets/royal/v/fp-journe-tourbillon-souverain-1200.avif 1200w"
       }
     },
     {
@@ -2681,10 +2879,10 @@
       "nameEn": "Grand Complications 1/10th Second Monopusher Chronograph",
       "nameAr": "كرونوغراف أحادي الزر بدقة عُشر الثانية",
       "slug": "patek-philippe-grand-complications-110th-second-monopusher-chronograph",
-      "descriptionEn": "Patek Philippe officially lists ref. 5470P-001 as a 41 mm platinum 1/10th-of-a-second monopusher chronograph with manually wound CH 29-535 PS 1/10 calibre. This entry records official model context; any public appearance remains separately source-linked.",
-      "descriptionAr": "تُدرج باتيك فيليب المرجع 5470P-001 كرونوغرافاً أحادي الزر بدقة عُشر الثانية، في علبةٍ من البلاتين بقطر 41 مم، بالعيار يدوي التعبئة CH 29-535 PS 1/10. يوثّق هذا السجل سياق الطراز كما تنشره الدار؛ أمّا الظهور العام فمردّه إلى مصدرٍ مستقل.",
-      "storyEn": "Patek Philippe officially lists ref. 5470P-001 as a 41 mm platinum 1/10th-of-a-second monopusher chronograph with manually wound CH 29-535 PS 1/10 calibre. This entry records official model context; any public appearance remains separately source-linked.",
-      "storyAr": "تُدرج باتيك فيليب المرجع 5470P-001 كرونوغرافاً أحادي الزر بدقة عُشر الثانية، في علبةٍ من البلاتين بقطر 41 مم، بالعيار يدوي التعبئة CH 29-535 PS 1/10. يوثّق هذا السجل سياق الطراز كما تنشره الدار؛ أمّا الظهور العام فمردّه إلى مصدرٍ مستقل.",
+      "descriptionEn": "Patek Philippe’s ref. 5470P-001 is a 41 mm platinum monopusher chronograph that measures to one tenth of a second, with the manually wound calibre CH 29-535 PS 1/10.",
+      "descriptionAr": "المرجع 5470P-001 من باتيك فيليب كرونوغرافٌ أحادي الزر يقيس بدقة عُشر الثانية، في علبةٍ من البلاتين بقطر 41 مم، بالعيار يدوي التعبئة CH 29-535 PS 1/10.",
+      "storyEn": "Two chronograph hands leave twelve together: one counts the seconds, while the other sweeps the whole dial in twelve seconds, so that tenths can be read with the naked eye. A single pusher in the crown starts, stops and returns them both.",
+      "storyAr": "ينطلق عقربا الكرونوغراف معاً من الثانية عشرة: أحدهما يعدّ الثواني، والآخر يطوف الميناء كاملاً في اثنتي عشرة ثانية، فيُقرأ عُشر الثانية بالعين المجرّدة. وزرٌّ واحد يُطلقهما ويوقفهما ويعيدهما إلى الصفر.",
       "material": "Platinum",
       "dialColor": null,
       "caseSize": "41mm",
@@ -2759,249 +2957,34 @@
         }
       ],
       "royalSrcset": {
-        "webp": "/sheikh-ammar-horology-gallery/assets/royal/v/patek-philippe-grand-complications-110th-second-monopusher-chronograph-400.webp 400w, /sheikh-ammar-horology-gallery/assets/royal/v/patek-philippe-grand-complications-110th-second-monopusher-chronograph-600.webp 600w, /sheikh-ammar-horology-gallery/assets/royal/patek-philippe-grand-complications-110th-second-monopusher-chronograph.webp 800w",
-        "avif": "/sheikh-ammar-horology-gallery/assets/royal/v/patek-philippe-grand-complications-110th-second-monopusher-chronograph-400.avif 400w, /sheikh-ammar-horology-gallery/assets/royal/v/patek-philippe-grand-complications-110th-second-monopusher-chronograph-600.avif 600w, /sheikh-ammar-horology-gallery/assets/royal/v/patek-philippe-grand-complications-110th-second-monopusher-chronograph-800.avif 800w"
-      }
-    },
-    {
-      "id": 90005,
-      "brandId": 2,
-      "referenceNumber": "RM35-03",
-      "nameEn": "RM 35-03 Automatic Rafael Nadal",
-      "nameAr": "إصدار رافائيل نادال",
-      "slug": "richard-mille-rm-35-03-automatic-rafael-nadal",
-      "descriptionEn": "Developed in collaboration with tennis legend Rafael Nadal, the RM 35-03 combines extreme durability with sophisticated watchmaking. The dual winding modes allow for optimal efficiency in both daily wear and sport modes. This is a watch built for champions.",
-      "descriptionAr": "ساعة ريتشارد ميل RM 35-03، ثمرة التعاون مع أسطورة التنس رافائيل نادال: متانةٌ عالية وصنعةٌ متقدّمة، وآليةُ تعبئةٍ ذات وضعين تتيح ضبط الدوّار بحسب نشاط المعصم.",
-      "storyEn": "Developed in collaboration with tennis legend Rafael Nadal, the RM 35-03 combines extreme durability with sophisticated watchmaking. The dual winding modes allow for optimal efficiency in both daily wear and sport modes. This is a watch built for champions.",
-      "storyAr": "ساعة ريتشارد ميل RM 35-03، ثمرة التعاون مع أسطورة التنس رافائيل نادال: متانةٌ عالية وصنعةٌ متقدّمة، وآليةُ تعبئةٍ ذات وضعين تتيح ضبط الدوّار بحسب نشاط المعصم.",
-      "material": "Carbon/Quartz TPT",
-      "dialColor": null,
-      "caseSize": null,
-      "movement": "Self-winding calibre RMAL2",
-      "complications": null,
-      "waterResistance": null,
-      "powerReserve": null,
-      "limitedEdition": false,
-      "productionQuantity": null,
-      "yearReleased": 2023,
-      "rarity": "Limited Production",
-      "mainImageUrl": null,
-      "displayOrder": 4,
-      "isActive": true,
-      "isFeatured": false,
-      "createdAt": "2026-03-30T14:29:54.000Z",
-      "updatedAt": "2026-08-26T05:50:23.000Z",
-      "brand": "Richard Mille",
-      "displayImage": "/sheikh-ammar-horology-gallery/assets/watches/richard-mille-rm-35-03-automatic-rafael-nadal.webp",
-      "editorialAr": "حركةٌ مكشوفة وشخصيةٌ رياضية. في إصدار رافائيل نادال، يتيح الدوّار الفراشي التحكم في تعبئة الساعة، وتكشف الجسور طبقات الصنعة.",
-      "editorialEn": "An open movement with a sporting character. In the RM 35-03 Rafael Nadal, the butterfly rotor gives the wearer control over winding, while the bridges reveal the craft in layers.",
-      "materialEn": "Carbon/Quartz TPT",
-      "materialAr": "كربون «تي بي تي» وكوارتز «تي بي تي»",
-      "movementEn": "Self-winding calibre RMAL2",
-      "movementAr": "عيار RMAL2، ذاتي التعبئة",
-      "caseSizeEn": null,
-      "caseSizeAr": null,
-      "powerReserveEn": null,
-      "powerReserveAr": null,
-      "complicationsEn": null,
-      "complicationsAr": null,
-      "mediaNoteEn": "Richard Mille official model image",
-      "mediaNoteAr": "صورة مرجعية للطراز من مصدر مراجَع.",
-      "imageWidth": 749,
-      "imageHeight": 1000,
-      "royalImage": "/sheikh-ammar-horology-gallery/assets/royal/richard-mille-rm-35-03-automatic-rafael-nadal.webp",
-      "royalPairing": "portrait",
-      "imageClass": "portrait_pair",
-      "wornClaim": false,
-      "provenance": [
-        {
-          "type": "owner_archive",
-          "subject": "portrait",
-          "source": "images/sheikh/sheikh-portrait-1.webp, images/sheikh/sheikh-portrait-2.jpg, images/sheikh-examining-watches.webp",
-          "url": null,
-          "date": null,
-          "permission": "gathered by the owner from public social media; owner-confirmed 26 Sep 2026",
-          "status": "owner-confirmed"
-        },
-        {
-          "type": "manufacturer",
-          "subject": "watch image",
-          "source": "Richard Mille official model image",
-          "url": null,
-          "date": null,
-          "permission": "maker publicity image; editorial use",
-          "status": "cited-no-url"
-        }
-      ],
-      "royalSrcset": {
-        "webp": "/sheikh-ammar-horology-gallery/assets/royal/v/richard-mille-rm-35-03-automatic-rafael-nadal-400.webp 400w, /sheikh-ammar-horology-gallery/assets/royal/v/richard-mille-rm-35-03-automatic-rafael-nadal-600.webp 600w, /sheikh-ammar-horology-gallery/assets/royal/richard-mille-rm-35-03-automatic-rafael-nadal.webp 800w",
-        "avif": "/sheikh-ammar-horology-gallery/assets/royal/v/richard-mille-rm-35-03-automatic-rafael-nadal-400.avif 400w, /sheikh-ammar-horology-gallery/assets/royal/v/richard-mille-rm-35-03-automatic-rafael-nadal-600.avif 600w, /sheikh-ammar-horology-gallery/assets/royal/v/richard-mille-rm-35-03-automatic-rafael-nadal-800.avif 800w"
-      }
-    },
-    {
-      "id": 90006,
-      "brandId": 5,
-      "referenceNumber": "FFC",
-      "nameEn": "FFC (Francis Ford Coppola) Calibre 1300.3",
-      "nameAr": "«إف إف سي» — العيار 1300.3",
-      "slug": "fp-journe-ffc-francis-ford-coppola-calibre-13003",
-      "descriptionEn": "F.P. Journe identifies the FFC as Ref. FFC / Calibre 1300.3 in a 42 mm platinum case, with instantaneous digital hours indicated by animated fingers and minutes on a rotating dial. A public 16 January 2025 post by celebwatchspotter, tagging @aj.ammar, reports an appearance of a platinum FFC. This is a reported public appearance, not proof of private ownership; media from that post is not reproduced.",
-      "descriptionAr": "تعرّف إف بي جورن ساعة «إف إف سي» بالعيار 1300.3 في علبةٍ من البلاتين بقطر 42 مم؛ أصابعُ يدٍ متحرّكة تشير إلى الساعات، فيما تظهر الدقائق على قرصٍ دوّار. وتذكر تدوينةٌ عامة بتاريخ 16 يناير 2025، من حسابٍ متخصّص في رصد الساعات، ظهور النسخة البلاتينية. يورد السجل ظهوراً معلناً فحسب.",
-      "storyEn": "F.P. Journe identifies the FFC as Ref. FFC / Calibre 1300.3 in a 42 mm platinum case, with instantaneous digital hours indicated by animated fingers and minutes on a rotating dial. A public 16 January 2025 post by celebwatchspotter, tagging @aj.ammar, reports an appearance of a platinum FFC. This is a reported public appearance, not proof of private ownership; media from that post is not reproduced.",
-      "storyAr": "تعرّف إف بي جورن ساعة «إف إف سي» بالعيار 1300.3 في علبةٍ من البلاتين بقطر 42 مم؛ أصابعُ يدٍ متحرّكة تشير إلى الساعات، فيما تظهر الدقائق على قرصٍ دوّار. وتذكر تدوينةٌ عامة بتاريخ 16 يناير 2025، من حسابٍ متخصّص في رصد الساعات، ظهور النسخة البلاتينية. يورد السجل ظهوراً معلناً فحسب.",
-      "material": "Platinum",
-      "dialColor": null,
-      "caseSize": "42mm",
-      "movement": "Automatic",
-      "complications": null,
-      "waterResistance": null,
-      "powerReserve": null,
-      "limitedEdition": false,
-      "productionQuantity": null,
-      "yearReleased": 2021,
-      "rarity": "Limited Production",
-      "mainImageUrl": null,
-      "displayOrder": 5,
-      "isActive": true,
-      "isFeatured": false,
-      "createdAt": "2026-03-30T14:29:54.000Z",
-      "updatedAt": "2026-08-26T21:05:01.000Z",
-      "brand": "F.P. Journe",
-      "displayImage": "/sheikh-ammar-horology-gallery/assets/watches/fp-journe-ffc-francis-ford-coppola-calibre-13003.webp",
-      "editorialAr": "أصابع متحركة تشير إلى الساعات، وقرص دوّار للدقائق. تفتح إف إف سي بابًا مختلفًا تمامًا لقراءة الوقت.",
-      "editorialEn": "Moving fingers indicate the hours while a rotating disc shows the minutes. The FFC opens an entirely different way of reading time.",
-      "materialEn": "Platinum",
-      "materialAr": "بلاتين",
-      "movementEn": "Automatic",
-      "movementAr": "ذاتية التعبئة",
-      "caseSizeEn": "42mm",
-      "caseSizeAr": "42 مم",
-      "powerReserveEn": null,
-      "powerReserveAr": null,
-      "complicationsEn": null,
-      "complicationsAr": null,
-      "mediaNoteEn": "Waqt editorial product image",
-      "mediaNoteAr": "صورة مرجعية للطراز من مصدر مراجَع.",
-      "imageWidth": 1262,
-      "imageHeight": 835,
-      "royalImage": "/sheikh-ammar-horology-gallery/assets/royal/fp-journe-ffc-francis-ford-coppola-calibre-13003.webp",
-      "royalPairing": "portrait",
-      "imageClass": "portrait_pair",
-      "wornClaim": false,
-      "provenance": [
-        {
-          "type": "owner_archive",
-          "subject": "portrait",
-          "source": "images/sheikh/sheikh-portrait-1.webp, images/sheikh/sheikh-portrait-2.jpg, images/sheikh-examining-watches.webp",
-          "url": null,
-          "date": null,
-          "permission": "gathered by the owner from public social media; owner-confirmed 26 Sep 2026",
-          "status": "owner-confirmed"
-        },
-        {
-          "type": "manufacturer",
-          "subject": "watch image",
-          "source": "Waqt editorial product image",
-          "url": null,
-          "date": null,
-          "permission": "maker publicity image; editorial use",
-          "status": "cited-no-url"
-        }
-      ],
-      "royalSrcset": {
-        "webp": "/sheikh-ammar-horology-gallery/assets/royal/v/fp-journe-ffc-francis-ford-coppola-calibre-13003-400.webp 400w, /sheikh-ammar-horology-gallery/assets/royal/v/fp-journe-ffc-francis-ford-coppola-calibre-13003-600.webp 600w, /sheikh-ammar-horology-gallery/assets/royal/fp-journe-ffc-francis-ford-coppola-calibre-13003.webp 800w",
-        "avif": "/sheikh-ammar-horology-gallery/assets/royal/v/fp-journe-ffc-francis-ford-coppola-calibre-13003-400.avif 400w, /sheikh-ammar-horology-gallery/assets/royal/v/fp-journe-ffc-francis-ford-coppola-calibre-13003-600.avif 600w, /sheikh-ammar-horology-gallery/assets/royal/v/fp-journe-ffc-francis-ford-coppola-calibre-13003-800.avif 800w"
-      }
-    },
-    {
-      "id": 90007,
-      "brandId": 5,
-      "referenceNumber": "Calibre 1518",
-      "nameEn": "lineSport Chronographe Rattrapante",
-      "nameAr": "لاينسبورت — كرونوغراف راترابانت",
-      "slug": "fp-journe-linesport-chronographe-rattrapante",
-      "descriptionEn": "The F.P. Journe Chronographe Rattrapante represents the pinnacle of split-seconds chronograph design. The Calibre 1518 features exceptional steelwork and the sophisticated rattrapante mechanism. The model is documented in titanium, red gold, and platinum executions, each reflecting Journe's technical language of haute horlogerie.",
-      "descriptionAr": "تمثّل كرونوغراف راترابانت من إف بي جورن ذروة تصميم كرونوغراف الثواني المنقسمة (راترابانت): العيار 1518 بتشطيبٍ استثنائي وآلية راترابانت متقدّمة. ويُعرف الطراز بتنفيذاتٍ من التيتانيوم والذهب الأحمر والبلاتين، تعكس كلٌّ منها لغة جورن التقنية في الصنعة الراقية.",
-      "storyEn": "The F.P. Journe Chronographe Rattrapante represents the pinnacle of split-seconds chronograph design. The Calibre 1518 features exceptional steelwork and the sophisticated rattrapante mechanism. The model is documented in titanium, red gold, and platinum executions, each reflecting Journe's technical language of haute horlogerie.",
-      "storyAr": "تمثّل كرونوغراف راترابانت من إف بي جورن ذروة تصميم كرونوغراف الثواني المنقسمة (راترابانت): العيار 1518 بتشطيبٍ استثنائي وآلية راترابانت متقدّمة. ويُعرف الطراز بتنفيذاتٍ من التيتانيوم والذهب الأحمر والبلاتين، تعكس كلٌّ منها لغة جورن التقنية في الصنعة الراقية.",
-      "material": "Titanium/Red Gold/Platinum",
-      "dialColor": null,
-      "caseSize": "44mm",
-      "movement": "Manual-winding calibre 1518",
-      "complications": null,
-      "waterResistance": null,
-      "powerReserve": null,
-      "limitedEdition": false,
-      "productionQuantity": null,
-      "yearReleased": 2020,
-      "rarity": "Limited Production",
-      "mainImageUrl": null,
-      "displayOrder": 6,
-      "isActive": true,
-      "isFeatured": false,
-      "createdAt": "2026-03-30T14:29:55.000Z",
-      "updatedAt": "2026-08-27T14:27:32.000Z",
-      "brand": "F.P. Journe",
-      "displayImage": "/sheikh-ammar-horology-gallery/assets/watches/fp-journe-linesport-chronographe-rattrapante.webp",
-      "editorialAr": "كرونوغراف للثواني المنقسمة من مجموعة لاين سبورت. ميكانيكا القياس الدقيق في تصميم إف بي جورن الرياضي.",
-      "editorialEn": "A split-seconds chronograph from the lineSport collection. Precision measurement in F.P. Journe’s sporting design language.",
-      "materialEn": "Titanium/Red Gold/Platinum",
-      "materialAr": "الطراز متاح بالتيتانيوم أو الذهب الأحمر أو البلاتين",
-      "movementEn": "Manual-winding calibre 1518",
-      "movementAr": "يدوية التعبئة عيار 1518",
-      "caseSizeEn": "44mm",
-      "caseSizeAr": "44 مم",
-      "powerReserveEn": null,
-      "powerReserveAr": null,
-      "complicationsEn": null,
-      "complicationsAr": null,
-      "mediaNoteEn": "F.P. Journe official model image",
-      "mediaNoteAr": "صورة مرجعية للطراز من مصدر مراجَع.",
-      "imageWidth": 800,
-      "imageHeight": 800,
-      "royalImage": "/sheikh-ammar-horology-gallery/assets/royal/fp-journe-linesport-chronographe-rattrapante.webp",
-      "royalPairing": "portrait",
-      "referenceEn": "Calibre 1518",
-      "referenceAr": "العيار 1518",
-      "imageClass": "portrait_pair",
-      "wornClaim": false,
-      "provenance": [
-        {
-          "type": "owner_archive",
-          "subject": "portrait",
-          "source": "images/sheikh/sheikh-portrait-1.webp, images/sheikh/sheikh-portrait-2.jpg, images/sheikh-examining-watches.webp",
-          "url": null,
-          "date": null,
-          "permission": "gathered by the owner from public social media; owner-confirmed 26 Sep 2026",
-          "status": "owner-confirmed"
-        },
-        {
-          "type": "manufacturer",
-          "subject": "watch image",
-          "source": "F.P. Journe official model image",
-          "url": null,
-          "date": null,
-          "permission": "maker publicity image; editorial use",
-          "status": "cited-no-url"
-        }
-      ],
-      "complicationEssayAr": [
-        {
-          "id": "rattrapante",
-          "title": "كرونوغراف الثواني المنقسمة (راترابانت)",
-          "text": "كرونوغراف الثواني المنقسمة (راترابانت) يضع عقربين متراكبين للثواني: ينطلقان معاً، ثم يُوقِف ضغطُ زرٍّ ثالث أحدَهما ليقيس زمناً وسيطاً أو زمنَ متسابقٍ ثانٍ، بينما يواصل الآخر سيره، فإذا ضُغط الزرّ ثانيةً «لحق» العقرب الموقوف برفيقه في لحظة. ويقتضي ذلك عجلةً عمودية ثانية ومكابح دقيقة تُضبط بكسور المليمتر؛ ولذلك يُعدّ من أصعب الكرونوغرافات صنعاً وأرفعها مقاماً."
-        }
-      ],
-      "complicationEssayEn": [
-        {
-          "id": "rattrapante",
-          "title": "The split-seconds chronograph",
-          "text": "The split-seconds chronograph (rattrapante) has two superimposed seconds hands. They start together; a third pusher halts one to record an intermediate or second time while the other runs on, and a further press makes it catch up in an instant. It demands a second column wheel and a brake adjusted to fractions of a millimetre — among the hardest chronographs to make, and the most esteemed."
-        }
-      ],
-      "royalSrcset": {
-        "webp": "/sheikh-ammar-horology-gallery/assets/royal/v/fp-journe-linesport-chronographe-rattrapante-400.webp 400w, /sheikh-ammar-horology-gallery/assets/royal/v/fp-journe-linesport-chronographe-rattrapante-600.webp 600w, /sheikh-ammar-horology-gallery/assets/royal/fp-journe-linesport-chronographe-rattrapante.webp 800w",
-        "avif": "/sheikh-ammar-horology-gallery/assets/royal/v/fp-journe-linesport-chronographe-rattrapante-400.avif 400w, /sheikh-ammar-horology-gallery/assets/royal/v/fp-journe-linesport-chronographe-rattrapante-600.avif 600w, /sheikh-ammar-horology-gallery/assets/royal/v/fp-journe-linesport-chronographe-rattrapante-800.avif 800w"
+        "webp": "/sheikh-ammar-horology-gallery/assets/royal/v/patek-philippe-grand-complications-110th-second-monopusher-chronograph-400.webp 400w, /sheikh-ammar-horology-gallery/assets/royal/v/patek-philippe-grand-complications-110th-second-monopusher-chronograph-600.webp 600w, /sheikh-ammar-horology-gallery/assets/royal/v/patek-philippe-grand-complications-110th-second-monopusher-chronograph-800.webp 800w, /sheikh-ammar-horology-gallery/assets/royal/patek-philippe-grand-complications-110th-second-monopusher-chronograph.webp 1200w",
+        "avif": "/sheikh-ammar-horology-gallery/assets/royal/v/patek-philippe-grand-complications-110th-second-monopusher-chronograph-400.avif 400w, /sheikh-ammar-horology-gallery/assets/royal/v/patek-philippe-grand-complications-110th-second-monopusher-chronograph-600.avif 600w, /sheikh-ammar-horology-gallery/assets/royal/v/patek-philippe-grand-complications-110th-second-monopusher-chronograph-800.avif 800w, /sheikh-ammar-horology-gallery/assets/royal/v/patek-philippe-grand-complications-110th-second-monopusher-chronograph-1200.avif 1200w"
+      },
+      "studio": {
+        "maker": "Patek Philippe",
+        "source": "https://www.patek.com/en/collection/grand-complications/5470p-001",
+        "views": [
+          {
+            "key": "front",
+            "ar": "الساعة",
+            "en": "The watch"
+          },
+          {
+            "key": "dial",
+            "ar": "الميناء",
+            "en": "The dial"
+          },
+          {
+            "key": "case",
+            "ar": "عُشر الثانية",
+            "en": "The tenth"
+          },
+          {
+            "key": "movement",
+            "ar": "الحركة",
+            "en": "The movement"
+          }
+        ]
       }
     },
     {
@@ -3011,10 +2994,10 @@
       "nameEn": "Minute Repeater “Horse”",
       "nameAr": "مُكرِّر الدقائق «الحصان»",
       "slug": "patek-philippe-calatrava",
-      "descriptionEn": "A specialist report on the 2025 Rare Handcrafts collection identifies ref. 5278/500G-001 as a 40 mm white-gold minute repeater with cathedral gongs and a hand-modelled white-gold horse dial, issued as a 20-piece series. A public Instagram report by arabswatchspotting, tagging @aj.ammar and @patekphilippe, states that Sheikh Ammar was spotted wearing this reference. This is a reported public appearance, not proof of private ownership; post media is not reproduced.",
-      "descriptionAr": "يحدّد تقريرٌ متخصّص عن مجموعة «الحِرَف النادرة» لعام 2025 المرجع 5278/500G-001 ساعةً بمُكرِّر الدقائق من الذهب الأبيض بقطر 40 مم، بجرسين من طراز الكاتدرائية، وميناءٍ يحمل حصاناً من الذهب الأبيض مشغولاً باليد، في إصدارٍ من 20 قطعة. وتذكر تدوينةٌ عامة من حسابٍ متخصّص في رصد الساعات أن سموّ الشيخ عمّار شوهد مرتدياً هذا المرجع.",
-      "storyEn": "A specialist report on the 2025 Rare Handcrafts collection identifies ref. 5278/500G-001 as a 40 mm white-gold minute repeater with cathedral gongs and a hand-modelled white-gold horse dial, issued as a 20-piece series. A public Instagram report by arabswatchspotting, tagging @aj.ammar and @patekphilippe, states that Sheikh Ammar was spotted wearing this reference. This is a reported public appearance, not proof of private ownership; post media is not reproduced.",
-      "storyAr": "يحدّد تقريرٌ متخصّص عن مجموعة «الحِرَف النادرة» لعام 2025 المرجع 5278/500G-001 ساعةً بمُكرِّر الدقائق من الذهب الأبيض بقطر 40 مم، بجرسين من طراز الكاتدرائية، وميناءٍ يحمل حصاناً من الذهب الأبيض مشغولاً باليد، في إصدارٍ من 20 قطعة. وتذكر تدوينةٌ عامة من حسابٍ متخصّص في رصد الساعات أن سموّ الشيخ عمّار شوهد مرتدياً هذا المرجع.",
+      "descriptionEn": "The ref. 5278/500G-001, from Patek Philippe’s Rare Handcrafts collection of 2025: a 40 mm white-gold minute repeater with cathedral gongs and a hand-modelled white-gold horse on the dial, in a series of 20 pieces.",
+      "descriptionAr": "المرجع 5278/500G-001 من مجموعة «الحِرَف النادرة» لدى باتيك فيليب لعام 2025: مُكرِّر دقائق من الذهب الأبيض بقطر 40 مم، بجرسين من طراز الكاتدرائية، وعلى مينائه حصانٌ من الذهب الأبيض مشغولٌ باليد، في إصدارٍ من 20 قطعة.",
+      "storyEn": "The horse is the noblest companion in the Arab tradition, and here it stands in relief: white gold worked by hand on a dial that hides one of watchmaking’s most difficult mechanisms. Called upon, the repeater strikes the time on two cathedral gongs.",
+      "storyAr": "الخيل أكرم رفيقٍ في الموروث العربي، وهنا يبرز الحصان نافراً: ذهبٌ أبيض شُغل باليد على ميناءٍ يخفي وراءه واحدةً من أعسر آليات الصنعة. وعند الطلب يطرق المُكرِّر الوقت على جرسين من طراز الكاتدرائية.",
       "material": "White Gold",
       "dialColor": null,
       "caseSize": "40mm",
@@ -3080,280 +3063,8 @@
         }
       ],
       "royalSrcset": {
-        "webp": "/sheikh-ammar-horology-gallery/assets/royal/v/patek-philippe-calatrava-400.webp 400w, /sheikh-ammar-horology-gallery/assets/royal/v/patek-philippe-calatrava-600.webp 600w, /sheikh-ammar-horology-gallery/assets/royal/patek-philippe-calatrava.webp 800w",
-        "avif": "/sheikh-ammar-horology-gallery/assets/royal/v/patek-philippe-calatrava-400.avif 400w, /sheikh-ammar-horology-gallery/assets/royal/v/patek-philippe-calatrava-600.avif 600w, /sheikh-ammar-horology-gallery/assets/royal/v/patek-philippe-calatrava-800.avif 800w"
-      }
-    },
-    {
-      "id": 90009,
-      "brandId": 3,
-      "referenceNumber": "26586XT",
-      "nameEn": "Royal Oak Perpetual Calendar RD2 Ultra-Thin",
-      "nameAr": "رويال أوك بالتقويم الدائم فائقة النحافة",
-      "slug": "audemars-piguet-royal-oak-perpetual-calendar-rd2-ultra-thin",
-      "descriptionEn": "The Audemars Piguet Royal Oak 26586XT is a masterpiece of modern watchmaking. Limited to just 35 pieces, this Middle East Edition combines the iconic Royal Oak design with the world's thinnest automatic perpetual calendar movement. The titanium and bulk metallic glass case is both innovative and visually stunning.",
-      "descriptionAr": "رويال أوك 26586XT من أوديمار بيغيه تحفةٌ من تحف الصنعة الحديثة، في إصدارٍ من 35 قطعة: تجمع تصميم رويال أوك الأيقوني إلى أنحف حركة تقويمٍ دائم ذاتية التعبئة في العالم، في علبةٍ من التيتانيوم والزجاج المعدني الكتلي.",
-      "storyEn": "The Audemars Piguet Royal Oak 26586XT is a masterpiece of modern watchmaking. Limited to just 35 pieces, this Middle East Edition combines the iconic Royal Oak design with the world's thinnest automatic perpetual calendar movement. The titanium and bulk metallic glass case is both innovative and visually stunning.",
-      "storyAr": "رويال أوك 26586XT من أوديمار بيغيه تحفةٌ من تحف الصنعة الحديثة، في إصدارٍ من 35 قطعة: تجمع تصميم رويال أوك الأيقوني إلى أنحف حركة تقويمٍ دائم ذاتية التعبئة في العالم، في علبةٍ من التيتانيوم والزجاج المعدني الكتلي.",
-      "material": "Titanium & Bulk Metallic Glass (BMG)",
-      "dialColor": null,
-      "caseSize": "41mm",
-      "movement": "Automatic Perpetual Calendar",
-      "complications": null,
-      "waterResistance": null,
-      "powerReserve": null,
-      "limitedEdition": false,
-      "productionQuantity": null,
-      "yearReleased": 2023,
-      "rarity": "Ultra Limited 35",
-      "mainImageUrl": null,
-      "displayOrder": 8,
-      "isActive": true,
-      "isFeatured": false,
-      "createdAt": "2026-03-30T14:29:55.000Z",
-      "updatedAt": "2026-08-31T23:30:46.000Z",
-      "brand": "Audemars Piguet",
-      "displayImage": "/sheikh-ammar-horology-gallery/assets/watches/audemars-piguet-royal-oak-perpetual-calendar-rd2-ultra-thin.webp",
-      "editorialAr": "تقويم دائم داخل تكوين رشيق من رويال أوك. قراءة معاصرة في العلاقة بين تعقيد الحركة ونحافة العلبة.",
-      "editorialEn": "A perpetual calendar within a slender Royal Oak configuration. A contemporary exploration of mechanical complexity and a thin case.",
-      "materialEn": "Titanium & Bulk Metallic Glass (BMG)",
-      "materialAr": "تيتانيوم والزجاج المعدني الكتلي",
-      "movementEn": "Automatic Perpetual Calendar",
-      "movementAr": "ذاتية التعبئة تقويم دائم",
-      "caseSizeEn": "41mm",
-      "caseSizeAr": "41 مم",
-      "powerReserveEn": null,
-      "powerReserveAr": null,
-      "complicationsEn": null,
-      "complicationsAr": null,
-      "mediaNoteEn": "Audemars Piguet official model image",
-      "mediaNoteAr": "صورة مرجعية للطراز من مصدر مراجَع.",
-      "imageWidth": 1500,
-      "imageHeight": 1800,
-      "royalImage": "/sheikh-ammar-horology-gallery/assets/royal/audemars-piguet-royal-oak-perpetual-calendar-rd2-ultra-thin.webp",
-      "royalPairing": "portrait",
-      "imageClass": "portrait_pair",
-      "wornClaim": false,
-      "provenance": [
-        {
-          "type": "owner_archive",
-          "subject": "portrait",
-          "source": "images/sheikh/sheikh-portrait-1.webp, images/sheikh/sheikh-portrait-2.jpg, images/sheikh-examining-watches.webp",
-          "url": null,
-          "date": null,
-          "permission": "gathered by the owner from public social media; owner-confirmed 26 Sep 2026",
-          "status": "owner-confirmed"
-        },
-        {
-          "type": "manufacturer",
-          "subject": "watch image",
-          "source": "Audemars Piguet official model image",
-          "url": null,
-          "date": null,
-          "permission": "maker publicity image; editorial use",
-          "status": "cited-no-url"
-        }
-      ],
-      "complicationEssayAr": [
-        {
-          "id": "perpetual-calendar",
-          "title": "التقويم الدائم",
-          "text": "التقويم الدائم ذاكرةٌ ميكانيكية تعرف أطوال الشهور كلها، وتحسب السنة الكبيسة كل أربع سنوات، فتعرض التاريخ الصحيح دون تصحيحٍ يدوي حتى الأول من مارس عام 2100، حين تُسقط القواعد الغريغورية يوم الكبيسة. وفي قلبه عجلةٌ تُتمّ دورتها في أربع سنوات، تقرأ بمِجسّاتها نتوءات الشهور القصيرة والطويلة. لهذا يعدّه الجامعون من التعقيدات الكبرى: آلةٌ تحفظ التقويم قرناً كاملاً."
-        }
-      ],
-      "complicationEssayEn": [
-        {
-          "id": "perpetual-calendar",
-          "title": "The perpetual calendar",
-          "text": "The perpetual calendar is a mechanical memory: it knows the length of every month and the four-year leap cycle, and shows the correct date without correction until 1 March 2100, when the Gregorian rules skip a leap day. At its heart a wheel turning once in four years reads, with its feelers, the cams of the short and long months. Collectors count it among the grand complications: a machine that keeps the calendar for a century."
-        }
-      ],
-      "royalSrcset": {
-        "webp": "/sheikh-ammar-horology-gallery/assets/royal/v/audemars-piguet-royal-oak-perpetual-calendar-rd2-ultra-thin-400.webp 400w, /sheikh-ammar-horology-gallery/assets/royal/v/audemars-piguet-royal-oak-perpetual-calendar-rd2-ultra-thin-600.webp 600w, /sheikh-ammar-horology-gallery/assets/royal/audemars-piguet-royal-oak-perpetual-calendar-rd2-ultra-thin.webp 800w",
-        "avif": "/sheikh-ammar-horology-gallery/assets/royal/v/audemars-piguet-royal-oak-perpetual-calendar-rd2-ultra-thin-400.avif 400w, /sheikh-ammar-horology-gallery/assets/royal/v/audemars-piguet-royal-oak-perpetual-calendar-rd2-ultra-thin-600.avif 600w, /sheikh-ammar-horology-gallery/assets/royal/v/audemars-piguet-royal-oak-perpetual-calendar-rd2-ultra-thin-800.avif 800w"
-      }
-    },
-    {
-      "id": 90010,
-      "brandId": 1,
-      "referenceNumber": "5167A",
-      "nameEn": "Aquanaut",
-      "nameAr": "أكوانوت",
-      "slug": "patek-philippe-aquanaut",
-      "descriptionEn": "The Patek Philippe Aquanaut represents the perfect balance between sport and elegance. This 40mm stainless steel timepiece features the reliable Caliber 324 S C movement and an integrated rubber strap. A versatile luxury watch suitable for any occasion.",
-      "descriptionAr": "تمثّل أكوانوت من باتيك فيليب التوازن الأمثل بين الروح الرياضية والأناقة: علبةٌ فولاذية بقطر 40 مم، والعيار الموثوق 324 S C، وسوارٌ مطاطي مدمج؛ قطعةٌ رفيعة تتّسع لمختلف المناسبات.",
-      "storyEn": "The Patek Philippe Aquanaut represents the perfect balance between sport and elegance. This 40mm stainless steel timepiece features the reliable Caliber 324 S C movement and an integrated rubber strap. A versatile luxury watch suitable for any occasion.",
-      "storyAr": "تمثّل أكوانوت من باتيك فيليب التوازن الأمثل بين الروح الرياضية والأناقة: علبةٌ فولاذية بقطر 40 مم، والعيار الموثوق 324 S C، وسوارٌ مطاطي مدمج؛ قطعةٌ رفيعة تتّسع لمختلف المناسبات.",
-      "material": "Stainless Steel",
-      "dialColor": null,
-      "caseSize": "40mm",
-      "movement": "Automatic",
-      "complications": null,
-      "waterResistance": null,
-      "powerReserve": null,
-      "limitedEdition": false,
-      "productionQuantity": null,
-      "yearReleased": 2023,
-      "rarity": "Limited Annual Production",
-      "mainImageUrl": null,
-      "displayOrder": 9,
-      "isActive": true,
-      "isFeatured": false,
-      "createdAt": "2026-03-30T14:29:55.000Z",
-      "updatedAt": "2026-08-26T05:50:23.000Z",
-      "brand": "Patek Philippe",
-      "displayImage": "/sheikh-ammar-horology-gallery/assets/watches/patek-philippe-aquanaut.webp",
-      "editorialAr": "خطوط مستديرة وميناء ذو نقش واضح وسوار رياضي. يقدّم أكوانوت 5167A لغة باتيك فيليب اليومية.",
-      "editorialEn": "Rounded lines, a textured dial and a sporting strap. The Aquanaut 5167A expresses Patek Philippe’s everyday design language.",
-      "materialEn": "Stainless Steel",
-      "materialAr": "فولاذ مقاوم للصدأ",
-      "movementEn": "Automatic",
-      "movementAr": "ذاتية التعبئة",
-      "caseSizeEn": "40mm",
-      "caseSizeAr": "40 مم",
-      "powerReserveEn": null,
-      "powerReserveAr": null,
-      "complicationsEn": null,
-      "complicationsAr": null,
-      "mediaNoteEn": "Patek Philippe official model image",
-      "mediaNoteAr": "صورة مرجعية للطراز من مصدر مراجَع.",
-      "imageWidth": 1285,
-      "imageHeight": 1800,
-      "royalImage": "/sheikh-ammar-horology-gallery/assets/royal/patek-philippe-aquanaut.webp",
-      "royalPairing": "portrait",
-      "imageClass": "portrait_pair",
-      "wornClaim": false,
-      "provenance": [
-        {
-          "type": "owner_archive",
-          "subject": "portrait",
-          "source": "images/sheikh/sheikh-portrait-1.webp, images/sheikh/sheikh-portrait-2.jpg, images/sheikh-examining-watches.webp",
-          "url": null,
-          "date": null,
-          "permission": "gathered by the owner from public social media; owner-confirmed 26 Sep 2026",
-          "status": "owner-confirmed"
-        },
-        {
-          "type": "manufacturer",
-          "subject": "watch image",
-          "source": "Patek Philippe official model image",
-          "url": null,
-          "date": null,
-          "permission": "maker publicity image; editorial use",
-          "status": "cited-no-url"
-        }
-      ],
-      "royalSrcset": {
-        "webp": "/sheikh-ammar-horology-gallery/assets/royal/v/patek-philippe-aquanaut-400.webp 400w, /sheikh-ammar-horology-gallery/assets/royal/v/patek-philippe-aquanaut-600.webp 600w, /sheikh-ammar-horology-gallery/assets/royal/patek-philippe-aquanaut.webp 800w",
-        "avif": "/sheikh-ammar-horology-gallery/assets/royal/v/patek-philippe-aquanaut-400.avif 400w, /sheikh-ammar-horology-gallery/assets/royal/v/patek-philippe-aquanaut-600.avif 600w, /sheikh-ammar-horology-gallery/assets/royal/v/patek-philippe-aquanaut-800.avif 800w"
-      }
-    },
-    {
-      "id": 150001,
-      "brandId": 1,
-      "referenceNumber": "3939HP-001",
-      "nameEn": "Minute Repeater Tourbillon 3939HP",
-      "nameAr": "مُكرِّر الدقائق مع التوربيون",
-      "slug": "patek-philippe-minute-repeater-tourbillon-3939hp",
-      "descriptionEn": "Christie's auction catalogue identifies ref. 3939HP-001 as a 33.5 mm platinum, manual-wind minute-repeating tourbillon with a white enamel dial and Breguet numerals; its lot essay records the reference as introduced in 1993 and produced until 2009. A public 15 November 2025 post by watchleaderskw reports that Sheikh Ammar was wearing a Patek Philippe 3939HP. This is a reported public appearance, not proof of private ownership; post and auction media are not reproduced.",
-      "descriptionAr": "يحدّد كتالوج مزاد كريستيز المرجع 3939HP-001 ساعةً من البلاتين بقطر 33.5 مم، يدوية التعبئة، بمُكرِّر الدقائق والتوربيون، وميناءٍ من المينا الأبيض بأرقام بريغيه؛ ويذكر الكتالوج أن المرجع طُرح عام 1993 واستمر إنتاجه حتى 2009. وتذكر تدوينةٌ عامة بتاريخ 15 نوفمبر، من حسابٍ متخصّص في رصد الساعات، أن سموّ الشيخ عمّار ارتدى هذا المرجع.",
-      "storyEn": "Christie's auction catalogue identifies ref. 3939HP-001 as a 33.5 mm platinum, manual-wind minute-repeating tourbillon with a white enamel dial and Breguet numerals; its lot essay records the reference as introduced in 1993 and produced until 2009. A public 15 November 2025 post by watchleaderskw reports that Sheikh Ammar was wearing a Patek Philippe 3939HP. This is a reported public appearance, not proof of private ownership; post and auction media are not reproduced.",
-      "storyAr": "يحدّد كتالوج مزاد كريستيز المرجع 3939HP-001 ساعةً من البلاتين بقطر 33.5 مم، يدوية التعبئة، بمُكرِّر الدقائق والتوربيون، وميناءٍ من المينا الأبيض بأرقام بريغيه؛ ويذكر الكتالوج أن المرجع طُرح عام 1993 واستمر إنتاجه حتى 2009. وتذكر تدوينةٌ عامة بتاريخ 15 نوفمبر، من حسابٍ متخصّص في رصد الساعات، أن سموّ الشيخ عمّار ارتدى هذا المرجع.",
-      "material": "Platinum",
-      "dialColor": "White enamel",
-      "caseSize": "33.5mm",
-      "movement": "Manual-wind",
-      "complications": "Minute repeater; tourbillon",
-      "waterResistance": null,
-      "powerReserve": null,
-      "limitedEdition": false,
-      "productionQuantity": null,
-      "yearReleased": 1993,
-      "rarity": null,
-      "mainImageUrl": null,
-      "displayOrder": 10,
-      "isActive": true,
-      "isFeatured": false,
-      "createdAt": "2026-08-26T21:19:49.000Z",
-      "updatedAt": "2026-08-26T21:20:15.000Z",
-      "brand": "Patek Philippe",
-      "displayImage": "/sheikh-ammar-horology-gallery/assets/watches/patek-philippe-minute-repeater-tourbillon-3939hp.webp",
-      "editorialAr": "مكرر دقائق وتوربيون خلف مظهر كلاسيكي هادئ. يقدّم المرجع 3939HP-001 تعقيدًا ميكانيكيًا بلغة شديدة الاختصار.",
-      "editorialEn": "A minute repeater and tourbillon behind a quiet classical exterior. Reference 3939HP-001 expresses complexity with restraint.",
-      "materialEn": "Platinum",
-      "materialAr": "بلاتين",
-      "movementEn": "Manual-wind",
-      "movementAr": "يدوية التعبئة",
-      "caseSizeEn": "33.5mm",
-      "caseSizeAr": "33.5 مم",
-      "powerReserveEn": null,
-      "powerReserveAr": null,
-      "complicationsEn": "Minute repeater; tourbillon",
-      "complicationsAr": "مكرّر دقائق؛ توربيون",
-      "mediaNoteEn": "Patek Philippe model image",
-      "mediaNoteAr": "صورة مرجعية للطراز من مصدر مراجَع.",
-      "imageWidth": 1800,
-      "imageHeight": 1800,
-      "royalImage": "/sheikh-ammar-horology-gallery/assets/royal/patek-philippe-minute-repeater-tourbillon-3939hp.webp",
-      "royalPairing": "portrait",
-      "imageClass": "portrait_pair",
-      "wornClaim": false,
-      "provenance": [
-        {
-          "type": "owner_archive",
-          "subject": "portrait",
-          "source": "images/sheikh/sheikh-portrait-1.webp, images/sheikh/sheikh-portrait-2.jpg, images/sheikh-examining-watches.webp",
-          "url": null,
-          "date": null,
-          "permission": "gathered by the owner from public social media; owner-confirmed 26 Sep 2026",
-          "status": "owner-confirmed"
-        },
-        {
-          "type": "manufacturer",
-          "subject": "watch image",
-          "source": "Patek Philippe model image",
-          "url": null,
-          "date": null,
-          "permission": "maker publicity image; editorial use",
-          "status": "cited-no-url"
-        },
-        {
-          "type": "auction",
-          "subject": "identity",
-          "source": "Christie's catalogue (cited in record text)",
-          "url": null,
-          "date": null,
-          "permission": "public editorial reference",
-          "status": "cited-no-url"
-        }
-      ],
-      "complicationEssayAr": [
-        {
-          "id": "minute-repeater",
-          "title": "مُكرِّر الدقائق",
-          "text": "مُكرِّر الدقائق أسمى التعقيدات الصوتية: بضغطةٍ على مزلاجٍ في جانب العلبة تُشحن آليةٌ مستقلة، فتطرق مطرقتان دقيقتان جرسين فولاذيين ملتفّين حول الحركة، تعزفان الساعاتِ بنغمةٍ خفيضة، والأرباعَ بنغمتين متعاقبتين، والدقائقَ بنغمةٍ عالية. ويُضبط الصوت بالأذن قطعةً قطعة حتى تغدو العلبة صندوقَ رنينٍ صغيراً؛ لذلك يعدّه الجامعون ذروة الصنعة، إذ يجمع دقّة الميكانيكا إلى موهبة الموسيقي."
-        },
-        {
-          "id": "tourbillon",
-          "title": "التوربيون",
-          "text": "التوربيون قفصٌ دوّار يحمل عجلة الاتزان ونظام الإفلات معاً، ويُتمّ دورته عادةً كل ستين ثانية. سجّله أبراهام-لوي بريغيه عام 1801 ليبدّد أثر الجاذبية الأرضية على دقّة عجلة الاتزان حين تسكن الساعة في وضعٍ واحد، إذ يوزّع انحرافات الأوضاع على الدورة كلها فتتعادل. ويُصاغ القفص من أجزاءٍ لا يتجاوز وزنها جزءاً من الغرام؛ ولذلك صار شاهداً على براعة الصانع قبل أن يكون أداةً للدقة."
-        }
-      ],
-      "complicationEssayEn": [
-        {
-          "id": "minute-repeater",
-          "title": "The minute repeater",
-          "text": "The minute repeater is the summit of the striking complications. A slide on the case-band arms an independent mechanism: two tiny hammers strike coiled steel gongs, sounding the hours in a low tone, the quarters in a double tone and the minutes in a high one. Each is tuned by ear, the case made into a small sound-box — which is why collectors regard it as the crowning achievement of the art, mechanics and musicianship in one."
-        },
-        {
-          "id": "tourbillon",
-          "title": "The tourbillon",
-          "text": "The tourbillon is a rotating cage carrying the balance and escapement together, typically turning once a minute. Abraham-Louis Breguet patented it in 1801 to counter gravity’s effect on the balance when a watch rests in one position: by turning the whole regulating organ, positional errors average out over each rotation. The cage weighs a fraction of a gram — proof of the watchmaker’s hand as much as an instrument of precision."
-        }
-      ],
-      "royalSrcset": {
-        "webp": "/sheikh-ammar-horology-gallery/assets/royal/v/patek-philippe-minute-repeater-tourbillon-3939hp-400.webp 400w, /sheikh-ammar-horology-gallery/assets/royal/v/patek-philippe-minute-repeater-tourbillon-3939hp-600.webp 600w, /sheikh-ammar-horology-gallery/assets/royal/patek-philippe-minute-repeater-tourbillon-3939hp.webp 800w",
-        "avif": "/sheikh-ammar-horology-gallery/assets/royal/v/patek-philippe-minute-repeater-tourbillon-3939hp-400.avif 400w, /sheikh-ammar-horology-gallery/assets/royal/v/patek-philippe-minute-repeater-tourbillon-3939hp-600.avif 600w, /sheikh-ammar-horology-gallery/assets/royal/v/patek-philippe-minute-repeater-tourbillon-3939hp-800.avif 800w"
+        "webp": "/sheikh-ammar-horology-gallery/assets/royal/v/patek-philippe-calatrava-400.webp 400w, /sheikh-ammar-horology-gallery/assets/royal/v/patek-philippe-calatrava-600.webp 600w, /sheikh-ammar-horology-gallery/assets/royal/v/patek-philippe-calatrava-800.webp 800w, /sheikh-ammar-horology-gallery/assets/royal/patek-philippe-calatrava.webp 1200w",
+        "avif": "/sheikh-ammar-horology-gallery/assets/royal/v/patek-philippe-calatrava-400.avif 400w, /sheikh-ammar-horology-gallery/assets/royal/v/patek-philippe-calatrava-600.avif 600w, /sheikh-ammar-horology-gallery/assets/royal/v/patek-philippe-calatrava-800.avif 800w, /sheikh-ammar-horology-gallery/assets/royal/v/patek-philippe-calatrava-1200.avif 1200w"
       }
     },
     {
@@ -3365,8 +3076,8 @@
       "slug": "artisans-de-geneve-andrea-pirlo-rolex-submariner",
       "descriptionEn": "Sheikh Ammar bin Humaid Al Nuaimi wears the Andrea Pirlo project by Artisans de Geneve. Andrea Pirlo wanted the movement of his personal Rolex Submariner to be fully skeletonized, with most of the material removed from the plate and bridges. Craftsmen from across Switzerland reworked the iconic Calibre 3130. Each component was dismounted, cut, hand-bevelled, polished and brushed in the traditional haute-horlogerie manner, while the movement was finished in dark ruthenium. Multiple sharp internal angles and an ultra-light balance bridge reveal the depth of the craft.",
       "descriptionAr": "يرتدي الشيخ عمار بن حميد النعيمي ساعة من إصدار شركة أرتيزان دو جنيف بالتعاون مع أسطورة كرة القدم الإيطالي أندريا بيرلو. أراد أندريا بيرلو أن تكون حركة ساعة رولكس صبمارينر الشخصية الخاصة به مفرّغة بالكامل، لا أن يقتصر التعديل على جزء منها، مع إزالة معظم مواد اللوحة والجسور. وقد تطلّب ذلك حرفيين من مختلف أنحاء سويسرا لتحقيق هذه التعديلات على العيار الأيقوني 3130. فُكّك كل مكوّن بالكامل وقُطع وشُطّب يدويًا وصُقل، وزُيّن بالطريقة التقليدية لصناعة الساعات الفاخرة، فيما غُطّيت الحركة بالكامل بالروثينيوم الداكن. ويكشف التشطيب والديكور، بما فيهما الزوايا الداخلية الحادة والجسر فائق الخفة لنابض التوازن، عن مهارة استثنائية.",
-      "storyEn": "An archival study of a personal Rolex Submariner movement transformed into a fully openworked project for Andrea Pirlo by Artisans de Geneve. The record focuses on the visible craft of the calibre: the removed material, hand-finished components, dark ruthenium treatment, sharp internal angles, and ultra-light balance bridge. It is presented as a documented museum note, not as a statement of ownership or a commercial listing.",
-      "storyAr": "دراسة أرشيفية لحركة ساعة رولكس صبمارينر شخصية حُوّلت إلى مشروع مفتوح بالكامل لأندريا بيرلو على يد أرتيزان دو جنيف. يركّز السجل على الحرفة الظاهرة في العيار: المواد التي أزيلت، والمكوّنات المشطّبة يدويًا، ومعالجة الروثينيوم الداكن، والزوايا الداخلية الحادة، والجسر فائق الخفة لنابض التوازن. ويُقدَّم هذا النص كملاحظة متحفية موثقة، لا كإثبات للملكية أو كعرض تجاري.",
+      "storyEn": "A personal Rolex Submariner movement transformed into a fully openworked project for Andrea Pirlo by Artisans de Geneve. The craft of the calibre lies open to the eye: the removed material, hand-finished components, dark ruthenium treatment, sharp internal angles, and ultra-light balance bridge.",
+      "storyAr": "حركة ساعة رولكس صبمارينر شخصية حُوّلت إلى مشروع مفتوح بالكامل لأندريا بيرلو على يد أرتيزان دو جنيف. وتتجلّى الحرفة في العيار للعين: المواد التي أزيلت، والمكوّنات المشطّبة يدويًا، ومعالجة الروثينيوم الداكن، والزوايا الداخلية الحادة، والجسر فائق الخفة لنابض التوازن.",
       "material": null,
       "dialColor": null,
       "caseSize": null,
@@ -3418,8 +3129,8 @@
         }
       ],
       "royalSrcset": {
-        "webp": "/sheikh-ammar-horology-gallery/assets/royal/v/artisans-de-geneve-andrea-pirlo-rolex-submariner-400.webp 400w, /sheikh-ammar-horology-gallery/assets/royal/v/artisans-de-geneve-andrea-pirlo-rolex-submariner-600.webp 600w, /sheikh-ammar-horology-gallery/assets/royal/artisans-de-geneve-andrea-pirlo-rolex-submariner.webp 800w",
-        "avif": "/sheikh-ammar-horology-gallery/assets/royal/v/artisans-de-geneve-andrea-pirlo-rolex-submariner-400.avif 400w, /sheikh-ammar-horology-gallery/assets/royal/v/artisans-de-geneve-andrea-pirlo-rolex-submariner-600.avif 600w, /sheikh-ammar-horology-gallery/assets/royal/v/artisans-de-geneve-andrea-pirlo-rolex-submariner-800.avif 800w"
+        "webp": "/sheikh-ammar-horology-gallery/assets/royal/v/artisans-de-geneve-andrea-pirlo-rolex-submariner-400.webp 400w, /sheikh-ammar-horology-gallery/assets/royal/v/artisans-de-geneve-andrea-pirlo-rolex-submariner-600.webp 600w, /sheikh-ammar-horology-gallery/assets/royal/v/artisans-de-geneve-andrea-pirlo-rolex-submariner-800.webp 800w, /sheikh-ammar-horology-gallery/assets/royal/artisans-de-geneve-andrea-pirlo-rolex-submariner.webp 1200w",
+        "avif": "/sheikh-ammar-horology-gallery/assets/royal/v/artisans-de-geneve-andrea-pirlo-rolex-submariner-400.avif 400w, /sheikh-ammar-horology-gallery/assets/royal/v/artisans-de-geneve-andrea-pirlo-rolex-submariner-600.avif 600w, /sheikh-ammar-horology-gallery/assets/royal/v/artisans-de-geneve-andrea-pirlo-rolex-submariner-800.avif 800w, /sheikh-ammar-horology-gallery/assets/royal/v/artisans-de-geneve-andrea-pirlo-rolex-submariner-1200.avif 1200w"
       }
     },
     {
@@ -3463,9 +3174,25 @@
         }
       ],
       "royalSrcset": {
-        "webp": "/sheikh-ammar-horology-gallery/assets/royal/v/lederer-cic-39-inverto-titanium-400.webp 400w, /sheikh-ammar-horology-gallery/assets/royal/v/lederer-cic-39-inverto-titanium-600.webp 600w, /sheikh-ammar-horology-gallery/assets/royal/lederer-cic-39-inverto-titanium.webp 800w",
-        "avif": "/sheikh-ammar-horology-gallery/assets/royal/v/lederer-cic-39-inverto-titanium-400.avif 400w, /sheikh-ammar-horology-gallery/assets/royal/v/lederer-cic-39-inverto-titanium-600.avif 600w, /sheikh-ammar-horology-gallery/assets/royal/v/lederer-cic-39-inverto-titanium-800.avif 800w"
-      }
+        "webp": "/sheikh-ammar-horology-gallery/assets/royal/v/lederer-cic-39-inverto-titanium-400.webp 400w, /sheikh-ammar-horology-gallery/assets/royal/v/lederer-cic-39-inverto-titanium-600.webp 600w, /sheikh-ammar-horology-gallery/assets/royal/v/lederer-cic-39-inverto-titanium-800.webp 800w, /sheikh-ammar-horology-gallery/assets/royal/lederer-cic-39-inverto-titanium.webp 1200w",
+        "avif": "/sheikh-ammar-horology-gallery/assets/royal/v/lederer-cic-39-inverto-titanium-400.avif 400w, /sheikh-ammar-horology-gallery/assets/royal/v/lederer-cic-39-inverto-titanium-600.avif 600w, /sheikh-ammar-horology-gallery/assets/royal/v/lederer-cic-39-inverto-titanium-800.avif 800w, /sheikh-ammar-horology-gallery/assets/royal/v/lederer-cic-39-inverto-titanium-1200.avif 1200w"
+      },
+      "complicationsEn": "Central-impulse escapement; two gear trains, each with a constant-force remontoire",
+      "complicationsAr": "نظام إفلات بدفعٍ مركزي؛ قطاران للتروس، لكلٍّ منهما آلية قوة ثابتة (ريمونتوار)",
+      "complicationEssayAr": [
+        {
+          "id": "constant-force",
+          "title": "آلية القوة الثابتة",
+          "text": "آلية القوة الثابتة (ريمونتوار) تقف بين برميل النابض ونظام الإفلات، فتختزن الطاقة في نابضٍ صغير يُعاد شحنه على فتراتٍ منتظمة، ثم تضخّها في عجلة الاتزان بمقدارٍ متساوٍ من أول ساعةٍ في احتياطي الطاقة إلى آخر ساعة. فالنابض الرئيسي يضعف كلما ارتخى، أما الريمونتوار فيُبقي السَّعة ثابتة ومعها دقّة الضبط؛ ولهذا يطلبه الجامعون في أعمال كبار الصانعين المستقلين."
+        }
+      ],
+      "complicationEssayEn": [
+        {
+          "id": "constant-force",
+          "title": "Constant force",
+          "text": "A constant-force mechanism (remontoir) sits between the mainspring barrel and the escapement. It stores energy in a small spring, rewound at regular intervals, and delivers it to the balance in equal measure from the first hour of the power reserve to the last. The mainspring weakens as it unwinds; the remontoir keeps the amplitude — and with it the rate — steady, which is why collectors seek it in the work of the great independents."
+        }
+      ]
     },
     {
       "id": 190002,
@@ -3474,9 +3201,9 @@
       "nameEn": "Rolex 6100 ‘Chinese Dragon’ Cloisonné Enamel",
       "nameAr": "رولكس 6100 «التنين الصيني» بميناء من المينا المقصوصة (كلوازونيه)",
       "slug": "rolex-6100-chinese-dragon-cloisonne",
-      "descriptionEn": "A reported public appearance links H.H. Sheikh Ammar bin Humaid Al Nuaimi with Rolex reference 6100, one of the maison’s exceptionally rare mid-century cloisonné-enamel wristwatches. Christie’s identifies the reference as an 18K-gold automatic watch from circa 1954 with a 34 mm case and a dragon dial made in gold by Stern Frères, with the enamelling attributed to Nelly Richard. The museum records the appearance as reported evidence, not proof of private ownership.",
-      "descriptionAr": "يوثّق هذا السجل ظهوراً علنياً منسوباً لسموّ الشيخ عمّار بن حميد النعيمي مع رولكس المرجع 6100، من أندر ساعات الدار، بميناءٍ من المينا المقصوصة (كلوازونيه) من منتصف القرن العشرين. وتعرّف كريستيز المرجع ساعةً ذاتية التعبئة من الذهب عيار 18 قيراطاً، تعود إلى نحو عام 1954، بعلبةٍ قطرها 34 مم، وميناء تنّينٍ من الذهب صنعته «شتيرن فرير» ونُسب تنفيذ المينا فيه إلى نيلي ريشار.",
-      "storyEn": "Christie’s describes this reference 6100 as a rare union of 1950s Rolex design and grand-feu cloisonné enamel. Its solid-gold dial plate was made by Stern Frères; fine gold wires define the dragon before the enamel cells are filled and fired, and the execution is attributed to Nelly Richard. Christie’s notes that only around half a dozen Rolex wristwatches with the ‘Chinese Dragon’ cloisonné dial are known today, each of a different reference, and that the offered 6100 had remained in the King’s Art Collection after its 1990 auction purchase. Waqt reported in July 2025 that H.H. Sheikh Ammar was seen wearing a reference 6100. The museum therefore treats the relationship to His Highness as a reported public appearance.",
+      "descriptionEn": "Rolex reference 6100 is among the maison’s exceptionally rare mid-century cloisonné-enamel wristwatches. Christie’s identifies it as an 18K-gold automatic watch from circa 1954 with a 34 mm case and a dragon dial made in gold by Stern Frères, with the enamelling attributed to Nelly Richard.",
+      "descriptionAr": "رولكس المرجع 6100 من أندر ساعات الدار، بميناءٍ من المينا المقصوصة (كلوازونيه) من منتصف القرن العشرين. وتعرّف كريستيز المرجع ساعةً ذاتية التعبئة من الذهب عيار 18 قيراطاً، تعود إلى نحو عام 1954، بعلبةٍ قطرها 34 مم، وميناء تنّينٍ من الذهب صنعته «شتيرن فرير» ونُسب تنفيذ المينا فيه إلى نيلي ريشار.",
+      "storyEn": "Christie’s describes this reference 6100 as a rare union of 1950s Rolex design and grand-feu cloisonné enamel. Its solid-gold dial plate was made by Stern Frères; fine gold wires define the dragon before the enamel cells are filled and fired, and the execution is attributed to Nelly Richard. Christie’s notes that only around half a dozen Rolex wristwatches with the ‘Chinese Dragon’ cloisonné dial are known today, each of a different reference, and that the offered 6100 had remained in the King’s Art Collection after its 1990 auction purchase. In July 2025 Waqt reported His Highness wearing the reference 6100.",
       "storyAr": "تصف كريستيز المرجع 6100 بوصفه لقاءً نادراً بين تصميم رولكس في خمسينيات القرن العشرين وفن المينا المقصوصة (كلوازونيه) بمينا «غران فو». صُنعت قاعدة الميناء من الذهب لدى «شتيرن فرير»، ثم رسمت أسلاكٌ ذهبية دقيقة حدود التنين قبل ملء خلاياه بالمينا وصهرها، ونُسب التنفيذ إلى الفنانة نيلي ريشار. وتشير كريستيز إلى أن المعروف اليوم من رولكس ذات ميناء «التنين الصيني» نحو نصف دزينة، لكلٍّ منها مرجعٌ مختلف. وفي يوليو 2025 ذكرت «وقت» أن سموّ الشيخ عمّار شوهد مرتدياً رولكس المرجع 6100.",
       "material": "18K Yellow Gold",
       "dialColor": "Cloisonné enamel — Chinese Dragon motif",
@@ -3553,8 +3280,8 @@
         }
       ],
       "royalSrcset": {
-        "webp": "/sheikh-ammar-horology-gallery/assets/royal/v/rolex-6100-chinese-dragon-cloisonne-400.webp 400w, /sheikh-ammar-horology-gallery/assets/royal/v/rolex-6100-chinese-dragon-cloisonne-600.webp 600w, /sheikh-ammar-horology-gallery/assets/royal/rolex-6100-chinese-dragon-cloisonne.webp 800w",
-        "avif": "/sheikh-ammar-horology-gallery/assets/royal/v/rolex-6100-chinese-dragon-cloisonne-400.avif 400w, /sheikh-ammar-horology-gallery/assets/royal/v/rolex-6100-chinese-dragon-cloisonne-600.avif 600w, /sheikh-ammar-horology-gallery/assets/royal/v/rolex-6100-chinese-dragon-cloisonne-800.avif 800w"
+        "webp": "/sheikh-ammar-horology-gallery/assets/royal/v/rolex-6100-chinese-dragon-cloisonne-400.webp 400w, /sheikh-ammar-horology-gallery/assets/royal/v/rolex-6100-chinese-dragon-cloisonne-600.webp 600w, /sheikh-ammar-horology-gallery/assets/royal/v/rolex-6100-chinese-dragon-cloisonne-800.webp 800w, /sheikh-ammar-horology-gallery/assets/royal/rolex-6100-chinese-dragon-cloisonne.webp 1200w",
+        "avif": "/sheikh-ammar-horology-gallery/assets/royal/v/rolex-6100-chinese-dragon-cloisonne-400.avif 400w, /sheikh-ammar-horology-gallery/assets/royal/v/rolex-6100-chinese-dragon-cloisonne-600.avif 600w, /sheikh-ammar-horology-gallery/assets/royal/v/rolex-6100-chinese-dragon-cloisonne-800.avif 800w, /sheikh-ammar-horology-gallery/assets/royal/v/rolex-6100-chinese-dragon-cloisonne-1200.avif 1200w"
       }
     },
     {
@@ -3628,8 +3355,8 @@
         }
       ],
       "royalSrcset": {
-        "webp": "/sheikh-ammar-horology-gallery/assets/royal/v/fp-journe-chronographe-monopoussoir-rattrapante-titanium-400.webp 400w, /sheikh-ammar-horology-gallery/assets/royal/v/fp-journe-chronographe-monopoussoir-rattrapante-titanium-600.webp 600w, /sheikh-ammar-horology-gallery/assets/royal/fp-journe-chronographe-monopoussoir-rattrapante-titanium.webp 800w",
-        "avif": "/sheikh-ammar-horology-gallery/assets/royal/v/fp-journe-chronographe-monopoussoir-rattrapante-titanium-400.avif 400w, /sheikh-ammar-horology-gallery/assets/royal/v/fp-journe-chronographe-monopoussoir-rattrapante-titanium-600.avif 600w, /sheikh-ammar-horology-gallery/assets/royal/v/fp-journe-chronographe-monopoussoir-rattrapante-titanium-800.avif 800w"
+        "webp": "/sheikh-ammar-horology-gallery/assets/royal/v/fp-journe-chronographe-monopoussoir-rattrapante-titanium-400.webp 400w, /sheikh-ammar-horology-gallery/assets/royal/v/fp-journe-chronographe-monopoussoir-rattrapante-titanium-600.webp 600w, /sheikh-ammar-horology-gallery/assets/royal/v/fp-journe-chronographe-monopoussoir-rattrapante-titanium-800.webp 800w, /sheikh-ammar-horology-gallery/assets/royal/fp-journe-chronographe-monopoussoir-rattrapante-titanium.webp 1200w",
+        "avif": "/sheikh-ammar-horology-gallery/assets/royal/v/fp-journe-chronographe-monopoussoir-rattrapante-titanium-400.avif 400w, /sheikh-ammar-horology-gallery/assets/royal/v/fp-journe-chronographe-monopoussoir-rattrapante-titanium-600.avif 600w, /sheikh-ammar-horology-gallery/assets/royal/v/fp-journe-chronographe-monopoussoir-rattrapante-titanium-800.avif 800w, /sheikh-ammar-horology-gallery/assets/royal/v/fp-journe-chronographe-monopoussoir-rattrapante-titanium-1200.avif 1200w"
       }
     },
     {
@@ -3722,8 +3449,8 @@
         }
       ],
       "royalSrcset": {
-        "webp": "/sheikh-ammar-horology-gallery/assets/royal/v/xhevdet-rexhepi-minute-inerte-400.webp 400w, /sheikh-ammar-horology-gallery/assets/royal/v/xhevdet-rexhepi-minute-inerte-600.webp 600w, /sheikh-ammar-horology-gallery/assets/royal/xhevdet-rexhepi-minute-inerte.webp 800w",
-        "avif": "/sheikh-ammar-horology-gallery/assets/royal/v/xhevdet-rexhepi-minute-inerte-400.avif 400w, /sheikh-ammar-horology-gallery/assets/royal/v/xhevdet-rexhepi-minute-inerte-600.avif 600w, /sheikh-ammar-horology-gallery/assets/royal/v/xhevdet-rexhepi-minute-inerte-800.avif 800w"
+        "webp": "/sheikh-ammar-horology-gallery/assets/royal/v/xhevdet-rexhepi-minute-inerte-400.webp 400w, /sheikh-ammar-horology-gallery/assets/royal/v/xhevdet-rexhepi-minute-inerte-600.webp 600w, /sheikh-ammar-horology-gallery/assets/royal/v/xhevdet-rexhepi-minute-inerte-800.webp 800w, /sheikh-ammar-horology-gallery/assets/royal/xhevdet-rexhepi-minute-inerte.webp 1200w",
+        "avif": "/sheikh-ammar-horology-gallery/assets/royal/v/xhevdet-rexhepi-minute-inerte-400.avif 400w, /sheikh-ammar-horology-gallery/assets/royal/v/xhevdet-rexhepi-minute-inerte-600.avif 600w, /sheikh-ammar-horology-gallery/assets/royal/v/xhevdet-rexhepi-minute-inerte-800.avif 800w, /sheikh-ammar-horology-gallery/assets/royal/v/xhevdet-rexhepi-minute-inerte-1200.avif 1200w"
       }
     }
   ]
