@@ -33,7 +33,8 @@ SHARPEN = ImageFilter.UnsharpMask(radius=1.6, percent=55, threshold=2)
 # Person-panel crop box inside the 400x800 left half, where the default crops badly.
 PERSON_CROP = {
     # a child stands in the left of this frame; keep only His Highness
-    'patek-philippe-world-time-5230g-011-manama': (150, 0, 400 - SEAM_CLEAR, 800),
+    # (the box starts where the child's face ends, so the watch on his wrist stays in frame)
+    'patek-philippe-world-time-5230g-011-manama': (96, 0, 400 - SEAM_CLEAR, 800),
     # a second man stands at the left edge
     'richard-mille-rm-67-02-alexis-pinturault': (120, 0, 400 - SEAM_CLEAR, 800),
 }
@@ -63,7 +64,9 @@ PHOTOGRAPHS = {
     'patek-philippe-grand-complications-110th-second-monopusher-chronograph': ('museum/source-media/patek-5470p-sheikh-ammar.jpg', ('split', (495, 60, 1080, 1270), (0.0, 0.3), (0, 330, 500, 1170), 'contain')),
     'patek-philippe-grand-complications-minute-repeater': ('museum/source-media/patek-5178g-sheikh-ammar.jpg', ('split', (450, 0, 1080, 1290), (0.0, 0.3), (70, 520, 460, 1225), 'contain')),
     # both boxes stop short of the publisher mark in the lower right
-    'artisans-de-geneve-andrea-pirlo-rolex-submariner': ('museum/dist/assets/watches/andrea-pirlo-submariner.jpg', ('split', (240, 0, 640, 600), (0.5, 0.3), (90, 600, 400, 1140), 'contain')),
+    # His face and the watch on his wrist cannot share one box without the publisher's pasted
+    # render, so the panel stacks two cuts of the same photograph: face above, wrist below.
+    'artisans-de-geneve-andrea-pirlo-rolex-submariner': ('museum/dist/assets/watches/andrea-pirlo-submariner.jpg', ('split', [((230, 20, 640, 560), 430), ((640, 560, 1000, 960), 364)], (0.5, 0.3), (90, 600, 400, 1140), 'contain')),
     # one photograph, re-cut as a diptych: His Highness (right of frame) | the dragon dial (left)
     'rolex-6100-chinese-dragon-cloisonne': ('museum/dist/assets/watches/rolex-6100-sheikh-original.jpg', ('split', (480, 0, 1262, 835), (0.62, 0.3), (40, 0, 480, 835))),
     # owner-supplied clean original, 26 Sept 2026: no publisher mark, no pasted render
@@ -220,7 +223,12 @@ def main():
             if isinstance(mode, tuple) and mode[0] == 'split':
                 _, person_box, focus, watch_box, *fit = mode
                 out = Image.new('RGB', (SIZE, SIZE))
-                out.paste(cover(im.crop(person_box), HALF, SIZE, focus), (0, 0))
+                if isinstance(person_box, list):  # stacked cuts of one photograph
+                    y = 0
+                    for box, h in person_box:
+                        out.paste(cover(im.crop(box), HALF, h, (0.5, 0.5)), (0, y)); y += h + 6
+                else:
+                    out.paste(cover(im.crop(person_box), HALF, SIZE, focus), (0, 0))
                 fit_panel = contain_on_blur if fit == ['contain'] else cover
                 if isinstance(watch_box, tuple) and isinstance(watch_box[0], str):
                     other, box = watch_box
@@ -245,6 +253,10 @@ def main():
             out = diptych(slug, display)
             pairing = 'photograph'
         else:
+            # Owner's directive, 21 Dec 2026: every piece is shown in a photograph of His
+            # Highness wearing that piece. A portrait set beside a watch he is not wearing is
+            # no longer allowed; such records live in source-media/awaiting-photograph.json.
+            raise SystemExit(f'{slug}: no photograph of His Highness wearing this piece — withdraw it')
             src, box, focus = PORTRAITS[portrait_i % len(PORTRAITS)]
             portrait_i += 1
             source = Image.open(ROOT / src).convert('RGB')

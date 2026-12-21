@@ -109,7 +109,7 @@ try {
     assert.equal(await page.locator('#grid .card').count(),count);
    }
    if(route==='/watchmaking/'&&lang==='en'){
-    assert.equal((await page.locator('.craft-hero h1').innerText()).trim(),'Timeless timepieces.');
+    assert.equal((await page.locator('.craft-hero h1').innerText()).trim(),'Where time becomes craft.');
     assert.equal((await page.locator('.craft-manifesto').innerText()).trim(),'One of not many');
     assert.ok((await page.locator('#complications').innerText()).toLowerCase().includes('complications & mechanisms'));
    }

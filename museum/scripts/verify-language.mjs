@@ -57,7 +57,7 @@ for (const w of data.watches) {
 // English register.
 for (const [bad, preferred] of [['Functions', 'Complications'], ['Dual Time / GMT', 'Dual Time & GMT'], ['Split-seconds / Rattrapante', 'Split-seconds Chronograph / Rattrapante'], ['watch collection', 'horological collection']])
   if (all.includes(bad)) fail(`language gate: found "${bad}", prefer "${preferred}"`);
-for (const required of ['Haute Horlogerie', 'craftsmanship', 'horological heritage', 'Calibre / movement', 'Case material', 'Case dimensions', 'Complications', 'Three Timepieces. Three Expressions of Time.', 'When a Moment Deserves to Last.'])
+for (const required of ['Haute Horlogerie', 'craftsmanship', 'horological heritage', 'Calibre / movement', 'Case material', 'Case dimensions', 'Complications', 'Three timepieces. Three expressions of time.', 'When a moment deserves to last.'])
   if (!all.includes(required)) fail(`language gate: missing "${required}"`);
 for (const required of ['صناعة الساعات الراقية', 'المهارة الحرفية', 'إرث صناعة الساعات', 'التعقيدات', 'العيار / الحركة', 'مادة العلبة', 'أبعاد العلبة', 'الميناء', 'ثلاث قطع. ثلاث لغات للوقت.', 'حين تستحق اللحظة أن تطول.', 'السجل التقني'])
   if (!all.includes(required)) fail(`language gate: missing Arabic "${required}"`);
@@ -83,15 +83,15 @@ for (const m of pages.matchAll(/data-ar="([^"]*)"/g)) {
 }
 
 // Counts.
-if (!Array.isArray(data.watches) || data.watches.length !== 46) fail('language gate: canonical collection count must be 46');
+if (!Array.isArray(data.watches) || data.watches.length !== 39) fail('language gate: canonical collection count must be 39');
 const maisons = new Set(data.watches.map(w => w.brand));
 if (maisons.size !== 9) fail(`language gate: canonical Maison count must be 9, found ${maisons.size}`);
-if (manifest && manifest.site.recordCount !== 46) fail('language gate: release manifest recordCount must be 46');
+if (manifest && manifest.site.recordCount !== 39) fail('language gate: release manifest recordCount must be 39');
 if (!app.includes("replace(/\\bCaliber\\b/g, 'Calibre')")) fail('language gate: Caliber source values need runtime normalisation');
 
 const named = new Map(data.watches.map(w => [w.id, w]));
 if (named.get(60028)?.nameEn !== 'Chronomètre à Résonance') fail('language gate: F.P. Journe Résonance spelling regressed');
-if (named.get(90006)?.nameAr !== '«إف إف سي» — العيار 1300.3') fail('language gate: Arabic calibre terminology regressed');
+// (90006, the FFC Calibre 1300.3, was withdrawn on 21 Dec 2026: no photograph of His Highness wearing it.)
 if (data.watches.some(w => w.brand === 'Artisans de Geneve')) fail('language gate: Artisans de Genève accent regressed');
 if (data.watches.some(w => /^\d{8}$/.test(String(w.yearReleased)))) fail('language gate: malformed year in ledger');
-console.log('Language gate passed: Arabic-first purity, English register, 46 timepieces, 9 Maisons.');
+console.log('Language gate passed: Arabic-first purity, English register, 39 timepieces, 9 Maisons.');
