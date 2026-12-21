@@ -6,7 +6,8 @@ Owner: Smiley (OgSmiley1) · Facts below re-verified against the data on 21 Dece
 
 ## 0. THE RULES
 
-1. **One public site.** It is the static site in **`museum/dist/`**, served by Railway.
+1. **One public site.** It is the static site in **`museum/dist/`**, served by
+   GitHub Pages (§2); Railway is the former host.
    This project was damaged once by two divergent builds; do not start a third.
 2. **This is His Highness's own collection.** A watch seen only on another member of the
    family, or a photograph of someone else, never enters it — whatever a spotter's caption
@@ -42,12 +43,12 @@ house's provenance essay crossed with an Islamic manuscript.
 | **Its source** | `museum/dist/` — plain HTML/CSS/JS, no framework, no build step for the pages |
 | **Railway service** | `museum-current`, built from `museum/Dockerfile` (which runs `npm test` — a failing test refuses to ship) |
 | **Preview service** | `museum-vision` → `https://museum-vision-production.up.railway.app`, pinned to whichever branch is under review |
-| **`main`** | `9ed4c59`. The GitHub Pages snapshot is older: it was made from `2f23910`, so a merge to `main` is not live until the snapshot is rebuilt |
-| **Current work** | branch `feat/one-salon` — the scroll film, the redesigned 3D watch, the vitrine, the corrected technical record. Waits for the owner's word before `main` |
+| **`main`** | What the live site was built from (21 Dec 2026). A merge to `main` is not live until the snapshot is rebuilt: copy `museum/dist` onto `gh-pages-preview`, run `scripts/pages-snapshot.py` on that copy, push. The commit message there names its `main` commit |
+| **Current work** | none open: `feat/one-salon` was merged in PR #49 with the owner's full permission |
 
 ### Retired, kept on disk — do not serve, do not edit
 - **`docs/`** — the former GitHub Pages site (33 pieces, its own inline data). Superseded.
-  `https://ogsmiley1.github.io/...` is **not** the live site. The only live file in `docs/`
+  The live GitHub Pages site comes from the `gh-pages-preview` branch, not from here. The only live file in `docs/`
   is `PROJECT_STATE.md`, which is documentation, not a web page.
 - **`client/`, `server/`, `drizzle/`, `seed-database.*`** — the old Manus React app and its
   database. **`railway.json` builds only `museum/Dockerfile`, so none of this is deployed.**
@@ -109,8 +110,7 @@ MUSEUM_URL=http://127.0.0.1:3000 npm run test:rendered   # 192 real-browser chec
   AVIF/WebP, `royalSrcset`), `scripts/build-pages.mjs`. Fonts: `scripts/build-fonts.mjs`.
   The GitHub Pages snapshot is made with `scripts/pages-snapshot.py` (never run it on `dist/`).
 - **No text is ever laid over His Highness** — the home hero slideshow keeps the title beside it.
-- **Release:** merge to `main`, then point the `museum-current` service at the new commit.
-  Rollback: redeploy the previous Railway deployment.
+- **Release:** merge to `main`, then rebuild the snapshot (§2). Rollback: revert the last commit on `gh-pages-preview`.
 
 ---
 
@@ -160,7 +160,6 @@ runs 192 checks in a real browser: 6 pages, both languages, 8 viewports, both mo
 
 ## 7. OPEN — NEEDS THE OWNER
 
-- [ ] **Say whether `feat/one-salon` goes to `main`**, and then to the live snapshot.
 - [ ] **10 folios still have a gap** in power reserve or complications: the vintage Daytonas, the
       Day-Date 18239 (published as both 44 and 48 hours), the customised pieces, the Rolex 6100,
       and the RM 67-02 (time only).

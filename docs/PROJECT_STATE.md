@@ -21,7 +21,9 @@ and gave full permission to publish.
 - **Rule widened, on the owner's instruction:** the gate used to refuse every maker photograph. It now
   accepts one only where his photograph with the same piece stands beside it or before it.
 - Not found at the makers any more: 6007A, 5230G, 5711/1300A, 5278, 26317BC, 26530TI, 116509.
-- Verified: `npm test` 50/50, `verify-rendered.mjs` 192/192.
+- **The 3D watch's back** was washed out by its own reflections; the exposure now drops as it turns.
+- **Published:** PR #49 to `main`, then the live snapshot on `gh-pages-preview`.
+- Verified: `npm test` 50/50, `verify-rendered.mjs` 192/192, and a crawl of the live site.
 
 ## 21 December 2026 — one salon (branch `feat/one-salon`, from `main` @ `9ed4c59`)
 The 3D stage and vitrine work (`efdff0b`) was brought onto a new branch, reconciled and extended.

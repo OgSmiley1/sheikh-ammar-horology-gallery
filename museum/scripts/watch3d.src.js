@@ -573,6 +573,8 @@ export function mount(stage, { reduced = false, onPick } = {}) {
     // the camera eases by the clock, not by the frame: a slow machine arrives just as soon
     const k = reduced ? 1 : 1 - Math.pow(.0012, Math.min(.4, real));
     if (!dragging) { view.yaw += (goal.yaw - view.yaw) * k; view.pitch += (goal.pitch - view.pitch) * k; }
+    // the polished bridges face the softboxes squarely: the back is exposed as a photographer would, for its highlights
+    renderer.toneMappingExposure = 1.12 - .62 * clamp(.25 - 1.6 * Math.cos(view.yaw), 0, 1);
     view.zoom += (goal.zoom - view.zoom) * k; view.at.lerp(new Vector3(...goal.at), k);
     userZoom += (userGoal - userZoom) * k; panX += (panGX - panX) * k; panY += (panGY - panY) * k;
     for (const [m, v] of lifts) { const target = goal.lift?.[0] === m ? goal.lift[1] : 0; lifts.set(m, v + (target - v) * k); }
