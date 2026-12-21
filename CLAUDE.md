@@ -42,8 +42,8 @@ house's provenance essay crossed with an Islamic manuscript.
 | **Its source** | `museum/dist/` — plain HTML/CSS/JS, no framework, no build step for the pages |
 | **Railway service** | `museum-current`, built from `museum/Dockerfile` (which runs `npm test` — a failing test refuses to ship) |
 | **Preview service** | `museum-vision` → `https://museum-vision-production.up.railway.app`, pinned to whichever branch is under review |
-| **Live commit** | `main` @ `88013ab` (27 Sept 2026) |
-| **Current work** | branch `feat/one-of-not-many`, **draft PR #43** — not merged, not live |
+| **Live commit** | `main` @ `2f23910` (20 Dec 2026) — PRs #42, #43, #45, #46, #47 all merged that day |
+| **Current work** | branch `claude/watch-website-master-plan-x2gsgo`, **draft PR #48** — the 3D loupe and part isolation, real-resolution royal media, and the technical-record ratchet |
 
 ### Retired, kept on disk — do not serve, do not edit
 - **`docs/`** — the former GitHub Pages site (33 pieces, its own inline data). Superseded.
@@ -135,9 +135,16 @@ runs 160 checks in a real browser across both languages, 8 viewports and both mo
 
 ## 7. OPEN — NEEDS THE OWNER
 
-- [ ] **Review draft PR #43 and say whether to merge.** Two months of work — the films and
-      written story, corrected royal imagery, the 3D anatomy watch, the content-integrity
-      gate and a performance pass — is finished, tested and sitting unreleased.
+- [ ] **Review draft PR #48 and say whether to merge.** The 3D watch now zooms and isolates
+      one part at a time, 17 royal composites carry their sources' real resolution, and the
+      technical record's gaps are held by a ratchet. Tested, not merged, not live.
+      (PR #43 — the films, the written story, the corrected royal imagery, the 3D anatomy
+      watch and the content-integrity gate — **merged on 20 Dec 2026** as `bdfc962`.)
+- [ ] **36 folios still carry no power reserve and/or no complications line.** Each needs a
+      primary source for its calibre; secondary sources disagree (the Rolex 4130 is quoted at
+      both 70 and 72 hours). `SPEC_GAPS` in `verify-museum.mjs` must be lowered as each lands.
+- [ ] **Only 4 distinct photographs of His Highness stand in for 7 portrait pairings.**
+      `PORTRAIT_REUSE = 2` caps the reuse; more material would end it.
 - [ ] Retire the `MOATH123` password (§6).
 - [ ] The `…-6264-green-strap` and `…-6241-john-player-special` images look like one watch;
       both carry `identityReview`. Needs his word, or an expert's.
