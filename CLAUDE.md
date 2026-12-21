@@ -1,6 +1,6 @@
 # CLAUDE.md — Sheikh Ammar Royal Horology Collection
 **Read this, then `docs/PROJECT_STATE.md`, before touching anything.**
-Owner: Smiley (OgSmiley1) · Facts below re-verified against the data on 7 December 2026.
+Owner: Smiley (OgSmiley1) · Facts below re-verified against the data on 21 December 2026.
 
 ---
 
@@ -15,8 +15,8 @@ Owner: Smiley (OgSmiley1) · Facts below re-verified against the data on 7 Decem
 3. **Arabic is the default language.** English is the toggle. Never reverse this.
 4. **Never commit credentials.** This repository is **public**. It has happened before — see §6.
 5. **Every timepiece is shown with His Highness** (owner's directive, 24 Sept 2026):
-   a photograph of him with the piece, or an official portrait set beside the maker's image
-   and labelled honestly as a pairing. Never imply he wore a piece that is only a pairing.
+   a photograph of him wearing that piece (tightened 21 Dec 2026: one photograph per piece,
+   never shared, never an official portrait set beside a watch he is not wearing).
 6. **When in doubt, ask before deleting.** This carries a Crown Prince's name.
 
 ---
@@ -42,8 +42,8 @@ house's provenance essay crossed with an Islamic manuscript.
 | **Its source** | `museum/dist/` — plain HTML/CSS/JS, no framework, no build step for the pages |
 | **Railway service** | `museum-current`, built from `museum/Dockerfile` (which runs `npm test` — a failing test refuses to ship) |
 | **Preview service** | `museum-vision` → `https://museum-vision-production.up.railway.app`, pinned to whichever branch is under review |
-| **Live commit** | `main` @ `2f23910` (20 Dec 2026) — PRs #42, #43, #45, #46, #47 all merged that day |
-| **Current work** | branch `claude/watch-website-master-plan-x2gsgo`, **draft PR #48** — the 3D loupe and part isolation, real-resolution royal media, and the technical-record ratchet |
+| **`main`** | `9ed4c59`. The GitHub Pages snapshot is older: it was made from `2f23910`, so a merge to `main` is not live until the snapshot is rebuilt |
+| **Current work** | branch `feat/one-salon` — the scroll film, the redesigned 3D watch, the vitrine, the corrected technical record. Waits for the owner's word before `main` |
 
 ### Retired, kept on disk — do not serve, do not edit
 - **`docs/`** — the former GitHub Pages site (33 pieces, its own inline data). Superseded.
@@ -59,12 +59,13 @@ house's provenance essay crossed with an Islamic manuscript.
 
 ## 3. THE NUMBERS (authoritative — from `museum/dist/watches.json`)
 
-- **46** timepieces
-- **9** maisons: Patek Philippe (12), Rolex (12), Audemars Piguet (6), F.P. Journe (6),
-  Richard Mille (5), Artisans de Genève (2), H. Moser & Cie (1), Lederer (1),
+- **39** timepieces
+- **9** maisons: Rolex (12), Patek Philippe (10), Audemars Piguet (5), F.P. Journe (4),
+  Richard Mille (3), Artisans de Genève (2), H. Moser & Cie (1), Lederer (1),
   Xhevdet Rexhepi (1)
-- **1954 – 2025**; 3 pieces undated
-- **39** photographs of His Highness with the piece · **7** portrait pairings
+- **1954 – 2025**; 2 pieces undated
+- **39** photographs of His Highness wearing the piece · **0** portrait pairings
+- **8** further records wait in `museum/source-media/awaiting-photograph.json` (§5)
 
 > **There is no Tudor in this collection.** The post naming one shows a different man.
 > Earlier drafts of this file claimed 33 pieces and 9 maisons including Tudor — a different,
@@ -79,16 +80,30 @@ house's provenance essay crossed with an Islamic manuscript.
 ```bash
 cd museum
 npm ci
-npm test                 # gates + 49 unit tests — must be green before any push
+npm test                 # gates + 50 unit tests — must be green before any push
 npm start                # serves dist/ on :3000
-node scripts/build-pages.mjs        # regenerates the five HTML pages from one template
-MUSEUM_URL=http://127.0.0.1:3000 npm run test:rendered   # 160 real-browser checks
+node scripts/build-pages.mjs        # regenerates the six HTML pages from one template
+MUSEUM_URL=http://127.0.0.1:3000 npm run test:rendered   # 192 real-browser checks
+# faster: QA_SHARD=1/4 … 4/4 in parallel, each with its own MUSEUM_QA_DIR
 ```
 
-- The five pages are generated from `scripts/build-pages.mjs`. **Edit the generator, not the
+- The six pages are generated from `scripts/build-pages.mjs`. **Edit the generator, not the
   generated HTML**, or your change dies at the next build.
 - `dist/app.js` is the runtime; `dist/royal.js` is the motion layer; `dist/watch3d.js` is the
-  3D anatomy watch, bundled by `scripts/build-watch3d.mjs` from `scripts/watch3d.src.js`.
+  3D anatomy watch, bundled by `scripts/build-watch3d.mjs` from `scripts/watch3d.src.js`;
+  `dist/vitrine3d.js` is built the same way from `scripts/vitrine3d.src.js`.
+- **Inside the watch** (`#journey`, The Craft) is a scroll film: the page's scroll drives the 3D
+  watch through `SHOTS`. It is revealed only with WebGL2 and motion allowed; everyone else gets
+  the page without it. One WebGL context is moved between stages, never duplicated.
+- **`.paper` keeps `opacity:.999`.** At exactly 1 the compositor paints a frozen black band behind
+  the sticky bar. The gate checks it. The grain's strength lives in `grain.png`, not in CSS.
+- **The makers' photographs** (`dist/assets/studio/`, built by `scripts/build_studio_media.py`) come second, always:
+  on a folio they are the thumbnails after his photograph, and on the home page («في الضوء», `#light`) every
+  scene carries his photograph with that same piece. Only an exact-reference match is listed, credited to the
+  maker. They are the makers' copyright; remove one if its maker asks. The script also re-sets the watch half
+  of ten royal images at 1600 px from the maker's file; his half is only enlarged.
+- **His official photographs** (`dist/images/sheikh/official/`, `scripts/build_official_media.py`) come from
+  ammarbinhumaid.ae. Only photographs of him alone; never name a watch seen in one without identifying it.
 - Royal imagery is built by `scripts/build_royal_media.py` into `dist/assets/royal/`; then
   `scripts/build-essays.mjs` (complication essays), `scripts/build-variants.mjs` (phone-sized
   AVIF/WebP, `royalSrcset`), `scripts/build-pages.mjs`. Fonts: `scripts/build-fonts.mjs`.
@@ -107,16 +122,26 @@ MUSEUM_URL=http://127.0.0.1:3000 npm run test:rendered   # 160 real-browser chec
   Rashid bin Humaid bin Rashid, the Tudor post, the "Time Keeper" publisher mark; three
   specific refused photographs, blocked by SHA-256 so a rename does not slip past; and any
   wear claim without a photograph of His Highness.
-- **Every piece shown with His Highness**, with a declared pairing and a provenance trail.
+- **Every piece shown in a photograph of His Highness wearing it** (owner, 21 Dec 2026): one photograph per piece, never shared between pieces, never an official portrait beside a watch he is not wearing. Pieces without such a photograph live in `museum/source-media/awaiting-photograph.json` until one is found.
+  The 21 Dec 2026 hunt (`checked` in that file) found none for the seven records withdrawn then: the McLaren W1 and
+  lineSport posts show other men, the FFC post's wrist watch is too small to identify, and the shell cannot download
+  from Instagram. Restore a record only from a clear photograph of him wearing that exact watch, with a credit.
+- **3D stages own the wheel** — every 3D stage (`#watchStage`, `#vStage`, `#sheet3dWrap`) carries `data-lenis-prevent`; without it the
+  smooth-scroll library scrolls the page while the wheel zooms the watch. The sheet's photo and 3D stage are sized from the window height
+  so the "View in 3D" button never sits under the bottom bar.
+- **Arabic numerals** — years, dates and measurements in Arabic text use Eastern Arabic digits (٤١ مم); reference and calibre codes stay Latin.
+- **The technical record** — `SPEC_GAPS` (10) must equal the number of folios without a power reserve or
+  complications line. Fill a gap only from the maker's own figure, then lower the number.
 - **Arabic-first**, RTL, both registers present on every page.
 - **WCAG AAA contrast**, including against the marbled-paper shader's darkest vein.
 - **Three easing curves only**, the same in CSS and GSAP.
 - **Weight budgets** — page scripts ≤ 84 KB gzip; the 3D watch ≤ 160 KB, loaded on demand.
 - **The film rule** — one film, on the Collection page only, nothing from the video host
   loading until a visitor presses play.
+  Exception (owner, 20 Dec 2026): one ambient film of our own render on /vitrine/, muted, looping, no controls.
 
 `scripts/verify-language.mjs` guards the bilingual register. `scripts/verify-rendered.mjs`
-runs 160 checks in a real browser across both languages, 8 viewports and both motion modes.
+runs 192 checks in a real browser: 6 pages, both languages, 8 viewports, both motion modes.
 
 ---
 
@@ -135,16 +160,11 @@ runs 160 checks in a real browser across both languages, 8 viewports and both mo
 
 ## 7. OPEN — NEEDS THE OWNER
 
-- [ ] **Review draft PR #48 and say whether to merge.** The 3D watch now zooms and isolates
-      one part at a time, 17 royal composites carry their sources' real resolution, and the
-      technical record's gaps are held by a ratchet. Tested, not merged, not live.
-      (PR #43 — the films, the written story, the corrected royal imagery, the 3D anatomy
-      watch and the content-integrity gate — **merged on 20 Dec 2026** as `bdfc962`.)
-- [ ] **36 folios still carry no power reserve and/or no complications line.** Each needs a
-      primary source for its calibre; secondary sources disagree (the Rolex 4130 is quoted at
-      both 70 and 72 hours). `SPEC_GAPS` in `verify-museum.mjs` must be lowered as each lands.
-- [ ] **Only 4 distinct photographs of His Highness stand in for 7 portrait pairings.**
-      `PORTRAIT_REUSE = 2` caps the reuse; more material would end it.
+- [ ] **Say whether `feat/one-salon` goes to `main`**, and then to the live snapshot.
+- [ ] **10 folios still have a gap** in power reserve or complications: the vintage Daytonas, the
+      Day-Date 18239 (published as both 44 and 48 hours), the customised pieces, the Rolex 6100,
+      and the RM 67-02 (time only).
+- [ ] A photograph of him wearing each of the 8 waiting pieces, if one exists.
 - [ ] Retire the `MOATH123` password (§6).
 - [ ] The `…-6264-green-strap` and `…-6241-john-player-special` images look like one watch;
       both carry `identityReview`. Needs his word, or an expert's.
@@ -157,6 +177,8 @@ runs 160 checks in a real browser across both languages, 8 viewports and both mo
       and from the Sept 2026 set — **Breitling** Avenger Blackbird (a 9th maison),
       Rolex **Day-Date "Puzzle"**, Patek ref. **1463 "Tasti Tondi"**,
       and a **Cartier** Tank, salmon dial, plus a second steel Tank (a 10th maison).
+      The September ledger (`museum/docs/SIGHTING_LEADS.md`) adds a Patek **5016P-018**, a
+      **Greubel Forsey** GMT Sport and an F.P. Journe **Chronographe FB**.
       `patron.jpg`'s own caption also named a **Cartier Crash** the ledger has never held.
       Treat every one as a lead, not a provenance (§8).
 - [ ] `docs/assets/emblem.png` — an authentic official Ajman emblem. Never generate one.

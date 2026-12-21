@@ -37,7 +37,7 @@ for (const route of ['home', 'collection', 'biography', 'exhibition', 'watchmaki
     assert.equal(doc.documentElement.lang, lang);
     assert.equal(doc.documentElement.dir, lang === 'ar' ? 'rtl' : 'ltr');
     if (route === 'home') { assert.equal(doc.querySelectorAll('#grid .card').length, 6); assert.equal(doc.querySelectorAll('#featuredGrid .card').length, 3); }
-    if (route === 'collection') assert.equal(doc.querySelectorAll('#grid .card').length, 46);
+    if (route === 'collection') assert.equal(doc.querySelectorAll('#grid .card').length, 39);
     assert.equal(doc.querySelector('#menu').getAttribute('aria-expanded'), 'false');
     dom.window.close();
   });
@@ -50,8 +50,8 @@ test('Arabic is the default and the language switch is complete', async () => {
   assert.equal(doc.querySelector('#featuredGrid .maison').textContent, 'رولكس');
   doc.querySelector('#lang').click();
   assert.equal(doc.documentElement.dir, 'ltr');
-  assert.equal(doc.querySelector('#featuredTitle').textContent, 'Three Timepieces. Three Expressions of Time.');
-  assert.equal(doc.querySelector('#filmTitle').textContent, 'When a Moment Deserves to Last.');
+  assert.equal(doc.querySelector('#featuredTitle').textContent, 'Three timepieces. Three expressions of time.');
+  assert.equal(doc.querySelector('#filmTitle').textContent, 'When a moment deserves to last.');
   assert.equal(doc.querySelector('#featuredGrid .maison').textContent, 'Rolex');
   assert.equal(doc.querySelector('#lang').textContent, 'عربي');
   assert.equal(dom.window.localStorage.getItem('museum-language'), 'en');
@@ -70,7 +70,9 @@ test('every rendered timepiece image shows His Highness', async () => {
     const { dom, doc } = await mount(route, 'ar');
     const srcs = [...doc.querySelectorAll('main img')].map(i => i.getAttribute('src'));
     assert.ok(srcs.length > 0);
-    for (const src of srcs) assert.match(src, /^\/(images\/sheikh|images\/sheikh-examining-watches|assets\/royal\/)/, `${route}: ${src}`);
+    // the makers' macro photographs are allowed only beside his own photograph with the piece
+    for (const src of srcs.filter(s => !s.startsWith('/assets/studio/light-'))) assert.match(src, /^\/(images\/sheikh|images\/sheikh-examining-watches|assets\/royal\/)/, `${route}: ${src}`);
+    for (const img of doc.querySelectorAll('main img[src^="/assets/studio/"]')) assert.ok(img.closest('.light-scene')?.querySelector('.light-open img[src^="/assets/royal/"]'), img.getAttribute('src'));
     dom.window.close();
   }
 });
@@ -91,21 +93,19 @@ for (const lang of ['ar', 'en'])
     dom.window.close();
   });
 
-test('portrait pairings are labelled honestly', async () => {
+test('every piece is shown in a photograph of His Highness wearing it (21 Dec 2026 directive)', async () => {
   const { dom, doc } = await mount('collection', 'en');
-  const portrait = data.watches.find(w => w.royalPairing === 'portrait');
+  assert.ok(data.watches.every(w => w.royalPairing === 'photograph'));
+  assert.equal(new Set(data.watches.map(w => w.royalImage)).size, data.watches.length);
   const photo = data.watches.find(w => w.royalPairing === 'photograph');
-  doc.querySelector(`[data-watch="${portrait.slug}"]`).click();
-  assert.match(doc.querySelector('.pairing').textContent, /official portrait/i);
-  doc.querySelector('#detailClose').click();
   doc.querySelector(`[data-watch="${photo.slug}"]`).click();
-  assert.match(doc.querySelector('.pairing').textContent, /with the timepiece/);
+  assert.match(doc.querySelector('.pairing').textContent, /wearing this timepiece/);
   dom.window.close();
 });
 
 test('Arabic detail shows no English words in name, maison or reference readings', async () => {
   const { dom, doc } = await mount('collection', 'ar');
-  for (const slug of ['fp-journe-tourbillon-souverain', 'artisans-de-geneve-la-montoya-platinum-challenge', 'lederer-cic-39-inverto-titanium', 'fp-journe-linesport-chronographe-rattrapante']) {
+  for (const slug of ['fp-journe-tourbillon-souverain', 'artisans-de-geneve-la-montoya-platinum-challenge', 'lederer-cic-39-inverto-titanium', 'fp-journe-chronographe-monopoussoir-rattrapante-titanium']) {
     doc.querySelector(`[data-watch="${slug}"]`).click();
     const text = ['#detailTitle', '.sheet-copy .maison', '.sheet-copy .ref'].map(s => doc.querySelector(s).textContent).join(' ');
     assert.doesNotMatch(text, /[a-z]{3,}/, slug + ': ' + text);
@@ -125,7 +125,7 @@ test('filters, search, empty state, zoom and RTL keyboard navigation', async () 
   assert.ok(doc.querySelector('.empty'));
   input.value = ''; input.dispatchEvent(new w.Event('input'));
   doc.querySelector('[data-brand="all"]').click();
-  assert.equal(doc.querySelectorAll('.card').length, 46);
+  assert.equal(doc.querySelectorAll('.card').length, 39);
   doc.querySelector('.card').click();
   doc.querySelector('#zoom').click();
   assert.equal(doc.querySelector('#zoom').getAttribute('aria-pressed'), 'true');
@@ -154,7 +154,7 @@ test('detail links known complications to watchmaking definitions', async () => 
     ['richard-mille-rm-26-02-tourbillon-evil-eye', '/watchmaking/#complication-tourbillon'],
     ['patek-philippe-perpetual-calendar-5271p-blue-sapphire', '/watchmaking/#complication-perpetual-calendar'],
     ['patek-philippe-grand-complications-minute-repeater', '/watchmaking/#complication-minute-repeater'],
-    ['richard-mille-rm-65-01-automatic-split-seconds-chronograph-mclaren-w1', '/watchmaking/#complication-rattrapante']
+    ['fp-journe-chronographe-monopoussoir-rattrapante-titanium', '/watchmaking/#complication-rattrapante']
   ]) {
     doc.querySelector(`[data-watch="${slug}"]`).click();
     assert.ok([...doc.querySelectorAll('.complication-guide-tags a')].some(a => a.getAttribute('href') === href), `${slug} → ${href}`);
@@ -169,7 +169,7 @@ test('failure offers a working retry', async () => {
   w.fetch = async () => ({ ok: true, json: async () => structuredClone(data) });
   doc.querySelector('#retry').click();
   await new Promise(r => setImmediate(r));
-  assert.equal(doc.querySelectorAll('.card').length, 46);
+  assert.equal(doc.querySelectorAll('.card').length, 39);
   assert.equal(doc.querySelector('#retry').hidden, true);
   dom.window.close();
 });
@@ -227,12 +227,12 @@ for (const lang of ['ar', 'en'])
 test('watchmaking guide is bilingual and keeps the owner phrase', async () => {
   const { dom, doc } = await mount('watchmaking', 'ar');
   assert.equal(doc.documentElement.dir, 'rtl');
-  assert.match(doc.querySelector('.craft-hero h1').textContent, /تتجاوز الزمن/);
+  assert.match(doc.querySelector('.craft-hero h1').textContent, /يصير الوقتُ صنعةً/);
   assert.equal(doc.querySelector('.craft-manifesto').textContent, 'واحدةٌ من قِلّة.');
   assert.equal(doc.querySelectorAll('.anatomy-grid article').length, 14);
   assert.equal(doc.querySelectorAll('.complication-list article').length, 9);
   doc.querySelector('#lang').click();
-  assert.equal(doc.querySelector('.craft-hero h1').textContent.trim(), 'Timeless timepieces.');
+  assert.equal(doc.querySelector('.craft-hero h1').textContent.trim(), 'Where time becomes craft.');
   assert.equal(doc.querySelector('.craft-manifesto').textContent.trim(), 'One of not many');
   const names = [...doc.querySelectorAll('.complication-list h3')].map(x => x.textContent);
   for (const n of ['Tourbillon', 'Dual Time & GMT', 'Split-seconds Chronograph / Rattrapante']) assert.ok(names.includes(n), n);
@@ -246,7 +246,7 @@ test('royal biography keeps Gregorian dates with Arabic-Indic years', async () =
   assert.equal(times[0].textContent, '١٩٦٩');
   assert.equal(times[0].getAttribute('datetime'), '1969');
   assert.equal(doc.querySelectorAll('.records article').length, 3);
-  assert.match(doc.querySelector('#royalChaptersTitle').textContent, /المكان/);
+  assert.match(doc.querySelector('#royalChaptersTitle').textContent, /مكانٌ/);
   doc.querySelector('#lang').click();
   assert.equal(times[0].textContent, '1969');
   assert.match(doc.querySelector('#royalChaptersTitle').textContent, /lasting interest/);
@@ -266,7 +266,7 @@ test('menu opens, labels itself and closes on Escape', async () => {
 });
 
 test('every record carries a royal image and a declared pairing', () => {
-  assert.equal(data.watches.length, 46);
+  assert.equal(data.watches.length, 39);
   for (const w of data.watches) {
     assert.match(w.royalImage, /^\/assets\/royal\/.+\.webp$/, w.slug);
     assert.ok(['photograph', 'portrait'].includes(w.royalPairing), w.slug);
@@ -411,8 +411,8 @@ test('an era link opens the time machine on its decade', async () => {
 });
 
 test('six crown pieces, each shown with His Highness and numbered in the reading', async () => {
-  const crowns = ['rolex-6100-chinese-dragon-cloisonne', 'rolex-daytona-6263-quraysh-hawk', 'patek-philippe-minute-repeater-tourbillon-3939hp',
-    'fp-journe-ffc-francis-ford-coppola-calibre-13003', 'richard-mille-rm-68-01-tourbillon-cyril-kongo', 'patek-philippe-nautilus-5711-1300a-olive-green'];
+  const crowns = ['rolex-6100-chinese-dragon-cloisonne', 'rolex-daytona-6263-quraysh-hawk', 'audemars-piguet-royal-oak-flying-tourbillon-salmon-26530ti',
+    'fp-journe-tourbillon-souverain-red-dial', 'richard-mille-rm-68-01-tourbillon-cyril-kongo', 'patek-philippe-nautilus-5711-1300a-olive-green'];
   const { dom, doc } = await mount('home', 'ar');
   const stages = [...doc.querySelectorAll('#crownPieces .crown-stage')];
   assert.deepEqual(stages.map(s => s.dataset.watch), crowns);
@@ -423,6 +423,23 @@ test('six crown pieces, each shown with His Highness and numbered in the reading
   assert.match(doc.querySelector('#crownPieces').textContent, /The rarity of survival/);
   doc.querySelectorAll('#crownPieces .crown-stage')[3].click();
   assert.equal(doc.querySelector('#detailTitle').textContent, data.watches.find(x => x.slug === crowns[3]).nameEn);
+  dom.window.close();
+});
+
+test('a folio leads with his photograph, then offers the maker views, credited', async () => {
+  const { dom, doc } = await mount('collection', 'en');
+  doc.querySelector('[data-watch="patek-philippe-nautilus-perpetual-calendar-5740"]').click();
+  const views = [...doc.querySelectorAll('#views .view')];
+  assert.equal(views.length, 5);
+  assert.equal(views[0].getAttribute('aria-pressed'), 'true');
+  assert.match(doc.querySelector('#zoom img').getAttribute('src'), /^\/assets\/royal\//);
+  views[2].click();
+  assert.match(doc.querySelector('#zoom img').getAttribute('src'), /studio\/patek-philippe-nautilus-perpetual-calendar-5740-dial-1600\.webp$/);
+  assert.match(doc.querySelector('#viewCredit').textContent, /Patek Philippe/);
+  assert.equal(views[2].getAttribute('aria-pressed'), 'true');
+  views[0].click();
+  assert.match(doc.querySelector('#zoom img').getAttribute('src'), /^\/assets\/royal\//);
+  assert.doesNotMatch(doc.querySelector('#viewCredit').textContent, /Patek/);
   dom.window.close();
 });
 

@@ -27,7 +27,7 @@
     "framework": "static-html-css-js-data",
     "publicHost": "railway",
     "referenceLegacyRoot": "docs",
-    "recordCount": 46,
+    "recordCount": 39,
     "productionEntry": "/",
     "routes": [
       "/",

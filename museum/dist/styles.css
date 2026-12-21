@@ -39,15 +39,18 @@
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:var(--header);background:var(--paper)}
 /* the marbled paper (royal.js) sits behind everything once it has drawn its first frame */
-.paper{position:fixed;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none}
+/* .999, not 1: at full opacity browsers skip the strip hidden by an opaque sticky bar, but apply the skip
+   upside down to a WebGL canvas, and a black band opens at the foot of the page */
+.paper{position:fixed;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none;opacity:.999}
 html.has-paper body{background:transparent}
 /* Lenis owns the wheel when motion is allowed */
 html.lenis,html.lenis body{height:auto}
 .lenis.lenis-smooth{scroll-behavior:auto!important}
 .lenis.lenis-smooth [data-lenis-prevent]{overscroll-behavior:contain}
 .lenis.lenis-stopped{overflow:hidden}
-/* film grain: the glue that makes paper, gold and photograph one surface */
-html::after{content:'';position:fixed;inset:-10%;z-index:95;pointer-events:none;opacity:.035;background:url('/assets/grain.png') repeat;animation:grain 1.2s steps(4) infinite}
+/* film grain: the glue that makes paper, gold and photograph one surface. Its faintness is in
+   the image's own alpha, so no compositor can ever show it at full strength */
+html::after{content:'';position:fixed;inset:-10%;z-index:95;pointer-events:none;background:url('/assets/grain.png') repeat;animation:grain 1.2s steps(4) infinite}
 @keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-2%,1%)}50%{transform:translate(1%,-2%)}75%{transform:translate(-1%,2%)}to{transform:translate(0,0)}}
 /* words rise from behind their own line; Arabic is split by word only */
 .w{display:inline-block;vertical-align:top}
@@ -379,10 +382,17 @@ dialog.sheet::backdrop{background:rgba(15,15,14,.6)}
 .sheet-layout{display:grid;max-width:var(--max);margin:0 auto}
 @media (min-width:980px){.sheet-layout{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);min-height:100%}}
 .sheet-visual{background:var(--stone);display:grid;place-items:center;padding:clamp(1rem,3vw,2.5rem);position:relative}
-@media (min-width:980px){.sheet-visual{position:sticky;top:0;height:calc(100svh - var(--header) - 72px)}}
+@media (min-width:980px){.sheet-visual{position:sticky;top:0;height:calc(100svh - var(--header) - 72px);place-items:start center;overflow-y:auto;overscroll-behavior:contain}
+  .sheet-visual>div{margin-block:auto;width:100%;display:grid;justify-items:center}
+  /* the photograph and the 3D stage leave room for the caption and the "View in 3D" button beneath them,
+     so neither slides under the sheet's bottom bar on a laptop-height window */
+  .sheet-visual .zoom,.sheet-visual .sheet-3d-wrap{max-width:clamp(300px,calc(100svh - var(--header) - 72px - 5rem - 7rem),720px)}}
 .zoom{position:relative;display:block;width:100%;max-width:min(78vh,720px);overflow:hidden;cursor:zoom-in}
 .zoom img{width:100%;aspect-ratio:1;object-fit:cover;transition:transform .7s var(--ease)}
-.zoom[aria-pressed=true]{cursor:zoom-out}
+.zoom[aria-pressed=true]{cursor:grab;touch-action:none}
+.zoom[hidden]{display:none}
+.zoom.panning{cursor:grabbing}
+.zoom.panning img{transition:none}
 .zoom[aria-pressed=true] img{transform:scale(1.9);transform-origin:var(--zx,50%) var(--zy,50%)}
 .zoom-hint{margin:.9rem 0 0;font:400 .68rem/1 'Jost',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-2);text-align:center}
 :root[lang=ar] .zoom-hint{font:400 .88rem/1 'IBM Plex Sans Arabic',sans-serif;letter-spacing:0}
@@ -444,6 +454,7 @@ dialog.sheet::backdrop{background:rgba(15,15,14,.6)}
 @media (min-width:980px){.portrait-hero{grid-template-columns:1fr 1fr}}
 .portrait-hero figure{margin:0;min-height:62svh;position:relative}
 .portrait-hero figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%}
+@media (min-width:980px){.portrait-hero figure img{-webkit-mask-image:linear-gradient(to left,transparent 0,#000 16%);mask-image:linear-gradient(to left,transparent 0,#000 16%)}:root[dir=rtl] .portrait-hero figure img{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 16%);mask-image:linear-gradient(to right,transparent 0,#000 16%)}}
 .portrait-hero .words{display:flex;flex-direction:column;justify-content:center;padding:clamp(2.5rem,7vw,6rem) var(--gutter)}
 .portrait-hero h1{margin-bottom:1rem}
 .portrait-hero .role{color:var(--gold);margin-bottom:2rem}
@@ -456,6 +467,7 @@ blockquote.epigraph{margin:2rem auto 0;padding:0;border:none;max-width:640px}
 .epigraph .verse{font:400 1.55rem/2 'Amiri','Cormorant Garamond',serif;color:var(--ink);margin:0 0 .4rem}
 .epigraph .verse-rendering{font:italic 300 .95rem/1.6 var(--serif);color:var(--ink-2);margin:0 0 2.1rem}
 .epigraph .verse-rendering:last-child{margin-bottom:0}
+:root[lang=ar] .epigraph .verse-rendering{display:none}
 .records{display:grid;gap:0;max-width:var(--max);margin:3rem auto 0;border-top:1px solid var(--hair)}
 @media (min-width:900px){.records{grid-template-columns:repeat(3,1fr)}}
 .records article{padding:2rem clamp(0rem,2vw,2rem) 2rem 0;border-bottom:1px solid var(--hair)}
@@ -572,14 +584,40 @@ blockquote.epigraph{margin:2rem auto 0;padding:0;border:none;max-width:640px}
 .stage-inner.flipped .face.front,.stage-inner:not(.flipped) .face.back{pointer-events:none}
 @media (prefers-reduced-motion:reduce){.stage-inner{transition:none}}
 /* the 3D watch replaces the drawing once it loads */
-.stage3d{display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+.stage3d{display:block;width:100%;height:100%;touch-action:none;cursor:grab;outline:none}
 .stage3d:active{cursor:grabbing}
-.stage.has-3d{max-width:none;perspective:none}
+.stage.has-3d{max-width:none;perspective:none;background:radial-gradient(circle at 50% 44%,#262d3d 0,#14171f 48%,#0b0c10 100%)}
 .stage.has-3d .stage-inner{display:none}
 .stage-hint{display:none;text-align:center;margin:.25rem 0 0;color:var(--ink-2);font:400 .72rem/1.4 'Jost',sans-serif;letter-spacing:.14em;text-transform:uppercase}
 :root[lang=ar] .stage-hint{font:400 .85rem/1.5 'IBM Plex Sans Arabic',sans-serif;letter-spacing:0}
 .stage.has-3d~.stage-hint{display:block}
 @media (min-width:980px){.anatomy-layout{grid-template-columns:minmax(380px,46%) 1fr}}
+/* inside the watch: one dark room, held still while the page scrolls the watch open */
+.journey{position:relative;height:640vh;background:#0b0c10;color:var(--moon)}
+.journey[hidden]{display:none}
+.journey-room{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#232a39 0,#12151c 46%,#0b0c10 82%)}
+.journey-stage{position:absolute;inset:0}
+.journey-stage .stage3d{touch-action:auto}
+.journey-room::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top,rgba(9,10,13,.85) 0,rgba(9,10,13,0) 17%),linear-gradient(to bottom,rgba(9,10,13,.8) 0,rgba(9,10,13,.45) 72px,rgba(9,10,13,0) 150px),linear-gradient(to right,rgba(9,10,13,.94) 0,rgba(9,10,13,.86) 26%,rgba(9,10,13,0) 52%)}
+:root[dir=rtl] .journey-room::after{background:linear-gradient(to top,rgba(9,10,13,.85) 0,rgba(9,10,13,0) 17%),linear-gradient(to bottom,rgba(9,10,13,.8) 0,rgba(9,10,13,.45) 72px,rgba(9,10,13,0) 150px),linear-gradient(to left,rgba(9,10,13,.94) 0,rgba(9,10,13,.86) 26%,rgba(9,10,13,0) 52%)}
+.journey-words{position:absolute;z-index:2;inset-block:0;inset-inline-start:var(--gutter);width:min(26rem,31vw);display:grid;align-items:center;pointer-events:none}
+.journey-line{grid-area:1/1;opacity:0;transform:translateY(28px);transition:opacity .5s var(--ease-ambient),transform .9s var(--ease-entry)}
+.journey-line.past{transform:translateY(-28px)}
+.journey-line.on{opacity:1;transform:none;transition-delay:.12s}
+.journey-line h2,.journey-line h3{margin:0 0 1rem;font:300 clamp(2rem,3.5vw,3.4rem)/1.18 var(--serif);color:var(--moon);text-wrap:balance}
+:root[lang=ar] .journey-line h2,:root[lang=ar] .journey-line h3{font-weight:400;line-height:1.45}
+.journey-line p{margin:0;text-wrap:pretty;color:var(--moon-2);font-size:1.05rem;line-height:1.85}
+.journey-foot{position:absolute;z-index:2;inset-inline:var(--gutter);bottom:1.1rem;margin:0;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 2rem;color:var(--moon-2);font-size:.82rem}
+.journey-foot .link{color:var(--moon);min-height:44px}
+.journey-thread{position:absolute;z-index:3;inset-inline:0;bottom:0;height:2px;background:var(--gold);transform:scaleX(var(--p,0));transform-origin:left}
+:root[dir=rtl] .journey-thread{transform-origin:right}
+@media (max-width:979px){
+.journey{height:560vh}
+.journey-room::after,:root[dir=rtl] .journey-room::after{background:linear-gradient(to bottom,rgba(9,10,13,.8) 0,rgba(9,10,13,.45) 72px,rgba(9,10,13,0) 150px),linear-gradient(to top,rgba(9,10,13,.95) 0,rgba(9,10,13,.9) 27%,rgba(9,10,13,0) 47%)}
+.journey-words{inset-block:auto 6.25rem;inset-inline:var(--gutter);width:auto;align-items:end}
+.journey-line h2,.journey-line h3{margin-bottom:.4rem}
+.journey-line p{font-size:1rem;line-height:1.7}
+}
 /* phones: the chapter bar no longer follows the reader, so the watch can sit under the
    masthead on an opaque ground and never shows the text scrolling behind it */
 @media (max-width:979px){
@@ -762,12 +800,9 @@ blockquote.epigraph{margin:2rem auto 0;padding:0;border:none;max-width:640px}
 :root[lang=ar] .stage-controls button{font:500 .92rem/1 'IBM Plex Sans Arabic',sans-serif;letter-spacing:0}
 .stage-controls button:hover{border-color:var(--ink)}
 .stage-controls button[aria-pressed=true]{border-color:var(--bronze);color:var(--bronze)}
+.stage-controls .zoom-pair{display:inline-flex;gap:.5rem}
 .stage-controls .explode{display:flex;align-items:center;gap:.6rem;min-height:44px;color:var(--ink-2);font-size:.9rem}
 .stage-controls input[type=range]{inline-size:8.5rem;accent-color:var(--bronze)}
-.stage-controls .loupe{display:flex;align-items:center;gap:.35rem}
-.stage-controls .loupe button{min-inline-size:44px;padding:.55rem .7rem;font-size:1rem;line-height:1}
-.stage-controls .loupe output{min-inline-size:3.2rem;text-align:center;color:var(--ink-2);font:400 .82rem/1 'Jost',sans-serif;font-variant-numeric:tabular-nums}
-:root[lang=ar] .stage-controls .loupe output{font-family:'IBM Plex Sans Arabic',sans-serif}
 .callout-fr{display:block;margin-top:.3rem;color:var(--ink-2);font:italic 400 1rem/1.4 var(--serif)}
 .callout-craft{display:block;margin-top:.75rem;color:var(--ink-2);font-size:.95rem;line-height:1.75}
 .callout-craft b,.callout-links b{color:var(--bronze);font-weight:500;margin-inline-end:.4rem}
@@ -783,7 +818,7 @@ picture{display:contents}
 .royal-hero-slide{position:absolute;inset:0;opacity:0;transition:opacity 1.8s var(--ease-ambient);will-change:opacity}
 .royal-hero-slide.is-active{opacity:1;z-index:1}
 .hero-media .royal-hero-slide img{animation:none}
-.royal-hero-slide .ambient{position:absolute;inset:-8%;width:116%;height:116%;object-fit:cover;opacity:.7}
+.royal-hero-slide .ambient{position:absolute;inset:-8%;width:116%;max-width:none;height:116%;object-fit:cover;opacity:.7}
 .royal-hero-slide .slide{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 50%;transform:scale(1)}
 .royal-hero-slide.portrait .slide{object-fit:cover;object-position:50% 18%}
 .royal-hero-slide.is-active .slide{animation:kenburns 9s var(--ease-ambient) both}
@@ -800,7 +835,7 @@ picture{display:contents}
 .hero-dots i.on{width:32px;background:var(--gold)}
 .hero-pause{min-height:44px;min-width:44px;padding:.4rem .8rem;background:none;border:1px solid rgba(243,239,231,.3);color:var(--moon);font:400 .72rem/1 'Jost',sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
 :root[lang=ar] .hero-pause{font:500 .88rem/1 'IBM Plex Sans Arabic',sans-serif;letter-spacing:0}
-.hero-verse{margin:1.1rem auto 0;max-width:30ch;color:var(--moon-2);font:400 1.2rem/1.9 'Amiri',serif;text-align:center}
+.hero-verse{margin:1.1rem auto 1.6rem;max-width:30ch;color:var(--moon-2);font:400 1.2rem/1.9 'Amiri',serif;text-align:center}
 :root[lang=en] .hero-verse{font:italic 400 1.15rem/1.7 var(--serif)}
 @media (prefers-reduced-motion:reduce){.royal-hero-slide{transition:none}.royal-hero-slide.is-active .slide{animation:none}}
 .hero-pause,.hero-piece{white-space:nowrap}
@@ -822,7 +857,7 @@ picture{display:contents}
 .v-stage.is-changing canvas{opacity:0;transition-duration:.18s}
 .v-veil{position:absolute;inset:0;z-index:1;display:grid;place-items:center;margin:0;pointer-events:none;font:400 1rem/1.6 var(--sans);color:var(--ink-2)}
 .v-rail{position:absolute;z-index:2;top:calc(var(--header) + 1.25rem);inset-inline-start:var(--gutter);display:flex;flex-direction:column;gap:.5rem}
-.v-rail button{position:relative;width:60px;height:84px;padding:0;border:0;background:none;cursor:pointer;opacity:.78;transition:opacity var(--hover),transform var(--hover)}
+.v-rail button{position:relative;--h:clamp(50px,calc((100svh - var(--header) - 23.5rem) / 6),84px);height:var(--h);width:max(44px,calc(var(--h) * .714));padding:0;border:0;background:none;cursor:pointer;opacity:.78;transition:opacity var(--hover),transform var(--hover)}
 .v-rail button:hover,.v-rail button[aria-current="true"]{opacity:1}
 .v-rail button:hover{transform:scale(1.04)}
 .v-rail button::after{content:"";position:absolute;inset-block:14%;inset-inline-end:-6px;width:1.5px;background:var(--bronze);transform:scaleY(0);transition:transform .3s var(--ease-entry)}
@@ -840,7 +875,7 @@ picture{display:contents}
 .v-worn figcaption{font:400 .82rem/1.4 var(--sans);color:var(--ink-2)}
 .v-record{background:none;border:0;padding:0;cursor:pointer;font:inherit;color:var(--ink)}
 .v-tools{position:absolute;z-index:2;inset-inline-end:var(--gutter);bottom:clamp(1.25rem,4vh,2.75rem);display:flex;flex-direction:column;gap:.5rem}
-.v-tools button{width:42px;height:42px;border-radius:50%;border:1px solid var(--hair);background:rgba(246,243,238,.86);color:var(--ink);font:300 1.25rem/1 var(--sans);cursor:pointer;transition:background var(--hover),border-color var(--hover)}
+.v-tools button{width:44px;height:44px;border-radius:50%;border:1px solid var(--hair);background:rgba(246,243,238,.86);color:var(--ink);font:300 1.25rem/1 var(--sans);cursor:pointer;transition:background var(--hover),border-color var(--hover)}
 .v-tools button:hover{background:var(--white);border-color:var(--ink-2)}
 .v-hint{position:absolute;z-index:2;top:calc(var(--header) + 1.4rem);left:50%;transform:translateX(-50%);margin:0;padding:.45rem .9rem;border-radius:999px;background:rgba(246,243,238,.86);font:400 .8rem/1.4 var(--sans);color:var(--ink-2);white-space:nowrap;pointer-events:none;transition:opacity .8s var(--ease-ambient)}
 .v-hint.is-gone{opacity:0}
@@ -855,7 +890,7 @@ picture{display:contents}
   .v-caption{bottom:1.9rem}
   .v-worn img{width:44px;height:44px}
   .v-tools{bottom:1.9rem}
-  .v-tools button{width:38px;height:38px}
+
 }
 @media (prefers-reduced-motion:reduce){.v-stage canvas,.v-hint,.v-rail button{transition:none}}
 /* ————— motion pass (Dec 2026): procession, rosette, progress line, shimmer, stagger ————— */
@@ -919,3 +954,115 @@ picture{display:contents}
   .title::after{transform:none!important}
 }
 @media (forced-colors:active){.rosette,.progress-line{display:none}.hero h1 em{color:CanvasText;background:none}}
+
+/* ————— In Your Hands: the opening film, in the manner of the maisons' collection pages ————— */
+.v-film{position:relative;height:calc(100svh - var(--header));min-height:520px;overflow:hidden;background:#101114;color:#f4f1ea;isolation:isolate}
+.v-film-media{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%;z-index:-2}
+.v-film::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(10,10,12,.3) 0%,rgba(10,10,12,0) 26%,rgba(10,10,12,0) 44%,rgba(10,10,12,.55) 66%,rgba(10,10,12,.86) 100%)}
+.v-film-copy{position:absolute;inset-inline:var(--gutter);bottom:clamp(2.5rem,8vh,5.5rem);display:flex;flex-direction:column;align-items:center;text-align:center}
+.v-film-down{color:inherit;text-decoration:none;font-size:1.1rem;line-height:1;margin-bottom:1.1rem;opacity:.9;animation:vNudge 2.6s var(--ease-ambient) infinite}
+.v-film-eyebrow{margin:0 0 .9rem;font:400 .92rem/1.4 var(--sans);letter-spacing:.04em;opacity:.92}
+.v-film-title{margin:0;max-width:26ch;font:400 clamp(1.8rem,3.8vw,3.3rem)/1.22 var(--serif);text-wrap:balance;text-shadow:0 1px 24px rgba(0,0,0,.35)}
+html[lang="en"] .v-film-eyebrow{letter-spacing:.16em;text-transform:uppercase;font-size:.74rem}
+.v-film-pause{position:absolute;inset-inline-end:var(--gutter);bottom:1.4rem;width:44px;height:44px;border-radius:50%;border:1px solid rgba(244,241,234,.45);background:rgba(16,17,20,.25);color:inherit;font:400 .7rem/1 var(--sans);cursor:pointer}
+.v-film-pause:focus-visible,.v-film-down:focus-visible{outline:2px solid #f4f1ea;outline-offset:3px}
+@keyframes vNudge{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+.v-room{scroll-margin-top:var(--header)}
+.v-specs{max-width:56rem;margin:0 auto;padding:clamp(3rem,8vh,5.5rem) var(--gutter) 3rem}
+.v-specs-title{margin:0 0 1.6rem;font:400 clamp(1.5rem,2.6vw,2.2rem)/1.2 var(--serif);color:var(--ink)}
+.v-specs-list{margin:0;border-top:1px solid var(--hair)}
+.v-specs-list div{display:grid;grid-template-columns:minmax(8rem,14rem) 1fr;gap:1.5rem;padding:1rem 0;border-bottom:1px solid var(--hair)}
+.v-specs-list dt{font:500 .82rem/1.6 var(--sans);color:var(--ink-2)}
+.v-specs-list dd{margin:0;font:400 .98rem/1.7 var(--sans);color:var(--ink)}
+.v-specs .v-note{position:static;transform:none;width:auto;margin-top:1.4rem;text-align:start}
+@media (max-width:760px){.v-film-media{object-position:50% 60%}.v-specs-list div{grid-template-columns:1fr;gap:.25rem}}
+@media (prefers-reduced-motion:reduce){.v-film-down{animation:none}}
+
+/* the detail sheet in three dimensions: the same engine as In Your Hands, opened on request */
+.view3d{display:block;margin:1.1rem auto 0;min-height:44px;padding:.6rem 1.4rem;border:1px solid var(--hair);background:transparent;color:var(--ink);font:400 .78rem/1 'Jost',sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:border-color var(--hover),background var(--hover)}
+:root[lang=ar] .view3d{font:500 .92rem/1 'IBM Plex Sans Arabic',sans-serif;letter-spacing:0}
+.view3d:hover{border-color:var(--ink)}
+.view3d[aria-pressed=true]{border-color:var(--bronze);color:var(--bronze)}
+.view3d:focus-visible,.sheet-3d-tools button:focus-visible{outline:2px solid var(--bronze);outline-offset:3px}
+.sheet-3d-wrap{position:relative;width:100%;max-width:min(78vh,720px)}
+.sheet-3d-wrap[hidden]{display:none}
+.sheet-3d{position:relative;width:100%;aspect-ratio:1;background:#f4f2ee;overflow:hidden;touch-action:none}
+.sheet-3d-tools{position:absolute;z-index:2;inset-inline-end:.75rem;bottom:.75rem;display:flex;flex-direction:column;gap:.5rem}
+.sheet-3d-tools button{width:44px;height:44px;border-radius:50%;border:1px solid var(--hair);background:rgba(246,243,238,.9);color:var(--ink);font:300 1.3rem/1 var(--sans);cursor:pointer}
+.sheet-3d-tools button:hover{background:var(--white);border-color:var(--ink-2)}
+.sheet-3d-hint[hidden]{display:none}
+.zoom-hint{line-height:1.7}
+
+/* ————— in the light: seven details at full width —————
+   Each scene is sticky, so the next one is drawn over it by the page's own scroll. That works
+   with no script and under reduced motion; royal.js only adds the depth between the two. */
+.light{position:relative;background:var(--night);color:var(--moon);padding-top:clamp(5rem,11vw,9rem)}
+.light-head{padding:0 var(--gutter) clamp(3rem,7vw,6rem)}
+.light-scenes{list-style:none;margin:0;padding:0}
+.light-scene{position:sticky;top:0;height:100vh;height:100svh;margin-bottom:45svh;overflow:hidden;background:#0b0b0a}
+.light-scene:last-child{margin-bottom:0}
+.light-pic{position:absolute;inset:0;transform:translate3d(0,calc(var(--enter,0)*-55%),0) scale(calc(1.02 + var(--enter,0)*.16));transform-origin:50% 100%}
+.light-pic img{width:100%;height:100%;object-fit:cover;display:block}
+.light-pic picture{display:block;height:100%}
+.light-scene::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top,rgba(9,9,8,.94) 0,rgba(9,9,8,.86) 24%,rgba(9,9,8,0) 58%),rgba(9,9,8,calc(var(--leave,0)*.72))}
+.light-glow{position:absolute;inset:0;z-index:1;pointer-events:none;mix-blend-mode:soft-light;background:radial-gradient(circle 34vw at var(--lx,50%) var(--ly,35%),rgba(255,246,224,.85),rgba(255,246,224,0) 100%)}
+.light-words{position:absolute;z-index:2;inset-inline:var(--gutter);bottom:clamp(1.5rem,4vw,3.25rem);display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:2.5rem;align-items:end}
+.light-words h3{grid-column:1;margin:0 0 .5rem;font:300 clamp(2.1rem,5vw,4.6rem)/1.12 var(--serif);color:var(--moon);text-wrap:balance}
+:root[lang=ar] .light-words h3{font-weight:400;line-height:1.4}
+.light-line{grid-column:1;margin:0;max-width:46ch;color:var(--moon);font-size:1.05rem;line-height:1.8}
+.light-open{grid-column:2;grid-row:1 / span 2;display:grid;gap:.75rem;justify-items:center;width:clamp(120px,12vw,180px);padding:0;border:0;background:none;color:var(--moon);font:400 .74rem/1.5 'Jost',sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+:root[lang=ar] .light-open{font:500 .92rem/1.6 'IBM Plex Sans Arabic',sans-serif;letter-spacing:0}
+.light-open img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;outline:1px solid rgba(216,189,138,.55);outline-offset:5px;margin-bottom:.35rem;transition:outline-offset var(--hover)}
+.light-open:hover img{outline-offset:2px}
+.light-open:focus-visible{outline:2px solid var(--gold);outline-offset:10px}
+.light-credit{grid-column:1 / -1;margin:1.25rem 0 0;color:var(--moon-2);font-size:.82rem;line-height:1.5}
+@media (max-width:700px){
+.light-words{column-gap:1.25rem}
+.light-open{width:104px;font-size:.68rem}
+:root[lang=ar] .light-open{font-size:.84rem}
+.light-line{font-size:1rem;line-height:1.7}
+.light-credit{margin-top:.9rem}
+}
+@media (max-height:480px){.light-words h3{font-size:1.7rem}.light-open{width:92px}.light-open span{display:none}.light-credit{margin-top:.5rem}}
+
+/* ————— his life, in his own official photographs ————— */
+.life{padding:clamp(5rem,11vw,9rem) 0 clamp(4rem,8vw,7rem);background:var(--night);color:var(--moon)}
+.life-head{padding:0 var(--gutter) clamp(2.5rem,6vw,5rem)}
+.life figure{margin:0}
+.life-frame{overflow:hidden;background:var(--night-2)}
+.life-frame picture,.life-frame img{display:block;width:100%;height:100%}
+.life-frame img{object-fit:cover}
+.life-wide .life-frame{height:min(88svh,63vw);min-height:58vw}
+.life-wide img{object-position:58% 42%}
+.life figcaption{padding:1rem 0 0;color:var(--moon-2);font-size:.98rem;line-height:1.6}
+.life-wide figcaption{padding-inline:var(--gutter)}
+.life-grid{display:grid;gap:clamp(2.5rem,6vw,5rem) clamp(1rem,4vw,4rem);max-width:var(--max);margin:clamp(3rem,8vw,7rem) auto 0;padding:0 var(--gutter)}
+.life-grid .life-frame{aspect-ratio:4/5}
+.life-snow img{object-position:62% 30%}
+.life-camel img{object-position:72% 40%}
+@media (min-width:700px){.life-grid{grid-template-columns:7fr 5fr}.life-grid figure:nth-child(4n+3){grid-column:1;}.life-arabian,.life-camel{margin-top:clamp(4rem,12vw,11rem)}}
+.life-credit{margin:clamp(3rem,6vw,5rem) auto 0;padding:0 var(--gutter);text-align:center;color:var(--moon-2);font-size:.95rem}
+.life-credit .link{color:var(--moon);margin-inline-start:.5rem;min-height:44px}
+
+/* the folio's other views: his photograph first, then the maker's own */
+.views{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem;margin-top:1rem}
+.view{width:64px;padding:0;border:0;background:none;color:var(--ink-2);font:400 .72rem/1.35 var(--sans);cursor:pointer;display:grid;gap:.35rem;justify-items:center;align-content:start}
+:root[lang=ar] .view{font-size:.8rem}
+.view img{width:56px;height:56px;object-fit:cover;outline:1px solid var(--hair);outline-offset:2px}
+.view[aria-pressed=true]{color:var(--ink)}
+.view[aria-pressed=true] img{outline:2px solid var(--bronze)}
+.view:focus-visible{outline:2px solid var(--bronze);outline-offset:4px}
+@media (min-width:980px){.sheet-visual.has-views .zoom,.sheet-visual.has-views .sheet-3d-wrap{max-width:clamp(260px,calc(100svh - var(--header) - 72px - 5rem - 13rem),720px)}
+.sheet-visual.has-views:not(:has(.view3d)) .zoom{max-width:clamp(260px,calc(100svh - var(--header) - 72px - 5rem - 8.5rem),720px)}}
+@media (max-width:700px){.views{gap:.5rem}.view{width:56px}.view img{width:50px;height:50px}}
+#detailTitle:focus{outline:none}
+.zoom picture{display:block}
+
+/* from room to room: pages of the museum dissolve into one another, the masthead stays */
+@media (prefers-reduced-motion:no-preference){
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:room-out .32s var(--ease-ambient) both}
+::view-transition-new(root){animation:room-in .5s var(--ease-ambient) both}
+@keyframes room-out{to{opacity:0}}
+@keyframes room-in{from{opacity:0}}
+}

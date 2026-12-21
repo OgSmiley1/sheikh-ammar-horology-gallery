@@ -8,8 +8,8 @@ root = pathlib.Path(sys.argv[1])
 prefix = "/sheikh-ammar-horology-gallery"
 
 names = r"(assets|images|fonts|vendor|collection|exhibition|watchmaking|his-highness|app\.js|royal\.js|watch3d\.js|styles\.css|favicon\.svg|site\.webmanifest|watches\.json|og-cover\.jpg|vitrine3d\.js|vitrine\.js|vitrine)"
-# a root path starts after a quote, a paren, or a srcset comma
-pattern = re.compile(r"([\"'(]|,\s?)/" + names)
+# a root path starts after a quote, a backtick, a paren, or a srcset comma
+pattern = re.compile(r"([\"'(`]|,\s?)/" + names)
 
 exts = {".html", ".js", ".json", ".webmanifest", ".css"}
 changed = []

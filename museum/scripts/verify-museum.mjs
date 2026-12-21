@@ -1,7 +1,7 @@
 import { existsSync, readFileSync, statSync, readdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
-import { gzipSync } from 'node:zlib';
+import { gzipSync, inflateSync } from 'node:zlib';
 
 const root = path.resolve(new URL('..', import.meta.url).pathname);
 const fail = (message) => { throw new Error(message); };
@@ -20,13 +20,36 @@ for (const [route, doc] of Object.entries(html)) {
   // Royal rules — see CLAUDE.md and the owner's 24 Sept 2026 directive.
   const header = doc.slice(doc.indexOf('<header'), doc.indexOf('</header>'));
   if (/[▶►]|ambientPause|play/i.test(header)) fail(`${route}: the header must carry no play control`);
-  if (/youtube|<video|<iframe/i.test(doc)) fail(`${route}: no raw video player or YouTube embed on a royal page`);
+  if (/youtube|<iframe/i.test(doc)) fail(`${route}: no YouTube embed or iframe on a royal page`);
+  // The owner's 20 Dec 2026 directive allows one ambient film, on /vitrine/ only: our own render,
+  // muted, looping, no native controls, served from this site.
+  const videos = doc.match(/<video\b[^>]*>[\s\S]*?<\/video>/gi) || [];
+  if (videos.length && route !== 'dist/vitrine/index.html') fail(`${route}: a film is allowed on /vitrine/ only`);
+  for (const v of videos) if (!/\bmuted\b/.test(v) || /\bcontrols\b/.test(v) || /src="(?!\/assets\/vitrine\/)/.test(v)) fail(`${route}: the vitrine film must be muted, without controls, from /assets/vitrine/`);
+  // The makers' own photographs may stand on a page only in «في الضوء», and only in a scene
+  // that also carries his photograph with that same piece (checked below).
   for (const [, src] of doc.matchAll(/<img[^>]+src="([^"]+)"/g))
-    if (!/^\/(images\/sheikh|images\/sheikh-examining-watches|assets\/royal)\b/.test(src)) fail(`${route}: image ${src} is not a photograph of His Highness`);
+    if (!/^\/assets\/studio\/light-\d-/.test(src) && !/^\/(images\/sheikh|images\/sheikh-examining-watches|assets\/royal)\b/.test(src)) fail(`${route}: image ${src} is not a photograph of His Highness`);
   if (doc.includes('watchmaking-event.webp')) fail(`${route}: watchmaking-event.webp is truncated and must not be published until re-supplied`);
 }
 
+// «في الضوء»: every scene shows His Highness wearing the piece it magnifies, credits the
+// maker, and opens that piece's folio.
+{
+  const scenes = html['dist/index.html'].split('<li class="light-scene">').slice(1).map(s => s.split('</li>')[0]);
+  if (scenes.length !== 7) fail(`home: expected 7 light scenes, found ${scenes.length}`);
+  if ((html['dist/index.html'].match(/\/assets\/studio\/light-\d-wide-1200\.webp"/g) || []).length !== scenes.length) fail('home: a maker photograph stands outside the light scenes');
+  for (const s of scenes) {
+    const slug = s.match(/data-watch="([^"]+)"/)?.[1];
+    if (!slug || !s.includes(`/assets/royal/v/${slug}-400.webp`)) fail(`home: light scene ${slug} must show His Highness with the piece`);
+    if (!/class="light-credit"/.test(s)) fail(`home: light scene ${slug} must credit the maker`);
+  }
+  for (const [route, doc] of Object.entries(html)) if (route !== 'dist/index.html' && doc.includes('/assets/studio/')) fail(`${route}: maker photographs belong to the home sequence and the folios only`);
+}
+
 const app = read('dist/app.js');
+// A folio opens on his photograph; the maker's views come after it, credited, never first.
+if (!/thumb\(0, `\/assets\/royal\/v\/\$\{w\.slug\}-400\.webp`, t\('withHim'\)\)/.test(app)) fail('app.js: his photograph must lead the folio views');
 for (const token of ['applyLanguage', 'changeLanguage', 'openDetail', 'renderFeatured', 'initScreen', 'initExhibition', 'prefers-reduced-motion', 'royalImage'])
   if (!app.includes(token)) fail(`app.js: missing runtime feature ${token}`);
 // Films (owner direction, 29 Sep 2026): «المجموعة بعدسة الإعلام» on the Collection page only.
@@ -69,7 +92,15 @@ if (!/\.on-night \.body-2\{color:var\(--moon-2\)\}|\.on-night \.body-2\{color:va
 const royal = read('dist/royal.js');
 const vec = prefix => { const m = royal.match(new RegExp(`${prefix}vec3\\(([.\\d]+),([.\\d]+),([.\\d]+)\\)`)); if (!m) fail(`royal.js: paper shader colour ${prefix} missing`); return m.slice(1).map(Number); };
 const moods = ['dawn=', 'sand=', 'pearl='].map(vec), veinTint = vec('vein=base\\*');
-const grainOpacity = Number((css.match(/html::after\{[^}]*opacity:([.\d]+)/) || fail('styles.css: film grain missing'))[1]);
+if (!/\.paper\{[^}]*opacity:\.999\}/.test(css)) fail('styles.css: the marbled paper must stay just short of opaque, or a sticky bar tears a black band in it');
+// the grain's strength is the alpha of its own image (grey + alpha, rows unfiltered), read here from the pixels
+if (!/html::after\{[^}]*grain\.png/.test(css)) fail('styles.css: film grain missing');
+const grainPng = readFileSync(path.join(root, 'dist/assets/grain.png')), grainW = grainPng.readUInt32BE(16);
+if (grainPng[25] !== 4) fail('grain.png: expected grey with alpha, so the grain can never be shown at full strength');
+const idat = grainPng.indexOf('IDAT'), grainRows = inflateSync(grainPng.subarray(idat + 4, idat + 4 + grainPng.readUInt32BE(idat - 4)));
+let grainAlpha = 0;
+for (let i = 0; i < grainRows.length; i++) { const c = i % (grainW * 2 + 1); if (c === 0 && grainRows[i]) fail('grain.png: rows must be unfiltered'); if (c && c % 2 === 0) grainAlpha = Math.max(grainAlpha, grainRows[i]); }
+const grainOpacity = grainAlpha / 255;
 if (grainOpacity > .05) fail(`styles.css: film grain at ${grainOpacity} would muddy the paper`);
 const lumRGB = c => { const l = c.map(v => v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * l[0] + .7152 * l[1] + .0722 * l[2]; };
 let darkest = null;
@@ -114,7 +145,7 @@ for (const part of ['case', 'bezel', 'crystal', 'dial', 'hands', 'crown', 'calib
   if (!new RegExp(`add\\('${part}'`).test(w3dSrc)) fail(`watch3d: the ${part} is not a 3D part`);
 
 const watchmaking = html['dist/watchmaking/index.html'];
-for (const tokenText of ['Timeless timepieces.', 'One of not many', 'Chronograph', 'Tourbillon', 'Dual Time &amp; GMT', 'Perpetual Calendar', 'Minute Repeater', 'Split-seconds Chronograph / Rattrapante', 'World Time', 'A turbine is not a tourbillon.'])
+for (const tokenText of ['Where time becomes craft.', 'One of not many', 'Chronograph', 'Tourbillon', 'Dual Time &amp; GMT', 'Perpetual Calendar', 'Minute Repeater', 'Split-seconds Chronograph / Rattrapante', 'World Time', 'A turbine is not a tourbillon.'])
   if (!watchmaking.includes(tokenText)) fail(`watchmaking guide: missing ${tokenText}`);
 if ((watchmaking.match(/<article>/g) || []).length !== 14) fail('watchmaking guide: expected 14 anatomy entries (12 parts + tourbillon cage + repeater gongs)');
 if ((watchmaking.match(/<article id="complication-/g) || []).length !== 9) fail('watchmaking guide: expected 9 complications');
@@ -126,7 +157,7 @@ for (const route of ['/collection/', '/exhibition/', '/watchmaking/', '/his-high
   if (!sitemap.includes(route)) fail(`sitemap missing ${route}`);
 
 const data = JSON.parse(read('dist/watches.json'));
-if (!Array.isArray(data.watches) || data.watches.length !== 46) fail('watches.json: expected exactly 46 records');
+if (!Array.isArray(data.watches) || data.watches.length !== 39) fail('watches.json: expected exactly 39 records');
 const ids = new Set();
 const isWebp = file => { const b = readFileSync(file); return b.length > 1000 && b.subarray(0, 4).toString('latin1') === 'RIFF' && b.subarray(8, 12).toString('latin1') === 'WEBP' && b.readUInt32LE(4) + 8 === b.length; };
 for (const watch of data.watches) {
@@ -214,6 +245,13 @@ for (const file of served) {
   if (!/\.(html|js|css|json|xml|webmanifest|svg)$/i.test(file)) continue;
   for (const [ref] of readFileSync(file, 'utf8').matchAll(/[\w./-]+\.(?:webp|jpe?g|png|mp4)/gi)) referenced.add(path.basename(ref));
 }
+for (const w of data.watches || data) for (const v of w.studio?.views || []) {
+  if (w.studio.maker !== w.brand || !/^https:\/\//.test(w.studio.source) || !v.ar || !v.en) fail(`${w.slug}: maker views need the maker, its page and both languages`);
+  for (const f of ['160.webp', '800.webp', '800.avif', '1600.webp', '1600.avif']) {
+    if (!existsSync(path.join(root, 'dist/assets/studio', `${w.slug}-${v.key}-${f}`))) fail(`${w.slug}: studio view ${v.key}-${f} missing`);
+    referenced.add(`${w.slug}-${v.key}-${f}`);
+  }
+}
 const orphans = served.filter(f => /\.(webp|jpe?g|png|mp4)$/i.test(f) && !referenced.has(path.basename(f)))
   .map(f => path.relative(path.join(root, 'dist'), f));
 if (orphans.length) fail(`dist/ serves ${orphans.length} image(s) no page references — move them to source-media/: ${orphans.join(', ')}`);
@@ -227,13 +265,25 @@ for (const [id, key] of vitrineIds) {
   if (!existsSync(path.join(root, 'dist/assets/vitrine', key + '.webp'))) fail(`vitrine: thumbnail for ${key} missing`);
 }
 if (!read('dist/vitrine.js').includes('wornClaim === true')) fail('vitrine.js: must filter to worn pieces');
+// The detail sheet may open the same study model on request: one on-demand import, with WebGL,
+// and only for the pieces the viewer actually has.
+if ((app.match(/import\('\/vitrine3d\.js'\)/g) || []).length !== 1) fail('app.js: the detail sheet fetches the 3D engine in exactly one place, on request');
+const sheetIds = ((app.match(/MODEL_IDS = new Set\(\[([\d,\s]+)\]\)/) || [])[1] || '').split(',').map(x => +x.trim()).filter(Boolean).sort((a, b) => a - b);
+if (sheetIds.join() !== vitrineIds.map(([id]) => id).sort((a, b) => a - b).join()) fail(`app.js: MODEL_IDS (${sheetIds}) must match the viewer's pieces (${vitrineIds.map(([id]) => id)})`);
+if (!/has3d = MODEL_IDS\.has\(w\.id\) && !!window\.WebGL2RenderingContext/.test(app)) fail('app.js: the 3D button needs WebGL and a model');
+// The page's smooth-scroll library takes the wheel unless a stage opts out: without the attribute the
+// mouse wheel zooms the watch and scrolls the page at once (found 21 Dec 2026).
+for (const [route, id] of [['dist/watchmaking/index.html', 'watchStage'], ['dist/vitrine/index.html', 'vStage']]) {
+  if (!new RegExp(`id="${id}"[^>]*data-lenis-prevent`).test(read(route))) fail(`${route}: #${id} must carry data-lenis-prevent so the wheel zooms the watch instead of scrolling the page`);
+}
+if (!/id="sheet3dWrap"[^>]*data-lenis-prevent/.test(app)) fail('app.js: #sheet3dWrap must carry data-lenis-prevent');
 
 // The technical record is thin on most folios: the power reserve and the list of
 // complications are missing where no primary source has been read for that calibre.
 // They are not filled from secondary sources, which disagree — the Rolex 4130 is
 // quoted at both 70 and 72 hours. This is a ratchet, so the debt can only shrink:
 // lower SPEC_GAPS as records are completed against a maker's own documentation.
-const SPEC_GAPS = 36;
+const SPEC_GAPS = 10;
 const specGaps = data.watches.filter(w => !w.powerReserveEn || !w.complicationsEn);
 if (specGaps.length > SPEC_GAPS)
   fail(`technical record: ${specGaps.length} folios lack a power reserve or complications (was ${SPEC_GAPS}) — ${specGaps.slice(0, 3).map(w => w.slug).join(', ')}…`);
@@ -243,9 +293,17 @@ if (specGaps.length < SPEC_GAPS)
 for (const w of data.watches)
   for (const k of ['powerReserve', 'complications', 'caseSize', 'material', 'movement'])
     if (!!w[k + 'En'] !== !!w[k + 'Ar']) fail(`${w.slug}: ${k} is present in one language only`);
+// Owner's directive, 21 Dec 2026: one photograph per piece, and only the piece on his wrist.
+const sources = new Map();
+for (const w of data.watches) {
+  if (w.royalPairing !== 'photograph') fail(`${w.slug}: every piece must be shown in a photograph of His Highness wearing it`);
+  const src = (w.provenance || []).map(p => p.source).join('|');
+  if (sources.has(src)) fail(`${w.slug}: shares its photograph with ${sources.get(src)}`);
+  sources.set(src, w.slug);
+}
 
 const royalFiles = readdirSync(path.join(root, 'dist/assets/royal')).filter(f => f.endsWith('.webp')); // responsive variants live in v/
-if (royalFiles.length !== 46) fail(`assets/royal: expected 46 images, found ${royalFiles.length}`);
+if (royalFiles.length !== 39) fail(`assets/royal: expected 39 images, found ${royalFiles.length}`);
 if (statSync(path.join(root, 'dist/images/sheikh/sheikh-portrait-1.webp')).size < 10000) fail('hero portrait missing');
 
 console.log(`Museum verification passed: ${routes.length} routes, ${data.watches.length} records, each shown with His Highness (${data.watches.filter(w => w.royalPairing === 'photograph').length} photographs, ${data.watches.filter(w => w.royalPairing === 'portrait').length} portrait pairings).`);
