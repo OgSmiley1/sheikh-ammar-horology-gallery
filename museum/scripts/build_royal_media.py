@@ -21,8 +21,24 @@ from PIL import Image, ImageFilter
 ROOT = Path(__file__).resolve().parents[2]
 DIST = ROOT / 'museum' / 'dist'
 OUT = DIST / 'assets' / 'royal'
-SIZE = 800
+# Two output sizes, because the archive is two kinds of material.
+#   ARCHIVE  the 29 split-screen collages arrive as 800 px files. Rendering them
+#            larger would invent detail they do not contain, so they stay at 800.
+#   NATIVE   the photographs and portraits come from 1080-1440 px originals. At 800
+#            the person's half was being squeezed into 400 px; at 1200 it keeps 600,
+#            which is what the lightbox actually enlarges.
+ARCHIVE = 800
+NATIVE = 1200
+SIZE = ARCHIVE
 HALF = SIZE // 2
+
+
+def set_size(n):
+    """Compose at n x n. The diptych crop boxes are absolute and were measured
+    against the 800 px archive files, so those stay at ARCHIVE; everything else
+    crops from its own source and scales cleanly."""
+    global SIZE, HALF
+    SIZE, HALF = n, n // 2
 SEAM_CLEAR = 18  # the badge is a ~36px disc centred on the seam
 
 # Mild unsharp mask: the archive is social-media-resolution source material (soft,
@@ -77,18 +93,26 @@ PHOTOGRAPHS = {
 # (source, pre-crop box as fractions or None, cover focus). Nine distinct framings of
 # four photographs; main() refuses to build if any two come out alike.
 # sheikh-portrait-2 is head-and-shoulders, so it yields only one framing. Never mirror.
+# Ordered so the distinct photographs are spent first. The archive holds only four
+# of them, and the pairings are assigned round-robin, so the first four pairings now
+# each get a different photograph instead of the first two photographs carrying six
+# of seven between them. PORTRAIT_REUSE below holds the rest honest.
 PORTRAITS = [
     ('museum/dist/images/sheikh/sheikh-portrait-1.webp', None, (0.5, 0.35)),
     ('museum/dist/images/sheikh-examining-watches.webp', None, (0.5, 0.5)),
     ('museum/dist/images/sheikh/sheikh-portrait-2.jpg', None, (0.45, 0.5)),
-    ('museum/dist/images/sheikh/sheikh-portrait-1.webp', (0.0, 0.05, 0.78, 0.8), (0.55, 0.3)),
-    ('museum/dist/images/sheikh/sheikh-portrait-1.webp', (0.1, 0.0, 0.95, 0.6), (0.5, 0.2)),
-    ('museum/dist/images/sheikh-examining-watches.webp', (0.22, 0.04, 0.82, 0.72), (0.5, 0.35)),
-    ('museum/dist/images/sheikh-examining-watches.webp', (0.3, 0.02, 0.78, 0.46), (0.5, 0.4)),
-    ('museum/dist/images/sheikh/sheikh-portrait-1.webp', (0.0, 0.25, 1.0, 1.0), (0.5, 0.2)),
     # owner-supplied 26 Sept 2026: His Highness reading a watch book
     ('museum/source-media/sheikh-ammar-reading-watch-book.jpg', (0.4, 0.12, 0.95, 0.85), (0.5, 0.3)),
+    ('museum/dist/images/sheikh/sheikh-portrait-1.webp', (0.0, 0.05, 0.78, 0.8), (0.55, 0.3)),
+    ('museum/dist/images/sheikh-examining-watches.webp', (0.22, 0.04, 0.82, 0.72), (0.5, 0.35)),
+    ('museum/dist/images/sheikh/sheikh-portrait-2.jpg', (0.05, 0.0, 0.85, 0.72), (0.5, 0.3)),
+    ('museum/dist/images/sheikh/sheikh-portrait-1.webp', (0.1, 0.0, 0.95, 0.6), (0.5, 0.2)),
+    ('museum/dist/images/sheikh-examining-watches.webp', (0.3, 0.02, 0.78, 0.46), (0.5, 0.4)),
+    ('museum/dist/images/sheikh/sheikh-portrait-1.webp', (0.0, 0.25, 1.0, 1.0), (0.5, 0.2)),
 ]
+# No single photograph may stand in for more than this many pairings. The dhash check
+# below only proves two framings differ; it cannot tell that they are the same picture.
+PORTRAIT_REUSE = 2
 
 
 def cover(im, w, h, focus=(0.5, 0.5)):
@@ -211,9 +235,12 @@ def main():
     data = json.loads(data_path.read_text())
     portrait_i = 0
     portrait_panels = []
+    portrait_sources = []
     for w in data['watches']:
         slug = w['slug']
         display = DIST / w['displayImage'].lstrip('/')
+        archive = slug not in PHOTOGRAPHS and display.name.endswith('_800x.webp')
+        set_size(ARCHIVE if archive else NATIVE)
         if slug in PHOTOGRAPHS:
             src, mode = PHOTOGRAPHS[slug]
             im = Image.open(ROOT / src).convert('RGB')
@@ -241,12 +268,13 @@ def main():
             else:
                 out = cover(im, SIZE, SIZE, (0.5, 0.0) if mode == 'cover-top' else (0.5, 0.5))
             pairing = 'photograph'
-        elif display.name.endswith('_800x.webp'):
+        elif archive:
             out = diptych(slug, display)
             pairing = 'photograph'
         else:
             src, box, focus = PORTRAITS[portrait_i % len(PORTRAITS)]
             portrait_i += 1
+            portrait_sources.append(src)
             source = Image.open(ROOT / src).convert('RGB')
             if box:
                 source = source.crop((round(box[0] * source.width), round(box[1] * source.height), round(box[2] * source.width), round(box[3] * source.height)))
@@ -260,6 +288,10 @@ def main():
         out.save(OUT / f'{slug}.webp', 'WEBP', quality=90, method=6)
         w['royalImage'] = f'/assets/royal/{slug}.webp'
         w['royalPairing'] = pairing
+    from collections import Counter
+    for photo, n in Counter(portrait_sources).items():
+        if n > PORTRAIT_REUSE:
+            raise SystemExit(f'one photograph stands in for {n} pairings (max {PORTRAIT_REUSE}): {photo}')
     for i, (a, ha) in enumerate(portrait_panels):
         for b, hb in portrait_panels[i + 1:]:
             d = sum(x != y for x, y in zip(ha, hb))

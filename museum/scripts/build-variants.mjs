@@ -33,13 +33,26 @@ const make = async (src, out, width, fmt) => {
 };
 for (const w of data.watches) {
   const src = path.join(dist, w.royalImage.slice(1)), slug = w.slug, v = `/assets/royal/v/${slug}`;
+  // the master is 800 for the archive collages and 1200 where the original source
+  // carried the detail, so the widths are read rather than assumed
+  const master = (await sharp(src).metadata()).width;
   await make(src, path.join(dist, `${v}-400.webp`), 400, 'webp');
   await make(src, path.join(dist, `${v}-400.avif`), 400, 'avif');
   // 600 px: what a 3x phone actually needs for a half-width card
   await make(src, path.join(dist, `${v}-600.webp`), 600, 'webp');
   await make(src, path.join(dist, `${v}-600.avif`), 600, 'avif');
   await make(src, path.join(dist, `${v}-800.avif`), 800, 'avif');
-  w.royalSrcset = { webp: `${v}-400.webp 400w, ${v}-600.webp 600w, ${w.royalImage} 800w`, avif: `${v}-400.avif 400w, ${v}-600.avif 600w, ${v}-800.avif 800w` };
+  const webp = [`${v}-400.webp 400w`, `${v}-600.webp 600w`];
+  const avif = [`${v}-400.avif 400w`, `${v}-600.avif 600w`, `${v}-800.avif 800w`];
+  if (master > 800) {
+    // an 800 WebP step, so the master is not the only thing above 600
+    await make(src, path.join(dist, `${v}-800.webp`), 800, 'webp');
+    webp.push(`${v}-800.webp 800w`);
+    await make(src, path.join(dist, `${v}-${master}.avif`), master, 'avif');
+    avif.push(`${v}-${master}.avif ${master}w`);
+  }
+  webp.push(`${w.royalImage} ${master}w`);
+  w.royalSrcset = { webp: webp.join(', '), avif: avif.join(', ') };
 }
 // the hero slides' ambient fields, and the official portrait at phone width
 for (const s of HERO_SLIDES) {
