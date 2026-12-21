@@ -1,6 +1,26 @@
 # Sheikh Ammar Horology Museum — Current Project State
 
-Updated: 20 December 2026
+Updated: 21 December 2026
+
+## 21 December 2026 — one salon (branch `feat/one-salon`, from `main` @ `9ed4c59`)
+The 3D stage and vitrine work (`efdff0b`) was brought onto a new branch, reconciled and extended.
+- **Inside the watch**: a scroll film on The Craft. The study watch was rebuilt (rose gold,
+  tourbillon, skeleton rotor, graded studio light); scrolling opens it layer by layer, then hands
+  the same watch over to the visitor to turn, zoom and isolate. Absent without WebGL2 or with
+  reduced motion.
+- **The vitrine** was relit: shadows, graded studio walls, repaired bezels and tachymeter rings,
+  new rail thumbnails, larger touch targets. It is now in the browser suite.
+- **Page changes** dissolve through view transitions where the browser has them.
+- **A black band on The Craft** came from the compositor skipping the opaque WebGL paper behind
+  the sticky bar. `.paper{opacity:.999}` avoids it; the gate keeps it.
+- **The technical record** was checked against the makers. Incomplete folios fell from 31 to 11.
+  Wrong before: RM 26-02 (white gold, 2018; it is black ceramic and red gold, 2015), RM 68-01
+  (titanium; it is Carbon TPT and black ceramic), RM 67-02 (47.25 mm; it is 47.52), 5271P
+  (65 hours; it is 55 to 65). The RM 68-01's size and 42 hours come from the press release as
+  reprinted by La Cote des Montres, not from the maker's page.
+- **Legal-notice wording** ("does not assert private ownership") was removed from the folios.
+  Sources remain in each record's `provenance`.
+- Verified: `npm test` 49/49, `verify-rendered.mjs` 192/192.
 
 ## 20 December 2026 — the motion pass, merged into this line (on top of `9f10c92`, the 3D vitrine)
 The owner asked for more movement, graphics and slideshows, then asked for everything to land
