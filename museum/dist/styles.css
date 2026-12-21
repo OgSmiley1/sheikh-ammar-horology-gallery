@@ -379,10 +379,17 @@ dialog.sheet::backdrop{background:rgba(15,15,14,.6)}
 .sheet-layout{display:grid;max-width:var(--max);margin:0 auto}
 @media (min-width:980px){.sheet-layout{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);min-height:100%}}
 .sheet-visual{background:var(--stone);display:grid;place-items:center;padding:clamp(1rem,3vw,2.5rem);position:relative}
-@media (min-width:980px){.sheet-visual{position:sticky;top:0;height:calc(100svh - var(--header) - 72px)}}
+@media (min-width:980px){.sheet-visual{position:sticky;top:0;height:calc(100svh - var(--header) - 72px);place-items:start center;overflow-y:auto;overscroll-behavior:contain}
+  .sheet-visual>div{margin-block:auto;width:100%;display:grid;justify-items:center}
+  /* the photograph and the 3D stage leave room for the caption and the "View in 3D" button beneath them,
+     so neither slides under the sheet's bottom bar on a laptop-height window */
+  .sheet-visual .zoom,.sheet-visual .sheet-3d-wrap{max-width:clamp(300px,calc(100svh - var(--header) - 72px - 5rem - 7rem),720px)}}
 .zoom{position:relative;display:block;width:100%;max-width:min(78vh,720px);overflow:hidden;cursor:zoom-in}
 .zoom img{width:100%;aspect-ratio:1;object-fit:cover;transition:transform .7s var(--ease)}
-.zoom[aria-pressed=true]{cursor:zoom-out}
+.zoom[aria-pressed=true]{cursor:grab;touch-action:none}
+.zoom[hidden]{display:none}
+.zoom.panning{cursor:grabbing}
+.zoom.panning img{transition:none}
 .zoom[aria-pressed=true] img{transform:scale(1.9);transform-origin:var(--zx,50%) var(--zy,50%)}
 .zoom-hint{margin:.9rem 0 0;font:400 .68rem/1 'Jost',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-2);text-align:center}
 :root[lang=ar] .zoom-hint{font:400 .88rem/1 'IBM Plex Sans Arabic',sans-serif;letter-spacing:0}
@@ -456,6 +463,7 @@ blockquote.epigraph{margin:2rem auto 0;padding:0;border:none;max-width:640px}
 .epigraph .verse{font:400 1.55rem/2 'Amiri','Cormorant Garamond',serif;color:var(--ink);margin:0 0 .4rem}
 .epigraph .verse-rendering{font:italic 300 .95rem/1.6 var(--serif);color:var(--ink-2);margin:0 0 2.1rem}
 .epigraph .verse-rendering:last-child{margin-bottom:0}
+:root[lang=ar] .epigraph .verse-rendering{display:none}
 .records{display:grid;gap:0;max-width:var(--max);margin:3rem auto 0;border-top:1px solid var(--hair)}
 @media (min-width:900px){.records{grid-template-columns:repeat(3,1fr)}}
 .records article{padding:2rem clamp(0rem,2vw,2rem) 2rem 0;border-bottom:1px solid var(--hair)}
@@ -572,7 +580,7 @@ blockquote.epigraph{margin:2rem auto 0;padding:0;border:none;max-width:640px}
 .stage-inner.flipped .face.front,.stage-inner:not(.flipped) .face.back{pointer-events:none}
 @media (prefers-reduced-motion:reduce){.stage-inner{transition:none}}
 /* the 3D watch replaces the drawing once it loads */
-.stage3d{display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+.stage3d{display:block;width:100%;height:100%;touch-action:none;cursor:grab;outline:none}
 .stage3d:active{cursor:grabbing}
 .stage.has-3d{max-width:none;perspective:none}
 .stage.has-3d .stage-inner{display:none}
@@ -762,12 +770,9 @@ blockquote.epigraph{margin:2rem auto 0;padding:0;border:none;max-width:640px}
 :root[lang=ar] .stage-controls button{font:500 .92rem/1 'IBM Plex Sans Arabic',sans-serif;letter-spacing:0}
 .stage-controls button:hover{border-color:var(--ink)}
 .stage-controls button[aria-pressed=true]{border-color:var(--bronze);color:var(--bronze)}
+.stage-controls .zoom-pair{display:inline-flex;gap:.5rem}
 .stage-controls .explode{display:flex;align-items:center;gap:.6rem;min-height:44px;color:var(--ink-2);font-size:.9rem}
 .stage-controls input[type=range]{inline-size:8.5rem;accent-color:var(--bronze)}
-.stage-controls .loupe{display:flex;align-items:center;gap:.35rem}
-.stage-controls .loupe button{min-inline-size:44px;padding:.55rem .7rem;font-size:1rem;line-height:1}
-.stage-controls .loupe output{min-inline-size:3.2rem;text-align:center;color:var(--ink-2);font:400 .82rem/1 'Jost',sans-serif;font-variant-numeric:tabular-nums}
-:root[lang=ar] .stage-controls .loupe output{font-family:'IBM Plex Sans Arabic',sans-serif}
 .callout-fr{display:block;margin-top:.3rem;color:var(--ink-2);font:italic 400 1rem/1.4 var(--serif)}
 .callout-craft{display:block;margin-top:.75rem;color:var(--ink-2);font-size:.95rem;line-height:1.75}
 .callout-craft b,.callout-links b{color:var(--bronze);font-weight:500;margin-inline-end:.4rem}
@@ -942,3 +947,18 @@ html[lang="en"] .v-film-eyebrow{letter-spacing:.16em;text-transform:uppercase;fo
 .v-specs .v-note{position:static;transform:none;width:auto;margin-top:1.4rem;text-align:start}
 @media (max-width:760px){.v-film-media{object-position:50% 60%}.v-specs-list div{grid-template-columns:1fr;gap:.25rem}}
 @media (prefers-reduced-motion:reduce){.v-film-down{animation:none}}
+
+/* the detail sheet in three dimensions: the same engine as In Your Hands, opened on request */
+.view3d{display:block;margin:1.1rem auto 0;min-height:44px;padding:.6rem 1.4rem;border:1px solid var(--hair);background:transparent;color:var(--ink);font:400 .78rem/1 'Jost',sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:border-color var(--hover),background var(--hover)}
+:root[lang=ar] .view3d{font:500 .92rem/1 'IBM Plex Sans Arabic',sans-serif;letter-spacing:0}
+.view3d:hover{border-color:var(--ink)}
+.view3d[aria-pressed=true]{border-color:var(--bronze);color:var(--bronze)}
+.view3d:focus-visible,.sheet-3d-tools button:focus-visible{outline:2px solid var(--bronze);outline-offset:3px}
+.sheet-3d-wrap{position:relative;width:100%;max-width:min(78vh,720px)}
+.sheet-3d-wrap[hidden]{display:none}
+.sheet-3d{position:relative;width:100%;aspect-ratio:1;background:#f4f2ee;overflow:hidden;touch-action:none}
+.sheet-3d-tools{position:absolute;z-index:2;inset-inline-end:.75rem;bottom:.75rem;display:flex;flex-direction:column;gap:.5rem}
+.sheet-3d-tools button{width:44px;height:44px;border-radius:50%;border:1px solid var(--hair);background:rgba(246,243,238,.9);color:var(--ink);font:300 1.3rem/1 var(--sans);cursor:pointer}
+.sheet-3d-tools button:hover{background:var(--white);border-color:var(--ink-2)}
+.sheet-3d-hint[hidden]{display:none}
+.zoom-hint{line-height:1.7}

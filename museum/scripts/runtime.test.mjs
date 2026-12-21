@@ -225,7 +225,7 @@ for (const lang of ['ar', 'en'])
 test('watchmaking guide is bilingual and keeps the owner phrase', async () => {
   const { dom, doc } = await mount('watchmaking', 'ar');
   assert.equal(doc.documentElement.dir, 'rtl');
-  assert.match(doc.querySelector('.craft-hero h1').textContent, /تتجاوز الزمن/);
+  assert.match(doc.querySelector('.craft-hero h1').textContent, /يصير الوقتُ صنعةً/);
   assert.equal(doc.querySelector('.craft-manifesto').textContent, 'واحدةٌ من قِلّة.');
   assert.equal(doc.querySelectorAll('.anatomy-grid article').length, 14);
   assert.equal(doc.querySelectorAll('.complication-list article').length, 9);
@@ -244,7 +244,7 @@ test('royal biography keeps Gregorian dates with Arabic-Indic years', async () =
   assert.equal(times[0].textContent, '١٩٦٩');
   assert.equal(times[0].getAttribute('datetime'), '1969');
   assert.equal(doc.querySelectorAll('.records article').length, 3);
-  assert.match(doc.querySelector('#royalChaptersTitle').textContent, /المكان/);
+  assert.match(doc.querySelector('#royalChaptersTitle').textContent, /مكانٌ/);
   doc.querySelector('#lang').click();
   assert.equal(times[0].textContent, '1969');
   assert.match(doc.querySelector('#royalChaptersTitle').textContent, /lasting interest/);

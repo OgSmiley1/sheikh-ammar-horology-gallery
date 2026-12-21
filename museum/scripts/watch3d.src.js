@@ -276,8 +276,9 @@ export function mount(stage, { reduced = false, onPick } = {}) {
     bridges: { yaw: B - .2, pitch: .3, zoom: 1.5, at: [0, 0, -3], rotorPark: park(POS.third) }
   };
   const view = { yaw: VIEWS.overview.yaw, pitch: VIEWS.overview.pitch, zoom: 1, at: new Vector3() };
+  // the visitor's own zoom and pan ride on top of each part's framing, so choosing a part re-frames cleanly
+  const UZMIN = .7, UZMAX = 6; let userZoom = 1, userGoal = 1, panX = 0, panY = 0, panGX = 0, panGY = 0;
   let goal = { ...VIEWS.overview }, picked = null, rotorAngle = .4, rotorGoal = null, last = performance.now(), dragging = false;
-  let userZoom = 1;
   const lifts = new Map([[bezel, 0], [crystal, 0]]);
   const glow = new Color(0x9a7430), hoverGlow = new Color(0x3d2e12), none = new Color(0);
   // exploded view: each layer slides along the watch's axis; dial side forward, movement side back
@@ -313,12 +314,13 @@ export function mount(stage, { reduced = false, onPick } = {}) {
   function select(part) {
     picked = VIEWS[part] ? part : null;
     goal = { ...(VIEWS[part] || VIEWS.overview) };
+    userGoal = 1; panGX = panGY = 0; canvas.dataset.zoom = '1.00';
     rotorGoal = goal.rotorPark == null ? null : rotorAngle + (((goal.rotorPark - rotorAngle) % TAU) + TAU * 1.5) % TAU - Math.PI;
     paint();
     if (reduced) snap();
     wake();
   }
-  function snap() { Object.assign(view, { yaw: goal.yaw, pitch: goal.pitch, zoom: goal.zoom }); view.at.set(...goal.at); for (const k of lifts.keys()) lifts.set(k, goal.lift?.[0] === k ? goal.lift[1] : 0); if (rotorGoal != null) rotorAngle = rotorGoal; explode = explodeGoal; }
+  function snap() { userZoom = userGoal; panX = panGX; panY = panGY; Object.assign(view, { yaw: goal.yaw, pitch: goal.pitch, zoom: goal.zoom }); view.at.set(...goal.at); for (const k of lifts.keys()) lifts.set(k, goal.lift?.[0] === k ? goal.lift[1] : 0); if (rotorGoal != null) rotorAngle = rotorGoal; explode = explodeGoal; }
 
   // ————— time: the hands keep Ajman time (UTC+4) —————
   function setHands(now) {
@@ -328,8 +330,27 @@ export function mount(stage, { reduced = false, onPick } = {}) {
 
   // ————— drag to turn; a tap picks the part under the finger —————
   const ray = new Raycaster(), ndc = new V2();
-  let px = 0, py = 0, moved = 0, vx = 0, vy = 0;
-  canvas.addEventListener('pointerdown', e => { dragging = true; moved = 0; px = e.clientX; py = e.clientY; try { canvas.setPointerCapture(e.pointerId); } catch {} pinchDown(e); wake(); });
+  let px = 0, py = 0, moved = 0, vx = 0, vy = 0, lastTap = 0;
+  // one finger turns the watch; two fingers pinch to zoom and slide to pan; the wheel, the keys and
+  // the buttons zoom too; a double tap returns to the framing of the chosen part
+  const pts = new Map(); let pinchD = 0, pinchX = 0, pinchY = 0;
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const panLimit = () => Math.max(0, 40 * (1 - 1 / (userGoal * Math.max(1, goal.zoom))));
+  function setUserZoom(z) { userGoal = clamp(z, UZMIN, UZMAX); const l = panLimit(); panGX = clamp(panGX, -l, l); panGY = clamp(panGY, -l, l); if (reduced) { userZoom = userGoal; panX = panGX; panY = panGY; } canvas.dataset.zoom = userGoal.toFixed(2); wake(); }
+  function panBy(dx, dy) {
+    const l = panLimit(); if (!l) return;
+    const wpp = 2 * Math.tan(camera.fov * Math.PI / 360) * camera.position.z / Math.max(.01, camera.zoom) / Math.max(1, stage.clientHeight);
+    panGX = clamp(panGX - dx * wpp, -l, l); panGY = clamp(panGY + dy * wpp, -l, l);
+  }
+  const mid = () => { const [a, b] = [...pts.values()]; return [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, Math.hypot(a[0] - b[0], a[1] - b[1])]; };
+  function resetZoom() { userGoal = 1; panGX = panGY = 0; if (reduced) { userZoom = 1; panX = panY = 0; } canvas.dataset.zoom = '1.00'; wake(); }
+  canvas.addEventListener('pointerdown', e => {
+    try { canvas.setPointerCapture(e.pointerId); } catch {}
+    pts.set(e.pointerId, [e.clientX, e.clientY]);
+    if (pts.size === 1) { dragging = true; moved = 0; px = e.clientX; py = e.clientY; }
+    else if (pts.size === 2) { dragging = false; moved = 99; [pinchX, pinchY, pinchD] = mid(); }
+    wake();
+  });
   // the part under a point. A tag may sit on a group (the cage, the crown, a hammer),
   // so walk up from the mesh the ray struck until a tag appears.
   const tagOf = o => { for (let n = o; n; n = n.parent) if (n.userData.part) return n.userData.part; return null; };
@@ -354,7 +375,13 @@ export function mount(stage, { reduced = false, onPick } = {}) {
   };
   let hoverQueued = false;
   canvas.addEventListener('pointermove', e => {
-    if (pinchMove(e)) return;
+    if (pts.has(e.pointerId)) pts.set(e.pointerId, [e.clientX, e.clientY]);
+    if (pts.size >= 2) {
+      const [mx, my, d] = mid();
+      if (pinchD > 0 && d > 0) setUserZoom(userGoal * d / pinchD);
+      panBy(mx - pinchX, my - pinchY);
+      pinchX = mx; pinchY = my; pinchD = d; wake(); return;
+    }
     if (!dragging && e.pointerType === 'mouse' && !hoverQueued) {
       hoverQueued = true;
       requestAnimationFrame(() => { hoverQueued = false; const h = pick(e); if (h !== hovered) { hovered = h; canvas.style.cursor = h ? 'pointer' : 'grab'; paint(); wake(); } });
@@ -364,68 +391,35 @@ export function mount(stage, { reduced = false, onPick } = {}) {
     vx = dx * .01; vy = dy * .01; goal.yaw += vx; goal.pitch = Math.max(-1.3, Math.min(1.3, goal.pitch + vy)); view.yaw = goal.yaw; view.pitch = goal.pitch; wake();
   });
   canvas.addEventListener('pointerup', e => {
-    dragging = false; pinchUp(e);
-    if (touches.size) return;
+    const was = pts.size; pts.delete(e.pointerId);
+    if (was > 1) { pinchD = 0; if (pts.size === 1) { [px, py] = [...pts.values()][0]; dragging = true; } return; }
+    dragging = false;
     if (moved > 6) return;
+    const now = performance.now();
+    if (now - lastTap < 320) { lastTap = 0; resetZoom(); return; }
+    lastTap = now;
     const part = pick(e);
     if (part && onPick) onPick(part);
   });
-  canvas.addEventListener('pointercancel', e => { dragging = false; pinchUp(e); });
+  canvas.addEventListener('pointercancel', () => { pts.clear(); pinchD = 0; dragging = false; });
   canvas.addEventListener('pointerleave', () => { if (hovered) { hovered = null; paint(); wake(); } });
+  // at rest a downward wheel is the visitor reading on, so the page keeps it
+  canvas.addEventListener('wheel', e => { if (userGoal <= 1.001 && e.deltaY > 0) return; e.preventDefault(); setUserZoom(userGoal * Math.exp(-e.deltaY * (e.deltaMode ? .05 : e.ctrlKey ? .01 : .0016))); }, { passive: false });
 
-  // ————— the loupe: the visitor's own magnification, on top of the view's —————
-  // A chosen view sets how close the watch is held; this is the visitor leaning in.
-  const ZMIN = 1, ZMAX = 6;
-  // the canvas tells a screen reader how close the watch is being held
-  const say = () => { canvas.setAttribute('aria-label', (document.documentElement.lang === 'ar' ? 'منصة الساعة ثلاثية الأبعاد — تكبير ×' : 'Three-dimensional watch stage — magnification ×') + userZoom.toFixed(1)); };
-  const setZoom = (z, announce = true) => {
-    const next = Math.max(ZMIN, Math.min(ZMAX, z));
-    if (Math.abs(next - userZoom) < 1e-4) return false;
-    userZoom = next;
-    // Lenis owns the page's wheel; hold it off the stage while the watch is held close,
-    // and give it back at rest so the page still scrolls past the stage.
-    canvas.toggleAttribute('data-lenis-prevent', userZoom > ZMIN);
-    if (announce) say();
-    wake(); return true;
-  };
-  // wheel magnifies — but at rest, a downward wheel is the visitor scrolling the page,
-  // so it is left alone rather than trapping the page under the stage.
-  canvas.addEventListener('wheel', e => {
-    if (userZoom <= ZMIN && e.deltaY > 0) return;
-    e.preventDefault();
-    setZoom(userZoom * Math.exp(-e.deltaY * (e.deltaMode === 1 ? .08 : .0016)));
-  }, { passive: false });
-  // two fingers: pinch
-  const touches = new Map(); let pinch0 = 0, zoom0 = 1;
-  const span = () => { const [a, b] = [...touches.values()]; return Math.hypot(a.x - b.x, a.y - b.y); };
-  function pinchDown(e) {
-    if (e.pointerType !== 'touch') return;
-    touches.set(e.pointerId, { x: e.clientX, y: e.clientY });
-    if (touches.size === 2) { pinch0 = span(); zoom0 = userZoom; dragging = false; canvas.style.touchAction = 'none'; }
-  }
-  function pinchMove(e) {
-    if (!touches.has(e.pointerId)) return false;
-    touches.set(e.pointerId, { x: e.clientX, y: e.clientY });
-    if (touches.size !== 2 || !pinch0) return false;
-    setZoom(zoom0 * span() / pinch0, false); return true;
-  }
-  function pinchUp(e) { if (touches.delete(e.pointerId) && touches.size < 2) { pinch0 = 0; if (!touches.size) canvas.style.touchAction = ''; } }
-  // keyboard, for anyone not using a pointer
+  // keyboard, for anyone not using a pointer: zoom, and walk the parts one at a time
   canvas.tabIndex = 0;
   canvas.addEventListener('keydown', e => {
     const step = { '+': 1.3, '=': 1.3, '-': 1 / 1.3, _: 1 / 1.3 }[e.key];
-    if (step) { e.preventDefault(); setZoom(userZoom * step); }
-    else if (e.key === '0') { e.preventDefault(); setZoom(1); }
-    // ← → step through the parts one at a time, which is the whole point of the stage
+    if (step) { e.preventDefault(); setUserZoom(userGoal * step); }
+    else if (e.key === '0') { e.preventDefault(); resetZoom(); }
     else if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
       e.preventDefault();
       const names = Object.keys(parts).filter(n => VIEWS[n]);
       const i = names.indexOf(picked), d = e.key === 'ArrowRight' ? 1 : -1;
       const next = names[((i < 0 ? (d > 0 ? -1 : 0) : i) + d + names.length) % names.length];
-      select(next); if (onPick) onPick(next);
-    } else if (e.key === 'Escape' && picked) { e.preventDefault(); select(null); if (onPick) onPick(null); }
+      if (onPick) onPick(next); else select(next);
+    } else if (e.key === 'Escape' && picked) { e.preventDefault(); select(null); }
   });
-  canvas.addEventListener('dblclick', e => { e.preventDefault(); setZoom(userZoom > 2 ? 1 : 3); });
 
   // ————— the loop runs only while the stage is on screen —————
   let raf = 0, visible = true;
@@ -440,6 +434,7 @@ export function mount(stage, { reduced = false, onPick } = {}) {
     const k = reduced ? 1 : 1 - Math.pow(.0012, dt);
     if (!dragging) { view.yaw += (goal.yaw - view.yaw) * k; view.pitch += (goal.pitch - view.pitch) * k; }
     view.zoom += (goal.zoom - view.zoom) * k; view.at.lerp(new Vector3(...goal.at), k);
+    userZoom += (userGoal - userZoom) * k; panX += (panGX - panX) * k; panY += (panGY - panY) * k;
     for (const [m, v] of lifts) { const target = goal.lift?.[0] === m ? goal.lift[1] : 0; lifts.set(m, v + (target - v) * k); }
     explode += (explodeGoal - explode) * k;
     for (const [o, base, off] of layers) o.position.z = base + explode * off + (lifts.get(o) || 0);
@@ -465,9 +460,9 @@ export function mount(stage, { reduced = false, onPick } = {}) {
     watch.rotation.set(view.pitch, view.yaw, 0, 'YXZ');
     const off = view.at.clone().applyEuler(watch.rotation);
     watch.position.copy(off.multiplyScalar(-1));
-    camera.zoom = view.zoom * userZoom * (stage.clientWidth < 600 ? .82 : 1) * (1 - explode * .3); camera.updateProjectionMatrix();
+    camera.zoom = view.zoom * userZoom * (stage.clientWidth < 600 ? .82 : 1) * (1 - explode * .3); camera.position.x = panX; camera.position.y = panY; camera.updateProjectionMatrix();
     renderer.render(scene, camera);
-    const settled = Math.abs(goal.yaw - view.yaw) + Math.abs(goal.pitch - view.pitch) + Math.abs(goal.zoom - view.zoom) + Math.abs(explodeGoal - explode) < .001;
+    const settled = Math.abs(goal.yaw - view.yaw) + Math.abs(goal.pitch - view.pitch) + Math.abs(goal.zoom - view.zoom) + Math.abs(userGoal - userZoom) + Math.abs(panGX - panX) + Math.abs(panGY - panY) + Math.abs(explodeGoal - explode) < .001;
     if (visible && !document.hidden && (!reduced || playing || !settled)) raf = requestAnimationFrame(frame);
   }
   function wake() { if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } }
@@ -486,9 +481,12 @@ export function mount(stage, { reduced = false, onPick } = {}) {
     setSpeed(x) { speed = x; wake(); },
     // 0 = assembled, 1 = every layer apart; turned to a three-quarter view so the stack reads
     setExplode(x) { explodeGoal = Math.max(0, Math.min(1, x)); if (x > 0 && !picked && !dragging) Object.assign(goal, { yaw: -.75, pitch: 1.0 }); if (reduced) snap(); wake(); },
-    reset() { explodeGoal = 0; hovered = null; setZoom(1); select(null); },
-    zoomBy(f) { setZoom(userZoom * f); return userZoom; },
-    getZoom() { return userZoom; },
+    reset() { explodeGoal = 0; hovered = null; select(null); },
+    zoomBy(f) { setUserZoom(userGoal * f); return +userGoal.toFixed(3); },
+    resetZoom,
+    get zoom() { return +userZoom.toFixed(3); },
+    get zoomGoal() { return +userGoal.toFixed(3); },
+    get pan() { return [+panX.toFixed(2), +panY.toFixed(2)]; },
     parts: Object.keys(parts)
   };
 }
