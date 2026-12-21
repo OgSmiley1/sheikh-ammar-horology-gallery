@@ -97,6 +97,7 @@ function slab(pts, z0, depth, mats, { bevel = .25, holes = [], segs = 4 } = {}) 
 function lathe(profile, mat, segs = 160) {
   const g = new THREE.LatheGeometry(profile.map(([r, z]) => V2(r, z)), segs);
   g.rotateX(Math.PI / 2); g.computeVertexNormals();
+  mat.side = THREE.DoubleSide; // a ring is seen from inside as well as outside
   return new THREE.Mesh(g, mat);
 }
 // a side-profile (y,z) extruded across x, centred on x0
@@ -338,14 +339,13 @@ function buildPaulNewman() {
   const zTop = 12 * .2;
   // steel tachymeter bezel, engraved
   const tachy = dialTex(18.6, (x, Rr) => {
-    x.fillStyle = '#9fa3a8'; x.fillRect(-Rr, -Rr, 2 * Rr, 2 * Rr);
+    x.fillStyle = '#d3d6da'; x.fillRect(-Rr, -Rr, 2 * Rr, 2 * Rr);
     for (let i = 0; i < 900; i++) { const a = rnd() * TAU; x.strokeStyle = `rgba(255,255,255,${rnd() * .25})`; x.lineWidth = .03; x.beginPath(); x.arc(0, 0, 15 + rnd() * 3.6, a, a + .3); x.stroke(); }
     const vals = [400, 300, 250, 200, 180, 160, 150, 140, 130, 120, 110, 100, 90, 80, 75, 70, 65, 60];
     textAround(x, vals.map(v => [String(v), 3600 / v / 60 * TAU]), 16.9, '600 1.25px "Helvetica Neue", Arial', '#16181b');
-    x.font = '600 1.05px "Helvetica Neue", Arial'; x.fillStyle = '#16181b'; x.save(); x.rotate(TAU * .5); x.textAlign = 'center'; x.fillText('UNITS PER HOUR', 0, -16.4); x.restore();
     for (const v of vals) { const a = 3600 / v / 60 * TAU; x.strokeStyle = '#16181b'; x.lineWidth = .14; x.beginPath(); x.moveTo(...at(18.1, a)); x.lineTo(...at(17.6, a)); x.stroke(); }
   });
-  g.add(lathe([[14.3, zTop], [18.25, zTop], [18.4, zTop + .6], [18.2, zTop + 1.3], [14.6, zTop + 1.55]], pol));
+  g.add(lathe([[14.3, zTop], [18.25, zTop], [18.4, zTop + .6], [18.2, zTop + 1.3], [14.6, zTop + 1.3]], pol));
   const tb = new THREE.Mesh(new THREE.RingGeometry(14.7, 18.15, 160, 1), new THREE.MeshPhysicalMaterial({ map: tachy, metalness: 1, roughness: .26, color: 0xffffff }));
   fixRingUV(tb.geometry, 18.6); tb.position.z = zTop + 1.36; tb.rotation.x = 0; g.add(tb);
   g.add(lathe([[13.9, .3], [14.6, zTop + 1.4]], new THREE.MeshPhysicalMaterial({ color: 0xf0ece2, roughness: .5 })));
@@ -705,12 +705,12 @@ export const PIECES = [
   { id: 60026, key: 'rm-67-02', build: buildRM }
 ];
 
-// ————————————————————————————————————————— the studio
+// ————————————————————————————————————————— the studio (graded walls: a flat steel face carries a gradient)
 function studio(renderer) {
   const s = new THREE.Scene();
   const room = new THREE.SphereGeometry(60, 48, 24), col = [];
   const p = room.attributes.position;
-  for (let i = 0; i < p.count; i++) { const y = p.getY(i) / 60, v = .1 + .55 * Math.max(0, y) ** .8 + .03 * (1 + y); col.push(v, v, v * 1.02); }
+  for (let i = 0; i < p.count; i++) { const y = p.getY(i) / 60, a = Math.atan2(p.getZ(i), p.getX(i)), v = (.07 + .62 * Math.max(0, y) ** .8 + .05 * (1 + y)) * (1 + .42 * Math.sin(a * 5 + .6) * (1 - y * y)); col.push(v, v, v * 1.02); }
   room.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
   s.add(new THREE.Mesh(room, new THREE.MeshBasicMaterial({ side: THREE.BackSide, vertexColors: true })));
   const box = (w, h, x, y, z, k, look = [0, 0, 0]) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(k, k, k), side: THREE.DoubleSide })); m.position.set(x, y, z); m.lookAt(...look); s.add(m); };
@@ -720,7 +720,7 @@ function studio(renderer) {
   box(70, 10, 0, -22, 36, 1.4);   // low front bounce
   box(50, 16, 0, 18, -40, 5);     // rim behind
   box(14, 14, 26, 24, 34, 12);    // a hard key for sparkle
-  box(90, 46, 0, 6, 58, .85);     // broad front fill: flat steel faces read silver, not black
+  for (const [x, k] of [[-46, 1.5], [-23, .5], [0, 1], [23, .5], [46, 1.6]]) box(22, 52, x, 10, 56, k);     // broad front fill: flat steel faces read silver, not black
   const flag = (w, h, x, y, z) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: 0x000000, side: THREE.DoubleSide })); m.position.set(x, y, z); m.lookAt(0, 0, 0); s.add(m); };
   flag(18, 60, -24, 0, 34); flag(18, 60, 30, 0, -10); // black flags give the steel its contrast
   const pm = new THREE.PMREMGenerator(renderer), env = pm.fromScene(s, .015).texture; pm.dispose();
@@ -737,7 +737,10 @@ export function mount(stage, { background = 0xf4f2ee, onReady, onSelect, reduced
   canvasEl.setAttribute('role', 'img');
   const scene = new THREE.Scene(); scene.background = new THREE.Color(background);
   scene.environment = studio(renderer);
-  const key = new THREE.DirectionalLight(0xffffff, .9); key.position.set(30, 50, 60); scene.add(key);
+  const key = new THREE.DirectionalLight(0xfff6ea, 1.5); key.position.set(-34, 52, 70); scene.add(key);
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
+  key.castShadow = true; key.shadow.mapSize.setScalar(MOBILE ? 1024 : 2048); key.shadow.radius = 3; key.shadow.normalBias = .05; key.shadow.bias = -.0005;
+  Object.assign(key.shadow.camera, { left: -40, right: 40, top: 40, bottom: -40, near: 10, far: 190 });
   const camera = new THREE.PerspectiveCamera(26, 1, 1, 2000);
   const holder = new THREE.Group(); scene.add(holder);
   const cache = new Map(); let current = null, radius = 32;
@@ -813,7 +816,7 @@ export function mount(stage, { background = 0xf4f2ee, onReady, onSelect, reduced
   function get(piece) {
     if (cache.has(piece.key)) return cache.get(piece.key);
     seed = 7 + piece.id % 97;
-    const built = piece.build(); built.group.traverse(o => { if (o.isMesh) o.frustumCulled = false; });
+    const built = piece.build(); built.group.traverse(o => { if (!o.isMesh) return; o.frustumCulled = false; const m = [].concat(o.material)[0]; if (!m.transparent) o.castShadow = o.receiveShadow = true; });
     cache.set(piece.key, built); return built;
   }
   async function loadGLB(piece) { // a maison-grade model, when one is supplied

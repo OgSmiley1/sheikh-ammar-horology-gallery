@@ -9,12 +9,16 @@ await mkdir(evidence, { recursive: true });
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
 const contextOptions = { ignoreHTTPSErrors: process.env.QA_IGNORE_TLS === '1' };
 const results = [];
-const routes = ['/', '/collection/', '/his-highness/', '/exhibition/', '/watchmaking/'];
+const routes = ['/', '/collection/', '/his-highness/', '/exhibition/', '/watchmaking/', '/vitrine/'];
 // Phones 375-430 (iPhone mini/SE to Pro Max), tablet, laptop, desktop, majlis display.
 const sizes = [[375,812],[390,844],[412,915],[430,932],[768,1024],[1024,768],[1440,900],[1920,1080]];
 const sheetWidths = [375,390,1440]; // every one of the 45 detail sheets is opened at these
+// QA_SHARD=2/4 runs the second quarter of the contexts, so shards can run side by side.
+const [shard, shards] = (process.env.QA_SHARD || '1/1').split('/').map(Number);
+let turn = 0;
 try {
  for (const motion of ['no-preference','reduce']) for (const [width,height] of sizes) for (const lang of ['ar','en']) {
+  if (turn++ % shards !== shard - 1) continue;
   const context = await browser.newContext({ ...contextOptions, viewport:{width,height}, reducedMotion:motion });
   await context.addInitScript(lang => localStorage.setItem('museum-language',lang), lang);
   const page = await context.newPage();
@@ -113,6 +117,16 @@ try {
     assert.equal((await page.locator('.craft-manifesto').innerText()).trim(),'One of not many');
     assert.ok((await page.locator('#complications').innerText()).toLowerCase().includes('complications & mechanisms'));
    }
+   if(route==='/watchmaking/'){
+    // the scroll film is offered only where motion is welcome, and never covers the reader's way out of it
+    assert.equal(await page.locator('#journey').isVisible(),motion==='no-preference','the scroll film follows the motion preference');
+    if(motion==='no-preference')assert.ok(await page.locator('.journey-foot .link').isVisible(),'the scroll film keeps its skip link');
+   }
+   if(route==='/vitrine/'&&width>=1024){
+    await page.locator('#vStage.is-ready').waitFor({timeout:60000});
+    const [rail,cap]=await page.evaluate(()=>['.v-rail','.v-caption'].map(q=>document.querySelector(q).getBoundingClientRect()));
+    assert.ok(rail.bottom<=cap.top,'the vitrine rail must end above the caption');
+   }
    if(route==='/exhibition/'){
     assert.match(await page.locator('#tourRef').innerText(),/6263/);
    }
@@ -121,6 +135,6 @@ try {
   }
   await context.close();
  }
- await writeFile(`${evidence}/results.json`,JSON.stringify({base,results},null,2));
+ await writeFile(`${evidence}/results${shards > 1 ? '-' + shard : ''}.json`,JSON.stringify({base,results},null,2));
  console.log(`${results.length} rendered route/language/viewport/motion checks passed.`);
 } finally { await browser.close(); }

@@ -856,7 +856,7 @@ picture{display:contents}
 .v-stage.is-changing canvas{opacity:0;transition-duration:.18s}
 .v-veil{position:absolute;inset:0;z-index:1;display:grid;place-items:center;margin:0;pointer-events:none;font:400 1rem/1.6 var(--sans);color:var(--ink-2)}
 .v-rail{position:absolute;z-index:2;top:calc(var(--header) + 1.25rem);inset-inline-start:var(--gutter);display:flex;flex-direction:column;gap:.5rem}
-.v-rail button{position:relative;width:60px;height:84px;padding:0;border:0;background:none;cursor:pointer;opacity:.78;transition:opacity var(--hover),transform var(--hover)}
+.v-rail button{position:relative;--h:clamp(50px,calc((100svh - var(--header) - 23.5rem) / 6),84px);height:var(--h);width:max(44px,calc(var(--h) * .714));padding:0;border:0;background:none;cursor:pointer;opacity:.78;transition:opacity var(--hover),transform var(--hover)}
 .v-rail button:hover,.v-rail button[aria-current="true"]{opacity:1}
 .v-rail button:hover{transform:scale(1.04)}
 .v-rail button::after{content:"";position:absolute;inset-block:14%;inset-inline-end:-6px;width:1.5px;background:var(--bronze);transform:scaleY(0);transition:transform .3s var(--ease-entry)}
@@ -874,7 +874,7 @@ picture{display:contents}
 .v-worn figcaption{font:400 .82rem/1.4 var(--sans);color:var(--ink-2)}
 .v-record{background:none;border:0;padding:0;cursor:pointer;font:inherit;color:var(--ink)}
 .v-tools{position:absolute;z-index:2;inset-inline-end:var(--gutter);bottom:clamp(1.25rem,4vh,2.75rem);display:flex;flex-direction:column;gap:.5rem}
-.v-tools button{width:42px;height:42px;border-radius:50%;border:1px solid var(--hair);background:rgba(246,243,238,.86);color:var(--ink);font:300 1.25rem/1 var(--sans);cursor:pointer;transition:background var(--hover),border-color var(--hover)}
+.v-tools button{width:44px;height:44px;border-radius:50%;border:1px solid var(--hair);background:rgba(246,243,238,.86);color:var(--ink);font:300 1.25rem/1 var(--sans);cursor:pointer;transition:background var(--hover),border-color var(--hover)}
 .v-tools button:hover{background:var(--white);border-color:var(--ink-2)}
 .v-hint{position:absolute;z-index:2;top:calc(var(--header) + 1.4rem);left:50%;transform:translateX(-50%);margin:0;padding:.45rem .9rem;border-radius:999px;background:rgba(246,243,238,.86);font:400 .8rem/1.4 var(--sans);color:var(--ink-2);white-space:nowrap;pointer-events:none;transition:opacity .8s var(--ease-ambient)}
 .v-hint.is-gone{opacity:0}
@@ -889,7 +889,7 @@ picture{display:contents}
   .v-caption{bottom:1.9rem}
   .v-worn img{width:44px;height:44px}
   .v-tools{bottom:1.9rem}
-  .v-tools button{width:38px;height:38px}
+
 }
 @media (prefers-reduced-motion:reduce){.v-stage canvas,.v-hint,.v-rail button{transition:none}}
 /* ————— motion pass (Dec 2026): procession, rosette, progress line, shimmer, stagger ————— */
@@ -963,7 +963,7 @@ picture{display:contents}
 .v-film-eyebrow{margin:0 0 .9rem;font:400 .92rem/1.4 var(--sans);letter-spacing:.04em;opacity:.92}
 .v-film-title{margin:0;max-width:26ch;font:400 clamp(1.8rem,3.8vw,3.3rem)/1.22 var(--serif);text-wrap:balance;text-shadow:0 1px 24px rgba(0,0,0,.35)}
 html[lang="en"] .v-film-eyebrow{letter-spacing:.16em;text-transform:uppercase;font-size:.74rem}
-.v-film-pause{position:absolute;inset-inline-end:var(--gutter);bottom:1.4rem;width:36px;height:36px;border-radius:50%;border:1px solid rgba(244,241,234,.45);background:rgba(16,17,20,.25);color:inherit;font:400 .7rem/1 var(--sans);cursor:pointer}
+.v-film-pause{position:absolute;inset-inline-end:var(--gutter);bottom:1.4rem;width:44px;height:44px;border-radius:50%;border:1px solid rgba(244,241,234,.45);background:rgba(16,17,20,.25);color:inherit;font:400 .7rem/1 var(--sans);cursor:pointer}
 .v-film-pause:focus-visible,.v-film-down:focus-visible{outline:2px solid #f4f1ea;outline-offset:3px}
 @keyframes vNudge{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
 .v-room{scroll-margin-top:var(--header)}
