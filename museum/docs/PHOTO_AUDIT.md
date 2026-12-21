@@ -18,9 +18,9 @@ Most valuable first (story chapters, reel, featured):
 | Piece (slug) | Source file in `dist/watches/` |
 |---|---|
 | rolex-daytona-6263-quraysh-hawk | rolex-daytona-6263-quraysh-1674202164605_800x.webp |
-| patek-philippe-world-time-5230g-011-manama | patek-world-time-manama-1681913828669_800x.webp |
+| patek-philippe-world-time-5230g-013-manama | patek-world-time-manama-1681913828669_800x.webp |
 | richard-mille-rm-68-01-tourbillon-cyril-kongo | rm-cyril-kongo-1674216610713_800x.webp |
-| audemars-piguet-royal-oak-flying-tourbillon-salmon-26522ce | royal-oak-salmon-dial-tourbillon-1674208549211_800x.webp |
+| audemars-piguet-royal-oak-flying-tourbillon-salmon-26530ti | royal-oak-salmon-dial-tourbillon-1674208549211_800x.webp |
 | fp-journe-chronometre-a-resonance-platinum-grey | fp-journe-resonance-1681913779906_800x.webp |
 | patek-philippe-perpetual-calendar-5270p-green | patek-perpetual-calendar-green-1681913811529_800x.webp |
 | patek-philippe-perpetual-calendar-5271p-blue-sapphire | patek-1674210655318_800x.webp |
@@ -31,7 +31,7 @@ Most valuable first (story chapters, reel, featured):
 | artisans-de-geneve-la-montoya-platinum-challenge | artisans-de-geneve-la-montoya-1681913755711_800x.webp |
 | audemars-piguet-royal-oak-chronograph-ice-blue-26317bc | royal-oak-chronograph-ice-blue-dial-1674203067787_800x.webp |
 | audemars-piguet-royal-oak-perpetual-calendar-white-ceramic-26579cb | royal-oak-white-1674201595442_800x.webp |
-| audemars-piguet-royal-oak-perpetual-calendar-blue-ceramic-26579cs | 278694984_1021506258792161_7433008742422839721_n-1681913736827_800x.webp |
+| audemars-piguet-royal-oak-jumbo-openworked-16204st | 278694984_1021506258792161_7433008742422839721_n-1681913736827_800x.webp |
 | audemars-piguet-royal-oak-extra-thin-jumbo-15202 | royal-oak-jumbo-15202bc-1681913914790_800x.webp |
 | fp-journe-tourbillon-souverain-red-dial | fp-journe-1681913766335_800x.webp |
 | rolex-day-date-18239-coral-red | 326048239_936601320719759_2450602950051524580_n-1674200911447_800x.webp |
@@ -40,7 +40,7 @@ Most valuable first (story chapters, reel, featured):
 | rolex-daytona-paul-newman-6239 | rolex-daytona-6239-paul-newman-1681913854878_800x.webp |
 | rolex-daytona-paul-newman-6264-green-strap | rolex-daytona-6264-1681913860634_800x.webp |
 | rolex-daytona-6241-john-player-special | rolex-daytona-john-player-special-1681913884253_800x.webp |
-| rolex-daytona-6265-black-dial | rolex-daytona-6265-1681913867168_800x.webp |
+| rolex-daytona-6265-paul-newman | rolex-daytona-6265-1681913867168_800x.webp |
 | rolex-cosmograph-daytona-abu-dhabi-aet-remould | rolex-daytona-aet-remould-1681913876180_800x.webp |
 | rolex-cosmograph-daytona-116509-white-gold | rolex-daytona-white-gold-1681913899487_800x.webp |
 | rolex-gmt-master-ii-pepsi-126710blro | rolex-pepsi-1674209935187_800x.webp |

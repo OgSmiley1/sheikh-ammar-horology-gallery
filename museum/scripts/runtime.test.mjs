@@ -409,7 +409,7 @@ test('an era link opens the time machine on its decade', async () => {
 });
 
 test('six crown pieces, each shown with His Highness and numbered in the reading', async () => {
-  const crowns = ['rolex-6100-chinese-dragon-cloisonne', 'rolex-daytona-6263-quraysh-hawk', 'audemars-piguet-royal-oak-flying-tourbillon-salmon-26522ce',
+  const crowns = ['rolex-6100-chinese-dragon-cloisonne', 'rolex-daytona-6263-quraysh-hawk', 'audemars-piguet-royal-oak-flying-tourbillon-salmon-26530ti',
     'fp-journe-tourbillon-souverain-red-dial', 'richard-mille-rm-68-01-tourbillon-cyril-kongo', 'patek-philippe-nautilus-5711-1300a-olive-green'];
   const { dom, doc } = await mount('home', 'ar');
   const stages = [...doc.querySelectorAll('#crownPieces .crown-stage')];

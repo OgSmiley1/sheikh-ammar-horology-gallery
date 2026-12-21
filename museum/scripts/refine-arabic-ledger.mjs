@@ -16,7 +16,7 @@ const edits = {
   'richard-mille-rm-67-02-alexis-pinturault': { nameAr: 'إصدار ألكسيس بانتورو' },
   'rolex-cosmograph-daytona-abu-dhabi-aet-remould': { nameAr: 'كوزموغراف دايتونا «أبوظبي»', referenceEn: 'Bespoke · AET Remould', referenceAr: 'قطعة مخصّصة' },
   'rolex-daytona-diw-motley-carbon': { nameAr: 'دايتونا «موتلي» من الكربون', referenceEn: 'DiW Motley 3S · bespoke', referenceAr: 'قطعة مخصّصة' },
-  'rolex-daytona-6265-black-dial': { yearReleased: null, yearLabelEn: '1970s', yearLabelAr: 'سبعينيات القرن العشرين' },
+  'rolex-daytona-6265-paul-newman': { yearReleased: null, yearLabelEn: '1970s', yearLabelAr: 'سبعينيات القرن العشرين' },
   'h-moser-endeavour-tourbillon-vantablack-1804-0212': { nameAr: 'إنديفر توربيون كونسبت · فانتابلاك' },
   'rolex-gmt-master-ii-pepsi-meteorite-126719': { nameAr: 'جي إم تي-ماستر ٢ «بيبسي» بميناء نيزكي' },
   'rolex-gmt-master-ii-pepsi-126710blro': { nameAr: 'جي إم تي-ماستر ٢ «بيبسي»', editorialAr: 'لونان على الإطار وقراءة واضحة للتوقيت. يحتفظ المرجع 126710BLRO بحضور جي إم تي-ماستر ٢ المألوف.' },

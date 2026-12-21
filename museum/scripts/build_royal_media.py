@@ -50,7 +50,7 @@ SHARPEN = ImageFilter.UnsharpMask(radius=1.6, percent=55, threshold=2)
 PERSON_CROP = {
     # a child stands in the left of this frame; keep only His Highness
     # (the box starts where the child's face ends, so the watch on his wrist stays in frame)
-    'patek-philippe-world-time-5230g-011-manama': (96, 0, 400 - SEAM_CLEAR, 800),
+    'patek-philippe-world-time-5230g-013-manama': (96, 0, 400 - SEAM_CLEAR, 800),
     # a second man stands at the left edge
     'richard-mille-rm-67-02-alexis-pinturault': (120, 0, 400 - SEAM_CLEAR, 800),
 }

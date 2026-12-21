@@ -258,7 +258,7 @@ if (!/id="sheet3dWrap"[^>]*data-lenis-prevent/.test(app)) fail('app.js: #sheet3d
 // They are not filled from secondary sources, which disagree — the Rolex 4130 is
 // quoted at both 70 and 72 hours. This is a ratchet, so the debt can only shrink:
 // lower SPEC_GAPS as records are completed against a maker's own documentation.
-const SPEC_GAPS = 11;
+const SPEC_GAPS = 10;
 const specGaps = data.watches.filter(w => !w.powerReserveEn || !w.complicationsEn);
 if (specGaps.length > SPEC_GAPS)
   fail(`technical record: ${specGaps.length} folios lack a power reserve or complications (was ${SPEC_GAPS}) — ${specGaps.slice(0, 3).map(w => w.slug).join(', ')}…`);

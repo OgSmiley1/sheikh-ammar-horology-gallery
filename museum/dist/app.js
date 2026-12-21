@@ -195,7 +195,7 @@ document.addEventListener('click', e => {
   if (w) { state.list = slugs.map(bySlug).filter(Boolean); openDetail(w); }
 });
 const FEATURED = ['rolex-6100-chinese-dragon-cloisonne', 'patek-philippe-perpetual-calendar-5270p-green', 'patek-philippe-nautilus-perpetual-calendar-5740'];
-const HOME_SIX = ['rolex-daytona-6263-quraysh-hawk', 'fp-journe-tourbillon-souverain', 'patek-philippe-perpetual-calendar-5271p-blue-sapphire', 'audemars-piguet-royal-oak-flying-tourbillon-salmon-26522ce', 'fp-journe-chronometre-a-resonance-platinum-grey', 'richard-mille-rm-26-02-tourbillon-evil-eye'];
+const HOME_SIX = ['rolex-daytona-6263-quraysh-hawk', 'fp-journe-tourbillon-souverain', 'patek-philippe-perpetual-calendar-5271p-blue-sapphire', 'audemars-piguet-royal-oak-flying-tourbillon-salmon-26530ti', 'fp-journe-chronometre-a-resonance-platinum-grey', 'richard-mille-rm-26-02-tourbillon-evil-eye'];
 
 function renderFeatured() {
   const grid = $('#featuredGrid');
@@ -419,7 +419,7 @@ const FRAMES = [
   { slug: 'rolex-daytona-6263-quraysh-hawk', ar: 'صقر قريش على ميناء دايتونا — أثرٌ من التاريخ على المعصم.', en: 'The Hawk of Quraysh on a Daytona dial — history, worn on the wrist.' },
   { slug: 'fp-journe-tourbillon-souverain', ar: 'توربيونٌ يدور على مرأى العين، إلى جانب ميناءٍ من اليشم.', en: 'A tourbillon turning in plain sight beside a jade dial.' },
   { slug: 'patek-philippe-perpetual-calendar-5270p-green', ar: 'تقويمٌ دائم وكرونوغراف، في أخضرٍ عميق.', en: 'A perpetual calendar and chronograph, in deep green.' },
-  { slug: 'audemars-piguet-royal-oak-flying-tourbillon-salmon-26522ce', ar: 'رويال أوك بتوربيون طائر، على ميناءٍ بلون السلمون.', en: 'A Royal Oak flying tourbillon on a salmon dial.' },
+  { slug: 'audemars-piguet-royal-oak-flying-tourbillon-salmon-26530ti', ar: 'رويال أوك بتوربيون طائر، على ميناءٍ بلون السلمون.', en: 'A Royal Oak flying tourbillon on a salmon dial.' },
   { slug: 'rolex-6100-chinese-dragon-cloisonne', ar: 'تنّينٌ من المينا المقصوصة (كلوازونيه) — من أندر ما صنعت رولكس.', en: 'A dragon in cloisonné enamel — among the rarest Rolex ever made.' },
   { img: '/images/sheikh-examining-watches.webp', ar: 'للوقت قدر. وللساعات حكاية.', en: 'Time has its measure. Every timepiece, its story.' }
 ];
@@ -495,7 +495,7 @@ const REEL_FRAMES = [
   { slug: 'rolex-daytona-6263-quraysh-hawk', ar: 'قطعةٌ يتحدّث عنها هواة الساعات حيث اجتمعوا — صقر قريش، نادرًا ما يُرى خارج صالات المزادات.', en: 'A piece collectors speak of wherever they gather — the Hawk of Quraysh, rarely seen outside an auction room.' },
   { slug: 'fp-journe-chronometre-a-resonance-platinum-grey', ar: 'من الساعات التي يعرفها الهواة بالاسم قبل أن يروها — والآن، على معصم سموّه.', en: 'A watch connoisseurs know by name before they ever see one — and here, on His Highness’s wrist.' },
   { slug: 'richard-mille-rm-68-01-tourbillon-cyril-kongo', ar: 'عملٌ فنيٌّ بقدر ما هو آلة، اختاره سموّه لأن الصنعة عنده لا تقلّ عن الفن.', en: 'As much artwork as mechanism — chosen because, to His Highness, craft and art ask the same standard.' },
-  { slug: 'audemars-piguet-royal-oak-flying-tourbillon-salmon-26522ce', ar: 'توربيونٌ طائر يتابعه الهواة بإعجاب — واحدةٌ من قِلّة حول العالم.', en: 'A flying tourbillon collectors follow with real admiration — one of very few in the world.' },
+  { slug: 'audemars-piguet-royal-oak-flying-tourbillon-salmon-26530ti', ar: 'توربيونٌ طائر يتابعه الهواة بإعجاب — واحدةٌ من قِلّة حول العالم.', en: 'A flying tourbillon collectors follow with real admiration — one of very few in the world.' },
   { slug: 'fp-journe-chronographe-monopoussoir-rattrapante-titanium', ar: 'إضافةٌ حديثة إلى المجموعة، توثّق ذائقةً لا تتوقف عن الاكتشاف.', en: 'A recent addition to the collection — proof that this eye for craft never stops looking.' },
   { slug: 'rolex-6100-chinese-dragon-cloisonne', ar: 'من أندر ما صنعت رولكس على الإطلاق — قطعةٌ يحلم بها كثيرون، وامتلكها القليل.', en: 'Among the rarest pieces Rolex ever made — a piece many dream of, and very few have owned.' }
 ];
@@ -714,7 +714,7 @@ function renderHotspotNumbers() {
 const CROWNS = [
   { slug: 'rolex-6100-chinese-dragon-cloisonne', ar: 'ندرة البقاء', en: 'The rarity of survival' },
   { slug: 'rolex-daytona-6263-quraysh-hawk', ar: 'ندرة الرمز', en: 'The rarity of an emblem' },
-  { slug: 'audemars-piguet-royal-oak-flying-tourbillon-salmon-26522ce', ar: 'ندرة الآلية', en: 'The rarity of a mechanism' },
+  { slug: 'audemars-piguet-royal-oak-flying-tourbillon-salmon-26530ti', ar: 'ندرة الآلية', en: 'The rarity of a mechanism' },
   { slug: 'fp-journe-tourbillon-souverain-red-dial', ar: 'ندرة اليد', en: 'The rarity of a hand' },
   { slug: 'richard-mille-rm-68-01-tourbillon-cyril-kongo', ar: 'ندرة الفن', en: 'The rarity of art' },
   { slug: 'patek-philippe-nautilus-5711-1300a-olive-green', ar: 'ندرة الخاتمة', en: 'The rarity of an ending' }

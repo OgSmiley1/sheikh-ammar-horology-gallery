@@ -306,7 +306,7 @@ const STORY = [
   ['fp-journe-tourbillon-souverain', 'إف بي جورن · توربيون سوفران', 'F.P. Journe · Tourbillon Souverain', 'اليشم', 'The jade',
     'عند جورن يهدأ الإيقاع: أخضر اليشم الطبيعي يجاور قفص التوربيون في تكوين خاص. عمق الحجر يقابل انتظام الحركة، فتلتقي الأرض والآلة على ميناءٍ واحد.',
     'With Journe the rhythm slows: natural green jade sits beside the tourbillon cage in a special configuration. The depth of the stone answers the regularity of the movement — earth and machine on one dial.'],
-  ['patek-philippe-world-time-5230g-011-manama', 'باتيك فيليب · 5230G-011', 'Patek Philippe · 5230G-011', 'المنامة', 'Manama',
+  ['patek-philippe-world-time-5230g-013-manama', 'باتيك فيليب · 5230G-013', 'Patek Philippe · 5230G-013', 'المنامة', 'Manama',
     'وتنتهي الحكاية حيث بدأت: في الخليج. على حلقة مدن التوقيت العالمي تظهر المنامة بين عواصم العالم — لمسةٌ خليجية داخل عرضٍ يجمع مناطق الأرض في نظرة واحدة.',
     'And the story ends where it began: in the Gulf. On the world-time city ring, Manama appears among the capitals — a Gulf touch within a display that gathers the earth’s time zones in a single glance.']
 ];
