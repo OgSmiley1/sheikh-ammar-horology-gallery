@@ -228,6 +228,22 @@ for (const [id, key] of vitrineIds) {
 }
 if (!read('dist/vitrine.js').includes('wornClaim === true')) fail('vitrine.js: must filter to worn pieces');
 
+// The technical record is thin on most folios: the power reserve and the list of
+// complications are missing where no primary source has been read for that calibre.
+// They are not filled from secondary sources, which disagree — the Rolex 4130 is
+// quoted at both 70 and 72 hours. This is a ratchet, so the debt can only shrink:
+// lower SPEC_GAPS as records are completed against a maker's own documentation.
+const SPEC_GAPS = 36;
+const specGaps = data.watches.filter(w => !w.powerReserveEn || !w.complicationsEn);
+if (specGaps.length > SPEC_GAPS)
+  fail(`technical record: ${specGaps.length} folios lack a power reserve or complications (was ${SPEC_GAPS}) — ${specGaps.slice(0, 3).map(w => w.slug).join(', ')}…`);
+if (specGaps.length < SPEC_GAPS)
+  fail(`technical record: ${specGaps.length} folios now complete — lower SPEC_GAPS in verify-museum.mjs to ${specGaps.length}`);
+// Every English value must carry its Arabic twin; a half-translated row is worse than none.
+for (const w of data.watches)
+  for (const k of ['powerReserve', 'complications', 'caseSize', 'material', 'movement'])
+    if (!!w[k + 'En'] !== !!w[k + 'Ar']) fail(`${w.slug}: ${k} is present in one language only`);
+
 const royalFiles = readdirSync(path.join(root, 'dist/assets/royal')).filter(f => f.endsWith('.webp')); // responsive variants live in v/
 if (royalFiles.length !== 46) fail(`assets/royal: expected 46 images, found ${royalFiles.length}`);
 if (statSync(path.join(root, 'dist/images/sheikh/sheikh-portrait-1.webp')).size < 10000) fail('hero portrait missing');
