@@ -592,6 +592,8 @@ function initAnatomyStage() {
   });
   // the 3D watch: fetched only here, only with WebGL, only as the stage nears the screen
   if (!window.WebGL2RenderingContext || !('IntersectionObserver' in window)) return;
+  const calm = reduceMotion(), film = calm ? null : $('#journey');
+  if (film) film.hidden = false;
   const io = new IntersectionObserver(entries => {
     if (!entries.some(e => e.isIntersecting)) return;
     io.disconnect();
@@ -599,15 +601,41 @@ function initAnatomyStage() {
     const idle = window.requestIdleCallback || (f => setTimeout(f, 200));
     new Promise(r => idle(r, { timeout: 2500 })).then(() => import('/watch3d.js')).then(m => {
       w3d = m.mount(stage, {
-        reduced: matchMedia('(prefers-reduced-motion: reduce)').matches,
+        reduced: calm,
         onPick: part => { const btn = grid.querySelector(`.anatomy-card[data-part="${part}"]`); if (btn) choose(btn); }
       });
       const sel = grid.querySelector('.anatomy-card[aria-pressed="true"]');
       if (sel) w3d.select(sel.dataset.part);
+      const c = w3d.canvas; c.dataset.labelAr = 'الساعة ثلاثية الأبعاد: السهمان لاختيار جزء، و+ و− للتكبير'; c.dataset.labelEn = 'The watch in three dimensions: arrows choose a part, plus and minus zoom';
+      c.setAttribute('aria-label', state.ar ? c.dataset.labelAr : c.dataset.labelEn);
       initMovementControls(w3d);
-    }).catch(() => stage.classList.remove('has-3d'));
-  }, { rootMargin: '200px 0px' });
-  io.observe(stage);
+      if (film) initJourney(film, stage, w3d, () => grid.querySelector('.anatomy-card[aria-pressed="true"]')?.dataset.part);
+    }).catch(() => { stage.classList.remove('has-3d'); if (film) film.hidden = true; });
+  }, { rootMargin: '400px 0px' });
+  io.observe(stage); if (film) io.observe(film);
+}
+// one watch, two rooms: in the dark room the scroll is the projector; past it, the same
+// watch comes to rest on the bench and answers to the hand
+function initJourney(film, stage, w3d, chosen) {
+  const room = $('#journeyStage'), lines = $$('.journey-line', film), marks = [.14, .3, .56, .755, .93], head = $('.masthead');
+  let queued = false, on = null, line = -1;
+  const place = () => {
+    queued = false;
+    const r = film.getBoundingClientRect(), vh = innerHeight, here = r.bottom > vh * .3;
+    if (here !== on) {
+      on = here; w3d.moveTo(here ? room : stage);
+      if (!here) { w3d.settle(); const p = chosen(); if (p) w3d.select(p); const x = $('#mvExplode').value / 100; if (x) w3d.setExplode(x); w3d.canvas.style.opacity = ''; }
+    }
+    if (r.top < 72) head?.classList.toggle('over', r.bottom > 72);
+    if (!here) return;
+    const p = Math.max(0, Math.min(1, -r.top / Math.max(1, r.height - vh)));
+    w3d.play(p); w3d.canvas.style.opacity = Math.min(1, (r.bottom / vh - .3) / .5);
+    film.style.setProperty('--p', p.toFixed(4));
+    let i = marks.findIndex(m => p < m); if (i < 0) i = marks.length;
+    if (i !== line) { line = i; lines.forEach((el, k) => { el.classList.toggle('on', k === i); el.classList.toggle('past', k < i); }); }
+  };
+  const ask = () => { if (!queued) { queued = true; requestAnimationFrame(place); } };
+  addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); place();
 }
 // play / pause, a quarter-speed inspection, the exploded view and a way back
 function initMovementControls(w3d) {

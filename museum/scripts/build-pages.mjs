@@ -603,6 +603,27 @@ const timeMachineSVG = `<svg class="tm-watch" id="timeMachine" viewBox="0 0 440 
 <circle cx="200" cy="200" r="160" fill="url(#tmGlass)" pointer-events="none"/>
 </svg>`;
 
+// ————— inside the watch: the page's own scroll turns, opens and closes the 3D study watch —————
+// Shown only where the 3D watch can run and motion is welcome; app.js reveals it and drives it.
+const journey = [
+['الوجه الأول للوقت.', 'The first face of time.', 'ميناءٌ بلون البحر ليلاً، نُقش مركزه حلقةً داخل حلقة. كلّما دارت الساعة، سار الضوء عليه.', 'A dial the colour of the sea at night, its centre engraved ring within ring. As the watch turns, the light travels across it.'],
+['قطعةٌ واحدة.', 'A single object.', 'أربع عشرة مجموعةً من الأجزاء، تُقرأ كأنها شيءٌ واحد.', 'Fourteen families of parts, read as one.'],
+['ثم ينفتح.', 'Then it opens.', 'الزجاج، فالإطار، فالعقارب، فالميناء. وخلفها الحركة كاملة.', 'Crystal, bezel, hands and dial. Behind them, the whole movement.'],
+['قلبٌ يدور حول نفسه.', 'A heart that turns upon itself.', 'يُتمّ قفص التوربيون دورةً كاملةً كلّ دقيقة، حاملاً عجلة الاتزان ونظام الإفلات.', 'The tourbillon cage completes one turn every minute, carrying the balance and the escapement with it.'],
+['الوجه الذي لا يراه إلا صاحبه.', 'The side only its keeper sees.', 'جسورٌ بخطوط جنيف، وياقوتٌ أحمر، وعجلاتٌ مذهّبة، ودوّارٌ من ذهب.', 'Bridges striped in the Geneva manner, red jewels, gilded wheels and a rotor of gold.'],
+['وكلُّ جزءٍ منها بين يديك.', 'Now take it in your hands.', 'تابِع، واختر أجزاءها واحداً واحداً.', 'Continue, and choose its parts one by one.'],
+];
+const journeySection = `<section class="journey on-night" id="journey" aria-label="داخل الساعة" data-label-ar="داخل الساعة" data-label-en="Inside the watch" hidden>
+<div class="journey-room">
+<div class="journey-stage" id="journeyStage"></div>
+<div class="journey-words">
+${journey.map(([ar, en, pAr, pEn], i) => `<div class="journey-line" data-i="${i}">${b(i ? 'h3' : 'h2', ar, en)}${b('p', pAr, pEn)}</div>`).join('\n')}
+</div>
+<p class="journey-foot">${b('span', 'ساعةٌ تعليمية رسمها المتحف، ولا تُنسب إلى أي دار.', 'A study watch drawn by the museum. It belongs to no maison.')}<a class="link" href="#anatomy">${b('span', 'انتقل إلى التشريح', 'Skip to the anatomy')}</a></p>
+<i class="journey-thread" aria-hidden="true"></i>
+</div>
+</section>`;
+
 const watchmaking = shell({
   page: 'watchmaking', route: '/watchmaking/',
   titleAr: 'صناعة الساعات | الشيخ عمّار بن حميد النعيمي', titleEn: 'Watchmaking | Sheikh Ammar bin Humaid Al Nuaimi',
@@ -627,6 +648,7 @@ ${timeMachineSVG}
 <nav class="era-rail" id="eraRail" aria-label="العقود" data-label-ar="العقود" data-label-en="The decades"></nav>
 <div class="era-cards" id="eraCards" aria-live="polite"></div>
 </section>
+${journeySection}
 <nav class="chapters" aria-label="فصول فن صناعة الساعات" data-label-ar="فصول فن صناعة الساعات" data-label-en="Watchmaking chapters">
 <a href="#anatomy"><span aria-hidden="true">01</span>${b('b', 'تشريح الساعة', 'Anatomy')}</a>
 <a href="#complications"><span aria-hidden="true">02</span>${b('b', 'التعقيدات', 'Complications')}</a>

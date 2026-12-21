@@ -1,7 +1,7 @@
 import { existsSync, readFileSync, statSync, readdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
-import { gzipSync } from 'node:zlib';
+import { gzipSync, inflateSync } from 'node:zlib';
 
 const root = path.resolve(new URL('..', import.meta.url).pathname);
 const fail = (message) => { throw new Error(message); };
@@ -74,7 +74,15 @@ if (!/\.on-night \.body-2\{color:var\(--moon-2\)\}|\.on-night \.body-2\{color:va
 const royal = read('dist/royal.js');
 const vec = prefix => { const m = royal.match(new RegExp(`${prefix}vec3\\(([.\\d]+),([.\\d]+),([.\\d]+)\\)`)); if (!m) fail(`royal.js: paper shader colour ${prefix} missing`); return m.slice(1).map(Number); };
 const moods = ['dawn=', 'sand=', 'pearl='].map(vec), veinTint = vec('vein=base\\*');
-const grainOpacity = Number((css.match(/html::after\{[^}]*opacity:([.\d]+)/) || fail('styles.css: film grain missing'))[1]);
+if (!/\.paper\{[^}]*opacity:\.999\}/.test(css)) fail('styles.css: the marbled paper must stay just short of opaque, or a sticky bar tears a black band in it');
+// the grain's strength is the alpha of its own image (grey + alpha, rows unfiltered), read here from the pixels
+if (!/html::after\{[^}]*grain\.png/.test(css)) fail('styles.css: film grain missing');
+const grainPng = readFileSync(path.join(root, 'dist/assets/grain.png')), grainW = grainPng.readUInt32BE(16);
+if (grainPng[25] !== 4) fail('grain.png: expected grey with alpha, so the grain can never be shown at full strength');
+const idat = grainPng.indexOf('IDAT'), grainRows = inflateSync(grainPng.subarray(idat + 4, idat + 4 + grainPng.readUInt32BE(idat - 4)));
+let grainAlpha = 0;
+for (let i = 0; i < grainRows.length; i++) { const c = i % (grainW * 2 + 1); if (c === 0 && grainRows[i]) fail('grain.png: rows must be unfiltered'); if (c && c % 2 === 0) grainAlpha = Math.max(grainAlpha, grainRows[i]); }
+const grainOpacity = grainAlpha / 255;
 if (grainOpacity > .05) fail(`styles.css: film grain at ${grainOpacity} would muddy the paper`);
 const lumRGB = c => { const l = c.map(v => v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * l[0] + .7152 * l[1] + .0722 * l[2]; };
 let darkest = null;
