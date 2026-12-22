@@ -2,6 +2,22 @@
 
 Updated: 22 December 2026
 
+## 22 December 2026 — the hour, the sun and the rest
+The owner said yes to four ideas and asked for the highest level possible.
+- **The hour**: a drawn dial with Eastern Arabic numerals strikes Ajman's real time as a minute repeater does. Sound is
+  synthesised and starts only on a press; each strike lights its place, so it reads in silence too. His five minute
+  repeaters stand under it.
+- **The sun over Ajman** now lights every page: the frames' shadows follow its true position. On the piece of the day a
+  lattice window falls across the wall, turning with the hour and to moonlight after sunset. The visitor can move the sun.
+  Sunrise and sunset are calculated for Ajman, to about a minute.
+- **The rest**: the home page ends in the dark with a thank-you, how long the visitor stayed (counted on their device
+  only), and a sun going under a line. The header steps away.
+- **The home page went from 13 sections to 6**, about 25,000 px to 11,000 px tall on a desktop. Moved, not lost: the crown
+  pieces and the screening to the Exhibition, the curated three and four of the seven light scenes to Watchmaking.
+  Removed because they repeated something: the six-watch grid, the second procession, the maisons strip, the
+  introduction, the His Highness teaser and the separate time band.
+- **Not tested**: the sound on a physical iPhone or Android. It was rendered and measured in Chromium only.
+
 ## 22 December 2026 — fifteen pieces join, one is renamed
 
 - **39 → 54 pieces, 9 → 11 maisons** (Cartier and Akrivia are new), 1940 to 2026. All fifteen come from the owner's
