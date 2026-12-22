@@ -53,8 +53,8 @@ const procession = `<section class="procession night" id="procession" aria-label
 ${rosette('rosette-left')}
 <div class="inner center">
 ${b('p', 'الموكب', 'The Procession', 'class="label"')}
-${b('h2', 'للحظات موكبها. وللوقت حضرتُه.', 'Moments in procession. Time in his presence.', 'class="title" id="processionTitle"')}
-${b('p', 'كل صورةٍ هنا قطعةٌ من المجموعة إلى جانب صاحب السمو. توقّف عند ما يستوقفك، واختره لتفتح حكايته.', 'Every photograph here is a timepiece from the collection, beside His Highness. Pause on what holds your eye, and choose it to open its story.', 'class="body-2" style="margin-inline:auto"')}
+${b('h2', 'المجموعة كلّها، على معصمه.', 'The whole collection, on his wrist.', 'class="title" id="processionTitle"')}
+${b('p', 'تمرّ القطع أمامك كما ارتداها سموّه. المس أيّ صورةٍ لتقرأ حكايتها.', 'The pieces pass before you as His Highness wore them. Touch any photograph to read its story.', 'class="body-2" style="margin-inline:auto"')}
 </div>
 <div class="proc-rows" dir="ltr"><div class="proc-row" id="procRowA"></div><div class="proc-row rev" id="procRowB"></div></div>
 <p class="center proc-foot"><button type="button" class="proc-pause" id="procPause" aria-pressed="false">${b('span', 'إيقاف الموكب', 'Pause the procession')}</button></p>
@@ -62,7 +62,7 @@ ${b('p', 'كل صورةٍ هنا قطعةٌ من المجموعة إلى جان�
 
 function shell({ page, route, titleAr, titleEn, descAr, main, sheet = true }) {
   const nav = NAV.map(([href, ar, en], i) =>
-    `<a href="${href}"${href === route ? ' aria-current="page"' : ''}><span aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>${b('b', ar, en)}</a>`
+    `<a href="${href}"${href === route ? ' aria-current="page"' : ''}>${b('span', arabicDigits(String(i + 1).padStart(2, '0')), String(i + 1).padStart(2, '0'), 'aria-hidden="true"')}${b('b', ar, en)}</a>`
   ).join('');
   const foot = NAV.map(([href, ar, en]) => b('a', ar, en, `href="${href}"`)).join('');
   return `<!doctype html>
@@ -122,6 +122,7 @@ ${b('span', 'الشيخ عمّار بن حميد النعيمي · عجمان', 
 <nav aria-label="روابط التذييل" data-label-ar="روابط التذييل" data-label-en="Footer links">${foot}</nav>
 ${b('p', 'مجموعة خاصة تُعرض للتأمّل، لا للبيع.', 'A private collection, shown for contemplation — never for sale.')}
 <p class="edition" id="edition" hidden></p>
+<a class="keeper" href="/admin/" rel="nofollow" aria-label="إدارة المتحف" data-label-ar="إدارة المتحف" data-label-en="Museum keeper"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="8" cy="8" r="4.2"/><path d="M11 11l9 9M16.5 16.5l2.6-2.6M13.6 13.6l2-2"/></g></svg></a>
 </footer>
 ${sheet ? `<dialog class="sheet" id="detail" aria-labelledby="detailTitle">
 <div class="sheet-bar">${b('p', 'من المجموعة', 'From the collection', 'class="label"')}<div class="actions"><button id="detailLang" lang="en" aria-label="Switch to English">EN</button><button id="detailClose" class="close" aria-label="إغلاق" data-label-ar="إغلاق" data-label-en="Close">×</button></div></div>
@@ -221,9 +222,9 @@ ${b('p', 'مجموعة ساعات صاحب السمو الشيخ عمّار بن
 
 <section class="section center" aria-labelledby="introTitle">
 ${b('p', 'روح المجموعة', 'The spirit of the collection', 'class="label"')}
-${b('h2', 'ليست عرضاً للاقتناء، بل سجلٌّ لذوقٍ يعرف قدر التفاصيل.', 'Not a display of acquisition — a record of discernment.', 'class="sr-only" id="introTitle"')}
-${b('p', 'ليست المجموعة عرضاً للاقتناء، بل سجلٌّ لذوقٍ يعرف قدر التفاصيل: ميناءٌ يستوقف النظر، وحركةٌ تستحق الإصغاء، وقطعةٌ رافقت سموّه في لحظاتٍ من حياته.', 'Not a display of acquisition, but a record of discernment: a dial that holds the eye, a movement worth listening to, a timepiece that accompanied His Highness through moments of his life.', 'class="lede reveal"')}
-${b('p', 'يتحدّث عنها هواة الساعات في محافلهم — مجموعةٌ نادراً ما تجتمع عناصرها كاملةً عند شخصٍ واحد.', 'Collectors speak of it in horological circles — a collection whose full range rarely comes together under one name.', 'class="body-2 reveal"')}
+${b('h2', 'مجموعةٌ تُقرأ، لا تُعَدّ.', 'A collection to be read, not counted.', 'class="sr-only" id="introTitle"')}
+${b('p', 'في كلّ ساعةٍ هنا ما يستحقّ أن تقف عنده: ميناءٌ يستوقف النظر، وحركةٌ تُصغي إليها، ولحظةٌ رافقت فيها سموّه.', 'Every watch here gives you a reason to stop: a dial that holds the eye, a movement worth listening to, a moment it shared with His Highness.', 'class="lede reveal"')}
+${b('p', 'من طرازٍ وُلد عام ١٩٥٤ إلى آخر صدر عام ٢٠٢٥: سبعون عاماً من الصنعة، على معصمٍ واحد.', 'From a model born in 1954 to one from 2025: seventy years of craft, on one wrist.', 'class="body-2 reveal"')}
 <a class="link" href="/his-highness/">${b('span', 'صاحب السمو', 'His Highness')}${arrow}</a>
 </section>
 
@@ -249,7 +250,7 @@ ${b('p', 'تتجدّد كل يوم عند منتصف الليل بتوقيت ع�
 <div class="inner center">
 ${b('p', 'قطع التاج', 'The Crown Pieces', 'class="label"')}
 ${b('h2', 'ستُّ قطع. كلٌّ منها واحدةٌ من قِلّة.', 'Six pieces. Each, one of not many.', 'class="title" id="crownTitle"')}
-${b('p', 'ستُّ صورٍ للندرة في مجموعة سموّه، كما يسجّلها سجلّ المجموعة: ندرةُ البقاء، والرمز، والآلية، واليد، والفن، والخاتمة.', 'Six kinds of rarity in His Highness’s collection, as its ledger records them: of survival, of an emblem, of a mechanism, of a hand, of art, and of an ending.', 'class="body-2" style="margin-inline:auto"')}
+${b('p', 'لكلّ قطعةٍ هنا سببٌ يجعلها نادرة: أنها بقيت، أو رمزٌ تحمله، أو آليّتها، أو اليد التي صنعتها، أو فنّها، أو أنها خاتمة طرازها.', 'Each is rare for a reason of its own: that it survived, the emblem it bears, its mechanism, the hand that made it, its art, or that it closed a chapter.', 'class="body-2" style="margin-inline:auto"')}
 </div>
 <ol class="crowns" id="crownPieces" aria-busy="true"></ol>
 </section>
@@ -269,7 +270,7 @@ ${procession}
 <div class="inner center">
 ${b('p', 'المجموعة على ميناءٍ واحد', 'The collection on a single dial', 'class="label"')}
 ${b('h2', 'سبعة عقود، تدور حول سموّه.', 'Seven decades, turning around His Highness.', 'class="title" id="dialTitle"')}
-${b('p', 'كل مؤشرٍ على هذا الميناء قطعةٌ من المجموعة، في موضع عام طرازها. مرّر أو تنقّل بالأسهم، واختر ما يستوقفك.', 'Every index on this dial is a timepiece from the collection, set at the year of its model. Move across it or use the arrow keys, and choose what holds your eye.', 'class="body-2" style="margin-inline:auto"')}
+${b('p', 'كلّ خطٍّ على هذا الميناء ساعةٌ من المجموعة، في موضع عام طرازها. مرّر إصبعك عليها، واختر ما يعجبك.', 'Every line on this dial is a watch from the collection, set at the year of its model. Move across them, and choose the one you like.', 'class="body-2" style="margin-inline:auto"')}
 </div>
 <div class="dial-stage" dir="ltr">
 <svg class="dial-face" viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="196" /><circle cx="200" cy="200" r="150" class="inner-ring"/><g id="dialDecades"></g><line id="dialHand" x1="200" y1="200" x2="200" y2="30"/><circle cx="200" cy="200" r="3.5" class="pin"/></svg>
@@ -295,7 +296,7 @@ ${b('h2', 'حين تستحق اللحظة أن تطول.', 'When a moment deserv
 <section class="section" id="collection" aria-labelledby="collectionTitle">
 <div class="inner center">
 ${b('p', 'من المجموعة', 'From the collection', 'class="label"')}
-${b('h2', 'للنفائس تفاصيلها.', 'Distinction is in the details.', 'class="title" id="collectionTitle"')}
+${b('h2', 'ستّ ساعاتٍ للبداية.', 'Six watches to begin with.', 'class="title" id="collectionTitle"')}
 </div>
 <div class="grid" id="grid" aria-busy="true"><p class="status" data-ar="جارٍ فتح المجموعة…" data-en="Opening the collection…">جارٍ فتح المجموعة…</p></div>
 <button class="button retry" id="retry" hidden>${b('span', 'حاول مرة أخرى', 'Try again')}</button>
@@ -510,42 +511,49 @@ ${timeline.map(([year, tAr, tEn, pAr, pEn, src]) => `<li><time datetime="${year}
 });
 
 // ————— Watchmaking —————
+// From the outside in, in plain words: what it is, then what it does for the wearer. Each of
+// these is a real object on the 3D watch, and its name is written on it there.
 const anatomy = [
-  ['العلبة', 'Case', 'الهيكل الذي يحمي الحركة ويحدد حضور الساعة على المعصم؛ قد يُصنع من الفولاذ أو الذهب أو التيتانيوم أو السيراميك أو زجاج الياقوت (السافير).', 'The structure that protects the movement and defines the watch on the wrist; crafted in steel, gold, titanium, ceramic or sapphire.', 'case'],
-  ['الإطار', 'Bezel', 'الحلقة المحيطة بالزجاج؛ قد تكون ثابتة أو دوّارة، أو تحمل مقياساً مثل التاكيمتر.', 'The ring surrounding the crystal; fixed or rotating, or carrying a scale such as a tachymeter.', 'bezel'],
-  ['الزجاج', 'Crystal', 'السطح الشفاف الذي يحمي الميناء؛ وزجاج الياقوت (السافير) هو الاختيار الشائع في صناعة الساعات الراقية.', 'The transparent surface protecting the dial; sapphire crystal is the standard of Haute Horlogerie.', 'crystal'],
-  ['الميناء', 'Dial', 'الوجه البصري للقطعة: المؤشرات والأرقام والعدّادات والفتحات التي تنظّم قراءة الوقت والتعقيدات.', 'The visual face of the timepiece: markers, numerals, counters and apertures that organise time and complications.', 'dial'],
-  ['العقارب', 'Hands', 'تنقل قراءة الساعات والدقائق والثواني، وقد تحمل وظائف إضافية مثل توقيت الكرونوغراف أو المنطقة الزمنية الثانية.', 'They indicate hours, minutes and seconds, and may carry further functions such as chronograph timing or a second time zone.', 'hands'],
-  ['التاج والأزرار', 'Crown & pushers', 'التاج لضبط الوقت والتعبئة؛ والأزرار تتحكم بوظائف مثل بدء الكرونوغراف وإيقافه وإعادته إلى الصفر.', 'The crown sets and winds the watch; pushers start, stop and reset functions such as the chronograph.', 'crown'],
-  ['العيار', 'Calibre', 'الهوية الميكانيكية للحركة: هندستها وبنيتها وترددها وطريقة تعبئتها وتعقيداتها.', 'The mechanical identity of the movement: its architecture, frequency, winding system and complications.', 'calibre'],
-  ['نظام الإفلات', 'Escapement', 'ينظّم انتقال الطاقة إلى عجلة الاتزان على دفعات دقيقة، وهو من أساسيات ضبط الوقت الميكانيكي.', 'It meters energy to the balance in controlled impulses — the foundation of mechanical timekeeping.', 'escapement'],
-  ['عجلة الاتزان والنابض الشعري', 'Balance & hairspring', 'منظومة تنظيم الحركة؛ تتذبذب بإيقاع منتظم يحدد معدّل سير الساعة ودقتها.', 'The regulating oscillator, whose steady oscillation governs the rate of the timepiece.', 'balance'],
-  ['برميل النابض', 'Mainspring barrel', 'يخزّن الطاقة في النابض الرئيسي ويطلقها تدريجياً لتشغيل الحركة.', 'It stores energy in the mainspring and releases it progressively to power the movement.', 'barrel'],
-  ['الدوّار', 'Rotor', 'كتلة متحركة في الحركة ذاتية التعبئة تدور مع حركة المعصم لتعبئة النابض الرئيسي.', 'A weighted mass in a self-winding movement that turns with the wrist to wind the mainspring.', 'rotor'],
-  ['الجسور والجواهر', 'Bridges & jewels', 'تثبّت مكونات الحركة وتدعم محاورها؛ وتقلل الجواهر الاصطناعية الاحتكاك في النقاط الدقيقة.', 'Bridges support the movement’s architecture, while synthetic jewels reduce friction at critical pivots.', 'bridges'],
-  ['قفص التوربيون', 'Tourbillon cage', 'قفصٌ دوّار يحمل عجلة الاتزان ونظام الإفلات معاً، ويُتمّ دورته عادةً كل دقيقة ليبدّد أثر الجاذبية الأرضية على دقّة الضبط.', 'A rotating cage carrying balance and escapement together, usually turning once a minute so that gravity’s pull on the rate averages out.', 'tourbillon'],
-  ['أجراس ومطارق مُكرِّر الدقائق', 'Minute-repeater gongs & hammers', 'جرسان فولاذيان ملتفّان حول الحركة، تطرقهما مطرقتان لتعزفا الساعات والأرباع والدقائق عند الطلب.', 'Two coiled steel gongs around the movement, struck by two hammers to sound the hours, quarters and minutes on demand.', 'repeater']
+  ['السوار', 'Strap', 'يحمل الساعة على المعصم. وهو هنا من جلد التمساح الأزرق، مخيطٌ على حافّتيه.', 'It holds the watch to the wrist. Here it is blue alligator leather, stitched along both edges.', 'strap'],
+  ['القرون', 'Lugs', 'الأذرع الأربع الخارجة من العلبة، وبينها يُثبَّت السوار. انحناؤها هو ما يجعل الساعة تستقرّ على المعصم.', 'The four horns that reach out from the case and grip the strap. Their curve is what lets a watch sit close to the wrist.', 'lugs'],
+  ['العلبة', 'Case', 'جسم الساعة. تحمي الحركة من الماء والغبار والصدمات، وتُصنع من الفولاذ أو الذهب أو التيتانيوم أو السيراميك، بل من الياقوت أيضاً.', 'The body of the watch. It guards the movement from water, dust and knocks, and may be steel, gold, titanium, ceramic, even sapphire.', 'case'],
+  ['الإطار', 'Bezel', 'الحلقة التي تحيط بالزجاج. قد تدور، وقد تحمل مقياساً لتقرأ به السرعة أو توقيتاً ثانياً.', 'The ring around the glass. It may turn, or carry a scale for reading speed or a second time zone.', 'bezel'],
+  ['زجاج الياقوت', 'Sapphire crystal', 'الزجاج الشفاف فوق الميناء، من زجاج الياقوت (السافير). لا يكاد يخدشه شيءٌ أقلّ صلابةً من الألماس.', 'The clear glass over the dial, made of sapphire. Very little short of a diamond will scratch it.', 'crystal'],
+  ['الميناء', 'Dial', 'وجه الساعة، وعليه تقرأ كلّ شيء: الأرقام والمؤشرات والعدّادات والنوافذ.', 'The face of the watch, where everything is read: numerals, markers, counters and windows.', 'dial'],
+  ['العقارب', 'Hands', 'القصير للساعات، والطويل للدقائق، والنحيل للثواني. وهي هنا تمشي على توقيت عجمان.', 'The short one for hours, the long one for minutes, the slender one for seconds. Here they keep Ajman time.', 'hands'],
+  ['التاج', 'Crown', 'الزرّ المستدير على جانب الساعة. تُديره لتملأ النابض، وتسحبه لتضبط الوقت.', 'The round knob at the side. Turn it to wind the watch; pull it out to set the time.', 'crown'],
+  ['الأزرار', 'Pushers', 'زرّان على جانبي التاج: الأول يبدأ القياس ويوقفه، والثاني يعيده إلى الصفر.', 'Two buttons, above and below the crown. One starts and stops the chronograph; the other returns it to zero.', 'pushers'],
+  ['أطوار القمر', 'Moon phase', 'نافذةٌ تُريك القمر كما هو في السماء: هلالاً، فبدراً، ثم يغيب. وهذا هو قمر الليلة.', 'A window that shows the moon as it stands in the sky, from crescent to full and back again. This is tonight’s moon.', 'moon'],
+  ['عدّاد الدقائق', 'Minute counter', 'ميناءٌ صغير يعدّ الدقائق حين تقيس زمناً، حتى ثلاثين دقيقة.', 'A small dial that counts the minutes while you time something, up to thirty.', 'counters'],
+  ['العيار', 'Calibre', 'الحركة كلّها: محرّك الساعة. وما تراه هنا هو عجلاتها التي تنقل القوّة من النابض إلى العقارب.', 'The whole movement: the engine of the watch. What you see here are the wheels that carry power from the spring to the hands.', 'calibre'],
+  ['برميل النابض', 'Mainspring', 'خزّان الطاقة. في داخله نابضٌ ملفوف، ينفكّ ببطءٍ فيحرّك الساعة أياماً.', 'The power store. Inside is a coiled spring that unwinds slowly and drives the watch for days.', 'barrel'],
+  ['نظام الإفلات', 'Escapement', 'يُطلق قوّة النابض دفعةً بعد دفعة، لا مرّةً واحدة. ومنه صوت «التكتكة».', 'It lets the spring’s power out in small, even steps instead of all at once. This is where the tick comes from.', 'escapement'],
+  ['عجلة الاتزان', 'Balance wheel', 'قلب الساعة. تتأرجح ذهاباً وإياباً ثماني مرّاتٍ في الثانية، ومعها نابضٌ أدقّ من الشعرة، فتضبط الوقت.', 'The heart of the watch. It swings back and forth, eight beats a second, with a spring finer than a hair, and so keeps the time.', 'balance'],
+  ['التوربيون', 'Tourbillon', 'قفصٌ يدور بالقلب كلّه مرّةً كلّ دقيقة، كي لا تميل به الجاذبية إلى جهةٍ واحدة.', 'A cage that turns the whole heart once a minute, so that gravity never pulls it to one side for long.', 'tourbillon'],
+  ['الجسور والجواهر', 'Bridges & jewels', 'الجسور تُمسك العجلات في مواضعها. والنقاط الحمراء جواهر من الياقوت، تدور عليها المحاور فلا تتآكل.', 'The bridges hold the wheels in place. The red points are ruby jewels: the axles turn in them without wearing.', 'bridges'],
+  ['الدوّار', 'Rotor', 'ثِقلٌ من الذهب يدور كلّما تحرّكت يدك، فيملأ النابض من تلقاء نفسه.', 'A gold weight that swings whenever your hand moves, and winds the watch by itself.', 'rotor'],
+  ['مُكرِّر الدقائق', 'Minute repeater', 'مطرقتان صغيرتان تطرقان سلكين من الفولاذ، فتسمع الوقت: الساعات، فالأرباع، فالدقائق.', 'Two tiny hammers strike two steel wires, and you hear the time: first the hours, then the quarters, then the minutes.', 'repeater']
 ];
 // Parts visible only from the caseback; clicking one of these flips the stage.
 const BACK_PARTS = new Set(['calibre', 'escapement', 'balance', 'barrel', 'rotor', 'bridges', 'tourbillon', 'repeater']);
 const complications = [
-  ['chronograph', 'CH', 'الكرونوغراف', 'Chronograph', 'آلية مستقلة لقياس فترات زمنية قصيرة؛ تبدأ وتتوقف وتُصفَّر عبر الأزرار، وغالباً تظهر ثوانيها في عقرب مركزي مع عدّادات فرعية للدقائق أو الساعات.', 'An independent mechanism for timing elapsed intervals. It starts, stops and resets by pushers, typically with a central seconds hand and sub-counters for minutes or hours.'],
-  ['tourbillon', 'TB', 'التوربيون', 'Tourbillon', 'قفصٌ دوّار يحمل عجلة الاتزان ونظام الإفلات، ابتُكر تاريخياً لتقليل أثر أخطاء الوضعية عبر تدوير المنظومة المنظِّمة باستمرار.', 'A rotating cage carrying the balance and escapement, historically conceived to average positional errors by continually turning the regulating organ.'],
-  ['dual-time', 'DT', 'التوقيت المزدوج وGMT', 'Dual Time & GMT', 'يعرض التوقيت المزدوج منطقة زمنية ثانية، غالباً بعقرب أو ميناء فرعي مستقل؛ أما GMT فيعتمد عادةً عقرباً ومقياساً من أربع وعشرين ساعة.', 'Dual Time displays a second time zone, often by an independent hand or subdial; GMT typically uses a 24-hour hand and scale.', ['على المعصم', 'On the wrist', 'أثناء السفر، اقرأ التوقيت المحلي والتوقيت في عجمان معاً، دون إعادة ضبط الساعة.', 'While travelling, read local time and the time in Ajman together, without resetting the watch.']],
-  ['perpetual-calendar', 'PC', 'التقويم الدائم', 'Perpetual Calendar', 'يتابع اختلاف أطوال الشهور والسنوات الكبيسة ميكانيكياً، ليحافظ على التاريخ الصحيح ما دامت الساعة تعمل.', 'Mechanically accounts for the differing lengths of months and for leap years, keeping the correct date while the watch runs.'],
-  ['minute-repeater', 'MR', 'مُكرِّر الدقائق', 'Minute Repeater', 'تعقيدٌ صوتي يقرع الساعات وأرباعها والدقائق عند الطلب، عبر مطارق صغيرة تضرب أجراساً داخل العلبة.', 'An acoustic complication that chimes the hours, quarter-hours and minutes on demand through miniature hammers and gongs.'],
-  ['rattrapante', 'RT', 'كرونوغراف الثواني المنقسمة (راترابانت)', 'Split-seconds Chronograph / Rattrapante', 'عقربا ثوانٍ متراكبان يتيحان قياس زمنين متزامنين أو زمنٍ وسيط، بينما يواصل أحدهما القياس.', 'Two superimposed chronograph hands allow simultaneous or intermediate timing while one continues to run.'],
-  ['world-time', 'WT', 'التوقيت العالمي', 'World Time', 'يجمع عادةً حلقة من أربع وعشرين ساعة بأسماء المدن، لقراءة مناطق العالم الزمنية في نظرة واحدة.', 'Typically combines a 24-hour ring with city names to read the world’s time zones at a glance.'],
-  ['flyback', 'FB', 'كرونوغراف فلاي باك', 'Flyback Chronograph', 'ضغطة واحدة أثناء عمل الكرونوغراف تعيد العقرب إلى الصفر وتبدأ قياساً جديداً فوراً.', 'A single press resets the running chronograph to zero and immediately starts a new interval.'],
-  ['moon-phase', 'MP', 'مؤشر أطوار القمر', 'Moon-phase Indication', 'عرضٌ فلكي يتتبّع الدورة القمرية بصرياً، غالباً عبر قرصٍ يدور خلف فتحة في الميناء.', 'An astronomical indication that follows the lunar cycle, often by a disc turning beneath an aperture.']
+  ['chronograph', 'CH', 'الكرونوغراف', 'Chronograph', 'ساعة توقيتٍ داخل الساعة. ضغطةٌ تبدأ القياس، وضغطةٌ توقفه، وثالثةٌ تعيده إلى الصفر، بينما يمضي الوقت كما هو.', 'A stopwatch inside the watch. One press starts it, another stops it, a third returns it to zero, while the time runs on undisturbed.'],
+  ['tourbillon', 'TB', 'التوربيون', 'Tourbillon', 'قفصٌ يدور بقلب الساعة كلّه. كانت الساعة تتأخّر أو تتقدّم بحسب وضعها، فجاء التوربيون يديرها باستمرار ليوازن هذا الأثر.', 'A cage that turns the whole heart of the watch. A watch gains or loses with the way it lies; the tourbillon keeps turning it, so the errors even out.'],
+  ['dual-time', 'DT', 'التوقيت المزدوج وGMT', 'Dual Time & GMT', 'وقتان في ساعةٍ واحدة: حيث أنت، وحيث أهلك. وفي GMT عقربٌ إضافي يدور دورةً كلّ أربعٍ وعشرين ساعة.', 'Two times in one watch: where you are, and where home is. A GMT adds a hand that goes round once in twenty-four hours.', ['على المعصم', 'On the wrist', 'أثناء السفر، اقرأ التوقيت المحلي والتوقيت في عجمان معاً، دون إعادة ضبط الساعة.', 'While travelling, read local time and the time in Ajman together, without resetting the watch.']],
+  ['perpetual-calendar', 'PC', 'التقويم الدائم', 'Perpetual Calendar', 'يعرف أن هذا الشهر ثلاثون يوماً أو واحدٌ وثلاثون، ويعرف فبراير والسنة الكبيسة. ما دامت الساعة تعمل، فالتاريخ صحيح.', 'It knows which months have thirty days and which thirty-one, and it knows February and the leap year. While the watch runs, the date is right.'],
+  ['minute-repeater', 'MR', 'مُكرِّر الدقائق', 'Minute Repeater', 'ساعةٌ تُسمع. تطلب منها الوقت فتقرعه لك: الساعات، ثم الأرباع، ثم الدقائق، بمطارق صغيرة داخل العلبة.', 'A watch you can hear. Ask it the time and it chimes: the hours, then the quarters, then the minutes, on tiny gongs inside the case.'],
+  ['rattrapante', 'RT', 'كرونوغراف الثواني المنقسمة (راترابانت)', 'Split-seconds Chronograph / Rattrapante', 'عقربان للثواني، أحدهما فوق الآخر. توقف واحداً لتقرأ زمن الأول، ويواصل الثاني حتى يصل الأخير.', 'Two seconds hands, one above the other. Stop one to read the first finisher’s time; the other runs on for the next.'],
+  ['world-time', 'WT', 'التوقيت العالمي', 'World Time', 'أسماء المدن حول الميناء، وبجانبها حلقةٌ من أربعٍ وعشرين ساعة. نظرةٌ واحدة تُريك الوقت في العالم كلّه.', 'City names around the dial, beside a ring of twenty-four hours. One glance shows the time across the world.'],
+  ['flyback', 'FB', 'كرونوغراف فلاي باك', 'Flyback Chronograph', 'ضغطةٌ واحدة تكفي: يعود العقرب إلى الصفر ويبدأ من جديد في اللحظة نفسها، دون أن توقفه.', 'One press is enough: the hand flies back to zero and starts again at once, without being stopped.'],
+  ['moon-phase', 'MP', 'مؤشر أطوار القمر', 'Moon-phase Indication', 'قمرٌ صغير على الميناء يكبر ويصغر مع قمر السماء، على قرصٍ يدور خلف نافذة.', 'A small moon on the dial that waxes and wanes with the one in the sky, on a disc turning behind a window.']
 ];
 const records = [
-  ['المرجع', 'Reference', 'الرمز الذي يحدد النسخة أو التكوين المحدد للساعة داخل مجموعة الدار.', 'The code identifying a specific version or configuration within a maison’s collection.'],
-  ['مادة العلبة', 'Case material', 'المعدن أو المادة التي صُنعت منها العلبة، وتؤثر في الوزن والملمس والحضور.', 'The metal or material of the case, shaping weight, touch and presence.'],
-  ['أبعاد العلبة', 'Case dimensions', 'قياس العلبة بالمليمتر، وهو من أهم عناصر التناسب على المعصم.', 'The case width in millimetres — a key measure of proportion on the wrist.'],
-  ['العيار / الحركة', 'Calibre / movement', 'اسم الحركة الميكانيكية أو رقمها، وهي التي تقود الساعة وتعقيداتها.', 'The designation of the mechanical movement driving the watch and its complications.'],
-  ['احتياطي الطاقة', 'Power reserve', 'المدة التقريبية التي تعمل فيها الحركة بعد التعبئة الكاملة.', 'How long a fully wound movement runs before it needs more energy.'],
-  ['التعقيدات', 'Complications', 'الوظائف الميكانيكية الإضافية التي تتجاوز عرض الوقت الأساسي.', 'Mechanical functions beyond the basic indication of time.']
+  ['المرجع', 'Reference', 'رقم الطراز عند صانعه. به تعرف أيّ نسخةٍ هذه بالضبط.', 'The maker’s own number for the model. It tells you exactly which version this is.'],
+  ['مادة العلبة', 'Case material', 'مِمَّ صُنع جسم الساعة. ومنه وزنها وملمسها على اليد.', 'What the body of the watch is made of. It decides how heavy it is, and how it feels.'],
+  ['أبعاد العلبة', 'Case dimensions', 'عرض الساعة بالمليمتر. به تعرف كيف ستبدو على المعصم.', 'The width of the watch in millimetres. It tells you how it will look on the wrist.'],
+  ['العيار / الحركة', 'Calibre / movement', 'اسم المحرّك الذي في داخلها، أو رقمه.', 'The name or number of the engine inside.'],
+  ['احتياطي الطاقة', 'Power reserve', 'كم تبقى تعمل بعد ملئها كاملةً، إن تركتها جانباً.', 'How long it keeps running, once fully wound, if you set it down.'],
+  ['التعقيدات', 'Complications', 'كلّ ما تفعله الساعة فوق عرض الوقت.', 'Everything the watch does beyond showing the time.']
 ];
 // ————— the anatomy stage: a still illustration, not any one maison's watch, that
 // turns to its caseback for the six parts you can only see there. Pure line art —
@@ -662,7 +670,7 @@ const timeMachineSVG = `<svg class="tm-watch" id="timeMachine" viewBox="0 0 440 
 // Shown only where the 3D watch can run and motion is welcome; app.js reveals it and drives it.
 const journey = [
 ['الوجه الأول للوقت.', 'The first face of time.', 'ميناءٌ بلون البحر ليلاً، نُقش مركزه حلقةً داخل حلقة. كلّما دارت الساعة، سار الضوء عليه.', 'A dial the colour of the sea at night, its centre engraved ring within ring. As the watch turns, the light travels across it.'],
-['قطعةٌ واحدة.', 'A single object.', 'أربع عشرة مجموعةً من الأجزاء، تُقرأ كأنها شيءٌ واحد.', 'Fourteen families of parts, read as one.'],
+['قطعةٌ واحدة.', 'A single object.', 'تسعة عشر جزءاً، تراها العين شيئاً واحداً.', 'Nineteen parts, and the eye sees only one.'],
 ['ثم ينفتح.', 'Then it opens.', 'الزجاج، فالإطار، فالعقارب، فالميناء. وخلفها الحركة كاملة.', 'Crystal, bezel, hands and dial. Behind them, the whole movement.'],
 ['قلبٌ يدور حول نفسه.', 'A heart that turns upon itself.', 'يُتمّ قفص التوربيون دورةً كاملةً كلّ دقيقة، حاملاً عجلة الاتزان ونظام الإفلات.', 'The tourbillon cage completes one turn every minute, carrying the balance and the escapement with it.'],
 ['الوجه الذي لا يراه إلا صاحبه.', 'The side only its keeper sees.', 'جسورٌ بخطوط جنيف، وياقوتٌ أحمر، وعجلاتٌ مذهّبة، ودوّارٌ من ذهب.', 'Bridges striped in the Geneva manner, red jewels, gilded wheels and a rotor of gold.'],
@@ -674,11 +682,13 @@ const journeySection = `<section class="journey on-night" id="journey" aria-labe
 <div class="journey-words">
 ${journey.map(([ar, en, pAr, pEn], i) => `<div class="journey-line" data-i="${i}">${b(i ? 'h3' : 'h2', ar, en)}${b('p', pAr, pEn)}</div>`).join('\n')}
 </div>
-<p class="journey-foot">${b('span', 'ساعةٌ تعليمية رسمها المتحف، ولا تُنسب إلى أي دار.', 'A study watch drawn by the museum. It belongs to no maison.')}<a class="link" href="#anatomy">${b('span', 'انتقل إلى التشريح', 'Skip to the anatomy')}</a></p>
+<p class="journey-foot">${b('span', 'ساعةٌ تعليمية رسمها المتحف، ولا تُنسب إلى أي دار.', 'A study watch drawn by the museum. It belongs to no maison.')}<a class="link" href="#anatomy">${b('span', 'انتقل إلى الأجزاء', 'Skip to the parts')}</a></p>
 <i class="journey-thread" aria-hidden="true"></i>
 </div>
 </section>`;
 
+const PART_HINT = ['المس أيّ اسمٍ على الساعة.<em>تقترب منه، وتعرف ما يفعله. وأدِر الساعة بإصبعك، أو باعد بين إصبعين لتكبيرها.</em>',
+  'Touch any name on the watch.<em>It comes closer and tells you what it does. Drag to turn the watch; pinch to zoom.</em>'];
 const watchmaking = shell({
   page: 'watchmaking', route: '/watchmaking/',
   titleAr: 'صناعة الساعات | الشيخ عمّار بن حميد النعيمي', titleEn: 'Watchmaking | Sheikh Ammar bin Humaid Al Nuaimi',
@@ -689,14 +699,14 @@ const watchmaking = shell({
 ${b('p', 'فن صناعة الساعات', 'The Art of Watchmaking', 'class="label"')}
 ${b('h1', 'حيث يصير الوقتُ صنعةً.', 'Where time becomes craft.', 'class="display" id="craftTitle"')}
 <p class="craft-manifesto" data-ar="واحدةٌ من قِلّة." data-en="One of not many">واحدةٌ من قِلّة.</p>
-${b('p', 'من الميناء إلى نظام الإفلات، ومن التوربيون إلى مُكرِّر الدقائق: دليلٌ يعيدك إلى كل قطعة بعينٍ أدقّ.', 'From dial to escapement, from tourbillon to minute repeater: a guide that returns you to each timepiece with a keener eye.', 'class="body-2"')}
-<a class="link" href="#anatomy">${b('span', 'اكتشف تشريح القطعة', 'Discover the anatomy')}<span aria-hidden="true">↓</span></a>
+${b('p', 'كيف تعمل الساعة، بكلماتٍ سهلة. أدِرها، وافتحها، والمس أيّ جزءٍ منها لتعرف اسمه وما يفعله.', 'How a watch works, in plain words. Turn it, open it, and touch any part to learn its name and what it does.', 'class="body-2"')}
+<a class="link" href="#anatomy">${b('span', 'تعرّف على أجزاء الساعة', 'Meet the parts of a watch')}<span aria-hidden="true">↓</span></a>
 </div>
 <div class="tm" id="tm">
 ${timeMachineSVG}
 <div class="tm-caption">
 <p class="tm-era" id="eraCaption" aria-live="polite"></p>
-<p class="tm-hint" id="tmHint" data-ar="أدِر التاج — أو الميناء — لتسافر عبر السنين التي طُرحت فيها طُرز مجموعته." data-en="Turn the crown — or the dial — to travel through the years the models in his collection were introduced.">أدِر التاج — أو الميناء — لتسافر عبر السنين التي طُرحت فيها طُرز مجموعته.</p>
+<p class="tm-hint" id="tmHint" data-ar="أدِر التاج لتعود بالسنين، وترى ساعات كلّ عقد." data-en="Turn the crown to go back through the years, and see the watches of each decade.">أدِر التاج لتعود بالسنين، وترى ساعات كلّ عقد.</p>
 <button type="button" class="tm-now" id="tmNow" hidden>${b('span', 'عودة إلى الآن', 'Return to the present')}</button>
 </div>
 </div>
@@ -705,28 +715,37 @@ ${timeMachineSVG}
 </section>
 ${journeySection}
 <nav class="chapters" aria-label="فصول فن صناعة الساعات" data-label-ar="فصول فن صناعة الساعات" data-label-en="Watchmaking chapters">
-<a href="#anatomy"><span aria-hidden="true">01</span>${b('b', 'تشريح الساعة', 'Anatomy')}</a>
-<a href="#complications"><span aria-hidden="true">02</span>${b('b', 'التعقيدات', 'Complications')}</a>
-<a href="#technical-record"><span aria-hidden="true">03</span>${b('b', 'السجل التقني', 'The technical record')}</a>
+<a href="#anatomy">${b('span', '٠١', '01', 'aria-hidden="true"')}${b('b', 'أجزاء الساعة', 'The parts')}</a>
+<a href="#complications">${b('span', '٠٢', '02', 'aria-hidden="true"')}${b('b', 'التعقيدات', 'Complications')}</a>
+<a href="#technical-record">${b('span', '٠٣', '03', 'aria-hidden="true"')}${b('b', 'السجل التقني', 'The technical record')}</a>
 </nav>
 <section class="section" id="anatomy" aria-labelledby="anatomyTitle">
 <div class="inner center">
-${b('p', '٠١ — تشريح القطعة', '01 — Anatomy of a timepiece', 'class="label"')}
-${b('h2', 'ما تراه. وما يعمل في الداخل.', 'What you see. What works within.', 'class="title" id="anatomyTitle"')}
-${b('p', 'من الميناء والعقارب إلى العيار ونظام الإفلات، لكل جزء وظيفته وحضوره في شخصية الساعة. اختر جزءاً لتراه في موضعه.', 'From dial and hands to calibre and escapement, every component has a function and a place in the character of a timepiece. Choose a part to see it in place.', 'class="body-2" style="margin-inline:auto"')}
+${b('p', '٠١ · أجزاء الساعة', '01 · The parts of a watch', 'class="label"')}
+${b('h2', 'الساعة، جزءاً جزءاً.', 'A watch, part by part.', 'class="title" id="anatomyTitle"')}
+${b('p', 'هذه ساعةٌ من أعقد ما يُصنع: توربيون، ومُكرِّر دقائق، وأطوار قمر، وكرونوغراف. وأسماء أجزائها مكتوبةٌ عليها.', 'This is as complicated as a watch becomes: a tourbillon, a minute repeater, a moon phase and a chronograph. The names of its parts are written on it.', 'class="body-2" style="margin-inline:auto"')}
 </div>
 <div class="anatomy-layout">
 <div class="stage-col">
+<div class="stage-frame">
 ${watchStage}
-${b('p', 'اسحب لتدوير الساعة، وباعد بين إصبعيك لتكبيرها، أو المس جزءاً منها.', 'Drag to turn the watch, pinch to zoom, or touch one of its parts.', 'class="stage-hint"')}
-<div class="stage-controls" id="stageControls" role="group" aria-label="التحكم في الحركة" data-label-ar="التحكم في الحركة" data-label-en="Movement controls" hidden>
-<button type="button" id="mvPlay" aria-pressed="true">${b('span', 'إيقاف الحركة', 'Pause the movement')}</button>
-<button type="button" id="mvSlow" aria-pressed="false">${b('span', 'حركة بطيئة ×٠٫٢٥', 'Slow motion ×0.25')}</button>
-<span class="zoom-pair" role="group" aria-label="التكبير" data-label-ar="التكبير" data-label-en="Zoom"><button type="button" id="mvZoomOut">${b('span', 'تصغير', 'Zoom out')}</button><button type="button" id="mvZoomIn">${b('span', 'تكبير', 'Zoom in')}</button></span>
-<label class="explode">${b('span', 'تفكيك الطبقات', 'Exploded view')}<input type="range" id="mvExplode" min="0" max="100" step="1" value="0"></label>
-<button type="button" id="mvReset">${b('span', 'إعادة الضبط', 'Reset')}</button>
+<div class="stage-tools" id="stageTools" role="group" aria-label="التحكم في العرض" data-label-ar="التحكم في العرض" data-label-en="View controls" hidden>
+<button type="button" id="mvTurn" class="wide" aria-pressed="false">${b('span', 'اقلب الساعة', 'Turn it over')}</button>
+<button type="button" id="mvNames" class="wide" aria-pressed="true">${b('span', 'الأسماء', 'Names')}</button>
+<button type="button" id="mvZoomOut" aria-label="تصغير" data-label-ar="تصغير" data-label-en="Zoom out"><span aria-hidden="true">−</span></button>
+<button type="button" id="mvZoomIn" aria-label="تكبير" data-label-ar="تكبير" data-label-en="Zoom in"><span aria-hidden="true">+</span></button>
+<button type="button" id="mvReset" aria-label="الساعة كاملة" data-label-ar="الساعة كاملة" data-label-en="The whole watch"><span aria-hidden="true">↺</span></button>
 </div>
-<p class="stage-caption" id="stageCaption" aria-live="polite"></p>
+</div>
+<div class="part-panel">
+<p class="stage-caption" id="stageCaption" aria-live="polite" data-html data-ar="${esc(PART_HINT[0])}" data-en="${esc(PART_HINT[1])}">${PART_HINT[0]}</p>
+<div class="part-steps"><button type="button" id="partPrev">${b('span', 'الجزء السابق', 'Previous part')}</button><button type="button" id="partNext">${b('span', 'الجزء التالي', 'Next part')}</button></div>
+</div>
+<div class="stage-controls" id="stageControls" role="group" aria-label="التحكم في الحركة" data-label-ar="التحكم في الحركة" data-label-en="Movement controls" hidden>
+<label class="explode">${b('span', 'افتح الساعة', 'Open the watch')}<input type="range" id="mvExplode" min="0" max="100" step="1" value="0"></label>
+<button type="button" id="mvPlay" aria-pressed="true">${b('span', 'إيقاف الحركة', 'Pause')}</button>
+<button type="button" id="mvSlow" aria-pressed="false">${b('span', 'حركة بطيئة', 'Slow motion')}</button>
+</div>
 </div>
 <div class="anatomy anatomy-grid" id="anatomyGrid">
 ${anatomy.map(([ar, en, pAr, pEn, part], i) => `<article><button type="button" class="anatomy-card" data-part="${part}" data-n="${i + 1}" aria-pressed="false" aria-describedby="stageCaption">${b('span', arabicDigits(String(i + 1).padStart(2, '0')), 'N° ' + String(i + 1).padStart(2, '0'), 'class="num" aria-hidden="true"')}${b('h3', ar, en)}${b('p', pAr, pEn)}</button></article>`).join('\n')}
@@ -735,9 +754,9 @@ ${anatomy.map(([ar, en, pAr, pEn, part], i) => `<article><button type="button" c
 </section>
 <section class="section night" id="complications" aria-labelledby="complicationsTitle">
 <div class="inner center">
-${b('p', '٠٢ — التعقيدات والآليات', '02 — Complications & mechanisms', 'class="label"')}
-${b('h2', 'حين يفيض الإتقان عن حدود الوقت.', 'Where mastery exceeds the measure of time.', 'class="title" id="complicationsTitle"')}
-${b('p', 'في صناعة الساعات الراقية، التعقيد فنٌّ يتجاوز عدّ الساعات والدقائق والثواني إلى ما هو أدقّ من الزمن ذاته. ويضمّ هذا الفصل أيضاً آلياتٍ تنظيميةً، كالتوربيون، تُعدّ من أرفع ما تتداوله محافل صناعة الساعات الراقية.', 'In Haute Horlogerie, a complication is an art that reaches beyond the counting of hours, minutes and seconds, toward something finer than time itself. This chapter also gathers regulating mechanisms, such as the tourbillon — among the most celebrated achievements of fine watchmaking.', 'class="body-2" style="margin-inline:auto"')}
+${b('p', '٠٢ · التعقيدات والآليات', '02 · Complications & mechanisms', 'class="label"')}
+${b('h2', 'حين تعرف الساعة أكثر من الوقت.', 'When a watch knows more than the time.', 'class="title" id="complicationsTitle"')}
+${b('p', 'في صناعة الساعات الراقية، «التعقيد» هو كلّ ما تفعله الساعة فوق عرض الوقت: تقيس سباقاً، أو تعرف أيام الشهر، أو تُسمعك الساعة في الظلام. ومعها هنا التوربيون، وهو آليةٌ تخدم الدقّة.', 'In Haute Horlogerie, a “complication” is anything a watch does beyond showing the time: it times a race, knows the length of the month, or tells you the hour in the dark. The tourbillon is here too, as a mechanism that serves precision.', 'class="body-2" style="margin-inline:auto"')}
 </div>
 <nav class="complication-index" aria-label="اختر تعقيداً" data-label-ar="اختر تعقيداً" data-label-en="Choose a complication">
 ${complications.map(([id, , ar, en]) => b('a', ar, en, `href="#complication-${id}"`)).join('')}
@@ -748,18 +767,18 @@ ${complications.map(([id, code, ar, en, pAr, pEn, aside]) => `<article id="compl
 <aside class="note" id="turbine">
 ${b('p', 'مصطلح معاصر', 'A contemporary term', 'class="label"')}
 ${b('h3', 'التوربين ليس توربيوناً.', 'A turbine is not a tourbillon.')}
-${b('p', 'في بعض الساعات المعاصرة، يشير «التوربين» إلى عنصرٍ دوّار بصري أو معماري فوق الميناء أو ضمنه؛ قد يكون جزءاً من هوية التصميم، لكنه ليس تعقيداً ميكانيكياً كلاسيكياً. أما التوربيون فقفصٌ دوّار يحمل عجلة الاتزان ونظام الإفلات.', 'In some contemporary watches, a “Turbine” is a rotating visual or architectural element on or within the dial. It may define the design, but it is not a classical complication. A tourbillon is a rotating cage carrying the balance and escapement.')}
+${b('p', 'في بعض الساعات الحديثة يدور شيءٌ كالمروحة على الميناء، ويسمّى «التوربين». هو زينةٌ جميلة، لا أكثر. أما التوربيون فيحمل قلب الساعة ويدور به.', 'Some modern watches carry a spinning, fan-like piece on the dial, called a “Turbine”. It is there for beauty. A tourbillon carries the heart of the watch, and turns it.')}
 </aside>
 <aside class="note" id="submariner">
 ${b('p', 'اسم الطراز ومعناه', 'Understanding model names', 'class="label"')}
 ${b('h3', 'سابمارينر — ساعة الغوص من رولكس', 'Submariner — the Rolex diving watch')}
-${b('p', 'سابمارينر اسم مجموعة ساعات من رولكس صُممت للغوص، وليس اسم تعقيد. يساعد إطارها الدوّار المدرّج على قراءة الزمن المنقضي تحت الماء.', 'Submariner is the name of a Rolex collection designed for diving, not a complication. Its graduated rotating bezel reads elapsed time underwater.')}
+${b('p', 'سابمارينر اسم ساعةٍ من رولكس صُنعت للغوّاصين، وليس اسم تعقيد. يدير الغوّاص إطارها قبل النزول، فيعرف كم مضى عليه تحت الماء.', 'Submariner is the name of a Rolex made for divers, not a complication. The diver turns its bezel before going down, and reads how long the dive has lasted.')}
 </aside>
 </section>
 <section class="section" id="technical-record" aria-labelledby="recordTitle">
 <div class="inner center">
-${b('p', '٠٣ — قراءة السجل التقني', '03 — Reading the technical record', 'class="label"')}
-${b('h2', 'من المرجع إلى احتياطي الطاقة.', 'From reference to power reserve.', 'class="title" id="recordTitle"')}
+${b('p', '٠٣ · قراءة السجل التقني', '03 · Reading the technical record', 'class="label"')}
+${b('h2', 'ماذا تعني هذه الكلمات؟', 'What do these words mean?', 'class="title" id="recordTitle"')}
 </div>
 <dl class="record-guide">
 ${records.map(([ar, en, dAr, dEn]) => `<div>${b('dt', ar, en)}${b('dd', dAr, dEn)}</div>`).join('\n')}
@@ -771,8 +790,8 @@ ${procession}
 <figure><img src="/images/sheikh-examining-watches.webp" alt="صاحب السمو يتأمّل كتاب ساعات" data-alt-ar="صاحب السمو يتأمّل كتاب ساعات" data-alt-en="His Highness studying a book of timepieces" width="1179" height="1607" loading="lazy"></figure>
 <div class="words">
 ${b('p', 'صاحب السمو', 'His Highness', 'class="label"')}
-${b('h2', 'افهم الصنعة. ثم عُد إلى القطعة.', 'Understand the craft. Then return to the timepiece.', 'class="title" id="closingTitle"')}
-${b('p', 'المعرفة لا تُذهب الدهشة؛ بل تجعل التفاصيل الصغيرة أوضح، وأعلى قيمة.', 'Knowledge does not diminish the wonder. It makes the smallest details easier to see — and harder to overlook.', 'class="body-2"')}
+${b('h2', 'الآن، انظر إليها من جديد.', 'Now look at them again.', 'class="title" id="closingTitle"')}
+${b('p', 'صرتَ تعرف ما وراء الزجاج. عُد إلى ساعات المجموعة، وسترى فيها ما لم تره أول مرّة.', 'You know what lies behind the glass. Go back to the collection, and you will see what you missed the first time.', 'class="body-2"')}
 <p><a class="link" href="/collection/">${b('span', 'اكتشف المجموعة', 'Discover the collection')}${arrow}</a></p>
 <p><a class="link" href="/exhibition/">${b('span', 'ادخل المعرض', 'Enter the exhibition')}${arrow}</a></p>
 </div>
