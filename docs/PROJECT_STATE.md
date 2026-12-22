@@ -2,6 +2,19 @@
 
 Updated: 22 December 2026
 
+## 22 December 2026 — fifteen pieces join, one is renamed
+
+- **39 → 54 pieces, 9 → 11 maisons** (Cartier and Akrivia are new), 1940 to 2026. All fifteen come from the owner's
+  pictures of that day, each matched on his wrist to the watch beside him. The Patek Philippe 3939HP returned from the
+  waiting file with its true black dial.
+- **Corrected:** record 60045 was published as F.P. Journe's Chronographe Monopoussoir Rattrapante. It is the
+  Chronographe FB, Tokyo Boutique Anniversary (flyback, 40 mm, 200 pieces, 2024). New slug `fp-journe-chronographe-fb`.
+- His photographs carry no publisher mark, name strip or price, and no child; two keep a blurred figure behind him.
+  Where someone stood between his face and his wrist, two cuts of the one photograph are stacked.
+- The time machine now runs from 1940 and gained the 1940s.
+- Power reserve is left blank on seven new folios, where no maker's figure could be read (`SPEC_GAPS` 17).
+- Held out, with reasons: end of `museum/docs/SIGHTING_LEADS.md`.
+
 ## 22 December 2026 — named parts, plainer words, and the keeper's board
 The owner asked for easier wording, a 3D watch whose parts are named on it and explained in view, and a
 private page for adding pictures and editing everything without help.

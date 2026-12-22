@@ -37,7 +37,7 @@ for (const route of ['home', 'collection', 'biography', 'exhibition', 'watchmaki
     assert.equal(doc.documentElement.lang, lang);
     assert.equal(doc.documentElement.dir, lang === 'ar' ? 'rtl' : 'ltr');
     if (route === 'home') { assert.equal(doc.querySelectorAll('#grid .card').length, 6); assert.equal(doc.querySelectorAll('#featuredGrid .card').length, 3); }
-    if (route === 'collection') assert.equal(doc.querySelectorAll('#grid .card').length, 39);
+    if (route === 'collection') assert.equal(doc.querySelectorAll('#grid .card').length, 54);
     assert.equal(doc.querySelector('#menu').getAttribute('aria-expanded'), 'false');
     dom.window.close();
   });
@@ -105,7 +105,7 @@ test('every piece is shown in a photograph of His Highness wearing it (21 Dec 20
 
 test('Arabic detail shows no English words in name, maison or reference readings', async () => {
   const { dom, doc } = await mount('collection', 'ar');
-  for (const slug of ['fp-journe-tourbillon-souverain', 'artisans-de-geneve-la-montoya-platinum-challenge', 'lederer-cic-39-inverto-titanium', 'fp-journe-chronographe-monopoussoir-rattrapante-titanium']) {
+  for (const slug of ['fp-journe-tourbillon-souverain', 'artisans-de-geneve-la-montoya-platinum-challenge', 'lederer-cic-39-inverto-titanium', 'fp-journe-chronographe-fb']) {
     doc.querySelector(`[data-watch="${slug}"]`).click();
     const text = ['#detailTitle', '.sheet-copy .maison', '.sheet-copy .ref'].map(s => doc.querySelector(s).textContent).join(' ');
     assert.doesNotMatch(text, /[a-z]{3,}/, slug + ': ' + text);
@@ -125,7 +125,7 @@ test('filters, search, empty state, zoom and RTL keyboard navigation', async () 
   assert.ok(doc.querySelector('.empty'));
   input.value = ''; input.dispatchEvent(new w.Event('input'));
   doc.querySelector('[data-brand="all"]').click();
-  assert.equal(doc.querySelectorAll('.card').length, 39);
+  assert.equal(doc.querySelectorAll('.card').length, 54);
   doc.querySelector('.card').click();
   doc.querySelector('#zoom').click();
   assert.equal(doc.querySelector('#zoom').getAttribute('aria-pressed'), 'true');
@@ -154,7 +154,7 @@ test('detail links known complications to watchmaking definitions', async () => 
     ['richard-mille-rm-26-02-tourbillon-evil-eye', '/watchmaking/#complication-tourbillon'],
     ['patek-philippe-perpetual-calendar-5271p-blue-sapphire', '/watchmaking/#complication-perpetual-calendar'],
     ['patek-philippe-grand-complications-minute-repeater', '/watchmaking/#complication-minute-repeater'],
-    ['fp-journe-chronographe-monopoussoir-rattrapante-titanium', '/watchmaking/#complication-rattrapante']
+    ['fp-journe-chronographe-fb', '/watchmaking/#complication-chronograph']
   ]) {
     doc.querySelector(`[data-watch="${slug}"]`).click();
     assert.ok([...doc.querySelectorAll('.complication-guide-tags a')].some(a => a.getAttribute('href') === href), `${slug} → ${href}`);
@@ -169,7 +169,7 @@ test('failure offers a working retry', async () => {
   w.fetch = async () => ({ ok: true, json: async () => structuredClone(data) });
   doc.querySelector('#retry').click();
   await new Promise(r => setImmediate(r));
-  assert.equal(doc.querySelectorAll('.card').length, 39);
+  assert.equal(doc.querySelectorAll('.card').length, 54);
   assert.equal(doc.querySelector('#retry').hidden, true);
   dom.window.close();
 });
@@ -266,7 +266,7 @@ test('menu opens, labels itself and closes on Escape', async () => {
 });
 
 test('every record carries a royal image and a declared pairing', () => {
-  assert.equal(data.watches.length, 39);
+  assert.equal(data.watches.length, 54);
   for (const w of data.watches) {
     assert.match(w.royalImage, /^\/assets\/royal\/.+\.webp$/, w.slug);
     assert.ok(['photograph', 'portrait'].includes(w.royalPairing), w.slug);
@@ -326,7 +326,7 @@ test('the collection dial places every dated piece in order and opens it', async
   const dated = data.watches.filter(x => Number(x.yearReleased) > 1900 || x.yearLabelEn);
   assert.equal(marks.length, dated.length);
   assert.equal(marks.filter(m => m.tabIndex === 0).length, 1);
-  assert.match(doc.querySelector('#dialCaption h3').textContent, /6100/, 'the dial opens on the oldest piece');
+  assert.match(doc.querySelector('#dialCaption h3').textContent, /Tasti Tondi/, 'the dial opens on the oldest piece');
   marks[0].dispatchEvent(new w.KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
   assert.equal(marks[1].getAttribute('aria-selected'), 'true');
   assert.match(doc.querySelector('#dialHand').style.transform, /rotate\(/);
@@ -354,24 +354,24 @@ for (const lang of ['ar', 'en'])
     const svg = doc.querySelector('#timeMachine');
     const eras = [...doc.querySelectorAll('#eraRail [data-era]')].map(b => b.dataset.era);
     const undated = data.watches.filter(x => decadeOf(x) === null);
-    assert.deepEqual(eras, ['1950', '1960', '1970', '1980', '1990', '2000', '2010', '2020', ...(undated.length ? ['undated'] : [])]);
+    assert.deepEqual(eras, ['1940', '1950', '1960', '1970', '1980', '1990', '2000', '2010', '2020', ...(undated.length ? ['undated'] : [])]);
     assert.equal(svg.getAttribute('aria-valuetext'), lang === 'ar' ? 'الآن — بتوقيت عجمان' : 'Now — Ajman time', 'at rest it names the present');
     assert.equal(doc.querySelectorAll('#eraCards .era-card').length, 0);
     // the digits in the year window follow the reading
     assert.equal(doc.querySelector('#yearWindow text[data-d="7"]').textContent, lang === 'ar' ? '٧' : '7');
 
     key(w, svg, 'Home');
-    assert.equal(svg.getAttribute('aria-valuenow'), '1954');
-    assert.match(svg.getAttribute('aria-valuetext'), lang === 'ar' ? /^١٩٥٤ — الخمسينيات/ : /^1954 — The 1950s/, 'the year it reaches is announced');
+    assert.equal(svg.getAttribute('aria-valuenow'), '1940');
+    assert.match(svg.getAttribute('aria-valuetext'), lang === 'ar' ? /^١٩٤٠ — الأربعينيات/ : /^1940 — The 1940s/, 'the year it reaches is announced');
     assert.ok(doc.querySelector('#tm').classList.contains('travelling'));
     assert.equal(doc.querySelector('#tmNow').hidden, false);
     // forward is toward the reading direction: ← in Arabic, → in English
     key(w, svg, lang === 'ar' ? 'ArrowLeft' : 'ArrowRight');
     const next = Number(svg.getAttribute('aria-valuenow'));
     const detents = [...new Set(data.watches.map(x => Number(x.yearReleased)).filter(Boolean))].sort((a, b) => a - b);
-    assert.equal(next, detents.find(y => y > 1954), 'the crown clicks to the next year the ledger holds');
+    assert.equal(next, detents.find(y => y > 1940), 'the crown clicks to the next year the ledger holds');
     key(w, svg, lang === 'ar' ? 'ArrowRight' : 'ArrowLeft');
-    assert.equal(svg.getAttribute('aria-valuenow'), '1954');
+    assert.equal(svg.getAttribute('aria-valuenow'), '1940');
 
     doc.querySelector('#eraRail [data-era="1970"]').click();
     assert.match(svg.getAttribute('aria-valuenow'), /^197\d$/);
@@ -556,7 +556,7 @@ test('the keeper\'s edits change a watch, hide one, add one, and never inject ma
     added: { 'own-test': { brand: 'Vulcain', brandAr: 'فولكان', nameAr: 'كريكت', nameEn: 'Cricket', editorialAr: 'حكاية', editorialEn: 'A story', photo: 'photos/c.webp', small: 'photos/c-600.webp', at: 5 } } };
   const { dom, doc } = await mount('collection', 'en', { edits });
   const cards = [...doc.querySelectorAll('#grid .card')], text = doc.querySelector('#grid').textContent;
-  assert.equal(cards.length, 39, 'one hidden, one added');
+  assert.equal(cards.length, 54, 'one hidden, one added');
   assert.ok(text.includes('A new name <img') && text.includes('Cricket') && text.includes('Vulcain'));
   assert.ok(!doc.querySelector('img[onerror]'));
   doc.querySelector(`[data-watch="${first.slug}"]`).click();
@@ -586,7 +586,7 @@ test('hiding any one watch leaves every page standing', async () => {
   for (const route of ['home', 'collection', 'exhibition', 'watchmaking']) {
     const { dom, doc } = await mount(route, 'ar', { edits: { v: 1, hidden } });
     assert.equal(doc.documentElement.lang, 'ar', route);
-    if (route === 'collection') assert.equal(doc.querySelectorAll('#grid .card').length, 39 - data.watches.filter(w => hidden[w.slug]).length);
+    if (route === 'collection') assert.equal(doc.querySelectorAll('#grid .card').length, 54 - data.watches.filter(w => hidden[w.slug]).length);
     dom.window.close();
   }
 });

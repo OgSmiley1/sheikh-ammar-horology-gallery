@@ -101,3 +101,20 @@ Use the public post as a small source thumbnail or linked reference while the ga
 - a small source line: “ظهور علني / Public appearance”.
 
 Do not show market prices, “owned by”, or purchase language on these cards.
+
+## Held out of the 22 December 2026 posts
+
+Seen in the owner's pictures of that day and not published. Each needs a larger, single photograph
+of His Highness wearing it, or a firm identification.
+
+| Watch | Why it waits |
+|---|---|
+| Patek Philippe Golden Ellipse, turquoise dial on a woven bracelet | The caption says 5738G-001, but Patek Philippe's 5738G-001 is olive green on calfskin. Reference unknown. |
+| Patek Philippe 3970G; 5212A-001 | Grid pictures about 305 px wide, with other people in the frame. |
+| Patek Philippe 5373P-001; 5230G-022; 5930G-011 | Grid pictures too small to confirm. |
+| Audemars Piguet Royal Oak perpetual calendar, blue ceramic | 225 px wide. The record itself waits in `source-media/awaiting-photograph.json`. |
+| Cartier Tank à Guichets; Rémy Cools | Too small to confirm. |
+| Open-dial watch on a brown strap | Not identified. |
+| Greubel Forsey; F.P. Journe FFC | The watch on his wrist cannot be read. |
+
+Leads 02 (5016P) and 04 (Chronographe FB) above are now published, each from a photograph of him wearing it.

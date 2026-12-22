@@ -79,7 +79,8 @@ const indicText = v => String(v).replace(/[A-Z0-9][A-Z0-9./ -]*[A-Z0-9]|[0-9]/g,
 const maisonAr = {
   'Patek Philippe': 'باتيك فيليب', 'Audemars Piguet': 'أوديمار بيغيه', 'Rolex': 'رولكس',
   'Richard Mille': 'ريتشارد ميل', 'F.P. Journe': 'إف بي جورن', 'H. Moser & Cie': 'إتش موزر وشركاه',
-  'Artisans de Genève': 'أرتيزان دو جنيف', 'Lederer': 'ليديرير', 'Xhevdet Rexhepi': 'جفدت ريجبي'
+  'Artisans de Genève': 'أرتيزان دو جنيف', 'Lederer': 'ليديرير', 'Xhevdet Rexhepi': 'جفدت ريجبي',
+  'Cartier': 'كارتييه', 'Akrivia': 'أكريفيا'
 };
 const maison = w => state.ar ? (maisonAr[w.brand] || w.brand) : w.brand;
 const reference = w => local(w, 'reference') || w.referenceNumber || '';
@@ -522,7 +523,7 @@ const REEL_FRAMES = [
   { slug: 'fp-journe-chronometre-a-resonance-platinum-grey', ar: 'من الساعات التي يعرفها الهواة بالاسم قبل أن يروها — والآن، على معصم سموّه.', en: 'A watch connoisseurs know by name before they ever see one — and here, on His Highness’s wrist.' },
   { slug: 'richard-mille-rm-68-01-tourbillon-cyril-kongo', ar: 'عملٌ فنيٌّ بقدر ما هو آلة، اختاره سموّه لأن الصنعة عنده لا تقلّ عن الفن.', en: 'As much artwork as mechanism — chosen because, to His Highness, craft and art ask the same standard.' },
   { slug: 'audemars-piguet-royal-oak-flying-tourbillon-salmon-26530ti', ar: 'توربيونٌ طائر يتابعه الهواة بإعجاب — واحدةٌ من قِلّة حول العالم.', en: 'A flying tourbillon collectors follow with real admiration — one of very few in the world.' },
-  { slug: 'fp-journe-chronographe-monopoussoir-rattrapante-titanium', ar: 'إضافةٌ حديثة إلى المجموعة، توثّق ذائقةً لا تتوقف عن الاكتشاف.', en: 'A recent addition to the collection — proof that this eye for craft never stops looking.' },
+  { slug: 'fp-journe-chronographe-fb', ar: 'إضافةٌ حديثة إلى المجموعة، توثّق ذائقةً لا تتوقف عن الاكتشاف.', en: 'A recent addition to the collection — proof that this eye for craft never stops looking.' },
   { slug: 'rolex-6100-chinese-dragon-cloisonne', ar: 'من أندر ما صنعت رولكس على الإطلاق — قطعةٌ يحلم بها كثيرون، وامتلكها القليل.', en: 'Among the rarest pieces Rolex ever made — a piece many dream of, and very few have owned.' }
 ];
 const reel = { i: 0, timer: null };
@@ -853,11 +854,11 @@ function initFilms() {
 // The Watchmaking hero watch beats in Ajman time until a hand touches it. Then the
 // crown comes out (the seconds hand stops, as it does when a watch is set) and turning
 // it — or the dial — carries the hands through the years the models in the collection
-// were introduced, 1954 to 2025. Every year, decade and count comes from watches.json.
-const TM = { start: 1954, end: 2025, t: 2025, v: 0, travelling: false, drag: null, raf: 0, live: 0, year: null, decade: null,
+// were introduced, 1940 to 2026. Every year, decade and count comes from watches.json.
+const TM = { start: 1940, end: 2026, t: 2026, v: 0, travelling: false, drag: null, raf: 0, live: 0, year: null, decade: null,
   pieces: [], undated: [], detents: [], sec: 0, visible: true, hinted: false };
-const TM_DECADES = [1950, 1960, 1970, 1980, 1990, 2000, 2010, 2020];
-const TM_DECADE_NAMES = { 1950: ['الخمسينيات', 'The 1950s'], 1960: ['الستينيات', 'The 1960s'], 1970: ['السبعينيات', 'The 1970s'], 1980: ['الثمانينيات', 'The 1980s'],
+const TM_DECADES = [1940, 1950, 1960, 1970, 1980, 1990, 2000, 2010, 2020];
+const TM_DECADE_NAMES = { 1940: ['الأربعينيات', 'The 1940s'], 1950: ['الخمسينيات', 'The 1950s'], 1960: ['الستينيات', 'The 1960s'], 1970: ['السبعينيات', 'The 1970s'], 1980: ['الثمانينيات', 'The 1980s'],
   1990: ['التسعينيات', 'The 1990s'], 2000: ['العقد الأول من الألفية', 'The 2000s'], 2010: ['العقد الثاني من الألفية', 'The 2010s'], 2020: ['العقد الثالث من الألفية', 'The 2020s'] };
 const TM_YEARS_PER_TURN = 5, TM_PX_PER_YEAR = 22;
 const tmDecadeOf = w => { const y = Number(w.yearReleased); if (y) return Math.floor(y / 10) * 10; const m = /^(\d{4})s$/.exec(w.yearLabelEn || ''); return m ? Number(m[1]) : null; };
@@ -873,7 +874,7 @@ function tmHands(h, m, s) {
   rot('#hourHand', h); rot('#minuteHand', m); rot('#secondHand', s);
 }
 function tmEraHand(t) {
-  const deg = -120 + Math.max(0, Math.min(7, (t - 1950) / 10)) * (240 / 7);
+  const deg = -120 + Math.max(0, Math.min(8, (t - 1940) / 10)) * (240 / 8);
   $('#eraHand')?.setAttribute('transform', `rotate(${deg.toFixed(2)} 124 200)`);
 }
 // Ajman keeps UTC+4 all year; eight beats a second, like a 28,800 vph calibre.

@@ -496,114 +496,6 @@
       }
     },
     {
-      "id": 150001,
-      "brandId": 1,
-      "referenceNumber": "3939HP-001",
-      "nameEn": "Minute Repeater Tourbillon 3939HP",
-      "nameAr": "مُكرِّر الدقائق مع التوربيون",
-      "slug": "patek-philippe-minute-repeater-tourbillon-3939hp",
-      "descriptionEn": "Christie's auction catalogue identifies ref. 3939HP-001 as a 33.5 mm platinum, manual-wind minute-repeating tourbillon with a white enamel dial and Breguet numerals; its lot essay records the reference as introduced in 1993 and produced until 2009. A public 15 November 2025 post by watchleaderskw reports that Sheikh Ammar was wearing a Patek Philippe 3939HP. This is a reported public appearance, not proof of private ownership; post and auction media are not reproduced.",
-      "descriptionAr": "يحدّد كتالوج مزاد كريستيز المرجع 3939HP-001 ساعةً من البلاتين بقطر 33.5 مم، يدوية التعبئة، بمُكرِّر الدقائق والتوربيون، وميناءٍ من المينا الأبيض بأرقام بريغيه؛ ويذكر الكتالوج أن المرجع طُرح عام 1993 واستمر إنتاجه حتى 2009. وتذكر تدوينةٌ عامة بتاريخ 15 نوفمبر، من حسابٍ متخصّص في رصد الساعات، أن سموّ الشيخ عمّار ارتدى هذا المرجع.",
-      "storyEn": "Christie's auction catalogue identifies ref. 3939HP-001 as a 33.5 mm platinum, manual-wind minute-repeating tourbillon with a white enamel dial and Breguet numerals; its lot essay records the reference as introduced in 1993 and produced until 2009. A public 15 November 2025 post by watchleaderskw reports that Sheikh Ammar was wearing a Patek Philippe 3939HP. This is a reported public appearance, not proof of private ownership; post and auction media are not reproduced.",
-      "storyAr": "يحدّد كتالوج مزاد كريستيز المرجع 3939HP-001 ساعةً من البلاتين بقطر 33.5 مم، يدوية التعبئة، بمُكرِّر الدقائق والتوربيون، وميناءٍ من المينا الأبيض بأرقام بريغيه؛ ويذكر الكتالوج أن المرجع طُرح عام 1993 واستمر إنتاجه حتى 2009. وتذكر تدوينةٌ عامة بتاريخ 15 نوفمبر، من حسابٍ متخصّص في رصد الساعات، أن سموّ الشيخ عمّار ارتدى هذا المرجع.",
-      "material": "Platinum",
-      "dialColor": "White enamel",
-      "caseSize": "33.5mm",
-      "movement": "Manual-wind",
-      "complications": "Minute repeater; tourbillon",
-      "waterResistance": null,
-      "powerReserve": null,
-      "limitedEdition": false,
-      "productionQuantity": null,
-      "yearReleased": 1993,
-      "rarity": null,
-      "mainImageUrl": null,
-      "displayOrder": 10,
-      "isActive": true,
-      "isFeatured": false,
-      "createdAt": "2026-08-26T21:19:49.000Z",
-      "updatedAt": "2026-08-26T21:20:15.000Z",
-      "brand": "Patek Philippe",
-      "displayImage": "/assets/watches/patek-philippe-minute-repeater-tourbillon-3939hp.webp",
-      "editorialAr": "مكرر دقائق وتوربيون خلف مظهر كلاسيكي هادئ. يقدّم المرجع 3939HP-001 تعقيدًا ميكانيكيًا بلغة شديدة الاختصار.",
-      "editorialEn": "A minute repeater and tourbillon behind a quiet classical exterior. Reference 3939HP-001 expresses complexity with restraint.",
-      "materialEn": "Platinum",
-      "materialAr": "بلاتين",
-      "movementEn": "Manual-wind",
-      "movementAr": "يدوية التعبئة",
-      "caseSizeEn": "33.5mm",
-      "caseSizeAr": "33.5 مم",
-      "powerReserveEn": null,
-      "powerReserveAr": null,
-      "complicationsEn": "Minute repeater; tourbillon",
-      "complicationsAr": "مكرّر دقائق؛ توربيون",
-      "mediaNoteEn": "Patek Philippe model image",
-      "mediaNoteAr": "صورة مرجعية للطراز من مصدر مراجَع.",
-      "imageWidth": 1800,
-      "imageHeight": 1800,
-      "royalImage": "/assets/royal/patek-philippe-minute-repeater-tourbillon-3939hp.webp",
-      "royalPairing": "portrait",
-      "imageClass": "portrait_pair",
-      "wornClaim": false,
-      "provenance": [
-        {
-          "type": "owner_archive",
-          "subject": "portrait",
-          "source": "images/sheikh/sheikh-portrait-1.webp, images/sheikh/sheikh-portrait-2.jpg, images/sheikh-examining-watches.webp",
-          "url": null,
-          "date": null,
-          "permission": "gathered by the owner from public social media; owner-confirmed 26 Sep 2026",
-          "status": "owner-confirmed"
-        },
-        {
-          "type": "manufacturer",
-          "subject": "watch image",
-          "source": "Patek Philippe model image",
-          "url": null,
-          "date": null,
-          "permission": "maker publicity image; editorial use",
-          "status": "cited-no-url"
-        },
-        {
-          "type": "auction",
-          "subject": "identity",
-          "source": "Christie's catalogue (cited in record text)",
-          "url": null,
-          "date": null,
-          "permission": "public editorial reference",
-          "status": "cited-no-url"
-        }
-      ],
-      "complicationEssayAr": [
-        {
-          "id": "minute-repeater",
-          "title": "مُكرِّر الدقائق",
-          "text": "مُكرِّر الدقائق أسمى التعقيدات الصوتية: بضغطةٍ على مزلاجٍ في جانب العلبة تُشحن آليةٌ مستقلة، فتطرق مطرقتان دقيقتان جرسين فولاذيين ملتفّين حول الحركة، تعزفان الساعاتِ بنغمةٍ خفيضة، والأرباعَ بنغمتين متعاقبتين، والدقائقَ بنغمةٍ عالية. ويُضبط الصوت بالأذن قطعةً قطعة حتى تغدو العلبة صندوقَ رنينٍ صغيراً؛ لذلك يعدّه الجامعون ذروة الصنعة، إذ يجمع دقّة الميكانيكا إلى موهبة الموسيقي."
-        },
-        {
-          "id": "tourbillon",
-          "title": "التوربيون",
-          "text": "التوربيون قفصٌ دوّار يحمل عجلة الاتزان ونظام الإفلات معاً، ويُتمّ دورته عادةً كل ستين ثانية. سجّله أبراهام-لوي بريغيه عام 1801 ليبدّد أثر الجاذبية الأرضية على دقّة عجلة الاتزان حين تسكن الساعة في وضعٍ واحد، إذ يوزّع انحرافات الأوضاع على الدورة كلها فتتعادل. ويُصاغ القفص من أجزاءٍ لا يتجاوز وزنها جزءاً من الغرام؛ ولذلك صار شاهداً على براعة الصانع قبل أن يكون أداةً للدقة."
-        }
-      ],
-      "complicationEssayEn": [
-        {
-          "id": "minute-repeater",
-          "title": "The minute repeater",
-          "text": "The minute repeater is the summit of the striking complications. A slide on the case-band arms an independent mechanism: two tiny hammers strike coiled steel gongs, sounding the hours in a low tone, the quarters in a double tone and the minutes in a high one. Each is tuned by ear, the case made into a small sound-box — which is why collectors regard it as the crowning achievement of the art, mechanics and musicianship in one."
-        },
-        {
-          "id": "tourbillon",
-          "title": "The tourbillon",
-          "text": "The tourbillon is a rotating cage carrying the balance and escapement together, typically turning once a minute. Abraham-Louis Breguet patented it in 1801 to counter gravity’s effect on the balance when a watch rests in one position: by turning the whole regulating organ, positional errors average out over each rotation. The cage weighs a fraction of a gram — proof of the watchmaker’s hand as much as an instrument of precision."
-        }
-      ],
-      "royalSrcset": {
-        "webp": "/assets/royal/v/patek-philippe-minute-repeater-tourbillon-3939hp-400.webp 400w, /assets/royal/v/patek-philippe-minute-repeater-tourbillon-3939hp-600.webp 600w, /assets/royal/patek-philippe-minute-repeater-tourbillon-3939hp.webp 800w",
-        "avif": "/assets/royal/v/patek-philippe-minute-repeater-tourbillon-3939hp-400.avif 400w, /assets/royal/v/patek-philippe-minute-repeater-tourbillon-3939hp-600.avif 600w, /assets/royal/v/patek-philippe-minute-repeater-tourbillon-3939hp-800.avif 800w"
-      }
-    },
-    {
       "id": 60047,
       "brandId": 3,
       "referenceNumber": "26579CS",
@@ -658,7 +550,7 @@
       "90005": "No photograph found.",
       "90009": "No photograph found.",
       "90010": "No photograph found.",
-      "150001": "No photograph found.",
+      "150001": "Restored 22 Dec 2026: the owner supplied a photograph of him wearing it.",
       "60047": "The photograph filed under this record shows His Highness in a steel openworked Royal Oak Jumbo, ref. 16204ST, matched to the maker's own image on 21 Dec 2026. No photograph of him in the blue ceramic 26579CS is held."
     },
     "limit": "The workspace network cannot download from Instagram; only photographs already supplied by the owner could be examined."
