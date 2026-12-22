@@ -704,32 +704,37 @@ blockquote.epigraph{margin:2rem auto 0;padding:0;border:none;max-width:640px}
 :root[lang=ar] .edition{font-style:normal!important}
 
 /* ————— signature: time in Ajman, in both calendars ————— */
-.timeband{display:grid;grid-template-columns:repeat(3,1fr);background:var(--night);color:var(--moon);border-top:1px solid rgba(243,239,231,.14);text-align:center}
-.timeband>div{padding:1.4rem .75rem 1.5rem;border-inline-start:1px solid rgba(243,239,231,.14)}
-.timeband>div:first-child{border-inline-start:0}
-.timeband .label{display:block;margin:0 0 .5rem;color:var(--gold)}
-.timeband time,.timeband span:not(.label){font:300 clamp(1rem,2.2vw,1.45rem)/1.3 var(--serif);color:var(--moon)}
-#bandTime{font-variant-numeric:tabular-nums;letter-spacing:.04em}
-/* phones keep the three readings side by side — stacked, they ate a third of the first screen */
-@media (max-width:620px){
-  .timeband>div{padding:.85rem .4rem .95rem}
-  .timeband .label{font-size:.6rem;letter-spacing:.12em;margin-bottom:.3rem}
-  :root[lang=ar] .timeband .label{font-size:.72rem;letter-spacing:0}
-  .timeband time,.timeband span:not(.label){font-size:.92rem;line-height:1.25;display:block}
-}
-
-/* ————— signature: the piece of the day ————— */
-.today{background:var(--paper)}
+/* ————— signature: the piece of the day —————
+   A wall in Ajman: the sun comes through an eight-pointed lattice and falls beside the
+   photograph. The light only ever brightens the wall, and stands behind the frame. */
+.today{position:relative;isolation:isolate;overflow:hidden;background:#e2dacd;background:color-mix(in srgb,#edc296 calc(var(--warm,0)*55%),#e2dacd);color:var(--ink);transition:background-color 1.6s var(--ease-ambient)}
+.today .split{max-width:1560px;row-gap:2.5rem}
+@media (min-width:900px){.today .split{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);column-gap:clamp(3rem,6vw,7rem)}}
 .today .royal-frame{margin:0}
-.today .royal-frame .royal img{aspect-ratio:1}
-.today-date{color:var(--ink-2);font-size:.95rem;margin-bottom:1.75rem}
+.today .royal-frame .royal{margin:0;position:relative}
+.today .royal-frame .royal img{aspect-ratio:1;width:100%}
+.today .label,.today .maison{color:var(--ink)}
+.today-date{color:var(--ink);font-size:.95rem;margin-bottom:1.75rem}
+.today .title{font-size:clamp(2.2rem,4.4vw,4rem)}
+.today .ref{color:var(--ink)}
 .today .story{font:300 1.25rem/1.65 var(--serif);color:var(--ink);max-width:36ch;margin:1.25rem 0 2rem}
 :root[lang=ar] .today .story{line-height:1.95}
-.today .fine{margin-top:1.5rem;color:var(--ink-2);font-size:.9rem}
+.today .fine{margin-top:1.5rem;color:var(--ink);font-size:.9rem}
+.window{position:absolute;z-index:-1;top:-3rem;left:50%;width:min(120vw,50rem);pointer-events:none;color:#fffaf0;opacity:calc(.42 + var(--day,.6)*.42);transform-origin:50% 0;transform:translateX(calc(-50% + var(--sx,.4)*34vw)) skewX(calc(var(--sx,.4)*-26deg)) scaleY(calc(.8 + var(--sy,.8)*.45));will-change:transform;transition:transform 1.2s var(--ease),opacity 1.6s var(--ease-ambient)}
+.window svg{display:block;width:100%;height:auto;fill:currentColor;filter:blur(3px)}
+/* after sunset the wall darkens and the moon takes the window */
+:root[data-light=night] .today{background:#15171a;color:var(--moon)}
+:root[data-light=night] .today :is(.label,.maison){color:var(--gold)}
+:root[data-light=night] .today :is(.title,.story,.today-date,.fine,.ref){color:var(--moon)}
+:root[data-light=night] .today .royal{background:#1d1e20}
+:root[data-light=night] .today .button:hover{background:var(--moon);color:var(--night);border-color:var(--moon)}
+:root[data-light=night] .window{color:#9fb2c8;opacity:.15}
+@media (min-width:900px){.window{left:77%}:root[dir=rtl] .window{left:23%}}
+@media (max-width:899px){.window{top:auto;bottom:-4rem}}
 
 /* ————— signature: the collection on a single dial ————— */
 .dial-room{overflow:hidden}
-.dial-stage{position:relative;width:min(88vw,620px);aspect-ratio:1;margin:clamp(2.5rem,5vw,4rem) auto 0}
+.dial-stage{position:relative;width:min(92vw,820px);aspect-ratio:1;margin:clamp(2.5rem,5vw,4rem) auto 0}
 .dial-face{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .dial-face circle{fill:none;stroke:var(--gold);stroke-width:.8;opacity:.55}
 .dial-face .inner-ring{opacity:.22}
@@ -742,7 +747,7 @@ blockquote.epigraph{margin:2rem auto 0;padding:0;border:none;max-width:640px}
 .dial-mark i{display:block;width:2px;height:16px;background:var(--moon-2);transform:rotate(var(--a));transition:background var(--hover),height var(--hover),width var(--hover)}
 .dial-mark:hover i,.dial-mark[aria-selected=true] i{background:var(--gold);width:3px;height:24px}
 .dial-mark:focus-visible{outline:1px solid var(--gold);outline-offset:-6px}
-.dial-centre{position:absolute;left:50%;top:50%;width:46%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;overflow:hidden;box-shadow:0 0 0 1px rgba(216,189,138,.6),0 0 0 10px rgba(15,15,14,.9),0 24px 60px rgba(0,0,0,.6);background:#000}
+.dial-centre{position:absolute;left:50%;top:50%;width:52%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;overflow:hidden;box-shadow:0 0 0 1px rgba(216,189,138,.6),0 0 0 10px rgba(15,15,14,.9),0 24px 60px rgba(0,0,0,.6);background:#000}
 .dial-centre img{width:100%;height:100%;object-fit:cover;animation:rise .6s var(--ease) both}
 .dial-caption{text-align:center;margin:2.25rem auto 0;max-width:36rem;min-height:9rem}
 .dial-caption .year{display:block;font:300 2.2rem/1 var(--serif);color:var(--gold);margin-bottom:.75rem}
@@ -762,9 +767,9 @@ blockquote.epigraph{margin:2rem auto 0;padding:0;border:none;max-width:640px}
    than a cabinet. Each now sits in a mount: a hair of stone around it, one
    bronze rule, and weight under it. Only the three curves; only palette tokens.
    ———————————————————————————————————————————————————————————————— */
-.royal{background:var(--stone);padding:clamp(.4rem,.9vw,.7rem);box-shadow:0 1px 0 rgba(23,22,20,.05),0 18px 34px -26px rgba(23,22,20,.45);transition:box-shadow .5s var(--ease-ambient)}
+.royal{background:var(--stone);padding:clamp(.4rem,.9vw,.7rem);box-shadow:0 1px 0 rgba(23,22,20,.05),calc(var(--sx,0)*22px) calc(var(--sy,1)*20px) 36px -18px rgba(23,22,20,.5);transition:box-shadow .5s var(--ease-ambient)}
 .royal::after{content:'';position:absolute;inset:clamp(.4rem,.9vw,.7rem);border:1px solid rgba(95,69,36,.26);pointer-events:none;z-index:1}
-.piece:hover .royal,.piece:focus-within .royal{box-shadow:0 1px 0 rgba(23,22,20,.05),0 26px 52px -26px rgba(23,22,20,.6)}
+.piece:hover .royal,.piece:focus-within .royal{box-shadow:0 1px 0 rgba(23,22,20,.05),calc(var(--sx,0)*32px) calc(var(--sy,1)*30px) 54px -18px rgba(23,22,20,.6)}
 /* the lot numeral belongs on the mount, not on the photograph */
 .royal .lot{top:0;inset-inline-start:0;background:transparent;color:var(--bronze);font-size:.62rem;letter-spacing:.2em;padding:.5rem .55rem;z-index:2}
 .on-night .royal,.night .royal{background:#1a1916;box-shadow:0 1px 0 rgba(0,0,0,.4),0 22px 44px -28px #000}
@@ -772,7 +777,7 @@ blockquote.epigraph{margin:2rem auto 0;padding:0;border:none;max-width:640px}
 .on-night .royal .lot,.night .royal .lot{color:var(--gold)}
 
 /* the story plates get the same mount, at a scale that suits a full-width figure */
-.chapter figure{background:var(--stone);padding:clamp(.5rem,1.1vw,.9rem);position:relative;box-shadow:0 22px 44px -30px rgba(23,22,20,.55)}
+.chapter figure{background:var(--stone);padding:clamp(.5rem,1.1vw,.9rem);position:relative;box-shadow:calc(var(--sx,0)*26px) calc(var(--sy,1)*24px) 44px -20px rgba(23,22,20,.5)}
 .chapter figure::after{content:'';position:absolute;inset:clamp(.5rem,1.1vw,.9rem);border:1px solid rgba(95,69,36,.24);pointer-events:none}
 
 /* ————— the section head —————
@@ -1117,3 +1122,116 @@ html[lang="en"] .v-film-eyebrow{letter-spacing:.16em;text-transform:uppercase;fo
 .keeper{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin-top:.75rem;color:var(--ink-2)}
 .keeper:hover,.keeper:focus-visible{color:var(--bronze)}
 .life-owner .life-frame img{object-position:center}
+
+/* ————————————————————————————————————————————————————————————————
+   THE HOUR, THE SUN AND THE REST — 22 Dec 2026
+   --sx --sy  where shadows fall · --day how high the sun is · --warm how low ·
+   --az its bearing. All set by setLight() in app.js from the real sun over Ajman.
+   ———————————————————————————————————————————————————————————————— */
+.hour{position:relative;background:var(--night);color:var(--moon);padding:clamp(3.5rem,7vw,6rem) var(--gutter) clamp(4rem,8vw,7rem)}
+.hour-grid{display:grid;gap:clamp(2rem,5vw,6rem);align-items:center;max-width:var(--max);margin:0 auto}
+@media (min-width:900px){.hour-grid{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);min-height:min(82svh,820px)}}
+.hour-stage{position:relative;width:min(100%,86svh,720px);aspect-ratio:1;margin:0 auto;direction:ltr}
+.hour-disc{position:absolute;inset:8.5%;border-radius:50%;background:
+  radial-gradient(circle at 50% 50%,rgba(6,12,17,0) 40%,rgba(6,12,17,.62) 100%),
+  conic-gradient(from calc(var(--az,150)*1deg - 90deg),rgba(196,222,232,.34) 0deg,rgba(196,222,232,.07) 34deg,rgba(196,222,232,0) 74deg,rgba(196,222,232,.05) 140deg,rgba(196,222,232,.22) 180deg,rgba(196,222,232,.05) 216deg,rgba(196,222,232,0) 286deg,rgba(196,222,232,.07) 326deg,rgba(196,222,232,.34) 360deg),
+  #123341;
+  box-shadow:inset 0 0 0 1px rgba(216,189,138,.5),inset calc(var(--sx,.3)*14px) calc(var(--sy,.8)*14px) 26px rgba(0,0,0,.6),0 0 0 3px #0a0a09,calc(var(--sx,.3)*26px) calc(var(--sy,.8)*34px) 70px rgba(0,0,0,.7)}
+.hour-ring{position:absolute;inset:2%;border-radius:50%;border:1px solid var(--gold);opacity:0;pointer-events:none}
+.hour-dial{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.gong{stroke-width:3.2;stroke-linecap:round;opacity:.85}
+.gong.hi{stroke-width:2.4}
+.hammer{fill:#b7ab95;stroke:#3b362d;stroke-width:1;transform-box:fill-box}
+.hammer.lo{transform-origin:100% 0}.hammer.hi{transform-origin:0 0}
+.quarters path{stroke:var(--gold);stroke-width:5;opacity:0;transition:opacity .5s var(--ease)}
+.quarters .lit{opacity:1}
+.ticks path{stroke:#cfc8bb;stroke-width:1.4;opacity:.6;transition:opacity .4s var(--ease)}
+.ticks path:nth-child(5n+1){stroke:var(--gold);stroke-width:2.6;opacity:.95}
+.ticks .lit{stroke:#fff3d4;stroke-width:4;opacity:1}
+.numerals text{font:400 52px 'Amiri',serif;text-anchor:middle;fill:var(--gold);transition:fill .5s var(--ease),opacity .5s var(--ease)}
+.striking .numerals text:not(.lit){opacity:.34}
+.striking .ticks path:not(.lit){opacity:.22}
+.numerals .lit{fill:#fff6de;filter:drop-shadow(0 0 9px rgba(255,214,140,.85))}
+.dial-name{font:400 21px 'Amiri',serif;text-anchor:middle;fill:#d9d0bf}
+.hour-dial .hh path:first-child,.hour-dial .hm path:first-child{fill:#f4e3bd}
+.hour-dial .hh path:last-child,.hour-dial .hm path:last-child{fill:#b08d52}
+.hour-dial .hs{fill:#efe6d5}.hour-dial .cap{fill:#e9d3a4;stroke:#7d6233;stroke-width:1}
+.hour-dial .hands-shadow{transform:translate(calc(var(--sx,.3)*13px),calc(var(--sy,.8)*13px));opacity:.42;transition:transform .6s var(--ease)}
+.hour-dial .hands-shadow path{fill:#000!important}
+.hour-ring.struck{animation:ring 1.5s var(--ease-entry)}
+.gong.struck{animation:shiver .8s var(--ease-entry)}
+.hammer.lo.struck{animation:fall-lo .42s var(--ease-entry)}
+.hammer.hi.struck{animation:fall-hi .42s var(--ease-entry)}
+@keyframes ring{0%{opacity:.75;transform:scale(1)}to{opacity:0;transform:scale(1.13)}}
+@keyframes shiver{0%{stroke-width:7;opacity:1}30%{stroke-width:2}55%{stroke-width:4.6}to{opacity:.85}}
+@keyframes fall-lo{0%{transform:rotate(16deg)}to{transform:rotate(0)}}
+@keyframes fall-hi{0%{transform:rotate(-16deg)}to{transform:rotate(0)}}
+.hour-words{max-width:35rem}
+.hour-words .label{margin-bottom:1.6rem}
+.hour-words .title{font-size:clamp(2.4rem,5vw,4.6rem)}
+.hour-now{display:flex;flex-wrap:wrap;align-items:baseline;gap:.35rem 1.5rem;margin:1.5rem 0 1.25rem;color:var(--moon);font-size:1rem}
+.hour-now time{flex-basis:100%;font:300 clamp(2.4rem,5.4vw,4rem)/1.15 var(--serif);color:var(--gold);font-variant-numeric:lining-nums}
+:root[lang=ar] .hour-now time{text-align:right}
+.strike{margin-top:1.25rem;min-width:13.5rem;border-color:var(--gold);color:var(--moon)}
+.strike[aria-pressed=true]{background:var(--gold);color:var(--night)}
+.strike-say{min-height:2.1em;margin:1.1rem 0 0;font:400 1.35rem/1.6 var(--serif);color:#fff3d4}
+.hour .fine{color:var(--moon-2);font-size:.92rem;max-width:42ch;margin:.25rem 0 0}
+/* on a phone the dial and its button share one screen, so the strikes can be watched as they are heard */
+@media (max-width:899px){
+  .hour-grid{text-align:center;justify-items:center;gap:0}
+  .hour-words{display:contents}
+  .hour-words .label{order:1;margin-bottom:1.1rem}.hour-words .title{order:2}
+  .hour-stage{order:3;margin:1.5rem auto 0}.strike{order:4;margin-top:1.4rem}.strike-say{order:5;margin-top:.8rem}
+  .hour-now{order:6;justify-content:center;margin-top:.25rem}.hour-now time,:root[lang=ar] .hour-now time{text-align:center}
+  .hour .body-2{order:7;max-width:34rem}.hour .fine{order:8}
+}
+
+.voices{max-width:var(--max);margin:clamp(3.5rem,7vw,6rem) auto 0;text-align:center}
+.voices-row{list-style:none;margin:1.5rem 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(.75rem,1.6vw,1.5rem)}
+.voices-row button{display:block;width:100%;color:var(--moon);font-size:.95rem;line-height:1.5}
+.voices-row img{width:100%;aspect-ratio:1;object-fit:cover;margin-bottom:.8rem;outline:1px solid rgba(216,189,138,.4);outline-offset:-1px;transition:outline-color var(--hover)}
+.voices-row button:hover img{outline-color:var(--gold)}
+@media (max-width:760px){.voices-row{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--gutter)*-1);padding:0 var(--gutter) .75rem;scrollbar-width:none}.voices-row::-webkit-scrollbar{display:none}.voices-row li{flex:0 0 62vw;scroll-snap-align:center}}
+
+.sun{max-width:1120px;margin:clamp(3.5rem,7vw,6rem) auto 0}
+.sun-words{text-align:center;max-width:40rem;margin:0 auto}
+.sun-words h3{font-size:clamp(1.7rem,3vw,2.6rem);margin-bottom:.6rem}
+.sun .body-2{color:inherit;margin:0 auto}
+.sun-sky{position:relative;aspect-ratio:1000/300;min-height:170px;width:100%;margin-top:1.5rem}
+.sun-sky svg{position:absolute;inset:0;width:100%;height:100%}
+.sun-path{fill:none;stroke:currentColor;stroke-width:1.4;stroke-dasharray:2 5;opacity:.7}
+.sun-horizon{stroke:currentColor;stroke-width:1;opacity:.45}
+.sun-disc{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:#f0a93c;box-shadow:0 0 0 6px rgba(255,250,240,.75),0 0 60px 26px rgba(255,214,140,.75);pointer-events:none;transition:background-color .8s var(--ease),box-shadow .8s var(--ease)}
+.sun-disc.down{background:#8f9bab;box-shadow:0 0 0 5px rgba(143,155,171,.14)}
+#sunHour{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:grab;touch-action:pan-y}
+#sunHour:active{cursor:grabbing}
+.sun-sky:has(#sunHour:focus-visible){outline:1px solid currentColor;outline-offset:8px}
+.sun-foot{display:grid;grid-template-columns:auto 1fr auto;gap:1rem;align-items:baseline;margin-top:.9rem;font-size:.95rem;direction:ltr}
+.sun-foot p{margin:0}.sun-foot b{font-weight:500}
+.sun-say{text-align:center;font-weight:500}
+:root[lang=ar] .sun-foot p{direction:rtl}
+@media (max-width:640px){.sun-foot{grid-template-columns:1fr 1fr}.sun-say{grid-column:1/-1;grid-row:1}.sun-foot p:last-child{text-align:end;direction:inherit}:root[lang=ar] .sun-foot p:last-child{text-align:left}}
+.sun-back{min-height:44px;padding:0 1rem;margin-top:.5rem;font-size:.95rem;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.4em}
+.sun-back:disabled{visibility:hidden}
+.dial-all{margin:2.5rem 0 0}
+
+/* the rest: the room dims, the sun goes under a line, and nothing asks for anything */
+.rest{position:relative;min-height:100svh;display:grid;place-items:center;text-align:center;padding:6rem var(--gutter);background:#0b0b0a;color:var(--moon)}
+.rest-in{max-width:44rem}
+.rest-sky{display:block;position:relative;width:min(62vw,260px);height:96px;margin:0 auto 2.75rem;overflow:hidden;border-bottom:1px solid var(--gold)}
+.rest-sky i{position:absolute;left:50%;bottom:10px;width:58px;height:58px;margin-left:-29px;border-radius:50%;background:#e8c07a}
+.rest h2{font-size:clamp(2.6rem,7vw,5.6rem);line-height:1.2}
+.rest-line{margin:1.5rem auto 0;max-width:36ch;text-wrap:balance;font:300 clamp(1.2rem,2.2vw,1.6rem)/1.7 var(--serif);color:var(--moon)}
+:root[lang=ar] .rest-line{font-weight:400;line-height:2}
+.rest-now{margin:2.5rem 0 1.5rem;color:var(--moon-2);font-size:1rem}
+.rest .link{color:var(--gold)}
+@media (prefers-reduced-motion:no-preference){
+  .rest-sky i{transition:transform 9s var(--ease-ambient),background-color 9s var(--ease-ambient)}
+  .rest.set .rest-sky i{transform:translateY(74px);background:#b4582e}
+  .masthead{transition:opacity 1.4s var(--ease-ambient)}
+  body.at-rest:not(.menu-open) .masthead:not(:hover,:focus-within){opacity:0}
+  body.at-rest .progress-line{opacity:0}
+}
+/* the night goes on to the last line of the page */
+body[data-page=home] .colophon{background:#0b0b0a;color:var(--moon);border-color:rgba(243,239,231,.14)}
+body[data-page=home] .colophon :is(p,.sub){color:var(--moon-2)}

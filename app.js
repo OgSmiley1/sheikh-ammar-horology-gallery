@@ -177,8 +177,27 @@ function tickClock() {
   const pad = n => String(n).padStart(2, '0');
   const label = $('#ajmanTime');
   if (label) label.textContent = `${t('ajman')} · ${state.ar ? indic(pad(h) + ':' + pad(m)) : pad(h) + ':' + pad(m)}`;
+  if (s === 0 && !window.museumSunHeld) setLight();
   // under reduced motion the time machine's hands step once a second from here
   if (reduceMotion() && !TM.travelling) tmLive();
+}
+
+// ————— the light: shadows follow the sun over Ajman —————
+// The sun's true height and bearing (the Astronomical Almanac's short formula, good to about a
+// hundredth of a degree), read as a visitor facing south would see it: morning light from the left.
+const AJMAN = [25.4052, 55.5136], RAD = Math.PI / 180;
+function sunAt(ms) {
+  const { sin, cos, asin, atan2 } = Math, d = ms / 864e5 - 10957.5, g = (357.529 + .98560028 * d) * RAD;
+  const l = (280.459 + .98564736 * d + 1.915 * sin(g) + .02 * sin(2 * g)) * RAD, e = 23.439 * RAD, lat = AJMAN[0] * RAD;
+  const dec = asin(sin(e) * sin(l)), h = ((18.697374558 + 24.06570982441908 * d) * 15 + AJMAN[1]) * RAD - atan2(cos(e) * sin(l), cos(l));
+  return { alt: asin(sin(lat) * sin(dec) + cos(lat) * cos(dec) * cos(h)) / RAD, az: (atan2(-sin(h) * cos(dec), sin(dec) * cos(lat) - cos(dec) * cos(h) * sin(lat)) / RAD + 360) % 360 };
+}
+function setLight(ms = Date.now(), on = document.documentElement) {
+  const { alt, az } = sunAt(ms), up = alt > -.833, root = document.documentElement, high = Math.sin(Math.max(0, alt) * RAD), light = up ? 'day' : 'night';
+  // after sunset a lamp stands above and a little to the left, and the shadows shorten
+  const v = up ? { sx: Math.sin(az * RAD) * (1.35 - high), sy: .3 + high * .75, warm: Math.max(0, 1 - alt / 32), day: .35 + .65 * high, az } : { sx: .3, sy: .8, warm: .35, day: 0, az: 125 };
+  for (const k in v) on.style.setProperty('--' + k, v[k].toFixed(3));
+  if (root.dataset.light !== light) root.dataset.light = light;
 }
 
 // ————— cards —————
@@ -198,7 +217,6 @@ document.addEventListener('click', e => {
   if (w) { state.list = slugs.map(bySlug).filter(Boolean); openDetail(w); }
 });
 const FEATURED = ['rolex-6100-chinese-dragon-cloisonne', 'patek-philippe-perpetual-calendar-5270p-green', 'patek-philippe-nautilus-perpetual-calendar-5740'];
-const HOME_SIX = ['rolex-daytona-6263-quraysh-hawk', 'fp-journe-tourbillon-souverain', 'patek-philippe-perpetual-calendar-5271p-blue-sapphire', 'audemars-piguet-royal-oak-flying-tourbillon-salmon-26530ti', 'fp-journe-chronometre-a-resonance-platinum-grey', 'richard-mille-rm-26-02-tourbillon-evil-eye'];
 
 function renderFeatured() {
   const grid = $('#featuredGrid');
@@ -219,8 +237,7 @@ function renderGrid() {
   const q = state.query.toLocaleLowerCase().trim();
   state.list = state.all.filter(w => (state.filter === 'all' || w.brand === state.filter) &&
     (!q || [w.nameAr, w.nameEn, w.referenceNumber, w.brand, maisonAr[w.brand]].join(' ').toLocaleLowerCase().includes(q)));
-  const shown = page === 'home' ? HOME_SIX.map(bySlug).filter(Boolean) : state.list;
-  if (page === 'home') state.list = shown;
+  const shown = state.list;
   grid.setAttribute('aria-busy', 'false');
   grid.innerHTML = state.error ? `<p class="empty">${esc(t('failure'))}</p>`
     : shown.length ? shown.map(w => card(w, { lot: page === 'collection' })).join('') : `<p class="empty">${esc(t('empty'))}</p>`;
@@ -235,7 +252,7 @@ function renderMaisons() {
   list.innerHTML = [...new Set(state.all.map(w => w.brand))].map(b => `<li>${esc(state.ar ? maisonAr[b] || b : b)}</li>`).join('');
 }
 function renderAll() {
-  renderFilters(); renderGrid(); renderFeatured(); renderMaisons(); buildFrames(); buildReel(); renderToday(); renderDial(); renderGuest(); renderTimeMachine(); renderCrowns(); renderHotspotNumbers(); initHeroShow(); buildProcession();
+  renderFilters(); renderGrid(); renderFeatured(); renderMaisons(); buildFrames(); buildReel(); renderToday(); renderDial(); renderGuest(); renderTimeMachine(); renderCrowns(); renderHotspotNumbers(); initHeroShow(); buildProcession(); window.museumHour?.();
   observeReveals();
 }
 
@@ -1205,7 +1222,7 @@ function renderToday() {
   if (!fig || state.loading) return;
   const w = pieceOfTheDay();
   if (!w) return;
-  fig.innerHTML = royalFigure(w, { loading: 'lazy' });
+  fig.innerHTML = `<figure class="royal">${royalPic(w, `alt="${esc(t('royalAlt')(local(w, 'name')))}" width="1600" height="1600" loading="lazy" decoding="async"`, '(max-width: 899px) 92vw, 56vw')}</figure>`;
   const d = datesToday();
   $('#todayDate').textContent = t('todayOf')(d.hijri, d.greg);
   $('#todayMaison').textContent = maison(w);
@@ -1502,6 +1519,7 @@ document.addEventListener('error', e => {
   }
 }, true);
 
+setLight();
 initMasthead();
 initDetail();
 initScreen();
@@ -1517,6 +1535,6 @@ setInterval(tickClock, 1000);
 initDial();
 initVeil();
 // pages that show no timepieces never fetch the ledger
-if (!$('#grid') && !$('#featuredGrid') && !$('#frames') && !$('#eraRail') && !$('#crownPieces') && !$('#procession') && page !== 'exhibition' && page !== 'vitrine') state.loading = false;
+if (!$('#grid') && !$('#featuredGrid') && !$('#frames') && !$('#eraRail') && !$('#crownPieces') && !$('#dialMarks') && !$('#procession') && page !== 'exhibition' && page !== 'vitrine') state.loading = false;
 else load();
 editsReady.then(applyEdits);
