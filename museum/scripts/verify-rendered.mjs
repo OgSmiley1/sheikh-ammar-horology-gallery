@@ -29,7 +29,8 @@ try {
    page.on('pageerror',onError);page.on('response',onResponse);
    await page.goto(base+route,{waitUntil:'networkidle'});
    await page.evaluate(()=>document.fonts.ready);
-   if(['/','/collection/'].includes(route)) await page.locator('#grid[aria-busy="false"]').waitFor({state:'attached'});
+   if(route==='/'){await page.locator('#dialMarks [data-dial]').first().waitFor({state:'attached'});assert.equal(await page.locator('#voices button').count(),5,'his five repeaters stand beside the chime')}
+   if(route==='/collection/') await page.locator('#grid[aria-busy="false"]').waitFor({state:'attached'});
    if(route==='/exhibition/') await page.locator('#tourName:not(:empty)').waitFor();
    assert.equal(await page.locator('html').getAttribute('lang'),lang);
    const findings=await page.evaluate(()=>{

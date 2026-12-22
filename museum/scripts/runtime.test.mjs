@@ -5,6 +5,7 @@ import { JSDOM } from 'jsdom';
 
 const data = JSON.parse(readFileSync(new URL('../dist/watches.json', import.meta.url)));
 const code = readFileSync(new URL('../dist/app.js', import.meta.url), 'utf8');
+const hourCode = readFileSync(new URL('../dist/hour.js', import.meta.url), 'utf8');
 const files = { home: 'index.html', collection: 'collection/index.html', biography: 'his-highness/index.html', exhibition: 'exhibition/index.html', watchmaking: 'watchmaking/index.html' };
 const paths = { home: '', collection: 'collection/', biography: 'his-highness/', exhibition: 'exhibition/', watchmaking: 'watchmaking/' };
 
@@ -26,7 +27,8 @@ async function mount(route = 'collection', lang = 'ar', { reduce = false, fail =
   w.HTMLDialogElement.prototype.showModal = function () { this.open = true; };
   w.HTMLDialogElement.prototype.close = function () { if (this.open) { this.open = false; this.dispatchEvent(new w.Event('close')); } };
   w.fetch = async url => ({ ok: !fail, json: async () => structuredClone(String(url).includes('/owner/') ? edits : data) });
-  w.eval(code);
+  // two classic scripts share one scope in a browser; jsdom's eval gives each its own, so they run as one
+  w.eval(route === 'home' ? code + '\n;' + hourCode : code);
   for (let i = 0; i < 3; i++) await new Promise(r => setImmediate(r));
   return { dom, w, doc: w.document, timers };
 }
@@ -36,7 +38,9 @@ for (const route of ['home', 'collection', 'biography', 'exhibition', 'watchmaki
     const { dom, doc } = await mount(route, lang);
     assert.equal(doc.documentElement.lang, lang);
     assert.equal(doc.documentElement.dir, lang === 'ar' ? 'rtl' : 'ltr');
-    if (route === 'home') { assert.equal(doc.querySelectorAll('#grid .card').length, 6); assert.equal(doc.querySelectorAll('#featuredGrid .card').length, 3); }
+    if (route === 'home') { assert.equal(doc.querySelectorAll('main > section').length, 6); assert.equal(doc.querySelectorAll('#voices [data-watch]').length, 5); }
+    if (route === 'watchmaking') assert.equal(doc.querySelectorAll('#featuredGrid .card').length, 3);
+    if (route === 'exhibition') { assert.equal(doc.querySelectorAll('#crownPieces .crown').length, 6); assert.equal(doc.querySelectorAll('#frames .frame').length, 7); }
     if (route === 'collection') assert.equal(doc.querySelectorAll('#grid .card').length, 54);
     assert.equal(doc.querySelector('#menu').getAttribute('aria-expanded'), 'false');
     dom.window.close();
@@ -45,28 +49,84 @@ for (const route of ['home', 'collection', 'biography', 'exhibition', 'watchmaki
 test('Arabic is the default and the language switch is complete', async () => {
   const { dom, doc } = await mount('home', 'ar');
   assert.match(doc.querySelector('#heroTitle').innerHTML, /للوقت قدر\.<em>وللساعات حكاية\.<\/em>/);
-  assert.equal(doc.querySelector('#featuredTitle').textContent, 'ثلاث قطع. ثلاث لغات للوقت.');
-  assert.equal(doc.querySelector('#filmTitle').textContent, 'حين تستحق اللحظة أن تطول.');
-  assert.equal(doc.querySelector('#featuredGrid .maison').textContent, 'رولكس');
+  assert.equal(doc.querySelector('#hourTitle').textContent, 'ساعةٌ تُسمعك الوقت.');
   doc.querySelector('#lang').click();
   assert.equal(doc.documentElement.dir, 'ltr');
-  assert.equal(doc.querySelector('#featuredTitle').textContent, 'Three timepieces. Three expressions of time.');
-  assert.equal(doc.querySelector('#filmTitle').textContent, 'When a moment deserves to last.');
-  assert.equal(doc.querySelector('#featuredGrid .maison').textContent, 'Rolex');
+  assert.equal(doc.querySelector('#hourTitle').textContent, 'A watch you can hear.');
+  assert.match(doc.querySelector('#sunSay').textContent, /^Now · \d\d:\d\d · the sun/);
   assert.equal(doc.querySelector('#lang').textContent, 'عربي');
   assert.equal(dom.window.localStorage.getItem('museum-language'), 'en');
   dom.window.close();
+  const film = await mount('exhibition', 'ar');
+  assert.equal(film.doc.querySelector('#filmTitle').textContent, 'حين تستحق اللحظة أن تطول.');
+  film.doc.querySelector('#lang').click();
+  assert.equal(film.doc.querySelector('#filmTitle').textContent, 'When a moment deserves to last.');
+  film.dom.window.close();
 });
 
-test('the curated three open with the 6100 Chinese Dragon', async () => {
-  const { dom, doc } = await mount('home', 'ar');
+test('the curated three open with the 6100 Chinese Dragon, in both languages', async () => {
+  const { dom, doc } = await mount('watchmaking', 'ar');
   const slugs = [...doc.querySelectorAll('#featuredGrid [data-watch]')].map(b => b.dataset.watch);
   assert.deepEqual(slugs, ['rolex-6100-chinese-dragon-cloisonne', 'patek-philippe-perpetual-calendar-5270p-green', 'patek-philippe-nautilus-perpetual-calendar-5740']);
+  assert.equal(doc.querySelector('#featuredTitle').textContent, 'ثلاث قطع. ثلاث لغات للوقت.');
+  assert.equal(doc.querySelector('#featuredGrid .maison').textContent, 'رولكس');
+  doc.querySelector('#lang').click();
+  assert.equal(doc.querySelector('#featuredTitle').textContent, 'Three timepieces. Three expressions of time.');
+  assert.equal(doc.querySelector('#featuredGrid .maison').textContent, 'Rolex');
   dom.window.close();
 });
 
+// ————— the hour —————
+test('the repeater strikes the hours, the quarters and the minutes after them, for every minute of the day', async () => {
+  const { dom, w } = await mount('home', 'ar');
+  for (let h = 0; h < 24; h++) for (let m = 0; m < 60; m++) {
+    const s = w.museumStrikes(h, m), last = k => Math.max(0, ...s.map(x => x[k] || 0));
+    assert.equal(last('h'), h % 12 || 12); assert.equal(last('q') * 15 + last('m'), m);
+    assert.equal(s.length, (h % 12 || 12) + 2 * Math.floor(m / 15) + m % 15, 'a quarter is two notes');
+    assert.ok(s.every((x, i) => !i || x.at > s[i - 1].at) && s.at(-1).at < 24, 'in order, and never long');
+    assert.ok(s.filter(x => x.h).every(x => x.gong === 'lo') && s.filter(x => x.m).every(x => x.gong === 'hi'));
+  }
+  dom.window.close();
+});
+
+for (const lang of ['ar', 'en'])
+  test('a press strikes and lights the dial, a second press stops it; silent without sound ' + lang, async () => {
+    const { dom, w, doc } = await mount('home', lang);
+    const queue = []; w.setTimeout = (fn, ms, ...a) => { queue.push([ms, () => fn(...a)]); return queue.length; }; w.clearTimeout = () => {};
+    const btn = doc.querySelector('#strike');
+    btn.click();
+    assert.equal(btn.getAttribute('aria-pressed'), 'true');
+    queue.sort((a, b) => a[0] - b[0]).forEach(([, fn]) => fn());
+    const { h, q, m } = Object.fromEntries(['h', 'q', 'm'].map(k => [k, doc.querySelectorAll(`#hourStage [data-${k}].lit`).length]));
+    assert.ok(h >= 1 && h <= 12 && q <= 3 && m <= 14);
+    const said = doc.querySelector('#strikeLive').textContent;
+    assert.match(said, lang === 'ar' ? /ساع/ : /hour/); assert.ok(lang === 'ar' ? !/[A-Za-z0-9]/.test(said) : !/[؀-ۿ]/.test(said), said);
+    assert.equal(btn.getAttribute('aria-pressed'), 'false', 'it ends by itself');
+    btn.click(); btn.click();
+    assert.equal(btn.getAttribute('aria-pressed'), 'false');
+    assert.equal(doc.querySelectorAll('#hourStage .lit').length, 0, 'stopping clears the dial');
+    dom.window.close();
+  });
+
+test('the light follows the real sun over Ajman, and a visitor may move it and give it back', async () => {
+  const { dom, w, doc } = await mount('home', 'en');
+  const root = doc.documentElement, slider = doc.querySelector('#sunHour'), move = v => { slider.value = v; slider.dispatchEvent(new w.Event('input')); slider.dispatchEvent(new w.Event('change')); return Number(root.style.getPropertyValue('--sx')); };
+  assert.ok(move(9 * 60) > .2 && root.dataset.light === 'day', 'a morning shadow falls away from the east');
+  assert.ok(move(16 * 60) < -.2, 'an afternoon shadow falls the other way');
+  move(23 * 60); assert.equal(root.dataset.light, 'night');
+  assert.match(doc.querySelector('#sunSay').textContent, /^23:00 · the sun is below the horizon$/);
+  const back = doc.querySelector('#sunBack'); assert.equal(back.disabled, false);
+  back.click(); assert.equal(back.disabled, true); assert.match(doc.querySelector('#sunSay').textContent, /^Now · /);
+  const [rise, set] = ['#sunRise', '#sunSet'].map(id => doc.querySelector(id).textContent);
+  assert.ok(rise > '05:20' && rise < '07:15' && set > '17:20' && set < '19:20', `sunrise ${rise}, sunset ${set}`);
+  dom.window.close();
+  const probe = await mount('collection', 'en');
+  assert.match(probe.doc.documentElement.dataset.light, /^(day|night)$/, 'every page takes its light');
+  probe.dom.window.close();
+});
+
 test('every rendered timepiece image shows His Highness', async () => {
-  for (const route of ['home', 'collection']) {
+  for (const route of ['home', 'collection', 'exhibition', 'watchmaking']) {
     const { dom, doc } = await mount(route, 'ar');
     const srcs = [...doc.querySelectorAll('main img')].map(i => i.getAttribute('src'));
     assert.ok(srcs.length > 0);
@@ -185,7 +245,7 @@ test('header carries no play control and the page carries no player', async () =
 });
 
 test('screening room plays photographs of His Highness with discreet controls', async () => {
-  const { dom, doc, timers } = await mount('home', 'en');
+  const { dom, doc, timers } = await mount('exhibition', 'en');
   const frames = [...doc.querySelectorAll('#frames .still')];
   assert.equal(frames.length, 7);
   for (const f of frames) assert.match(f.getAttribute('src'), /^\/(images\/sheikh|images\/sheikh-examining-watches|assets\/royal\/)/);
@@ -413,7 +473,7 @@ test('an era link opens the time machine on its decade', async () => {
 test('six crown pieces, each shown with His Highness and numbered in the reading', async () => {
   const crowns = ['rolex-6100-chinese-dragon-cloisonne', 'rolex-daytona-6263-quraysh-hawk', 'audemars-piguet-royal-oak-flying-tourbillon-salmon-26530ti',
     'fp-journe-tourbillon-souverain-red-dial', 'richard-mille-rm-68-01-tourbillon-cyril-kongo', 'patek-philippe-nautilus-5711-1300a-olive-green'];
-  const { dom, doc } = await mount('home', 'ar');
+  const { dom, doc } = await mount('exhibition', 'ar');
   const stages = [...doc.querySelectorAll('#crownPieces .crown-stage')];
   assert.deepEqual(stages.map(s => s.dataset.watch), crowns);
   stages.forEach((s, i) => assert.equal(s.querySelector('img').getAttribute('src'), data.watches.find(x => x.slug === crowns[i]).royalImage));
@@ -569,14 +629,14 @@ test('the keeper\'s edits change a watch, hide one, add one, and never inject ma
 
 test('the keeper\'s wording replaces a sentence in both languages; a title keeps only its own marks', async () => {
   const html = readFileSync(new URL('../dist/index.html', import.meta.url), 'utf8'), probe = new JSDOM(html).window.document;
-  const h = probe.querySelector('#heroTitle').dataset, f = probe.querySelector('#featuredTitle').dataset;
+  const h = probe.querySelector('#heroTitle').dataset, f = probe.querySelector('#hourTitle').dataset;
   const edits = { v: 1, words: { [`${h.ar}|${h.en}`]: { ar: 'سطرٌ<em>وسطر</em>', en: 'One<em>two</em><script>x</script>' }, [`${f.ar}|${f.en}`]: { ar: 'عنوان', en: 'A <b>title</b>' } } };
   const { dom, doc } = await mount('home', 'ar', { edits });
   assert.equal(doc.querySelector('#heroTitle').innerHTML, 'سطرٌ<em>وسطر</em>');
-  assert.equal(doc.querySelector('#featuredTitle').textContent, 'عنوان');
+  assert.equal(doc.querySelector('#hourTitle').textContent, 'عنوان');
   doc.querySelector('#lang').click();
   assert.ok(!doc.querySelector('#heroTitle script'));
-  assert.equal(doc.querySelector('#featuredTitle').textContent, 'A <b>title</b>');
+  assert.equal(doc.querySelector('#hourTitle').textContent, 'A <b>title</b>');
   dom.window.close();
 });
 

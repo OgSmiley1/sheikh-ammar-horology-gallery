@@ -36,15 +36,21 @@ for (const [route, doc] of Object.entries(html)) {
 // «في الضوء»: every scene shows His Highness wearing the piece it magnifies, credits the
 // maker, and opens that piece's folio.
 {
-  const scenes = html['dist/index.html'].split('<li class="light-scene">').slice(1).map(s => s.split('</li>')[0]);
-  if (scenes.length !== 7) fail(`home: expected 7 light scenes, found ${scenes.length}`);
-  if ((html['dist/index.html'].match(/\/assets\/studio\/light-\d-wide-1200\.webp"/g) || []).length !== scenes.length) fail('home: a maker photograph stands outside the light scenes');
-  for (const s of scenes) {
-    const slug = s.match(/data-watch="([^"]+)"/)?.[1];
-    if (!slug || !s.includes(`/assets/royal/v/${slug}-400.webp`)) fail(`home: light scene ${slug} must show His Highness with the piece`);
-    if (!/class="light-credit"/.test(s)) fail(`home: light scene ${slug} must credit the maker`);
+  // three on the home page, the other four on the watchmaking page (22 Dec 2026)
+  const want = { 'dist/index.html': 3, 'dist/watchmaking/index.html': 4 }, shown = new Set();
+  for (const [route, count] of Object.entries(want)) {
+    const scenes = html[route].split('<li class="light-scene">').slice(1).map(s => s.split('</li>')[0]);
+    if (scenes.length !== count) fail(`${route}: expected ${count} light scenes, found ${scenes.length}`);
+    if ((html[route].match(/\/assets\/studio\/light-\d-wide-1200\.webp"/g) || []).length !== scenes.length) fail(`${route}: a maker photograph stands outside the light scenes`);
+    for (const s of scenes) {
+      const slug = s.match(/data-watch="([^"]+)"/)?.[1];
+      if (!slug || !s.includes(`/assets/royal/v/${slug}-400.webp`)) fail(`${route}: light scene ${slug} must show His Highness with the piece`);
+      if (!/class="light-credit"/.test(s)) fail(`${route}: light scene ${slug} must credit the maker`);
+      shown.add(slug);
+    }
   }
-  for (const [route, doc] of Object.entries(html)) if (route !== 'dist/index.html' && doc.includes('/assets/studio/')) fail(`${route}: maker photographs belong to the home sequence and the folios only`);
+  if (shown.size !== 7) fail('a light scene is repeated between the home and watchmaking pages');
+  for (const [route, doc] of Object.entries(html)) if (!want[route] && doc.includes('/assets/studio/')) fail(`${route}: maker photographs belong to the light scenes and the folios only`);
 }
 
 const app = read('dist/app.js');
@@ -133,6 +139,25 @@ if (!/if \(reduce\) reduced\(\); else motion\(\);/.test(royal)) fail('royal.js: 
 const gz = file => gzipSync(readFileSync(path.join(root, file)), { level: 9 }).length;
 const scriptKB = ['dist/vendor/gsap.min.js', 'dist/vendor/lenis.min.js', 'dist/royal.js', 'dist/app.js'].reduce((s, f) => s + gz(f), 0) / 1024;
 if (scriptKB > 84) fail(`scripts weigh ${scriptKB.toFixed(1)} KB gzip, over the 84 KB budget`);
+
+// The hour (22 Dec 2026): home only, small, no sound file, and no sound before a press.
+const hour = read('dist/hour.js'), homeDoc = html['dist/index.html'];
+for (const [route, doc] of Object.entries(html)) if (doc.includes('/hour.js') !== (route === 'dist/index.html')) fail(`${route}: hour.js belongs to the home page only`);
+if (gz('dist/hour.js') / 1024 > 7) fail(`hour.js weighs ${(gz('dist/hour.js') / 1024).toFixed(1)} KB gzip, over its 7 KB budget`);
+if (/<audio|new Audio\(|\.(?:mp3|ogg|wav|m4a)\b/i.test(hour + homeDoc)) fail('hour.js: the gongs are synthesised; no sound file and no audio element');
+if ((hour.match(/\bwake\(\)/g) || []).length !== 2 || !/function strike\(\) \{[\s\S]{0,200}wake\(\)/.test(hour) || (hour.match(/[^.]\bstrike\(\)/g) || []).length !== 2 || !/button\.addEventListener\('click', \(\) => ringing \? stop\(\) : strike\(\)\)/.test(hour)) fail('hour.js: sound may start only from the visitor\'s own press');
+const homeSections = (homeDoc.split('<main')[1].match(/<section\b/g) || []).length;
+if (homeSections > 6) fail(`home: ${homeSections} sections; the page was cut to six on 22 Dec 2026, so move something out before adding`);
+// The wall changes with the hour: its text must hold AAA on the wall at noon, at sunset, and under the moonlit lattice.
+{
+  const hexLum = c => lumRGB([1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16) / 255)), mix = (a, b, f) => '#' + [1, 3, 5].map(i => Math.round(parseInt(a.slice(i, i + 2), 16) * f + parseInt(b.slice(i, i + 2), 16) * (1 - f)).toString(16).padStart(2, '0')).join('');
+  const [, wall] = css.match(/\.today\{[^}]*background:(#[0-9a-f]{6});/) || [], [, dusk, share] = css.match(/color-mix\(in srgb,(#[0-9a-f]{6}) calc\(var\(--warm,0\)\*(\d+)%\)/) || [];
+  const [, nightWall] = css.match(/data-light=night\] \.today\{background:(#[0-9a-f]{6})/) || [], [, moonlight, alpha] = css.match(/data-light=night\] \.window\{color:(#[0-9a-f]{6});opacity:([.\d]+)\}/) || [];
+  if (!wall || !dusk || !nightWall || !moonlight) fail('styles.css: the wall of the day has lost one of its colours');
+  const holds = (fg, bg, where) => { const [x, y] = [hexLum(fg), hexLum(bg)].sort((m, n) => n - m), r = (x + .05) / (y + .05); if (r < 7) fail(`styles.css: ${fg} on the wall ${where} is ${r.toFixed(2)}:1, below WCAG AAA 7:1`); };
+  holds(token('ink'), wall, 'at noon'); holds(token('ink'), mix(dusk, wall, share / 100), 'at sunset');
+  for (const fg of ['moon', 'gold']) holds(token(fg), mix(moonlight, nightWall, Number(alpha)), 'by moonlight');
+}
 
 // The 3D anatomy watch: a separate bundle that only the Watchmaking stage may fetch,
 // on demand, with WebGL; never named by a page, never part of the page budget above.

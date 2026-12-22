@@ -97,7 +97,7 @@ function shell({ page, route, titleAr, titleEn, descAr, main, sheet = true }) {
 <link rel="stylesheet" href="/fonts/fonts.css">${page === 'collection' ? REEL_PRELOAD : ''}
 <link rel="stylesheet" href="/styles.css">
 <script defer src="/app.js"></script>
-<script defer src="/royal.js"></script>
+<script defer src="/royal.js"></script>${page === 'home' ? '\n<script defer src="/hour.js"></script>' : ''}
 </head>
 <body data-page="${page}">
 ${b('a', 'انتقل إلى المحتوى', 'Skip to content', 'class="skip" href="#main"')}
@@ -166,6 +166,7 @@ ${slides}
 })();
 
 // ————— In the light: seven details, as their makers photographed them —————
+// Three stand on the home page; the other four belong to the watchmaking page.
 // Every scene keeps his photograph with the piece beside the words (owner's directive: a
 // timepiece is shown with His Highness). The pictures are built by build_studio_media.py.
 const LIGHT = [
@@ -181,18 +182,80 @@ const lightPic = (n, ar, en) => {
   const s = `/assets/studio/light-${n}`, tall = '(max-aspect-ratio:1/1)';
   return `<picture><source media="${tall}" type="image/avif" srcset="${s}-tall-640.avif 640w, ${s}-tall-1080.avif 1080w" sizes="100vw"><source media="${tall}" type="image/webp" srcset="${s}-tall-640.webp"><source type="image/avif" srcset="${s}-wide-1200.avif 1200w, ${s}-wide-1920.avif 1920w" sizes="100vw"><img src="${s}-wide-1200.webp" alt="${ar}" data-alt-ar="${ar}" data-alt-en="${en}" width="1200" height="675" loading="lazy" decoding="async"></picture>`;
 };
-const lightSection = `<section class="light on-night" id="light" aria-labelledby="lightTitle">
+const lightSection = pick => `<section class="light on-night" id="light" aria-labelledby="lightTitle">
 <div class="inner center light-head">
 ${b('p', 'في الضوء', 'In the light', 'class="label"')}
 ${b('h2', 'اقترب. الحكاية في التفاصيل.', 'Come closer. The story is in the detail.', 'class="title" id="lightTitle"')}
-${b('p', 'سبع تفاصيل من مجموعة سموّه، كما صوّرتها دورُها.', 'Seven details from His Highness’s collection, as their makers photographed them.', 'class="body-2" style="margin-inline:auto"')}
+${pick.length === 3
+  ? b('p', 'ثلاث تفاصيل من مجموعة سموّه، كما صوّرتها دورُها.', 'Three details from His Highness’s collection, as their makers photographed them.', 'class="body-2" style="margin-inline:auto"')
+  : b('p', 'أربع تفاصيل من مجموعة سموّه، كما صوّرتها دورُها.', 'Four details from His Highness’s collection, as their makers photographed them.', 'class="body-2" style="margin-inline:auto"')}
 </div>
 <ol class="light-scenes">
-${LIGHT.map(([slug, maker, ar, en, pAr, pEn], i) => `<li class="light-scene"><div class="light-pic">${lightPic(i + 1, ar, en)}</div>
+${pick.map(n => [n, ...LIGHT[n - 1]]).map(([n, slug, maker, ar, en, pAr, pEn]) => `<li class="light-scene"><div class="light-pic">${lightPic(n, ar, en)}</div>
 <div class="light-words">${b('h3', ar, en)}${b('p', pAr, pEn, 'class="light-line"')}
 <button type="button" class="light-open" data-watch="${slug}"><img src="/assets/royal/v/${slug}-400.webp" alt="صاحب السمو الشيخ عمّار بن حميد النعيمي مرتديًا هذه الساعة" data-alt-ar="صاحب السمو الشيخ عمّار بن حميد النعيمي مرتديًا هذه الساعة" data-alt-en="His Highness Sheikh Ammar bin Humaid Al Nuaimi wearing this timepiece" width="400" height="400" loading="lazy" decoding="async">${b('span', 'اكتشف القطعة', 'Discover the timepiece')}</button>
 <p class="light-credit">${b('span', 'تصوير:', 'Photograph:')} <span dir="ltr" lang="en">${maker}</span></p></div></li>`).join('\n')}
 </ol>
+</section>`;
+
+// ————— The hour: a repeater that strikes Ajman's real time (dist/hour.js) —————
+// Drawn, not photographed: this dial is no watch of his, so it carries no name but Ajman's.
+// Everything the strikes count is an object here, so the time can be read in light alone.
+const onDial = (r, deg) => [320 + r * Math.sin(deg * Math.PI / 180), 320 - r * Math.cos(deg * Math.PI / 180)].map(v => v.toFixed(1));
+const dialArc = (r, a, z) => `M${onDial(r, a)}A${r} ${r} 0 ${z - a > 180 ? 1 : 0} 1 ${onDial(r, z)}`;
+const hands = `<g class="hh" data-hand="h"><path d="M320 334 309 306 320 176Z"/><path d="M320 334 331 306 320 176Z"/></g><g class="hm" data-hand="m"><path d="M320 340 311 300 320 92Z"/><path d="M320 340 329 300 320 92Z"/></g>`;
+const hourDial = `<svg class="hour-dial" viewBox="0 0 640 640" aria-hidden="true" focusable="false">
+<defs><linearGradient id="steel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3efe7"/><stop offset=".35" stop-color="#8d8577"/><stop offset=".6" stop-color="#e9ddc6"/><stop offset="1" stop-color="#6d6557"/></linearGradient></defs>
+<g class="gongs" fill="none" stroke="url(#steel)"><path class="gong lo" d="${dialArc(310, 194, 524)}"/><path class="gong hi" d="${dialArc(297, 196, 522)}"/></g>
+<g class="hammers"><path class="hammer lo" d="M262 612l26-6 8 9-5 14-27 3z"/><path class="hammer hi" d="M378 612l-26-6-8 9 5 14 27 3z"/></g>
+<g class="quarters" fill="none">${[0, 1, 2].map(q => `<path data-q="${q + 1}" d="${dialArc(276, q * 90 + 1.5, q * 90 + 88.5)}"/>`).join('')}</g>
+<g class="ticks">${Array.from({ length: 60 }, (_, i) => { const [x, y] = onDial(268, i * 6), [u, v] = onDial(i % 5 ? 258 : 250, i * 6); return `<path data-m="${i}" d="M${x} ${y}L${u} ${v}"/>`; }).join('')}</g>
+<g class="numerals">${Array.from({ length: 12 }, (_, i) => { const [x, y] = onDial(216, (i + 1) * 30); return `<text data-h="${i + 1}" x="${x}" y="${y}" dy=".33em">${arabicDigits(i + 1)}</text>`; }).join('')}</g>
+<text class="dial-name" x="320" y="226">عجمان</text>
+<g class="hands-shadow">${hands}</g>${hands}
+<g class="hs" data-hand="s"><path d="M319 372h2L320.6 84h-1.2z"/><circle cx="320" cy="364" r="7"/></g>
+<circle class="cap" cx="320" cy="320" r="8"/>
+</svg>`;
+const hourSection = `<section class="hour on-night" id="hour" aria-labelledby="hourTitle">
+<div class="hour-grid">
+<div class="hour-stage" id="hourStage"><span class="hour-disc" aria-hidden="true"></span><span class="hour-ring" aria-hidden="true"></span>${hourDial}</div>
+<div class="hour-words">
+${b('p', 'الوقت في عجمان الآن', 'The time in Ajman, now', 'class="label"')}
+${b('h2', 'ساعةٌ تُسمعك الوقت.', 'A watch you can hear.', 'class="title" id="hourTitle"')}
+<p class="hour-now"><time id="bandTime" dir="ltr"></time><span id="bandHijri"></span><span id="bandDate"></span></p>
+${b('p', 'قبل الكهرباء، كانت الساعة تدقّ الوقت لصاحبها في الظلام. اضغط، فتسمع وقت عجمان: نغمةٌ غليظة لكلّ ساعة، ونغمتان لكلّ ربع، ونغمةٌ رقيقة لكلّ دقيقةٍ بعده.', 'Before electric light, a repeater struck the time for its owner in the dark. Press, and hear the time in Ajman: a low note for each hour, two notes for each quarter, and a high note for each minute after it.', 'class="body-2"')}
+<button type="button" class="button strike" id="strike" aria-pressed="false">${b('span', 'اسمع الوقت', 'Hear the time')}</button>
+<p class="strike-say" id="strikeSay" aria-hidden="true"></p><span class="sr-only" id="strikeLive" role="status"></span>
+${b('p', 'إن كان هاتفك صامتاً، فاقرأ الدقّات على الميناء: كلّ دقّةٍ تُضيء مكانها.', 'If your phone is silent, read the strikes on the dial: each one lights its place.', 'class="fine"')}
+</div>
+</div>
+<div class="voices" id="voicesRoom" hidden>
+${b('p', 'وفي مجموعة سموّه، هذه الساعات تدقّ الوقت حقّاً', 'In His Highness’s collection, these watches truly strike the time', 'class="label"')}
+<ul class="voices-row" id="voices"></ul>
+</div>
+</section>`;
+
+// ————— A window: the sun through an eight-pointed lattice, falling on the wall —————
+// Light only ever brightens the wall, never a photograph; its slant follows app.js setLight().
+const latticeWindow = (() => {
+  const S = 60, star = [], cross = [], k = .86;
+  for (let i = 0; i < 16; i++) { const r = (i % 2 ? .3827 : .5) * S * k, a = i * Math.PI / 8; star.push(`${(r * Math.cos(a)).toFixed(1)} ${(r * Math.sin(a)).toFixed(1)}`); }
+  const q = [[.5, 0], [.3536, .1464], [.3536, .3536], [.1464, .3536]];
+  for (let t = 0; t < 4; t++) for (const [x, y] of q) { let [u, v] = [x - .5, y - .5]; for (let n = 0; n < t; n++) [u, v] = [v, -u]; cross.push(`${(u * S * k).toFixed(1)} ${(v * S * k).toFixed(1)}`); }
+  let use = '';
+  for (let y = 0; y <= 9; y++) for (let x = 0; x <= 5; x++) use += `<use href="#khatam" x="${x * S}" y="${y * S}"/>` + (x < 5 && y < 9 ? `<use href="#salib" x="${x * S + S / 2}" y="${y * S + S / 2}"/>` : '');
+  return `<div class="window" aria-hidden="true"><svg viewBox="0 0 300 540" focusable="false"><defs><path id="khatam" d="M${star.join('L')}Z"/><path id="salib" d="M${cross.join('L')}Z"/><clipPath id="arch"><path d="M0 540V190C0 84 84 34 150 0 216 34 300 84 300 190V540Z"/></clipPath></defs><g clip-path="url(#arch)">${use}</g></svg></div>`;
+})();
+
+// ————— The rest: how a visit ends —————
+const restSection = `<section class="rest on-night" id="rest" aria-labelledby="restTitle">
+<div class="rest-in">
+<span class="rest-sky" aria-hidden="true"><i></i></span>
+${b('h2', 'شكراً على وقتكم.', 'Thank you for your time.', 'id="restTitle"')}
+<p class="rest-line" id="restLine" data-ar="الوقت أثمن ما يُهدى." data-en="It is the rarest thing one can give.">الوقت أثمن ما يُهدى.</p>
+<p class="rest-now" id="restNow"></p>
+<a class="link" href="#main">${b('span', 'عودةٌ إلى البداية', 'Return to the beginning')}</a>
+</div>
 </section>`;
 
 const home = shell({
@@ -214,23 +277,12 @@ ${b('p', 'مجموعة ساعات صاحب السمو الشيخ عمّار بن
 </div>
 </section>
 
-<section class="timeband" aria-label="الوقت في عجمان" data-label-ar="الوقت في عجمان" data-label-en="Time in Ajman">
-<div>${b('span', 'الوقت في عجمان', 'Time in Ajman', 'class="label"')}<time id="bandTime" dir="ltr"></time></div>
-<div>${b('span', 'التاريخ الهجري', 'Hijri date', 'class="label"')}<span id="bandHijri"></span></div>
-<div>${b('span', 'التاريخ الميلادي', 'Gregorian date', 'class="label"')}<span id="bandDate"></span></div>
-</section>
+${hourSection}
 
-<section class="section center" aria-labelledby="introTitle">
-${b('p', 'روح المجموعة', 'The spirit of the collection', 'class="label"')}
-${b('h2', 'مجموعةٌ تُقرأ، لا تُعَدّ.', 'A collection to be read, not counted.', 'class="sr-only" id="introTitle"')}
-${b('p', 'في كلّ ساعةٍ هنا ما يستحقّ أن تقف عنده: ميناءٌ يستوقف النظر، وحركةٌ تُصغي إليها، ولحظةٌ رافقت فيها سموّه.', 'Every watch here gives you a reason to stop: a dial that holds the eye, a movement worth listening to, a moment it shared with His Highness.', 'class="lede reveal"')}
-${b('p', 'من طرازٍ وُلد عام ١٩٤٠ إلى آخر صدر عام ٢٠٢٦: أكثر من ثمانين عاماً من الصنعة، على معصمٍ واحد.', 'From a model born in 1940 to one from 2026: more than eighty years of craft, on one wrist.', 'class="body-2 reveal"')}
-<a class="link" href="/his-highness/">${b('span', 'صاحب السمو', 'His Highness')}${arrow}</a>
-</section>
-
-${lightSection}
+${lightSection([3, 4, 6])}
 
 <section class="section today" id="today" aria-labelledby="todayTitle">
+${latticeWindow}
 <div class="split">
 <figure class="royal-frame" id="todayFigure"></figure>
 <div class="words">
@@ -244,27 +296,15 @@ ${b('p', 'قطعة اليوم', 'The piece of the day', 'class="label"')}
 ${b('p', 'تتجدّد كل يوم عند منتصف الليل بتوقيت عجمان.', 'A new piece each day, at midnight Ajman time.', 'class="fine"')}
 </div>
 </div>
-</section>
-
-<section class="crown-room on-night" id="crown" aria-labelledby="crownTitle">
-<div class="inner center">
-${b('p', 'قطع التاج', 'The Crown Pieces', 'class="label"')}
-${b('h2', 'ستُّ قطع. كلٌّ منها واحدةٌ من قِلّة.', 'Six pieces. Each, one of not many.', 'class="title" id="crownTitle"')}
-${b('p', 'لكلّ قطعةٍ هنا سببٌ يجعلها نادرة: أنها بقيت، أو رمزٌ تحمله، أو آليّتها، أو اليد التي صنعتها، أو فنّها، أو أنها خاتمة طرازها.', 'Each is rare for a reason of its own: that it survived, the emblem it bears, its mechanism, the hand that made it, its art, or that it closed a chapter.', 'class="body-2" style="margin-inline:auto"')}
+<div class="sun" id="sun">
+<div class="sun-words">${b('h3', 'الضوء على هذا الجدار ضوءُ عجمان.', 'The light on this wall is Ajman’s.')}
+${b('p', 'يتبع الشمس فوق عجمان، ساعةً بساعة. حرّكها بإصبعك، وانظر كيف تمشي النافذة على الجدار.', 'It follows the sun over Ajman, hour by hour. Move the sun, and watch the window walk across the wall.', 'class="body-2"')}</div>
+<div class="sun-sky" dir="ltr"><svg viewBox="0 0 1000 320" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path id="sunPath" class="sun-path" vector-effect="non-scaling-stroke"/><path class="sun-horizon" d="M0 160H1000" vector-effect="non-scaling-stroke"/></svg><i class="sun-disc" id="sunDisc" aria-hidden="true"></i>
+<input type="range" id="sunHour" min="0" max="1439" step="5" value="720" aria-label="ساعة الضوء" data-label-ar="ساعة الضوء" data-label-en="The hour of the light"></div>
+<div class="sun-foot"><p>${b('span', 'الشروق', 'Sunrise')} <b id="sunRise" dir="ltr"></b></p><p id="sunSay" class="sun-say"></p><p>${b('span', 'الغروب', 'Sunset')} <b id="sunSet" dir="ltr"></b></p></div>
+<p class="center"><button type="button" class="sun-back" id="sunBack" disabled>${b('span', 'أعِد الشمس إلى الآن', 'Return the sun to now')}</button></p>
 </div>
-<ol class="crowns" id="crownPieces" aria-busy="true"></ol>
 </section>
-
-<section class="section white" id="featured" aria-labelledby="featuredTitle">
-<div class="inner center">
-${b('p', 'مختاراتٌ من المجموعة', 'Selected from the collection', 'class="label"')}
-${b('h2', 'ثلاث قطع. ثلاث لغات للوقت.', 'Three timepieces. Three expressions of time.', 'class="title" id="featuredTitle"')}
-${b('p', 'شخصية الميناء، وذكاء الحركة، وحضور التصميم — ثلاث قراءات في المهارة الحرفية وإرث صناعة الساعات.', 'Dial character, mechanical ingenuity and presence of design — three readings of craftsmanship and horological heritage.', 'class="body-2" style="margin-inline:auto"')}
-</div>
-<div class="featured-grid" id="featuredGrid" aria-busy="true"></div>
-</section>
-
-${procession}
 
 <section class="section night dial-room" id="dialRoom" aria-labelledby="dialTitle">
 <div class="inner center">
@@ -278,50 +318,10 @@ ${b('p', 'كلّ خطٍّ على هذا الميناء ساعةٌ من المج�
 <div class="dial-centre" id="dialCentre"></div>
 </div>
 <div class="dial-caption" id="dialCaption" aria-live="polite"></div>
+<p class="center dial-all"><a class="button" href="/collection/">${b('span', 'المجموعة كاملة', 'The full collection')}</a></p>
 </section>
 
-<section class="screening" id="film" aria-labelledby="filmTitle">
-<div class="screen" id="screen">
-<div class="frames" id="frames"></div>
-<div class="screen-bar"><button id="screenPause" aria-pressed="false">${b('span', 'إيقاف مؤقت', 'Pause')}</button><div class="screen-progress" aria-hidden="true"><i id="screenProgress"></i></div><button id="screenStop">${b('span', 'إنهاء', 'End')}</button></div>
-</div>
-<div class="screen-caption">
-${b('p', 'العرض', 'The Screening', 'class="label"')}
-${b('h2', 'حين تستحق اللحظة أن تطول.', 'When a moment deserves to last.', 'class="title" id="filmTitle"')}
-<p id="screenLine" aria-live="polite" data-ar="لقطاتٌ من حضور سموّه، وقطعٌ رافقته." data-en="Moments with His Highness, and the timepieces that accompanied him.">لقطاتٌ من حضور سموّه، وقطعٌ رافقته.</p>
-<button class="screen-trigger" id="screenPlay"><span class="ring" aria-hidden="true"></span>${b('span', 'شاهد العرض', 'Watch the screening')}</button>
-</div>
-</section>
-
-<section class="section" id="collection" aria-labelledby="collectionTitle">
-<div class="inner center">
-${b('p', 'من المجموعة', 'From the collection', 'class="label"')}
-${b('h2', 'ستّ ساعاتٍ للبداية.', 'Six watches to begin with.', 'class="title" id="collectionTitle"')}
-</div>
-<div class="grid" id="grid" aria-busy="true"><p class="status" data-ar="جارٍ فتح المجموعة…" data-en="Opening the collection…">جارٍ فتح المجموعة…</p></div>
-<button class="button retry" id="retry" hidden>${b('span', 'حاول مرة أخرى', 'Try again')}</button>
-<p class="center" style="margin-top:3.5rem"><a class="button" href="/collection/">${b('span', 'المجموعة كاملة', 'The full collection')}</a></p>
-</section>
-
-<section class="section night" aria-labelledby="storyTitle">
-${rosette()}
-<div class="split">
-<figure class="reveal"><img src="/images/sheikh-examining-watches.webp" alt="صاحب السمو يتأمّل كتاب ساعات" data-alt-ar="صاحب السمو يتأمّل كتاب ساعات" data-alt-en="His Highness studying a book of timepieces" width="1179" height="1607" loading="lazy"></figure>
-<div class="words">
-${b('p', 'صاحب السمو', 'His Highness', 'class="label"')}
-${b('h2', 'أصالةٌ في الجذور. رؤيةٌ للأفق.', 'Rooted in heritage. Open to the horizon.', 'class="title" id="storyTitle"')}
-${b('p', 'ولي عهد عجمان ورئيس المجلس التنفيذي. تسجّل سيرته الرسمية اهتمامه بالفروسية والصقارة، وبصناعة الساعات والمهارة الحرفية؛ إرثٌ حيّ يلتقي بعينٍ معاصرة.', 'Crown Prince of Ajman and Chairman of the Executive Council. His official biography records an interest in horsemanship and falconry, and in watchmaking and craft — a living heritage met by a contemporary eye.', 'class="body-2"')}
-<a class="link" href="/his-highness/">${b('span', 'تعرّف على سيرة سموّه', 'Discover his life')}${arrow}</a>
-</div>
-</div>
-</section>
-
-<section class="section stone center" aria-labelledby="maisonsTitle">
-${b('p', 'الدور', 'The Maisons', 'class="label"')}
-${b('h2', 'إحدى عشرة داراً، وأكثر من ثمانية عقود من صناعة الساعات.', 'Eleven maisons. More than eight decades of watchmaking.', 'class="title" id="maisonsTitle"')}
-<ul class="maisons-strip" id="maisons"></ul>
-<p style="margin-top:2.5rem"><a class="link" href="/watchmaking/">${b('span', 'اكتشف فن صناعة الساعات', 'Discover the art of watchmaking')}${arrow}</a></p>
-</section>`
+${restSection}`
 });
 
 // The written story that replaced the second film (owner, 2 Oct 2026). Every claim is
@@ -428,6 +428,26 @@ ${b('p', 'ثلاث محطات، من شخصية الميناء إلى جرأة �
 <button id="tourPlay" aria-pressed="false">${b('span', 'جولة تلقائية', 'Guided tour')}</button>
 </div>
 <p class="center" style="margin-top:2.5rem"><a class="link" href="/collection/" style="color:var(--moon)">${b('span', 'المجموعة كاملة', 'The full collection')}${arrow}</a></p>
+</section>
+<section class="crown-room on-night" id="crown" aria-labelledby="crownTitle">
+<div class="inner center">
+${b('p', 'قطع التاج', 'The Crown Pieces', 'class="label"')}
+${b('h2', 'ستُّ قطع. كلٌّ منها واحدةٌ من قِلّة.', 'Six pieces. Each, one of not many.', 'class="title" id="crownTitle"')}
+${b('p', 'لكلّ قطعةٍ هنا سببٌ يجعلها نادرة: أنها بقيت، أو رمزٌ تحمله، أو آليّتها، أو اليد التي صنعتها، أو فنّها، أو أنها خاتمة طرازها.', 'Each is rare for a reason of its own: that it survived, the emblem it bears, its mechanism, the hand that made it, its art, or that it closed a chapter.', 'class="body-2" style="margin-inline:auto"')}
+</div>
+<ol class="crowns" id="crownPieces" aria-busy="true"></ol>
+</section>
+<section class="screening" id="film" aria-labelledby="filmTitle">
+<div class="screen" id="screen">
+<div class="frames" id="frames"></div>
+<div class="screen-bar"><button id="screenPause" aria-pressed="false">${b('span', 'إيقاف مؤقت', 'Pause')}</button><div class="screen-progress" aria-hidden="true"><i id="screenProgress"></i></div><button id="screenStop">${b('span', 'إنهاء', 'End')}</button></div>
+</div>
+<div class="screen-caption">
+${b('p', 'العرض', 'The Screening', 'class="label"')}
+${b('h2', 'حين تستحق اللحظة أن تطول.', 'When a moment deserves to last.', 'class="title" id="filmTitle"')}
+<p id="screenLine" aria-live="polite" data-ar="لقطاتٌ من حضور سموّه، وقطعٌ رافقته." data-en="Moments with His Highness, and the timepieces that accompanied him.">لقطاتٌ من حضور سموّه، وقطعٌ رافقته.</p>
+<button class="screen-trigger" id="screenPlay"><span class="ring" aria-hidden="true"></span>${b('span', 'شاهد العرض', 'Watch the screening')}</button>
+</div>
 </section>`
 });
 
@@ -784,6 +804,15 @@ ${b('h2', 'ماذا تعني هذه الكلمات؟', 'What do these words mean
 ${records.map(([ar, en, dAr, dEn]) => `<div>${b('dt', ar, en)}${b('dd', dAr, dEn)}</div>`).join('\n')}
 </dl>
 </section>
+<section class="section white" id="featured" aria-labelledby="featuredTitle">
+<div class="inner center">
+${b('p', 'مختاراتٌ من المجموعة', 'Selected from the collection', 'class="label"')}
+${b('h2', 'ثلاث قطع. ثلاث لغات للوقت.', 'Three timepieces. Three expressions of time.', 'class="title" id="featuredTitle"')}
+${b('p', 'شخصية الميناء، وذكاء الحركة، وحضور التصميم — ثلاث قراءات في المهارة الحرفية وإرث صناعة الساعات.', 'Dial character, mechanical ingenuity and presence of design — three readings of craftsmanship and horological heritage.', 'class="body-2" style="margin-inline:auto"')}
+</div>
+<div class="featured-grid" id="featuredGrid" aria-busy="true"></div>
+</section>
+${lightSection([1, 2, 5, 7])}
 ${procession}
 <section class="section night" aria-labelledby="closingTitle">
 <div class="split">

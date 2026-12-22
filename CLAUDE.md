@@ -43,7 +43,7 @@ house's provenance essay crossed with an Islamic manuscript.
 | **Its source** | `museum/dist/` — plain HTML/CSS/JS, no framework, no build step for the pages |
 | **Railway service** | `museum-current`, built from `museum/Dockerfile` (which runs `npm test` — a failing test refuses to ship) |
 | **Preview service** | `museum-vision` → `https://museum-vision-production.up.railway.app`, pinned to whichever branch is under review |
-| **`main`** | What the live site was built from (21 Dec 2026). A merge to `main` is not live until the snapshot is rebuilt: copy `museum/dist` onto `gh-pages-preview` **without its `owner/` folder** (§6), run `scripts/pages-snapshot.py` on that copy, push. The commit message there names its `main` commit |
+| **`main`** | What the live site was built from (22 Dec 2026). A merge to `main` is not live until the snapshot is rebuilt: copy `museum/dist` onto `gh-pages-preview` **without its `owner/` folder** (§6), run `scripts/pages-snapshot.py` on that copy, push. The commit message there names its `main` commit |
 | **Current work** | none open: `feat/one-salon` was merged in PR #49 with the owner's full permission |
 
 ### Retired, kept on disk — do not serve, do not edit
@@ -81,7 +81,7 @@ house's provenance essay crossed with an Islamic manuscript.
 ```bash
 cd museum
 npm ci
-npm test                 # gates + 53 unit tests — must be green before any push
+npm test                 # gates + 57 unit tests — must be green before any push
 npm start                # serves dist/ on :3000
 node scripts/build-pages.mjs        # regenerates the six HTML pages from one template
 MUSEUM_URL=http://127.0.0.1:3000 npm run test:rendered   # 192 real-browser checks
@@ -102,8 +102,18 @@ MUSEUM_URL=http://127.0.0.1:3000 npm run test:rendered   # 192 real-browser chec
   the page without it. One WebGL context is moved between stages, never duplicated.
 - **`.paper` keeps `opacity:.999`.** At exactly 1 the compositor paints a frozen black band behind
   the sticky bar. The gate checks it. The grain's strength lives in `grain.png`, not in CSS.
+- **The home page is six rooms** (owner's yes, 22 Dec 2026; the gate refuses a seventh): the hero, the hour (`#hour`),
+  in the light (three scenes), the piece of the day on its sunlit wall (`#today`), the dial, the rest (`#rest`).
+  The crown pieces and the screening moved to the Exhibition; the curated three and the other four light scenes to Watchmaking.
+- **The hour** (`dist/hour.js`, home page only, ≤ 7 KB gzip) strikes Ajman's real time as a minute repeater does: hours low,
+  quarters in two notes, then the minutes after the quarter. The gongs are synthesised; no sound file, and nothing sounds
+  before a visitor presses. Every strike also lights its place on the dial, so it can be read in silence.
+- **The light is the sun over Ajman.** `setLight()` in `app.js` works out the sun's true height and bearing on every page and sets
+  `--sx --sy --day --warm --az` and `data-light="day|night"`; shadows and the lattice window on `#today` read them.
+  Text on that wall must hold AAA by day, at sunset and by moonlight (gated). The visitor may move the sun and give it back.
+- **The rest** thanks the visitor and says how long they stayed. That is counted on their device and sent nowhere.
 - **The makers' photographs** (`dist/assets/studio/`, built by `scripts/build_studio_media.py`) come second, always:
-  on a folio they are the thumbnails after his photograph, and on the home page («في الضوء», `#light`) every
+  on a folio they are the thumbnails after his photograph, and in «في الضوء» (`#light`: three scenes on the home page, four on Watchmaking) every
   scene carries his photograph with that same piece. Only an exact-reference match is listed, credited to the
   maker. They are the makers' copyright; remove one if its maker asks. The script also re-sets the watch half
   of ten royal images at 1600 px from the maker's file; his half is only enlarged.
