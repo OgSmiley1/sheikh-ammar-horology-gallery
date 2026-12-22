@@ -1,6 +1,6 @@
 # CLAUDE.md — Sheikh Ammar Royal Horology Collection
 **Read this, then `docs/PROJECT_STATE.md`, before touching anything.**
-Owner: Smiley (OgSmiley1) · Facts below re-verified against the data on 21 December 2026.
+Owner: Smiley (OgSmiley1) · Facts below re-verified against the data on 22 December 2026.
 
 ---
 
@@ -43,7 +43,7 @@ house's provenance essay crossed with an Islamic manuscript.
 | **Its source** | `museum/dist/` — plain HTML/CSS/JS, no framework, no build step for the pages |
 | **Railway service** | `museum-current`, built from `museum/Dockerfile` (which runs `npm test` — a failing test refuses to ship) |
 | **Preview service** | `museum-vision` → `https://museum-vision-production.up.railway.app`, pinned to whichever branch is under review |
-| **`main`** | What the live site was built from (21 Dec 2026). A merge to `main` is not live until the snapshot is rebuilt: copy `museum/dist` onto `gh-pages-preview`, run `scripts/pages-snapshot.py` on that copy, push. The commit message there names its `main` commit |
+| **`main`** | What the live site was built from (21 Dec 2026). A merge to `main` is not live until the snapshot is rebuilt: copy `museum/dist` onto `gh-pages-preview` **without its `owner/` folder** (§6), run `scripts/pages-snapshot.py` on that copy, push. The commit message there names its `main` commit |
 | **Current work** | none open: `feat/one-salon` was merged in PR #49 with the owner's full permission |
 
 ### Retired, kept on disk — do not serve, do not edit
@@ -81,7 +81,7 @@ house's provenance essay crossed with an Islamic manuscript.
 ```bash
 cd museum
 npm ci
-npm test                 # gates + 50 unit tests — must be green before any push
+npm test                 # gates + 53 unit tests — must be green before any push
 npm start                # serves dist/ on :3000
 node scripts/build-pages.mjs        # regenerates the six HTML pages from one template
 MUSEUM_URL=http://127.0.0.1:3000 npm run test:rendered   # 192 real-browser checks
@@ -93,6 +93,10 @@ MUSEUM_URL=http://127.0.0.1:3000 npm run test:rendered   # 192 real-browser chec
 - `dist/app.js` is the runtime; `dist/royal.js` is the motion layer; `dist/watch3d.js` is the
   3D anatomy watch, bundled by `scripts/build-watch3d.mjs` from `scripts/watch3d.src.js`;
   `dist/vitrine3d.js` is built the same way from `scripts/vitrine3d.src.js`.
+- **The parts of a watch** (`#anatomy`, The Craft): 19 parts, all real objects on the 3D watch, each named on it by
+  the label layer in `watch3d.src.js` (`ANCHORS`). The names and explanations come from `anatomy` in
+  `build-pages.mjs`. On a phone the watch, the rail of names and the explanation share one screen; keep it so.
+  The moon phase shows the moon's true age today.
 - **Inside the watch** (`#journey`, The Craft) is a scroll film: the page's scroll drives the 3D
   watch through `SHOTS`. It is revealed only with WebGL2 and motion allowed; everyone else gets
   the page without it. One WebGL context is moved between stages, never duplicated.
@@ -135,7 +139,7 @@ MUSEUM_URL=http://127.0.0.1:3000 npm run test:rendered   # 192 real-browser chec
 - **Arabic-first**, RTL, both registers present on every page.
 - **WCAG AAA contrast**, including against the marbled-paper shader's darkest vein.
 - **Three easing curves only**, the same in CSS and GSAP.
-- **Weight budgets** — page scripts ≤ 84 KB gzip; the 3D watch ≤ 160 KB, loaded on demand.
+- **Weight budgets** — page scripts ≤ 84 KB gzip; the 3D watch ≤ 164 KB, loaded on demand.
 - **The film rule** — one film, on the Collection page only, nothing from the video host
   loading until a visitor presses play.
   Exception (owner, 20 Dec 2026): one ambient film of our own render on /vitrine/, muted, looping, no controls.
@@ -154,7 +158,18 @@ runs 192 checks in a real browser: 6 pages, both languages, 8 viewports, both mo
   public.** Removing it from the current files does not remove it from history.
   **Still owed by the owner:** retire that password anywhere it is still used — and if it
   was ever reused on another account, change it there too.
-- The live site has no login, no database and no backend. That is deliberate: keep it so.
+- **The keeper's board** (owner's request, 22 Dec 2026): `/admin/`, opened by the small key at the end of every
+  footer. There is still no backend and no database. The site is static and the repository public, so a password
+  alone could protect nothing: what publishes is the owner's own GitHub key (fine-grained, this repository only,
+  Contents write), pasted once per device and sealed there with the password (PBKDF2 600k, AES-GCM). **Never
+  commit that key, the password, or anything derived from either.** The board's page may load only its own script
+  and speak only to `api.github.com` (its CSP, which the gate checks).
+- **`owner/` belongs to the owner.** The board writes one file, `owner/edits.json`, and `owner/photos/`, straight to
+  `gh-pages-preview`; `app.js` (`applyEdits`, `mergeLedger`) lays them over the museum. In `museum/dist` the file is
+  always empty (`{"v":1}`). **When rebuilding the snapshot, never overwrite or delete `owner/` on that branch**:
+  it holds what the owner wrote, and nothing else has a copy of the current version. Wording edits are keyed by the original
+  `Arabic|English` pair, so changing a sentence in the generator orphans the owner's edit of it: read
+  `owner/edits.json` first, and carry that wording over.
 
 ---
 

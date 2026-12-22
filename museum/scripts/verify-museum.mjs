@@ -49,7 +49,7 @@ for (const [route, doc] of Object.entries(html)) {
 
 const app = read('dist/app.js');
 // A folio opens on his photograph; the maker's views come after it, credited, never first.
-if (!/thumb\(0, `\/assets\/royal\/v\/\$\{w\.slug\}-400\.webp`, t\('withHim'\)\)/.test(app)) fail('app.js: his photograph must lead the folio views');
+if (!/thumb\(0, w\.ownPhoto \? royalImage\(w\) : `\/assets\/royal\/v\/\$\{w\.slug\}-400\.webp`, t\('withHim'\)\)/.test(app)) fail('app.js: his photograph must lead the folio views');
 for (const token of ['applyLanguage', 'changeLanguage', 'openDetail', 'renderFeatured', 'initScreen', 'initExhibition', 'prefers-reduced-motion', 'royalImage'])
   if (!app.includes(token)) fail(`app.js: missing runtime feature ${token}`);
 // Films (owner direction, 29 Sep 2026): «المجموعة بعدسة الإعلام» on the Collection page only.
@@ -139,15 +139,31 @@ if (scriptKB > 84) fail(`scripts weigh ${scriptKB.toFixed(1)} KB gzip, over the 
 for (const [route, doc] of Object.entries(html)) if (doc.includes('watch3d')) fail(`${route}: watch3d.js loads from app.js on demand, not from the page`);
 if ((app.match(/import\('\/watch3d\.js'\)/g) || []).length !== 1 || !/WebGL2RenderingContext[\s\S]{0,200}IntersectionObserver[\s\S]{0,400}import\('\/watch3d\.js'\)/.test(app)) fail('app.js: the 3D watch may load only from the anatomy stage, with WebGL, as it nears the screen');
 const w3dKB = gz('dist/watch3d.js') / 1024;
-if (w3dKB > 160) fail(`watch3d.js weighs ${w3dKB.toFixed(1)} KB gzip, over its 160 KB budget`);
+// 160 KB until 22 Dec 2026, when the watch took on a moon phase, a chronograph counter and its part names
+if (w3dKB > 164) fail(`watch3d.js weighs ${w3dKB.toFixed(1)} KB gzip, over its 164 KB budget`);
 const w3dSrc = read('scripts/watch3d.src.js');
-for (const part of ['case', 'bezel', 'crystal', 'dial', 'hands', 'crown', 'calibre', 'escapement', 'balance', 'barrel', 'rotor', 'bridges'])
+for (const part of ['case', 'lugs', 'pushers', 'moon', 'counters', 'bezel', 'crystal', 'dial', 'hands', 'crown', 'calibre', 'escapement', 'balance', 'barrel', 'rotor', 'bridges'])
   if (!new RegExp(`add\\('${part}'`).test(w3dSrc)) fail(`watch3d: the ${part} is not a 3D part`);
 
 const watchmaking = html['dist/watchmaking/index.html'];
 for (const tokenText of ['Where time becomes craft.', 'One of not many', 'Chronograph', 'Tourbillon', 'Dual Time &amp; GMT', 'Perpetual Calendar', 'Minute Repeater', 'Split-seconds Chronograph / Rattrapante', 'World Time', 'A turbine is not a tourbillon.'])
   if (!watchmaking.includes(tokenText)) fail(`watchmaking guide: missing ${tokenText}`);
-if ((watchmaking.match(/<article>/g) || []).length !== 14) fail('watchmaking guide: expected 14 anatomy entries (12 parts + tourbillon cage + repeater gongs)');
+if ((watchmaking.match(/<article>/g) || []).length !== 19) fail('watchmaking guide: expected 19 parts');
+// every part explained on the page is a real object on the 3D watch, and carries its name there
+for (const [, part] of watchmaking.matchAll(/class="anatomy-card" data-part="(\w+)"/g))
+  if (!w3dSrc.includes(`['${part}', `)) fail(`watch3d: no name is written on the ${part}`);
+
+// The keeper's board: reached only from the small key in the footer, never listed, and never
+// able to carry its own key. This repository is public, so nothing secret may enter it.
+for (const [route, doc] of Object.entries(html)) if ((doc.match(/class="keeper" href="\/admin\/"/g) || []).length !== 1) fail(`${route}: the keeper's door is missing from the footer`);
+const board = read('dist/admin/index.html'), boardJs = read('dist/admin/admin.js');
+if (!/name="robots" content="noindex/.test(board)) fail('admin: must stay out of search engines');
+if (!/script-src 'self'; /.test(board) || !/connect-src 'self' https:\/\/api\.github\.com;/.test(board)) fail('admin: may run only its own script and speak only to GitHub');
+if (/admin/.test(read('dist/robots.txt') + read('dist/sitemap.xml'))) fail('admin: must not be advertised in robots.txt or the sitemap');
+if (!/ROUNDS = 600000/.test(boardJs) || !/AES-GCM/.test(boardJs)) fail('admin: the key must stay sealed with the password');
+if (read('dist/owner/edits.json').trim() !== '{"v":1}') fail('owner/edits.json: the keeper\'s edits live only on the published branch; here the file stays empty');
+for (const file of ['dist/admin/admin.js', 'dist/admin/index.html', 'dist/app.js', 'dist/owner/edits.json', '../CLAUDE.md', '../docs/PROJECT_STATE.md'])
+  if (existsSync(path.join(root, file)) && /github_pat_\w{8}|gh[pousr]_\w{20}/.test(read(file))) fail(`${file}: carries a GitHub key`);
 if ((watchmaking.match(/<article id="complication-/g) || []).length !== 9) fail('watchmaking guide: expected 9 complications');
 
 for (const required of ['dist/robots.txt', 'dist/sitemap.xml', 'dist/site.webmanifest', 'dist/favicon.svg'])

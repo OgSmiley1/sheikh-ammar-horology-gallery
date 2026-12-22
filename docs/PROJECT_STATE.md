@@ -1,6 +1,21 @@
 # Sheikh Ammar Horology Museum — Current Project State
 
-Updated: 21 December 2026
+Updated: 22 December 2026
+
+## 22 December 2026 — named parts, plainer words, and the keeper's board
+The owner asked for easier wording, a 3D watch whose parts are named on it and explained in view, and a
+private page for adding pictures and editing everything without help.
+- **The 3D watch is a grand complication**: tourbillon, minute repeater, a moon phase showing tonight's moon, and a
+  chronograph counter. 19 parts (was 14), each named on the watch with a line to it, on both sides and when opened.
+  Choosing the glass no longer blacks the watch out.
+- **On a phone** the watch, the rail of names and the explanation fit one screen.
+- **Wording**: The Craft was rewritten in plain language in both registers; several home introductions too.
+- **The keeper's board** at `/admin/`: edit any watch, add or hide one, pictures with captions, every sentence on
+  every page, page pictures, photographs of His Highness; preview, publish, and history with restore.
+  How it is secured, and why `owner/` must survive every snapshot, is in `CLAUDE.md` §6.
+- **Tested** end to end in a phone-sized browser against real git behind a local stand-in for the GitHub API:
+  setup, wrong key, wrong password, edit, add, publish, a clash with a second device, removal, restore.
+  Not tested: a publish with the owner's own key on the live repository, which only the owner can make.
 
 ## 21 December 2026 — the pictures (same branch)
 The owner asked for a different level of presentation and resolution, with pictures from the makers,

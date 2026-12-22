@@ -13,7 +13,7 @@ const paths = { home: '', collection: 'collection/', biography: 'his-highness/',
 const opened = [];
 after(() => opened.forEach(w => w.close()));
 
-async function mount(route = 'collection', lang = 'ar', { reduce = false, fail = false, hash = '' } = {}) {
+async function mount(route = 'collection', lang = 'ar', { reduce = false, fail = false, hash = '', edits = { v: 1 } } = {}) {
   const html = readFileSync(new URL('../dist/' + files[route], import.meta.url), 'utf8');
   const dom = new JSDOM(html, { url: 'https://museum.test/' + paths[route] + hash, runScripts: 'outside-only', pretendToBeVisual: true });
   const w = dom.window, timers = [];
@@ -25,9 +25,9 @@ async function mount(route = 'collection', lang = 'ar', { reduce = false, fail =
   w.clearInterval = () => {};
   w.HTMLDialogElement.prototype.showModal = function () { this.open = true; };
   w.HTMLDialogElement.prototype.close = function () { if (this.open) { this.open = false; this.dispatchEvent(new w.Event('close')); } };
-  w.fetch = async () => ({ ok: !fail, json: async () => structuredClone(data) });
+  w.fetch = async url => ({ ok: !fail, json: async () => structuredClone(String(url).includes('/owner/') ? edits : data) });
   w.eval(code);
-  await new Promise(r => setImmediate(r));
+  for (let i = 0; i < 3; i++) await new Promise(r => setImmediate(r));
   return { dom, w, doc: w.document, timers };
 }
 
@@ -229,7 +229,7 @@ test('watchmaking guide is bilingual and keeps the owner phrase', async () => {
   assert.equal(doc.documentElement.dir, 'rtl');
   assert.match(doc.querySelector('.craft-hero h1').textContent, /يصير الوقتُ صنعةً/);
   assert.equal(doc.querySelector('.craft-manifesto').textContent, 'واحدةٌ من قِلّة.');
-  assert.equal(doc.querySelectorAll('.anatomy-grid article').length, 14);
+  assert.equal(doc.querySelectorAll('.anatomy-grid article').length, 19);
   assert.equal(doc.querySelectorAll('.complication-list article').length, 9);
   doc.querySelector('#lang').click();
   assert.equal(doc.querySelector('.craft-hero h1').textContent.trim(), 'Where time becomes craft.');
@@ -498,11 +498,11 @@ test('a film that cannot load says so, in the reader\'s language', async () => {
   dom.window.close();
 });
 
-test('anatomy hotspots N°1–N°12 answer the cards, and the callout keeps the card\'s number', async () => {
+test('anatomy hotspots answer the cards, and the callout keeps the card\'s number', async () => {
   const { dom, w, doc } = await mount('watchmaking', 'en');
   const hots = [...doc.querySelectorAll('.hotspot')];
   assert.equal(hots.length, 12);
-  assert.deepEqual(hots.map(h => Number(h.querySelector('text').textContent)).sort((a, b) => a - b), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]);
+  for (const h of hots) assert.equal(h.querySelector('text').textContent, doc.querySelector(`.anatomy-card[data-part="${h.dataset.part}"]`).dataset.n, 'a hotspot carries its card\'s own number');
   const crown = doc.querySelector('.hotspot[data-part="crown"]');
   crown.querySelector('.hot-hit').dispatchEvent(new w.MouseEvent('click', { bubbles: true }));
   const card = doc.querySelector('.anatomy-card[data-part="crown"]');
@@ -546,3 +546,47 @@ for (const reduce of [true, false])
     assert.ok(!doc.documentElement.classList.contains('has-cursor'), 'the cursor waits for a hand');
     dom.window.close();
   });
+
+// ————— the keeper's edits: owner/edits.json laid over the museum —————
+test('the keeper\'s edits change a watch, hide one, add one, and never inject markup', async () => {
+  const [first, second] = data.watches;
+  const edits = { v: 1,
+    watches: { [first.slug]: { nameAr: 'اسمٌ جديد', nameEn: 'A new name <img src=x onerror=1>', photo: 'photos/a.webp', small: 'photos/a-600.webp', extra: { x1: { src: 'photos/b.webp', ar: 'الظهر', en: 'The caseback', at: 1 } } } },
+    hidden: { [second.slug]: true },
+    added: { 'own-test': { brand: 'Vulcain', brandAr: 'فولكان', nameAr: 'كريكت', nameEn: 'Cricket', editorialAr: 'حكاية', editorialEn: 'A story', photo: 'photos/c.webp', small: 'photos/c-600.webp', at: 5 } } };
+  const { dom, doc } = await mount('collection', 'en', { edits });
+  const cards = [...doc.querySelectorAll('#grid .card')], text = doc.querySelector('#grid').textContent;
+  assert.equal(cards.length, 39, 'one hidden, one added');
+  assert.ok(text.includes('A new name <img') && text.includes('Cricket') && text.includes('Vulcain'));
+  assert.ok(!doc.querySelector('img[onerror]'));
+  doc.querySelector(`[data-watch="${first.slug}"]`).click();
+  assert.equal(doc.querySelector('#zoomPic img').getAttribute('src'), '/owner/photos/a.webp');
+  const views = doc.querySelectorAll('#views .view'); views[views.length - 1].click();
+  assert.equal(doc.querySelector('#zoomPic img').getAttribute('src'), '/owner/photos/b.webp');
+  assert.equal(doc.querySelector('#viewCredit').textContent, 'The caseback');
+  dom.window.close();
+});
+
+test('the keeper\'s wording replaces a sentence in both languages; a title keeps only its own marks', async () => {
+  const html = readFileSync(new URL('../dist/index.html', import.meta.url), 'utf8'), probe = new JSDOM(html).window.document;
+  const h = probe.querySelector('#heroTitle').dataset, f = probe.querySelector('#featuredTitle').dataset;
+  const edits = { v: 1, words: { [`${h.ar}|${h.en}`]: { ar: 'سطرٌ<em>وسطر</em>', en: 'One<em>two</em><script>x</script>' }, [`${f.ar}|${f.en}`]: { ar: 'عنوان', en: 'A <b>title</b>' } } };
+  const { dom, doc } = await mount('home', 'ar', { edits });
+  assert.equal(doc.querySelector('#heroTitle').innerHTML, 'سطرٌ<em>وسطر</em>');
+  assert.equal(doc.querySelector('#featuredTitle').textContent, 'عنوان');
+  doc.querySelector('#lang').click();
+  assert.ok(!doc.querySelector('#heroTitle script'));
+  assert.equal(doc.querySelector('#featuredTitle').textContent, 'A <b>title</b>');
+  dom.window.close();
+});
+
+test('hiding any one watch leaves every page standing', async () => {
+  const featured = [...code.matchAll(/slug: '([^']+)'/g)].map(m => m[1]);
+  const hidden = Object.fromEntries(featured.map(s => [s, true]));
+  for (const route of ['home', 'collection', 'exhibition', 'watchmaking']) {
+    const { dom, doc } = await mount(route, 'ar', { edits: { v: 1, hidden } });
+    assert.equal(doc.documentElement.lang, 'ar', route);
+    if (route === 'collection') assert.equal(doc.querySelectorAll('#grid .card').length, 39 - data.watches.filter(w => hidden[w.slug]).length);
+    dom.window.close();
+  }
+});
