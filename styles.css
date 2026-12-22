@@ -1229,7 +1229,9 @@ html[lang="en"] .v-film-eyebrow{letter-spacing:.16em;text-transform:uppercase;fo
   .rest-sky i{transition:transform 9s var(--ease-ambient),background-color 9s var(--ease-ambient)}
   .rest.set .rest-sky i{transform:translateY(74px);background:#b4582e}
   .masthead{transition:opacity 1.4s var(--ease-ambient)}
-  body.at-rest:not(.menu-open) .masthead:not(:hover,:focus-within){opacity:0}
+  /* a touchscreen keeps :hover and :focus on the last button tapped, so only a real pointer or the keyboard brings it back */
+  body.at-rest:not(.menu-open) .masthead:not(:has(:focus-visible)){opacity:0}
+  @media(hover:hover){body.at-rest .masthead.masthead:hover{opacity:1}}
   body.at-rest .progress-line{opacity:0}
 }
 /* the night goes on to the last line of the page */
