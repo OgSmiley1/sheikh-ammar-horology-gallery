@@ -89,7 +89,7 @@ const royalImage = w => w.royalImage || w.displayImage;
 function royalPic(w, attrs, sizes) {
   const set = w.royalSrcset, src = esc(royalImage(w));
   if (!set) return `<img src="${src}" ${attrs}>`;
-  return `<picture><source type="image/avif" srcset="${esc(set.avif)}" sizes="${sizes}"><img src="${src}" srcset="${esc(set.webp)}" sizes="${sizes}" ${attrs}></picture>`;
+  return `<picture>${set.avif ? `<source type="image/avif" srcset="${esc(set.avif)}" sizes="${sizes}">` : ''}<img src="${src}" srcset="${esc(set.webp)}" sizes="${sizes}" ${attrs}></picture>`;
 }
 
 // ————— language —————
@@ -282,25 +282,26 @@ function spec(w, k) {
 }
 // The folio's views: his photograph with the piece always leads; after it, the maker's own
 // photographs of the same reference (build_studio_media.py), credited, fetched when chosen.
+const viewsOf = w => [...(w.studio?.views || []), ...(w.extra || [])];
 const studioPic = (w, v, size) => `/sheikh-ammar-horology-gallery/assets/studio/${w.slug}-${v.key}-${size}`;
 function viewStrip(w) {
-  const s = w.studio;
-  if (!s) return '';
+  const s = viewsOf(w);
+  if (!s.length) return '';
   const thumb = (i, src, label) => `<button type="button" class="view" data-view="${i}" aria-pressed="${i === 0}"><img src="${esc(src)}" alt="" width="56" height="56" decoding="async"><span>${esc(label)}</span></button>`;
-  return `<div class="views" id="views" role="group" aria-label="${esc(t('views'))}">${thumb(0, `/sheikh-ammar-horology-gallery/assets/royal/v/${w.slug}-400.webp`, t('withHim'))}${s.views.map((v, i) => thumb(i + 1, studioPic(w, v, 160) + '.webp', state.ar ? v.ar : v.en)).join('')}</div>`;
+  return `<div class="views" id="views" role="group" aria-label="${esc(t('views'))}">${thumb(0, w.ownPhoto ? royalImage(w) : `/sheikh-ammar-horology-gallery/assets/royal/v/${w.slug}-400.webp`, t('withHim'))}${s.map((v, i) => thumb(i + 1, v.src || studioPic(w, v, 160) + '.webp', state.ar ? v.ar : v.en)).join('')}</div>`;
 }
 function showView(w, i) {
-  const v = i ? w.studio.views[i - 1] : null, pic = $('#zoomPic'), zoom = $('#zoom');
+  const v = i ? viewsOf(w)[i - 1] : null, pic = $('#zoomPic'), zoom = $('#zoom');
   if (state.view3d) hide3d();
   if (zoom.getAttribute('aria-pressed') === 'true') { zoom.setAttribute('aria-pressed', 'false'); zoom.setAttribute('aria-label', t('zoom')); }
   const alt = v ? `${local(w, 'name')} — ${state.ar ? v.ar : v.en}` : t('royalAlt')(local(w, 'name'));
   // a phone takes the 800 px file until it is worth more; everything else takes the full one
   const sizes = '(max-width: 700px) 100vw, 1600px', f = x => [800, 1600].map(n => `${esc(studioPic(w, v, n))}.${x} ${n}w`).join(', ');
-  pic.innerHTML = v
+  pic.innerHTML = v?.src ? `<img src="${esc(v.src)}" alt="${esc(alt)}" width="800" height="800">` : v
     ? `<source type="image/avif" srcset="${f('avif')}" sizes="${sizes}"><img src="${esc(studioPic(w, v, 1600))}.webp" srcset="${f('webp')}" sizes="${sizes}" alt="${esc(alt)}" width="800" height="800">`
     : `<img src="${esc(royalImage(w))}" alt="${esc(alt)}" width="800" height="800">`;
   $$('#views .view').forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.view) === i)));
-  $('#viewCredit').innerHTML = v ? `${esc(t('makerPhoto'))} <span dir="ltr" lang="en">${esc(w.studio.maker)}</span>` : esc(t('zoomHint'));
+  $('#viewCredit').innerHTML = v?.src ? esc(state.ar ? v.ar : v.en) : v ? `${esc(t('makerPhoto'))} <span dir="ltr" lang="en">${esc(w.studio.maker)}</span>` : esc(t('zoomHint'));
 }
 function renderDetail() {
   const w = state.selected;
@@ -311,7 +312,7 @@ function renderDetail() {
   const specs = ['reference', 'material', 'caseSize', 'movement', 'powerReserve', 'complications', 'yearReleased']
     .map(k => [k, k === 'reference' ? reference(w) : spec(w, k)]).filter(([, v]) => v);
   $('#detailContent').innerHTML = `<div class="sheet-layout">
-<div class="sheet-visual${w.studio ? ' has-views' : ''}"><div><button type="button" id="zoom" class="zoom" aria-pressed="false" aria-label="${esc(t('zoom'))}"><picture id="zoomPic"><img src="${esc(royalImage(w))}" alt="${esc(t('royalAlt')(local(w, 'name')))}" width="800" height="800"></picture></button>${viewStrip(w)}<p class="zoom-hint" id="viewCredit" aria-live="polite">${esc(t('zoomHint'))}</p>${has3d ? `<button type="button" id="view3d" class="view3d" aria-pressed="false" aria-controls="sheet3d"><span>${esc(t('view3d'))}</span></button>
+<div class="sheet-visual${viewsOf(w).length ? ' has-views' : ''}"><div><button type="button" id="zoom" class="zoom" aria-pressed="false" aria-label="${esc(t('zoom'))}"><picture id="zoomPic"><img src="${esc(royalImage(w))}" alt="${esc(t('royalAlt')(local(w, 'name')))}" width="800" height="800"></picture></button>${viewStrip(w)}<p class="zoom-hint" id="viewCredit" aria-live="polite">${esc(t('zoomHint'))}</p>${has3d ? `<button type="button" id="view3d" class="view3d" aria-pressed="false" aria-controls="sheet3d"><span>${esc(t('view3d'))}</span></button>
 <div class="sheet-3d-wrap" id="sheet3dWrap" hidden data-lenis-prevent><div class="sheet-3d" id="sheet3d"></div><div class="sheet-3d-tools" role="group" aria-label="${esc(t('view3d'))}"><button type="button" id="s3In" aria-label="${esc(t('zoomIn3d'))}">+</button><button type="button" id="s3Out" aria-label="${esc(t('zoomOut3d'))}">−</button><button type="button" id="s3Home" aria-label="${esc(t('reset3d'))}">↺</button></div></div>
 <p class="zoom-hint sheet-3d-hint" id="sheet3dHint" hidden>${esc(t('hint3d'))}</p><p class="zoom-hint sheet-3d-hint" id="sheet3dNote" hidden>${esc(t('note3d'))}</p>` : ''}</div></div>
 <div class="sheet-copy">
@@ -564,7 +565,12 @@ const WATCH_PARTS = {
   crystal: { fr: 'Glace saphir', ar: 'يُنمّى زجاج الياقوت (السافير) بلّوراً، ثم يُقطع ويُصقل ويُعالج بطبقةٍ مضادّة للانعكاس.', en: 'Sapphire is grown as a crystal, then cut, polished and given an anti-reflective coating.', in: has(/sapphire crystal|transparent/i) },
   dial: { fr: 'Cadran', ar: 'مينا «غران فو» تُصهر في الفرن، وكلوازونيه تُرسم بأسلاك الذهب، وحجرٌ ونيزكٌ يُشقّان رقائق دقيقة.', en: 'Grand feu enamel fired in the kiln, cloisonné drawn in gold wire, stone and meteorite sliced to wafers.', in: has(/enamel|cloisonn|jade|meteorite|vantablack|coral|horse/i) },
   hands: { fr: 'Aiguilles', ar: 'تُصقل العقارب يدوياً، أو تُزرَّق بالحرارة حتى تبلغ لون الفولاذ الأزرق العميق.', en: 'Hands are polished by hand, or heat-blued until the steel turns a deep blue.', in: has(/jumping|inerte|finger|FFC/i) },
-  crown: { fr: 'Couronne et poussoirs', ar: 'يُخرَط التاج بأخاديد دقيقة تسهّل الإمساك به، وتُضبط الأزرار لتمنح نقرةً واضحةً حاسمة.', en: 'The crown is knurled for grip; pushers are tuned to give one clean, decisive click.', in: has(/monopusher|split-seconds|rattrapante/i) },
+  strap: { fr: 'Bracelet', ar: 'يُختار الجلد قطعةً قطعة، وتُرتَّب حراشفه من المربّعة في الوسط إلى الدقيقة عند الحافّة.', en: 'The skin is chosen piece by piece, its scales running from square at the centre to fine at the edge.', in: has(/strap/i) },
+  lugs: { fr: 'Cornes', ar: 'تُنحت كلّ قرنٍ على حدة، ثم تُصقل حتى تنساب مع خطّ العلبة.', en: 'Each lug is sculpted on its own, then polished until it flows into the line of the case.', in: has(/calatrava|souverain/i) },
+  crown: { fr: 'Couronne', ar: 'يُخرَط التاج بأخاديد دقيقة تسهّل الإمساك به، ويُرصَّع أحياناً بحجرٍ كريم كالذي تراه هنا.', en: 'The crown is fluted for grip, and sometimes set with a stone, as it is here.', in: has(/hand-wound|manual/i) },
+  pushers: { fr: 'Poussoirs', ar: 'تُضبط الأزرار بدقّة حتى تعطي نقرةً واحدة واضحة تحت الإصبع.', en: 'Pushers are adjusted until each gives one clean, decisive click under the finger.', in: has(/monopusher|split-seconds|rattrapante/i) },
+  moon: { fr: 'Phases de lune', ar: 'سماءٌ زرقاء مرصّعة بالنجوم، وقمران من ذهب على قرصٍ واحد يتناوبان الظهور.', en: 'A blue sky scattered with stars, and two gold moons on one disc that take turns to appear.', in: essay('moon-phase') },
+  counters: { fr: 'Compteur de chronographe', ar: 'يُخرَط الميناء الصغير حلقاتٍ دقيقة متتالية، فيفترق ضوؤه عن ضوء الميناء الكبير.', en: 'The small dial is turned in fine rings, so that it catches the light differently from the large one.', in: essay('chronograph') },
   calibre: { fr: 'Calibre et rouage', ar: 'تُزيَّن الصفيحة بنقش «بيرلاج» الدائري، وتُشطف حواف العجلات يدوياً (أنغلاج) وتُلمَّع.', en: 'The mainplate is decorated with perlage; wheel edges are bevelled by hand (anglage) and polished.', in: w => essay('minute-repeater')(w) || essay('perpetual-calendar')(w) || essay('rattrapante')(w) },
   escapement: { fr: 'Échappement à ancre suisse', ar: 'شوكةٌ فولاذية مصقولة يدوياً، بحجرين من الياقوت الأحمر الصناعي يقلّلان الاحتكاك.', en: 'A hand-polished steel lever, with two synthetic ruby pallets to reduce friction.', in: has(/résonance|resonance|lederer|central impulse|CIC/i) },
   balance: { fr: 'Balancier-spiral', ar: 'موازنةٌ يدوية دقيقة بالبراغي، ونابضٌ شعري مقاومٌ للمغناطيسية.', en: 'Fine hand-poising with timing screws, and an anti-magnetic hairspring.', in: has(/résonance|resonance|lederer|CIC/i) },
@@ -585,14 +591,17 @@ function partInspector(part) {
   };
 }
 function initAnatomyStage() {
-  const stage = $('#watchStage'), grid = $('#anatomyGrid'), inner = $('#stageInner'), caption = $('#stageCaption');
+  const stage = $('#watchStage'), grid = $('#anatomyGrid'), inner = $('#stageInner'), caption = $('#stageCaption'), cards = $$('.anatomy-card');
   if (!stage || !grid || !inner) return;
   let w3d = null;
   const choose = btn => {
     const part = btn.dataset.part, n = Number(btn.dataset.n);
     w3d?.select(part);
     $$('.anatomy-card').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
-    stage.classList.add('picked');
+    // the still drawing carries fewer parts than the 3D watch; it dims only when it has one to light
+    stage.classList.toggle('picked', !!stage.querySelector(`.part[data-part="${part}"]`));
+    // on a phone the parts are a rail beneath the watch: keep the chosen one in the middle of it
+    if (grid.scrollWidth > grid.clientWidth) grid.scrollBy({ left: btn.getBoundingClientRect().left + btn.offsetWidth / 2 - innerWidth / 2, behavior: reduceMotion() ? 'auto' : 'smooth' });
     stage.querySelectorAll('.part,.hotspot').forEach(g => g.classList.toggle('hl', g.dataset.part === part));
     inner.classList.toggle('flipped', STAGE_BACK_PARTS.has(part));
     const h3 = btn.querySelector('h3'), para = btn.querySelector('p'), label = btn.querySelector('.num');
@@ -607,6 +616,8 @@ function initAnatomyStage() {
     }
   };
   grid.addEventListener('click', e => { const btn = e.target.closest('.anatomy-card'); if (btn) choose(btn); });
+  const step = d => { const i = cards.findIndex(b => b.getAttribute('aria-pressed') === 'true'); choose(cards[i < 0 ? (d > 0 ? 0 : cards.length - 1) : (i + d + cards.length) % cards.length]); };
+  $('#partPrev').onclick = () => step(-1); $('#partNext').onclick = () => step(1);
   // the numbered hotspots on the drawing choose the same part as its card
   // a piece named in the inspector opens its folio, here, without leaving the page
   caption?.addEventListener('click', e => { const b = e.target.closest('[data-watch]'); const w = b && bySlug(b.dataset.watch); if (w) openDetail(w); });
@@ -626,7 +637,7 @@ function initAnatomyStage() {
     const idle = window.requestIdleCallback || (f => setTimeout(f, 200));
     new Promise(r => idle(r, { timeout: 2500 })).then(() => import('/sheikh-ammar-horology-gallery/watch3d.js')).then(m => {
       w3d = m.mount(stage, {
-        reduced: calm,
+        reduced: calm, labels: Object.fromEntries(cards.map(b => [b.dataset.part, b.querySelector('h3').dataset])),
         onPick: part => { const btn = grid.querySelector(`.anatomy-card[data-part="${part}"]`); if (btn) choose(btn); }
       });
       const sel = grid.querySelector('.anatomy-card[aria-pressed="true"]');
@@ -664,24 +675,29 @@ function initJourney(film, stage, w3d, chosen) {
 }
 // play / pause, a quarter-speed inspection, the exploded view and a way back
 function initMovementControls(w3d) {
-  const bar = $('#stageControls');
-  if (!bar) return;
-  bar.hidden = false;
-  const play = $('#mvPlay'), slow = $('#mvSlow'), range = $('#mvExplode');
+  const bar = $('#stageControls'), tools = $('#stageTools'), cap = $('#stageCaption');
+  if (!bar || !tools) return;
+  bar.hidden = tools.hidden = false;
+  const play = $('#mvPlay'), slow = $('#mvSlow'), range = $('#mvExplode'), turn = $('#mvTurn'), names = $('#mvNames');
   const label = (btn, ar, en) => { const t = btn.querySelector('span'); t.dataset.ar = ar; t.dataset.en = en; t.textContent = state.ar ? ar : en; };
-  const setPlay = on => { const v = w3d.setPlaying(on); play.setAttribute('aria-pressed', String(v)); label(play, v ? 'إيقاف الحركة' : 'تشغيل الحركة', v ? 'Pause the movement' : 'Run the movement'); };
+  const setPlay = on => { const v = w3d.setPlaying(on); play.setAttribute('aria-pressed', String(v)); label(play, v ? 'إيقاف الحركة' : 'تشغيل الحركة', v ? 'Pause' : 'Run'); };
   setPlay(!reduceMotion());
+  const hint = { ar: cap.dataset.ar, en: cap.dataset.en };
+  // no part chosen: the whole watch, its names, and how to begin
+  const clear = () => {
+    range.value = 0;
+    $$('.anatomy-card').forEach(b => b.setAttribute('aria-pressed', 'false'));
+    $('#watchStage').classList.remove('picked');
+    Object.assign(cap.dataset, hint); cap.innerHTML = state.ar ? hint.ar : hint.en;
+  };
   play.onclick = () => setPlay(play.getAttribute('aria-pressed') !== 'true');
   slow.onclick = () => { const on = slow.getAttribute('aria-pressed') !== 'true'; slow.setAttribute('aria-pressed', String(on)); w3d.setSpeed(on ? .25 : 1); if (on) setPlay(true); };
-  range.oninput = () => w3d.setExplode(range.value / 100);
+  range.oninput = () => { if (cap.querySelector('.callout-n')) { const v = range.value; w3d.reset(); clear(); range.value = v; } w3d.setExplode(range.value / 100); };
   $('#mvZoomIn').onclick = () => w3d.zoomBy(1.3);
   $('#mvZoomOut').onclick = () => w3d.zoomBy(1 / 1.3);
-  $('#mvReset').onclick = () => {
-    range.value = 0; slow.setAttribute('aria-pressed', 'false'); w3d.setSpeed(1); w3d.reset(); w3d.resetZoom();
-    $$('.anatomy-card').forEach(b => b.setAttribute('aria-pressed', 'false'));
-    $('#watchStage')?.classList.remove('picked'); $('#stageInner')?.classList.remove('flipped');
-    const cap = $('#stageCaption'); if (cap) { cap.innerHTML = ''; cap.dataset.ar = ''; cap.dataset.en = ''; }
-  };
+  names.onclick = () => names.setAttribute('aria-pressed', String(w3d.setNames(names.getAttribute('aria-pressed') !== 'true')));
+  turn.onclick = () => { clear(); turn.setAttribute('aria-pressed', String(w3d.turn())); };
+  $('#mvReset').onclick = () => { slow.setAttribute('aria-pressed', 'false'); w3d.setSpeed(1); w3d.reset(); w3d.resetZoom(); turn.setAttribute('aria-pressed', 'false'); clear(); };
 }
 // ————— the home hero slideshow —————
 function initHeroShow() {
@@ -1385,6 +1401,53 @@ function observeReveals() {
   titles.forEach(e => io.observe(e));
 }
 
+// ————— the keeper's edits —————
+// What the owner publishes from /admin/ is one small file, owner/edits.json, laid over the museum
+// as it was built: wording by its original text, pieces by slug, pictures by path. An empty file
+// changes nothing. Inside the admin board's preview the unpublished draft is read instead.
+const OWNER = '/sheikh-ammar-horology-gallery/owner/', ROOT = OWNER.slice(0, -6);
+const ownerSrc = s => /^blob:/.test(s) ? s : OWNER + s;
+const copyLines = () => [...FRAMES, ...STOPS, ...REEL_FRAMES, ...CROWNS, ...Object.values(WATCH_PARTS)].filter(o => o.ar);
+// the wording this script writes itself, offered to the board as it was before any edit
+window.museumCopy = copyLines().map(({ ar, en }) => ({ ar, en }));
+const plainMark = s => esc(s).replace(/&lt;(\/?em|br)&gt;/g, '<$1>');
+const editsReady = (async () => {
+  try {
+    if (window.name === 'museum-preview' && parent !== window && parent.museumDraft) return parent.museumDraft();
+    const r = await fetch('/sheikh-ammar-horology-gallery/owner/edits.json', { cache: 'no-cache' }), e = r.ok ? await r.json() : null;
+    return e?.v === 1 ? e : {};
+  } catch { return {}; }
+})();
+function editPiece(w, f) {
+  const own = f.photo ? { royalImage: ownerSrc(f.photo), royalSrcset: f.small ? { webp: `${ownerSrc(f.small)} 600w, ${ownerSrc(f.photo)} 1600w` } : null, ownPhoto: true } : {};
+  return { ...w, ...f, ...own, extra: Object.values(f.extra || {}).sort((a, b) => a.at - b.at).map(x => ({ ...x, src: ownerSrc(x.src) })) };
+}
+function mergeLedger(list, e) {
+  Object.values(e.added || {}).forEach(f => { if (f.brandAr) maisonAr[f.brand] = f.brandAr; });
+  const fresh = Object.entries(e.added || {}).map(([slug, f]) => editPiece({ id: slug, slug, royalPairing: 'photograph', wornClaim: true, displayOrder: 900 + (f.at || 0) % 1e3 }, f));
+  return [...list.map(w => e.watches?.[w.slug] ? editPiece(w, e.watches[w.slug]) : w), ...fresh].filter(w => !e.hidden?.[w.slug]);
+}
+function applyEdits(e) {
+  if (e.words) {
+    $$('[data-ar][data-en]').forEach(el => {
+      const v = e.words[`${el.dataset.ar}|${el.dataset.en}`]; if (!v) return;
+      const html = el.hasAttribute('data-html'); el.dataset.ar = html ? plainMark(v.ar) : v.ar; el.dataset.en = html ? plainMark(v.en) : v.en;
+    });
+    copyLines().forEach(o => { const v = e.words[`${o.ar}|${o.en}`]; if (v) { o.ar = v.ar; o.en = v.en; } });
+  }
+  const swap = (img, src) => { img.closest('picture')?.querySelectorAll('source').forEach(s => s.remove()); ['srcset', 'data-srcset', 'data-src'].forEach(a => img.removeAttribute(a)); img.src = ownerSrc(src); };
+  FRAMES.forEach(f => { const src = f.img && e.images?.[f.img.slice(ROOT.length)]; if (src) f.img = ownerSrc(src); });
+  $$('main img, .menu-figure img').forEach(img => {
+    const path = (img.dataset.src || img.getAttribute('src') || '').slice(ROOT.length), slug = path.match(/royal\/(?:v\/)?(.+?)(?:-\d+)?\.\w+$/)?.[1];
+    const src = e.images?.[path] || e.watches?.[slug]?.photo; if (src) swap(img, src);
+  });
+  const shots = Object.values(e.gallery || {}).sort((a, b) => a.at - b.at), life = $('.life');
+  if (life && shots.length) life.insertAdjacentHTML('beforeend', `<div class="life-grid life-owner">${shots.map(s => `<figure><div class="life-frame"><img src="${esc(ownerSrc(s.src))}" alt="${esc(s.ar)}" data-alt-ar="${esc(s.ar)}" data-alt-en="${esc(s.en)}" loading="lazy"></div><figcaption data-ar="${esc(s.ar)}" data-en="${esc(s.en)}">${esc(s.ar)}</figcaption></figure>`).join('')}</div>`);
+  if (e.words || e.gallery) applyLanguage();
+}
+// the vitrine reads the same ledger, edits included
+window.museumLedger = () => Promise.all([fetch('/sheikh-ammar-horology-gallery/watches.json').then(r => { if (!r.ok) throw Error('load'); return r.json(); }), editsReady]).then(([d, e]) => mergeLedger(d.watches, e));
+
 // ————— data —————
 async function load() {
   state.loading = true; state.error = false;
@@ -1392,11 +1455,9 @@ async function load() {
   if (grid) { grid.setAttribute('aria-busy', 'true'); grid.innerHTML = `<p class="status">${esc(t('loading'))}</p>`; }
   if (retry) retry.hidden = true;
   try {
-    const r = await fetch('/sheikh-ammar-horology-gallery/watches.json');
-    if (!r.ok) throw Error('load');
-    const d = await r.json();
+    const pieces = await window.museumLedger();
     // Pieces photographed with His Highness lead; portrait pairings follow.
-    state.all = d.watches.slice().sort((a, b) => Number(a.royalPairing === 'portrait') - Number(b.royalPairing === 'portrait') || (a.displayOrder ?? 999) - (b.displayOrder ?? 999));
+    state.all = pieces.sort((a, b) => Number(a.royalPairing === 'portrait') - Number(b.royalPairing === 'portrait') || (a.displayOrder ?? 999) - (b.displayOrder ?? 999));
     state.list = state.all;
     state.loading = false;
   } catch {
@@ -1457,3 +1518,4 @@ initVeil();
 // pages that show no timepieces never fetch the ledger
 if (!$('#grid') && !$('#featuredGrid') && !$('#frames') && !$('#eraRail') && !$('#crownPieces') && !$('#procession') && page !== 'exhibition' && page !== 'vitrine') state.loading = false;
 else load();
+editsReady.then(applyEdits);

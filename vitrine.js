@@ -53,7 +53,7 @@ film();
 async function start() {
   const stage = $('vStage'), rail = $('vRail'), veil = $('vVeil');
   if (!webgl()) { veil.textContent = ar() ? 'يتطلّب هذا العرض متصفحًا يدعم WebGL.' : 'This view requires a browser with WebGL.'; veil.removeAttribute('aria-hidden'); return; }
-  const ledger = await fetch('/sheikh-ammar-horology-gallery/watches.json').then(r => r.json()).then(d => d.watches || d);
+  const ledger = await (window.museumLedger ? window.museumLedger() : fetch('/sheikh-ammar-horology-gallery/watches.json').then(r => r.json()).then(d => d.watches));
   const pieces = PIECES.map(p => ({ ...p, w: ledger.find(w => w.id === p.id) })).filter(p => p.w && p.w.wornClaim === true && p.w.royalImage);
   if (!pieces.length) return;
 

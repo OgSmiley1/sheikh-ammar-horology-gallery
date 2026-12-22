@@ -553,8 +553,8 @@ blockquote.epigraph{margin:2rem auto 0;padding:0;border:none;max-width:640px}
    width below 980px — cards stack in one column there, so the sticky bar must
    fully cover the row or their text shows through at its sides — narrower
    only once the stage has its own dedicated grid column. */
-.stage-col{width:100%;position:sticky;top:calc(var(--header) + 150px);z-index:2;background:var(--paper);padding:.5rem 0 1rem}
-@media (min-width:980px){.stage-col{top:calc(var(--header) + 95px);padding:0}}
+.stage-col{width:100%}
+@media (min-width:980px){.stage-col{position:sticky;top:calc(var(--header) + 96px);z-index:2;background:var(--paper)}}
 /* the stage: two SVG faces on a 3D flip card, no library, no engine */
 .stage{width:100%;max-width:220px;margin:0 auto;aspect-ratio:1;perspective:1400px}
 @media (min-width:980px){.stage{max-width:none}}
@@ -622,8 +622,6 @@ blockquote.epigraph{margin:2rem auto 0;padding:0;border:none;max-width:640px}
    masthead on an opaque ground and never shows the text scrolling behind it */
 @media (max-width:979px){
 .chapters{position:static}
-.stage-col{top:var(--header);border-bottom:1px solid var(--hair);box-shadow:0 14px 18px -16px rgba(20,18,14,.35);padding:.25rem 0 .6rem}
-.stage.has-3d{aspect-ratio:auto;height:min(42svh,360px)}
 .stage-caption{margin-top:.5rem}
 }
 .anatomy{display:grid;gap:0;border-top:1px solid var(--hair)}
@@ -1066,3 +1064,55 @@ html[lang="en"] .v-film-eyebrow{letter-spacing:.16em;text-transform:uppercase;fo
 @keyframes room-out{to{opacity:0}}
 @keyframes room-in{from{opacity:0}}
 }
+
+/* ————— the parts of a watch: every name on the watch, its explanation in the same view ————— */
+.stage-frame{position:relative}
+.stage.has-3d{position:relative;overflow:hidden;aspect-ratio:auto;height:clamp(340px,calc(100svh - var(--header) - 96px - 17rem),640px)}
+@media (min-width:980px){.part-panel{padding-top:1rem;gap:.6rem}.part-panel .stage-caption{min-height:7rem}}
+.stage-tools{position:absolute;inset-inline:.6rem;bottom:.6rem;z-index:3;display:flex;justify-content:center;gap:.35rem}
+.stage-tools[hidden]{display:none}
+.stage-tools button{min-width:44px;min-height:44px;padding:0 .5rem;border:1px solid rgba(243,239,231,.28);background:#121319;color:var(--moon);font:400 1.15rem/1 var(--sans);cursor:pointer;transition:border-color var(--hover),background var(--hover)}
+.stage-tools .wide{padding:0 .9rem;font-size:.88rem;white-space:nowrap}
+.stage-tools button:hover{border-color:var(--gold)}
+.stage-tools button[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+.tags{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.tags svg{position:absolute;inset:0;width:100%;height:100%}
+.tags path{fill:none;stroke:var(--gold);stroke-width:1;opacity:0;transition:opacity .35s var(--ease-ambient)}
+.tags circle{fill:var(--gold);opacity:0;transition:opacity .35s var(--ease-ambient)}
+.tags button{position:absolute;top:0;left:0;height:32px;padding:0 .7rem;border:1px solid rgba(216,189,138,.5);background:#121319;color:var(--moon);font:500 .84rem/1 'IBM Plex Sans Arabic',sans-serif;white-space:nowrap;opacity:0;visibility:hidden;cursor:pointer;transition:opacity .35s var(--ease-ambient),color var(--hover),border-color var(--hover)}
+:root[lang=en] .tags button{font:400 .8rem/1 'Jost',sans-serif;letter-spacing:.03em}
+.tags button.on{opacity:1;visibility:visible;pointer-events:auto}
+.tags button.on::after{content:'';position:absolute;inset:-6px}
+.tags button:hover{color:var(--gold);border-color:var(--gold)}
+.part-panel{display:flex;flex-direction:column;gap:1rem;padding:1.4rem 0 .4rem}
+.part-panel .stage-caption{margin:0;padding:0;text-align:start;min-height:8.5rem}
+.part-panel .callout-text{display:block;font-size:1.05rem;line-height:1.8;color:var(--ink)}
+.part-panel .callout-title{font-size:1.65rem}
+.stage-caption:not(:has(.callout-n)){font-family:var(--serif,'Cormorant Garamond');font-size:1.65rem;line-height:1.4;color:var(--ink)}
+.stage-caption:not(:has(.callout-n)) em{display:block;margin-top:.35rem;font:400 1.05rem/1.8 var(--sans);color:var(--ink)}
+.part-steps{display:flex;gap:.6rem}
+.part-steps button{flex:1;min-height:44px;border:1px solid var(--hair);background:transparent;color:var(--ink);font:500 .92rem/1 var(--sans);cursor:pointer;transition:border-color var(--hover)}
+.part-steps button:hover{border-color:var(--ink)}
+.stage-col .stage-controls{justify-content:flex-start;margin:.8rem 0 0;max-width:none}
+@media (max-width:979px){
+.anatomy-layout{display:flex;flex-direction:column;gap:0;margin-top:1.75rem}
+.stage-col{display:contents}
+.stage-frame{order:1;margin-inline:calc(var(--gutter)*-1)}
+.stage.has-3d{height:clamp(330px,calc(100svh - var(--header) - 20.5rem),620px)}
+.anatomy-layout .anatomy{order:2;display:flex;gap:.45rem;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;margin-inline:calc(var(--gutter)*-1);padding:.7rem var(--gutter);border:0}
+.anatomy::-webkit-scrollbar{display:none}
+.anatomy-layout .anatomy article{flex:none;border:0}
+.anatomy-layout .anatomy-card,:root[dir=rtl] .anatomy-layout .anatomy-card{padding:0 .95rem;min-height:44px;border:1px solid var(--hair)}
+.anatomy-layout .anatomy-card[aria-pressed=true]{border-color:var(--bronze);background:var(--bronze)}
+.anatomy-layout .anatomy-card h3{margin:0;font:500 .95rem/1.2 var(--sans);white-space:nowrap}
+.anatomy-layout .anatomy-card[aria-pressed=true] h3{color:var(--paper)}
+.anatomy-layout .anatomy-card p,.anatomy-layout .anatomy-card .num{display:none}
+.part-panel{order:3;padding-top:.5rem}
+.part-panel .stage-caption{min-height:10.5rem}
+.stage-col .stage-controls{order:4;justify-content:center;margin-top:1rem}
+}
+@media (max-width:420px){.stage-tools{gap:.25rem}.stage-tools .wide{padding:0 .65rem;font-size:.82rem}.tags button{padding:0 .5rem;font-size:.8rem;height:30px}}
+/* the keeper's door: small, quiet, at the very end of the page */
+.keeper{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin-top:.75rem;color:var(--ink-2)}
+.keeper:hover,.keeper:focus-visible{color:var(--bronze)}
+.life-owner .life-frame img{object-position:center}
