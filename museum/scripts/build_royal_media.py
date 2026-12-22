@@ -12,9 +12,11 @@ Three kinds of source, never mixed up:
               these honestly; the portrait never implies he is wearing the piece.
 
 Nothing here retouches his face. Requires Pillow.  Run from the repo root:
-  python3 museum/scripts/build_royal_media.py
+  python3 museum/scripts/build_royal_media.py <slug> …
+Name the slugs: a full rebuild also undoes the 1600 px watch halves build_studio_media.py set.
 """
 import json
+import sys
 from pathlib import Path
 from PIL import Image, ImageFilter
 
@@ -90,8 +92,45 @@ PHOTOGRAPHS = {
     'lederer-cic-39-inverto-titanium': ('museum/source-media/lederer-cic-39-sheikh-ammar-clean.jpg', ('split', (0, 250, 820, 1890), (0.5, 0.3), 'museum/dist/assets/plates/lederer-cic-39-inverto-titanium.webp', 'contain')),
     # owner-supplied 26 Sept 2026. His Highness with the piece on his wrist | the maker's
     # render from the same post. Both boxes stop short of the price badge and publisher mark.
-    'fp-journe-chronographe-monopoussoir-rattrapante-titanium': ('museum/source-media/fp-journe-chronographe-rattrapante-sheikh-ammar.jpg', ('split', (372, 160, 882, 1180), (0.5, 0.5), (60, 590, 366, 1015), 'contain')),
 }
+
+# Owner-supplied 22 Dec 2026. Each source is his half of the frame only, already clear of every
+# publisher mark, name strip and price; the watch beside him is the record's own displayImage,
+# whole, on black. Boxes are (left, top, right, bottom) at 1:2; a list stacks two cuts of the one
+# photograph (face above, wrist below) where another person stands between them.
+WORN = {
+    'fp-journe-chronographe-fb': (0, 0, 510, 1020),
+    'patek-philippe-aquanaut-travel-time-5650g-advanced-research': (95, 0, 560, 930),
+    'patek-philippe-aquanaut-5168g-khaki-green': (55, 0, 520, 930),
+    'patek-philippe-world-time-minute-repeater-5531g': [((28, 0, 318, 312), 430), ((118, 480, 558, 880), 364)],
+    'patek-philippe-nautilus-5711-1a-olive-green': (60, 0, 525, 930),
+    'patek-philippe-perpetual-calendar-chronograph-2499': (95, 0, 490, 790),
+    'patek-philippe-minute-repeater-tourbillon-3939hp': (0, 0, 465, 930),
+    'patek-philippe-minute-repeater-tourbillon-perpetual-calendar-5016p': (125, 0, 590, 930),
+    'patek-philippe-nautilus-5610-1p-50th-anniversary': (70, 0, 535, 930),
+    'patek-philippe-split-seconds-chronograph-5959p': (120, 0, 585, 930),
+    'patek-philippe-chronograph-1463-tasti-tondi': (70, 0, 535, 930),
+    'cartier-crash-skeleton-platinum': [((10, 0, 500, 527), 430), ((35, 946, 365, 1246), 364)],
+    'fp-journe-tourbillon-souverain-gold-dial': (0, 98, 537, 1172),
+    'akrivia-ak-06-steel': (0, 74, 500, 1074),
+    'rolex-daytona-6241-champagne-paul-newman': (10, 40, 511, 1042),
+    'patek-philippe-perpetual-calendar-split-seconds-5004a': [((30, 40, 510, 556), 430), ((105, 946, 415, 1228), 364)],
+}
+
+
+def worn(slug, boxes, watch):
+    im = Image.open(ROOT / 'museum' / 'source-media' / f'{slug}-sheikh-ammar.jpg').convert('RGB')
+    out = Image.new('RGB', (SIZE, SIZE))
+    y = 0
+    for box, h in boxes if isinstance(boxes, list) else [(boxes, 800)]:
+        h = round(h * SIZE / 800)
+        out.paste(cover(im.crop(box), HALF, h), (0, y)); y += h + 6
+    w = Image.open(watch).convert('RGB')
+    k = min((HALF - 48) / w.width, (SIZE - 130) / w.height)
+    w = w.resize((round(w.width * k), round(w.height * k)), Image.LANCZOS)
+    out.paste(w, (HALF + (HALF - w.width) // 2, (SIZE - w.height) // 2))
+    return out
+
 
 # (source, pre-crop box as fractions or None, cover focus). Nine distinct framings of
 # four photographs; main() refuses to build if any two come out alike.
@@ -239,12 +278,18 @@ def main():
     portrait_i = 0
     portrait_panels = []
     portrait_sources = []
+    only = set(sys.argv[1:])             # name the slugs to build; with none, everything is rebuilt
     for w in data['watches']:
         slug = w['slug']
+        if only and slug not in only:
+            continue
         display = DIST / w['displayImage'].lstrip('/')
-        archive = slug not in PHOTOGRAPHS and display.name.endswith('_800x.webp')
+        archive = slug not in PHOTOGRAPHS and slug not in WORN and display.name.endswith('_800x.webp')
         set_size(ARCHIVE if archive else NATIVE)
-        if slug in PHOTOGRAPHS:
+        if slug in WORN:
+            out = worn(slug, WORN[slug], display)
+            pairing = 'photograph'
+        elif slug in PHOTOGRAPHS:
             src, mode = PHOTOGRAPHS[slug]
             im = Image.open(ROOT / src).convert('RGB')
             if isinstance(mode, tuple) and mode[0] == 'split':

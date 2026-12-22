@@ -32,7 +32,7 @@ for (const w of data.watches) {
     trail.push({ type: 'manufacturer', subject: 'watch image', source: w.mediaNoteEn || 'maker model image', url: null, date: null, permission: 'maker publicity image; editorial use', status: 'cited-no-url' });
   } else if (w.slug === 'lederer-cic-39-inverto-titanium') {
     trail.push({ type: 'owner_archive', subject: 'photograph', source: 'source-media/lederer-cic-39-sheikh-ammar-clean.jpg (clean original supplied in session, 26 Sep 2026; no publisher mark)', url: null, date: '2026-09-26', permission: ARCHIVE_PERMISSION, status: 'owner-confirmed' });
-  } else if (w.slug === 'fp-journe-chronographe-monopoussoir-rattrapante-titanium') {
+  } else if (w.slug === 'fp-journe-chronographe-fb') {
     trail.push({ type: 'owner_archive', subject: 'photograph', source: 'source-media/fp-journe-chronographe-rattrapante-sheikh-ammar.jpg (supplied in session, 26 Sep 2026; price badge and publisher mark cropped out of the published image)', url: null, date: '2026-09-26', permission: ARCHIVE_PERMISSION, status: 'owner-confirmed' });
   } else {
     const origin = w.mediaNoteEn || 'watch-spotter collage from the owner archive';

@@ -60,13 +60,13 @@ house's provenance essay crossed with an Islamic manuscript.
 
 ## 3. THE NUMBERS (authoritative — from `museum/dist/watches.json`)
 
-- **39** timepieces
-- **9** maisons: Rolex (12), Patek Philippe (10), Audemars Piguet (5), F.P. Journe (4),
+- **54** timepieces (15 joined on 22 Dec 2026)
+- **11** maisons: Patek Philippe (21), Rolex (13), Audemars Piguet (5), F.P. Journe (5),
   Richard Mille (3), Artisans de Genève (2), H. Moser & Cie (1), Lederer (1),
-  Xhevdet Rexhepi (1)
-- **1954 – 2025**; 2 pieces undated
-- **39** photographs of His Highness wearing the piece · **0** portrait pairings
-- **8** further records wait in `museum/source-media/awaiting-photograph.json` (§5)
+  Xhevdet Rexhepi (1), Cartier (1), Akrivia (1)
+- **1940 – 2026**; 2 pieces undated
+- **54** photographs of His Highness wearing the piece · **0** portrait pairings
+- **7** further records wait in `museum/source-media/awaiting-photograph.json` (§5)
 
 > **There is no Tudor in this collection.** The post naming one shows a different man.
 > Earlier drafts of this file claimed 33 pieces and 9 maisons including Tudor — a different,
@@ -109,7 +109,8 @@ MUSEUM_URL=http://127.0.0.1:3000 npm run test:rendered   # 192 real-browser chec
   of ten royal images at 1600 px from the maker's file; his half is only enlarged.
 - **His official photographs** (`dist/images/sheikh/official/`, `scripts/build_official_media.py`) come from
   ammarbinhumaid.ae. Only photographs of him alone; never name a watch seen in one without identifying it.
-- Royal imagery is built by `scripts/build_royal_media.py` into `dist/assets/royal/`; then
+- Royal imagery is built by `scripts/build_royal_media.py <slug> …` into `dist/assets/royal/`. **Name the slugs**:
+  a full rebuild undoes the ten 1600 px watch halves. New pieces go in its `WORN` table. Then
   `scripts/build-essays.mjs` (complication essays), `scripts/build-variants.mjs` (phone-sized
   AVIF/WebP, `royalSrcset`), `scripts/build-pages.mjs`. Fonts: `scripts/build-fonts.mjs`.
   The GitHub Pages snapshot is made with `scripts/pages-snapshot.py` (never run it on `dist/`).
@@ -134,7 +135,7 @@ MUSEUM_URL=http://127.0.0.1:3000 npm run test:rendered   # 192 real-browser chec
   smooth-scroll library scrolls the page while the wheel zooms the watch. The sheet's photo and 3D stage are sized from the window height
   so the "View in 3D" button never sits under the bottom bar.
 - **Arabic numerals** — years, dates and measurements in Arabic text use Eastern Arabic digits (٤١ مم); reference and calibre codes stay Latin.
-- **The technical record** — `SPEC_GAPS` (10) must equal the number of folios without a power reserve or
+- **The technical record** — `SPEC_GAPS` (17) must equal the number of folios without a power reserve or
   complications line. Fill a gap only from the maker's own figure, then lower the number.
 - **Arabic-first**, RTL, both registers present on every page.
 - **WCAG AAA contrast**, including against the marbled-paper shader's darkest vein.
@@ -175,10 +176,11 @@ runs 192 checks in a real browser: 6 pages, both languages, 8 viewports, both mo
 
 ## 7. OPEN — NEEDS THE OWNER
 
-- [ ] **10 folios still have a gap** in power reserve or complications: the vintage Daytonas, the
+- [ ] **17 folios still have a gap** in power reserve or complications: seven of the pieces added on
+      22 Dec 2026 (2499, 3939HP, 5004A, 5959P, 1463, 5650G, Daytona 6241 champagne); the vintage Daytonas, the
       Day-Date 18239 (published as both 44 and 48 hours), the customised pieces, the Rolex 6100,
       and the RM 67-02 (time only).
-- [ ] A photograph of him wearing each of the 8 waiting pieces, if one exists.
+- [ ] A photograph of him wearing each of the 7 waiting pieces, if one exists.
 - [ ] Retire the `MOATH123` password (§6).
 - [ ] The `…-6264-green-strap` and `…-6241-john-player-special` images look like one watch;
       both carry `identityReview`. Needs his word, or an expert's.
@@ -186,13 +188,10 @@ runs 192 checks in a real browser: 6 pages, both languages, 8 viewports, both mo
 - [ ] **Whether any evidenced-but-unlisted piece joins the ledger.** Each would need its own
       folio, a royal image and a provenance trail; some would add a maison, which the counts
       in §3 and the language gate would have to follow:
-      the Patek **5531G** World Time Minute Repeater, the **5610/1A**, and a black
-      split-seconds chronograph (all three from Oct 2026 spotter posts);
-      and from the Sept 2026 set — **Breitling** Avenger Blackbird (a 9th maison),
-      Rolex **Day-Date "Puzzle"**, Patek ref. **1463 "Tasti Tondi"**,
-      and a **Cartier** Tank, salmon dial, plus a second steel Tank (a 10th maison).
-      The September ledger (`museum/docs/SIGHTING_LEADS.md`) adds a Patek **5016P-018**, a
-      **Greubel Forsey** GMT Sport and an F.P. Journe **Chronographe FB**.
+      a **Breitling** Avenger Blackbird, a Rolex **Day-Date "Puzzle"**, a **Cartier** Tank with a
+      salmon dial and a second steel Tank, and a **Greubel Forsey** GMT Sport.
+      The 22 Dec 2026 posts add eleven more that need a larger, single photograph first:
+      they are listed at the end of `museum/docs/SIGHTING_LEADS.md`.
       `patron.jpg`'s own caption also named a **Cartier Crash** the ledger has never held.
       Treat every one as a lead, not a provenance (§8).
 - [ ] `docs/assets/emblem.png` — an authentic official Ajman emblem. Never generate one.
@@ -211,7 +210,8 @@ runs 192 checks in a real browser: 6 pages, both languages, 8 viewports, both mo
 - **Never generate a portrait of His Highness**, and never substitute a candid for the
   official portrait.
 - **Spotter captions are a lead, not a provenance.** Verify against the maker before anything
-  enters the ledger. Two captions have already proved wrong (§3, §5).
+  enters the ledger. Four captions or records have already proved wrong (§3, §5; the "5738G-001" Ellipse; and
+  our own F.P. Journe, published for three months as a rattrapante when it is the Chronographe FB).
 - **The observed line.** Every folio carries one bilingual line under the rarity hallmark:
   EN *Borne on the wrist of His Highness the Crown Prince of Ajman.* ·
   AR «رُصدت على معصم سموّ ولي عهد عجمان.» Do not reword it per watch.

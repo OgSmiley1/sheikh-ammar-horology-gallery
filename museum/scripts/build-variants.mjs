@@ -33,8 +33,7 @@ const make = async (src, out, width, fmt) => {
   await img.toFile(out);
 };
 const only = process.argv.slice(2);
-for (const w of data.watches) {
-  if (only.length && !only.includes(w.slug)) continue;
+const one = async w => {
   const src = path.join(dist, w.royalImage.slice(1)), slug = w.slug, v = `/assets/royal/v/${slug}`;
   // the master is 800 for the archive collages and 1200 where the original source
   // carried the detail, so the widths are read rather than assumed
@@ -56,7 +55,9 @@ for (const w of data.watches) {
   }
   webp.push(`${w.royalImage} ${master}w`);
   w.royalSrcset = { webp: webp.join(', '), avif: avif.join(', ') };
-}
+};
+const queue = data.watches.filter(w => !only.length || only.includes(w.slug));
+await Promise.all(Array.from({ length: 4 }, async () => { while (queue.length) await one(queue.shift()); }));
 // the hero slides' ambient fields, and the official portrait at phone width
 for (const s of HERO_SLIDES) {
   const src = path.join(dist, s.src.slice(1));

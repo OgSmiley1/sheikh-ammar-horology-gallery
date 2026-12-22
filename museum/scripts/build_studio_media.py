@@ -10,7 +10,7 @@ Outputs  dist/assets/studio/<slug>-<view>-{1600,800}.{avif,webp}, -160.webp (thu
          `studio` on each record in dist/watches.json
 The originals are the makers' and are not kept in this public repository. Fetch the files
 named in SOURCES into a folder, then, from museum/:
-  python3 scripts/build_studio_media.py <folder>
+  python3 scripts/build_studio_media.py <folder> [slug …]     (with slugs: only their views)
 """
 import json
 import sys
@@ -67,6 +67,19 @@ SOURCES = {
     'fp-journe-chronometre-a-resonance-platinum-grey': ('F.P. Journe', 'https://www.fpjourne.com', [
         ('front', FRONT, 'fpj_38mm_Chronometre_a_Resonance_Ref_RN_Platine_c6f78eb729', 'pack'),
         ('dial', DIAL, 'fpj_38mm_Chronometre_a_Resonance_Ref_RN_Platine_c6f78eb729', ('head', .92))]),
+    'patek-philippe-world-time-minute-repeater-5531g': ('Patek Philippe', 'https://www.patek.com/en/collection/grand-complications/5531g-001', [
+        ('dial', ('المينا المقصوصة', 'The enamel'), 'patek_5531_4', ('box', 0, .2, 1)), ('front', DIAL, 'patek_5531_3', ('box', .2, 0, .5625)),
+        ('case', ('مزلاج الصوت', 'The slide'), 'patek_5531_6', ('box', 0, .2, 1)), ('back', ('المشبك', 'The clasp'), 'patek_5531_8', ('box', 0, .1, 1))]),
+    'patek-philippe-aquanaut-5168g-khaki-green': ('Patek Philippe', 'https://www.patek.com/en/collection/aquanaut/5168g-010', [
+        ('front', FRONT, 'patek_5168_0', 'pack'), ('dial', DIAL, 'patek_5168_5', ('box', 0, .24, 1)),
+        ('case', CASE, 'patek_5168_3', ('box', 0, .3, 1)), ('movement', MOVE, 'patek_5168_1', ('box', 0, .2, 1))]),
+    'patek-philippe-nautilus-5610-1p-50th-anniversary': ('Patek Philippe', 'https://www.patek.com/en/collection/nautilus/5610-1p-001', [
+        ('front', FRONT, 'patek_5610_8', ('box', 0, .15, 1)), ('dial', DIAL, 'patek_5610_6', ('box', 0, .2, 1)),
+        ('case', CASE, 'patek_5610_4', ('box', 0, .2, 1)), ('movement', MOVE, 'patek_5610_3', ('box', .3, 0, .5625))]),
+    'fp-journe-tourbillon-souverain-gold-dial': ('F.P. Journe', 'https://www.fpjourne.com/', [
+        ('front', FRONT, 'ts_front.png', 'pack'), ('dial', DIAL, 'ts_front.png', ('head', .92))]),
+    'fp-journe-chronographe-fb': ('F.P. Journe', 'https://www.fpjourne.com/collections/tokyo-boutique-anniversary-series/retrospective-chronographe-fb', [
+        ('front', FRONT, 'fb_front.png', 'pack'), ('dial', DIAL, 'fb_front.png', ('head', .92)), ('movement', MOVE, 'fb_back.png', ('head', .96))]),
 }
 
 # The home page's macro sequence: slug, wide file (desktop), tall file (phone)
@@ -202,15 +215,15 @@ FOLDER = Path(sys.argv[1]) if len(sys.argv) > 1 else None
 
 
 def main():
-    folder = FOLDER
+    folder, only = FOLDER, set(sys.argv[2:])
     OUT.mkdir(parents=True, exist_ok=True)
-    jobs = [(folder / f, f'{slug}-{key}', mode) for slug, (_, _, vs) in SOURCES.items() for key, _, f, mode in vs]
+    jobs = [(folder / f, f'{slug}-{key}', mode) for slug, (_, _, vs) in SOURCES.items() if not only or slug in only for key, _, f, mode in vs]
     with ProcessPoolExecutor() as ex:
-        for r in ex.map(royal, SEAT.items()):
+        for r in ex.map(royal, [] if only else SEAT.items()):
             print(*r)
         for r in ex.map(view, jobs):
             print(*r)
-        for r in ex.map(light, [(i + 1, folder / w, folder / t if t else None) for i, (_, w, t) in enumerate(LIGHT)]):
+        for r in ex.map(light, [(i + 1, folder / w, folder / t if t else None) for i, (_, w, t) in enumerate([] if only else LIGHT)]):
             print(*r)
     file = DIST / 'watches.json'
     data = json.loads(file.read_text())
