@@ -2,6 +2,19 @@
 
 Updated: 23 December 2026
 
+## 23 December 2026 — the home page is his, new Arabic, and light on the glass
+The owner: the home page must be the picture of the Sheikh, then his history, then the timepieces; replace the «حكاية / صناعة»
+wording with something much better; and make the 3D watches more elegant and more real.
+- **The home page** opens on one official portrait with his name beside it, then his life in two paragraphs and four dates, then the
+  watches. The slideshow that mixed him with watches is gone, with its six blurred backgrounds. Nothing else was lost: the hour moved
+  to the end, before the rest. His own page now opens on the smiling portrait, so no large photograph is repeated between the two.
+- **The Arabic**: the hero line is «الوقتُ يمضي، والأثرُ يبقى.»; the timepieces open with «ما اختاره ليبقى.»; Watchmaking is «أسرار الساعة»,
+  under «تحت الزجاج، قلبٌ ينبض.». 18 phrases in the ledger were reworded without changing a fact. One line that gave His Highness a reason
+  nobody had recorded was replaced with a fact about the watch.
+- **The six 3D watches**: reflections on the sapphire, a soft shadow behind, and light that follows the mouse or a tilted phone. The
+  thumbnails, film and poster were rendered again.
+- **Not tested**: a physical iPhone or Android; the tilt was tested with simulated readings only.
+
 ## 23 December 2026 — finer watches, a loupe, and the lights out
 The owner: close the gap at the Paul Newman's strap, and raise the detail of all six 3D watches.
 - **The strap** meets the case: curved ends, alligator scales, saddle stitching, lining, a pin buckle and two keepers.

@@ -7,7 +7,7 @@
 // files, no logos. A real model can replace one at any time: give the piece a `glb` URL.
 // Models: scripts/vitrine/*.js. Bundled by scripts/build-vitrine3d.mjs (three.js, MIT).
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
-import { THREE, MOBILE, canvas, clamp, smooth, bake, reseed, dropMaterials } from './vitrine/kit.js';
+import { THREE, MOBILE, canvas, clamp, smooth, sheen, bake, reseed, dropMaterials } from './vitrine/kit.js';
 import { occlude } from './vitrine/occlusion.js';
 import { buildRoyalOak, buildRoyalOakTourbillon } from './vitrine/royaloak.js';
 import { buildPepsi, buildPaulNewman } from './vitrine/rolex.js';
@@ -33,7 +33,7 @@ function studio(renderer) {
     for (let i = 0; i < q.count; i++) { const u = 1 - Math.abs(q.getX(i) / w * 2), v = 1 - Math.abs(q.getY(i) / h * 2), f = k * (edge + (1 - edge) * smooth(clamp(Math.min(u, v) * 2.2, 0, 1))); c.push(f * tint[0], f * tint[1], f * tint[2]); }
     g.setAttribute('color', new THREE.Float32BufferAttribute(c, 3)); const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.DoubleSide })); m.position.set(x, y, z); m.lookAt(0, 0, 0); s.add(m);
   };
-  box(60, 30, 0, 44, 16, 6.5); box(12, 64, -42, 4, 16, 8, .2, [1, .985, .96]); box(12, 64, 42, 2, 10, 6, .2, [.96, .98, 1]);
+  box(60, 30, 0, 44, 16, 5.2, .18); box(12, 64, -42, 4, 16, 7, .2, [1, .985, .96]); box(12, 64, 42, 2, 10, 6, .2, [.96, .98, 1]);
   box(80, 12, 0, -30, 34, 1.7); box(70, 40, 0, -48, 6, 1.15, .5); box(50, 16, 0, 18, -42, 4.5); box(12, 12, 24, 26, 36, 15, .5);
   box(34, 46, -20, 14, 50, 2.1, .3); box(30, 40, 24, -4, 50, 1.25, .3); box(18, 18, 2, 34, 44, 3.2, .3);
   const flag = (w, h, x, y, z) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: 0x020202, side: THREE.DoubleSide })); m.position.set(x, y, z); m.lookAt(0, 0, 0); s.add(m); };
@@ -58,6 +58,16 @@ export function mount(stage, { background = 0xf4f2ee, onReady, onSelect, onFrame
   key.castShadow = true; key.shadow.mapSize.setScalar(2048); key.shadow.radius = 2.4; key.shadow.normalBias = .04; key.shadow.bias = -.0004; key.shadow.intensity = .8;
   Object.assign(key.shadow.camera, { left: -36, right: 36, top: 36, bottom: -36, near: 10, far: 190 });
   const camera = new THREE.PerspectiveCamera(24, 1, 1, 2000), holder = new THREE.Group(); scene.add(holder);
+  // the watch lies in a place: a soft shadow on the wall behind it, as wide as the side it shows
+  const cast = (() => {
+    const c = canvas(256), g = c.getContext('2d'), I = g.createImageData(256, 256); for (let i = 0; i < 65536; i++) { const x = (i % 256 - 127.5) / 127.5, y = ((i >> 8) - 127.5) / 127.5, d = (Math.abs(x) ** 2.5 + Math.abs(y) ** 2.5) ** .4; I.data[i * 4 + 3] = 255 * smooth(clamp((1 - d) * 1.25, 0, 1)) ** 1.35; } g.putImageData(I, 0, 0);
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c), color: 0x1d1710, transparent: true, depthWrite: false, toneMapped: false })); m.renderOrder = -1; scene.add(m); return m;
+  })(), ax = new THREE.Vector3();
+  function shadow() { let W = 0, H = 0; for (const [i, k] of [[0, 21], [1, 31], [2, 11]]) { ax.setComponent(i, k); ax.setComponent((i + 1) % 3, 0); ax.setComponent((i + 2) % 3, 0); ax.applyQuaternion(holder.quaternion); W += ax.x * ax.x; H += ax.y * ax.y; } W = Math.sqrt(W); H = Math.sqrt(H); cast.scale.set(W * 1.62, H * 1.42, 1); cast.position.set(5 - light.x * 7, -7 - light.y * 5, -30); cast.material.opacity = .54 * (1 - night) * (1 - .6 * open); }
+  // the light answers the hand: a mouse, or a phone that is tilted, carries the studio round the watch,
+  // so every edge flashes and every window of light slides over the glass as it would on a wrist
+  const light = new THREE.Vector2(), lightGoal = new THREE.Vector2(), lean = new THREE.Vector2(), leanGoal = new THREE.Vector2(), leanQ = new THREE.Quaternion(), leanE = new THREE.Euler(), keyAt = new THREE.Vector3(-30, 50, 72);
+  function carry() { scene.environmentRotation.set(light.y * .42, light.x * .62, 0); key.position.copy(keyAt).applyEuler(leanE.set(-light.y * .3, light.x * .45, 0)); }
   const cache = new Map(); let current = null, radius = 32;
 
   // The picture is drawn as sharp as the screen allows. If a phone cannot keep up while the
@@ -97,9 +107,9 @@ export function mount(stage, { background = 0xf4f2ee, onReady, onSelect, onFrame
   // ——— drawing: only when something has changed, and never off screen
   let raf = 0, last = 0, seen = true, step = -1, slow = 1, clock = 0, avg = 12, good = 0, disposed = false, fast = null;
   const dirty = () => { if (!raf && seen && !disposed) { last = performance.now(); raf = requestAnimationFrame(frame); } };
-  function layers() { if (!current || !current.layers) return; for (const [n, l] of Object.entries(current.layers)) { const [z, late] = LIFT[n] || [0, 0], e = smooth(clamp((open * 1.5 - late) / .98, 0, 1)); l.position.z = l.userData.z + z * e; if (n === 'crystal') l.traverse(o => { if (o.isMesh) o.material.opacity = .045 + .16 * open; }); } }
+  function layers() { if (!current || !current.layers) return; for (const [n, l] of Object.entries(current.layers)) { const [z, late] = LIFT[n] || [0, 0], e = smooth(clamp((open * 1.5 - late) / .98, 0, 1)); l.position.z = l.userData.z + z * e; if (n === 'crystal') l.traverse(o => { if (o.isMesh && !o.material.userData.sheen) o.material.opacity = .045 + .16 * open; }); } }
   function draw() {
-    holder.quaternion.copy(q); layers(); target.copy(focus).applyQuaternion(q).add(shift);
+    holder.quaternion.copy(q).premultiply(leanQ.setFromEuler(leanE.set(lean.y, lean.x, 0))); carry(); shadow(); layers(); target.copy(focus).applyQuaternion(q).add(shift);
     camera.position.set(target.x, target.y, target.z + dist * zoom); camera.lookAt(target);
     if (glassAt) { magnify(); renderer.shadowMap.autoUpdate = false; } renderer.render(scene, camera); renderer.shadowMap.autoUpdate = true; shine(); onFrame && onFrame();
   }
@@ -122,6 +132,8 @@ export function mount(stage, { background = 0xf4f2ee, onReady, onSelect, onFrame
     if (homing) { homing.t = Math.min(1, homing.t + dt / homing.d); q.slerpQuaternions(homing.from, homing.to, 1 - (1 - homing.t) ** 3); if (homing.t < 1) moving = true; else homing = null; }
     if (Math.abs(sideGoal - side) > 5e-4) { side += (sideGoal - side) * (1 - Math.exp(-dt * 5)); aside(); moving = true; } else if (side !== sideGoal) { side = sideGoal; aside(); }
     if (night !== nightGoal) { night += Math.sign(nightGoal - night) * Math.min(Math.abs(nightGoal - night), dt * 1.05); dusk(); moving = true; }
+    if (light.distanceToSquared(lightGoal) > 1e-6) { light.lerp(lightGoal, 1 - Math.exp(-dt * 6)); moving = true; }
+    if (lean.distanceToSquared(leanGoal) > 1e-7) { lean.lerp(leanGoal, 1 - Math.exp(-dt * 9)); moving = true; }
     if (dragging) moving = true;
     const manual = window.__vitrineManualClock, breathing = alive() && !manual; let changed = false, shading = false;
     if (current && current.shade) { // some twenty frames' work, and lighter still under a visitor's hand
@@ -144,6 +156,7 @@ export function mount(stage, { background = 0xf4f2ee, onReady, onSelect, onFrame
   const SPEED = () => Math.PI / Math.min(w, h) * 1.35 * Math.min(1, zoom + .25);
   canvasEl.addEventListener('pointerdown', e => { try { canvasEl.setPointerCapture(e.pointerId); } catch {} pts.set(e.pointerId, [e.clientX, e.clientY]); homing = null; if (pts.size === 1) { dragging = true; lx = e.clientX; ly = e.clientY; vel.set(0, 0); travel = 0; samples.length = 0; } else if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = Math.hypot(a[0] - b[0], a[1] - b[1]); travel = 99; } stage.classList.add('is-grabbing'); dirty(); });
   canvasEl.addEventListener('pointermove', e => {
+    if (e.pointerType === 'mouse' && !reduced) { const r = canvasEl.getBoundingClientRect(); lightGoal.set(clamp((e.clientX - r.left) / r.width * 2 - 1, -1, 1), clamp((e.clientY - r.top) / r.height * 2 - 1, -1, 1)); dirty(); }
     if (!pts.has(e.pointerId)) return; pts.set(e.pointerId, [e.clientX, e.clientY]);
     if (pts.size === 1 && dragging) { const dx = e.clientX - lx, dy = e.clientY - ly, now = performance.now(), k = SPEED(); lx = e.clientX; ly = e.clientY; travel += Math.abs(dx) + Math.abs(dy); turn(dx * k, dy * k); samples.push([now, dx * k, dy * k]); while (samples.length > 2 && now - samples[0][0] > 160) samples.shift(); dirty(); }
     else if (pts.size === 2) { const [a, b] = [...pts.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (pinch) zoomGoal = clamp(zoomGoal * pinch / d, ZMIN, ZMAX); pinch = d; dirty(); }
@@ -158,6 +171,7 @@ export function mount(stage, { background = 0xf4f2ee, onReady, onSelect, onFrame
       dirty();
     }
   };
+  canvasEl.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && !pts.size) { lightGoal.set(0, 0); dirty(); } });
   canvasEl.addEventListener('pointerup', up); canvasEl.addEventListener('pointercancel', up);
   canvasEl.addEventListener('wheel', e => { e.preventDefault(); zoomGoal = clamp(zoomGoal * Math.exp(e.deltaY * (e.deltaMode ? .05 : .0016)), ZMIN, ZMAX); dirty(); }, { passive: false });
   canvasEl.addEventListener('keydown', e => {
@@ -167,7 +181,7 @@ export function mount(stage, { background = 0xf4f2ee, onReady, onSelect, onFrame
   });
   const zoomBy = f => { zoomGoal = clamp(zoomGoal * f, ZMIN, ZMAX); dirty(); };
   // a point of the watch, in stage pixels; the third number is how squarely it faces the visitor
-  function project(p, layer) { v3.set(p[0], p[1], p[2] || 0); const l = current && current.layers && current.layers[layer]; if (l) v3.multiplyScalar(l.scale.x).add(l.position); v3.applyQuaternion(q); const z = v3.z; v3.project(camera); return [(v3.x + 1) / 2 * w, (1 - v3.y) / 2 * h, z]; }
+  function project(p, layer) { v3.set(p[0], p[1], p[2] || 0); const l = current && current.layers && current.layers[layer]; if (l) v3.multiplyScalar(l.scale.x).add(l.position); v3.applyQuaternion(holder.quaternion); const z = v3.z; v3.project(camera); return [(v3.x + 1) / 2 * w, (1 - v3.y) / 2 * h, z]; }
   function pressAt(x, y) { if (!current || !current.press || open > .1) return null; let best = null, d = Math.max(26, w * .035); for (const [name, p] of Object.entries(current.press)) { const [a, b] = project(p), k = Math.hypot(a - x, b - y); if (k < d) { d = k; best = name; } } return best; }
 
   function home() { go(HOME); zoomGoal = 1; focusGoal.set(0, 0, 0); openGoal = 0; slow = 1; dirty(); }
@@ -180,6 +194,7 @@ export function mount(stage, { background = 0xf4f2ee, onReady, onSelect, onFrame
     for (const l of Object.values(b.layers)) { l.userData.z = l.position.z; bake(l); b.group.add(l); }
     b.shade = occlude(renderer, Object.values(b.layers)); if (window.__vitrineManualClock) { b.shade.next(1e9); b.shade = null; } // the film and the thumbnails wait for it; a visitor does not
     b.group.traverse(o => { if (!o.isMesh) return; o.frustumCulled = false; if (!o.material.transparent) o.castShadow = o.receiveShadow = true; });
+    if (b.layers.crystal) for (const o of [...b.layers.crystal.children]) if (o.isMesh) { const s = new THREE.Mesh(o.geometry, sheen()); s.frustumCulled = false; s.renderOrder = 2; o.parent.add(s); }
     cache.set(piece.key, b); return b;
   }
   async function loadGLB(piece) { const g = (await new GLTFLoader().loadAsync(piece.glb)).scene, box = new THREE.Box3().setFromObject(g); g.position.sub(box.getCenter(new THREE.Vector3())); const b = { group: new THREE.Group().add(g), radius: box.getSize(new THREE.Vector3()).length() / 2 }; cache.set(piece.key, b); return b; }
@@ -192,10 +207,10 @@ export function mount(stage, { background = 0xf4f2ee, onReady, onSelect, onFrame
     if (b.run) b.run(clock); canvasEl.setAttribute('aria-label', piece.label || ''); onSelect && onSelect(piece); draw(); dirty();
   }
   function thumbnail(piece, tw = 120, th = 168) { // for the rail: rendered once, through the same studio
-    const b = get(piece), bg = scene.background, was = current; holder.remove(...holder.children); holder.add(b.group); current = b; b.time && b.time({ h: 10, m: 9, s: 36, d: 20, ms: Date.UTC(2026, 11, 20, 6, 9, 36) }); scene.background = null; renderer.setClearColor(0, 0);
+    const b = get(piece), bg = scene.background, was = current; holder.remove(...holder.children); holder.add(b.group); current = b; b.time && b.time({ h: 10, m: 9, s: 36, d: 20, ms: Date.UTC(2026, 11, 20, 6, 9, 36) }); scene.background = null; cast.visible = false; renderer.setClearColor(0, 0);
     camera.clearViewOffset(); renderer.setPixelRatio(1); renderer.setSize(tw * 2, th * 2, false); camera.aspect = tw / th; camera.updateProjectionMatrix();
     const f = THREE.MathUtils.degToRad(camera.fov) / 2, fh = Math.atan(Math.tan(f) * Math.min(1, camera.aspect)); holder.quaternion.setFromEuler(new THREE.Euler(-.05, -.2, 0)); camera.position.set(0, 0, b.radius / Math.sin(fh) * .9); camera.lookAt(0, 0, 0); renderer.render(scene, camera);
-    const c = canvas(tw * 2, th * 2); c.getContext('2d').drawImage(renderer.domElement, 0, 0); holder.remove(b.group); scene.background = bg; current = was; return c.toDataURL('image/webp', .92);
+    const c = canvas(tw * 2, th * 2); c.getContext('2d').drawImage(renderer.domElement, 0, 0); holder.remove(b.group); scene.background = bg; cast.visible = true; current = was; return c.toDataURL('image/webp', .92);
   }
   function restoreView() { holder.remove(...holder.children); if (current) holder.add(current.group); ratio = 0; resize(); }
 
@@ -210,6 +225,8 @@ export function mount(stage, { background = 0xf4f2ee, onReady, onSelect, onFrame
     get paper() { return '#' + scene.background.getHexString(); }, get night() { return night; }, get shaded() { return !!current && !current.shade; },
     lights(on) { nightGoal = on ? 0 : 1; if (reduced) { night = nightGoal; dusk(); draw(); } dirty(); },
     loupe(o) { glassAt = o; draw(); dirty(); },
+    // a tilted hand, in radians: the watch leans with it a little, and the light slides across
+    tilt(x, y) { lightGoal.set(clamp(x * 2.2, -1.2, 1.2), clamp(y * 2.2, -1.2, 1.2)); leanGoal.set(clamp(x * .5, -.3, .3), clamp(y * .5, -.3, .3)); dirty(); },
     aside(k) { sideGoal = k; if (reduced) { side = k; aside(); draw(); } dirty(); },
     // the hands may run ahead for a lesson: from → to (ms), taking `secs`
     timeLapse(from, to, secs, done) { const t0 = Date.now(); if (reduced) { current.time(ajman(to)); draw(); done && done(); return; } fast = { at(ms) { const k = clamp((ms - t0) / secs / 1000, 0, 1); if (k === 1 && done) { const d = done; done = null; setTimeout(d, 0); } return from + (to - from) * k; } }; dirty(); },

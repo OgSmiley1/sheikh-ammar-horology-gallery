@@ -38,7 +38,7 @@ for (const route of ['home', 'collection', 'biography', 'exhibition', 'watchmaki
     const { dom, doc } = await mount(route, lang);
     assert.equal(doc.documentElement.lang, lang);
     assert.equal(doc.documentElement.dir, lang === 'ar' ? 'rtl' : 'ltr');
-    if (route === 'home') { assert.equal(doc.querySelectorAll('main > section').length, 6); assert.equal(doc.querySelectorAll('#voices [data-watch]').length, 5); }
+    if (route === 'home') { assert.equal(doc.querySelectorAll('main > section').length, 7); assert.equal(doc.querySelectorAll('#voices [data-watch]').length, 5); }
     if (route === 'watchmaking') assert.equal(doc.querySelectorAll('#featuredGrid .card').length, 3);
     if (route === 'exhibition') { assert.equal(doc.querySelectorAll('#crownPieces .crown').length, 6); assert.equal(doc.querySelectorAll('#frames .frame').length, 7); }
     if (route === 'collection') assert.equal(doc.querySelectorAll('#grid .card').length, 54);
@@ -48,7 +48,7 @@ for (const route of ['home', 'collection', 'biography', 'exhibition', 'watchmaki
 
 test('Arabic is the default and the language switch is complete', async () => {
   const { dom, doc } = await mount('home', 'ar');
-  assert.match(doc.querySelector('#heroTitle').innerHTML, /للوقت قدر\.<em>وللساعات حكاية\.<\/em>/);
+  assert.match(doc.querySelector('#heroTitle').innerHTML, /سمو الشيخ عمّار<em>بن حميد النعيمي<\/em>/);
   assert.equal(doc.querySelector('#hourTitle').textContent, 'ساعةٌ تُسمعك الوقت.');
   doc.querySelector('#lang').click();
   assert.equal(doc.documentElement.dir, 'ltr');
@@ -287,7 +287,7 @@ for (const lang of ['ar', 'en'])
 test('watchmaking guide is bilingual and keeps the owner phrase', async () => {
   const { dom, doc } = await mount('watchmaking', 'ar');
   assert.equal(doc.documentElement.dir, 'rtl');
-  assert.match(doc.querySelector('.craft-hero h1').textContent, /يصير الوقتُ صنعةً/);
+  assert.match(doc.querySelector('.craft-hero h1').textContent, /تحت الزجاج، قلبٌ ينبض/);
   assert.equal(doc.querySelector('.craft-manifesto').textContent, 'واحدةٌ من قِلّة.');
   assert.equal(doc.querySelectorAll('.anatomy-grid article').length, 19);
   assert.equal(doc.querySelectorAll('.complication-list article').length, 9);
@@ -613,7 +613,7 @@ test('the keeper\'s edits change a watch, hide one, add one, and never inject ma
   const edits = { v: 1,
     watches: { [first.slug]: { nameAr: 'اسمٌ جديد', nameEn: 'A new name <img src=x onerror=1>', photo: 'photos/a.webp', small: 'photos/a-600.webp', extra: { x1: { src: 'photos/b.webp', ar: 'الظهر', en: 'The caseback', at: 1 } } } },
     hidden: { [second.slug]: true },
-    added: { 'own-test': { brand: 'Vulcain', brandAr: 'فولكان', nameAr: 'كريكت', nameEn: 'Cricket', editorialAr: 'حكاية', editorialEn: 'A story', photo: 'photos/c.webp', small: 'photos/c-600.webp', at: 5 } } };
+    added: { 'own-test': { brand: 'Vulcain', brandAr: 'فولكان', nameAr: 'كريكت', nameEn: 'Cricket', editorialAr: 'نصّ', editorialEn: 'A story', photo: 'photos/c.webp', small: 'photos/c-600.webp', at: 5 } } };
   const { dom, doc } = await mount('collection', 'en', { edits });
   const cards = [...doc.querySelectorAll('#grid .card')], text = doc.querySelector('#grid').textContent;
   assert.equal(cards.length, 54, 'one hidden, one added');
