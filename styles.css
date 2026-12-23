@@ -884,17 +884,45 @@ picture{display:contents}
 .v-hint{position:absolute;z-index:2;top:calc(var(--header) + 1.4rem);left:50%;transform:translateX(-50%);margin:0;padding:.45rem .9rem;border-radius:999px;background:rgba(246,243,238,.86);font:400 .8rem/1.4 var(--sans);color:var(--ink-2);white-space:nowrap;pointer-events:none;transition:opacity .8s var(--ease-ambient)}
 .v-hint.is-gone{opacity:0}
 .v-note{position:absolute;z-index:2;bottom:.45rem;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 2 * var(--gutter));margin:0;text-align:center;font:400 .7rem/1.4 var(--sans);color:var(--ink-2);opacity:.9}
+.v-go{display:flex;align-items:center;flex-wrap:wrap;gap:.25rem 1.5rem}
+.v-how{min-height:44px;padding:.6rem 1.35rem;border:1px solid var(--ink);border-radius:999px;background:var(--ink);color:var(--white);font:400 .92rem/1.4 var(--sans);cursor:pointer;transition:background var(--hover),color var(--hover)}
+.v-how:hover{background:transparent;color:var(--ink)}
+.v-how:focus-visible,.v-lesson button:focus-visible{outline:2px solid var(--bronze);outline-offset:3px}
+.v-room.is-lesson .v-caption,.v-room.is-lesson .v-rail,.v-room.is-lesson .v-tools{visibility:hidden}
+.v-lesson{position:absolute;z-index:3;inset-inline-start:var(--gutter);bottom:clamp(1.25rem,6vh,4rem);width:min(27rem,38vw);padding:1.1rem 1.4rem 1.4rem;background:rgba(250,248,244,.98);border:1px solid var(--hair);border-radius:4px;color:var(--ink)}
+.v-lesson[hidden]{display:none}
+.v-lesson-bar{display:flex;align-items:center;gap:.25rem;margin:0 0 .35rem}
+.v-count{margin:0;margin-inline-end:auto;font:400 .85rem/1 var(--sans);color:var(--bronze)}
+.v-lesson-bar button{width:44px;height:44px;border:0;border-radius:50%;background:none;color:var(--ink);font:300 1.25rem/1 var(--sans);cursor:pointer}
+.v-lesson-bar button:disabled{color:var(--ink-2);opacity:.3;cursor:default}
+.v-lesson h3{margin:0 0 .4rem;font:400 clamp(1.45rem,2.3vw,2rem)/1.25 var(--serif)}
+.v-lesson h3:focus{outline:none}
+.v-say{margin:0;font:400 1rem/1.75 var(--sans);color:var(--ink)}
+.v-read{margin:.6rem 0 0;min-height:1.5em;font:400 1.35rem/1.5 var(--sans);font-variant-numeric:tabular-nums;color:var(--bronze)}
+.v-acts{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.9rem}
+.v-acts:empty{display:none}
+.v-acts button{min-height:44px;padding:.5rem 1.05rem;border:1px solid var(--ink-2);border-radius:999px;background:transparent;color:var(--ink);font:400 .92rem/1.4 var(--sans);cursor:pointer;transition:background var(--hover),color var(--hover)}
+.v-acts button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--white)}
+.v-labels{position:absolute;inset:var(--header) 0 0 0;z-index:1;pointer-events:none;overflow:hidden}
+.v-labels span,.v-labels i{position:absolute;top:0;left:0}
+.v-labels span{padding:.1rem .6rem;border-radius:999px;background:rgba(250,248,244,.94);font:400 .82rem/1.55 var(--sans);color:var(--ink);white-space:nowrap}
+.v-labels i{height:1px;transform-origin:0 0;background:var(--ink-2)}
+.v-labels i::before{content:"";position:absolute;left:-3px;top:-3px;width:7px;height:7px;border-radius:50%;background:var(--bronze)}
 @media (max-width:760px){
   .v-stage{inset:calc(var(--header) + 5rem) 0 15.5rem 0}
+  .v-room.is-lesson .v-stage,.v-room.is-lesson .v-labels{inset:var(--header) 0 19rem 0}
+  .v-lesson{inset-inline:0;bottom:0;width:auto;height:19rem;padding:.4rem var(--gutter) calc(1rem + env(safe-area-inset-bottom));border-width:1px 0 0;border-radius:0;background:var(--paper);overflow-y:auto}
+  .v-say{font-size:.95rem;line-height:1.65}
+  .v-read{margin-top:.35rem;font-size:1.15rem}
+  .v-acts{margin-top:.6rem}
   .v-rail{flex-direction:row;top:calc(var(--header) + .75rem);inset-inline:var(--gutter);overflow-x:auto;scrollbar-width:none}
   .v-rail button{width:44px;height:62px;flex:none}
   .v-rail button::after{inset-block:auto -6px;inset-inline:18%;width:auto;height:1.5px;transform:scaleX(0)}
   .v-rail button[aria-current="true"]::after{transform:scaleX(1)}
   .v-hint{top:calc(var(--header) + 5.4rem);font-size:.72rem}
-  .v-caption{bottom:1.9rem}
+  .v-caption{bottom:calc(1.9rem + env(safe-area-inset-bottom))}
   .v-worn img{width:44px;height:44px}
-  .v-tools{bottom:1.9rem}
-
+  .v-tools{bottom:calc(1.9rem + env(safe-area-inset-bottom))}
 }
 @media (prefers-reduced-motion:reduce){.v-stage canvas,.v-hint,.v-rail button{transition:none}}
 /* ————— motion pass (Dec 2026): procession, rosette, progress line, shimmer, stagger ————— */
@@ -971,7 +999,7 @@ html[lang="en"] .v-film-eyebrow{letter-spacing:.16em;text-transform:uppercase;fo
 .v-film-pause{position:absolute;inset-inline-end:var(--gutter);bottom:1.4rem;width:44px;height:44px;border-radius:50%;border:1px solid rgba(244,241,234,.45);background:rgba(16,17,20,.25);color:inherit;font:400 .7rem/1 var(--sans);cursor:pointer}
 .v-film-pause:focus-visible,.v-film-down:focus-visible{outline:2px solid #f4f1ea;outline-offset:3px}
 @keyframes vNudge{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
-.v-room{scroll-margin-top:var(--header)}
+.v-room{scroll-margin-top:calc(-1 * var(--header))}
 .v-specs{max-width:56rem;margin:0 auto;padding:clamp(3rem,8vh,5.5rem) var(--gutter) 3rem}
 .v-specs-title{margin:0 0 1.6rem;font:400 clamp(1.5rem,2.6vw,2.2rem)/1.2 var(--serif);color:var(--ink)}
 .v-specs-list{margin:0;border-top:1px solid var(--hair)}
