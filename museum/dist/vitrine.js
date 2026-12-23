@@ -34,6 +34,13 @@ const SPECS = {
     dial: ['علبة على شكل برميل. حركة هيكلية مفرّغة ظاهرة عبر الكريستال السافيري.', 'Tonneau case. Skeletonised movement visible through the sapphire crystal.'],
     functions: ['ساعات، دقائق', 'Hours, minutes'], bracelet: ['حزام نسيجي مرن', 'Elastic textile strap'] }
 };
+// what the dark shows. Only Rolex's own description of Chromalight names its colour; the others are marked approximate.
+const APPROX = ['العلامات والعقارب تختزن الضوء ثم تردّه. لون التوهّج هنا تقريبي.', 'The hands and markers store the light, then give it back. The glow colour here is approximate.'];
+const GLOW = {
+  pepsi: ['مادة «كروملايت»: بيضاء في النهار، زرقاء في الظلام.', 'Chromalight: white by day, blue in the dark.'],
+  'paul-newman': ['إضاءة ساعات الستينيات خفتت مع الزمن حتى كادت تنطفئ.', 'The glow of a 1960s watch has faded with the years, almost to nothing.'],
+  'royal-oak-tourbillon': ['العقارب تختزن الضوء ثم تردّه. لون التوهّج هنا تقريبي.', 'The hands store the light, then give it back. The glow colour here is approximate.']
+};
 const ar = () => document.documentElement.lang !== 'en';
 const digits = s => ar() ? String(s).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[d]) : String(s);
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -61,7 +68,7 @@ async function start() {
   let index = Math.max(0, pieces.findIndex(p => p.w.slug === decodeURIComponent(location.hash.slice(1))));
   let step = -1, readout = '', shown = []; // the lesson, when one is open
   const room = $('vitrine'), panel = $('vLesson'), labels = $('vLabels');
-  const viewer = mount(stage, { background: 0xf6f3ee, reduced, onFrame: () => follow(), onAct: n => { if (n === 'home') viewer.home(); else { viewer.act(n, 1); sync(); } } });
+  let viewer = null; viewer = mount(stage, { background: 0xf6f3ee, reduced, onFrame: () => follow(), onAct: n => { if (n === 'home') viewer.home(); else { viewer.act(n, 1); sync(); } } });
   window.__vitrine = viewer; // for the rendered tests
 
   rail.innerHTML = pieces.map((p, i) => `<button type="button" data-i="${i}"><img src="${THUMBS[p.key]}" alt="" width="120" height="168" decoding="async"></button>`).join('');
@@ -71,7 +78,28 @@ async function start() {
     if (step) { e.preventDefault(); select((index + step + pieces.length) % pieces.length, true); rail.querySelectorAll('button')[index].focus(); }
   });
 
+  // ——— the loupe and the light
+  const lens = $('vLens'), eye = lens.querySelector('canvas'), glass = { x: 0, y: 0, r: 84, m: 3.2, ctx: eye.getContext('2d') };
+  function hold(x, y) { const [w, h] = viewer.size, r = glass.r, off = stage.offsetTop, side = stage.offsetLeft; glass.x = Math.max(r * .3, Math.min(w - r * .3, x)); glass.y = Math.max(r * .4, Math.min(h - r * .4, y)); lens.style.transform = `translate(${glass.x - r + side}px,${glass.y - r + off}px)`; viewer.loupe(glass); }
+  function loupe(on) {
+    $('vLoupe').setAttribute('aria-pressed', String(on)); lens.hidden = !on; if (!on) { viewer.loupe(null); return; }
+    const [w, h] = viewer.size; glass.r = Math.round(Math.min(118, Math.max(78, Math.min(w, h) * .19))); lens.style.setProperty('--d', glass.r * 2 + 'px'); eye.width = eye.height = Math.round(glass.r * 2 * Math.min(3, devicePixelRatio || 1)); $('vHint').classList.add('is-gone');
+    const [x, y] = viewer.project([4.5, 6, 1]); hold(x, y);
+  }
+  function lights(off) { $('vNight').setAttribute('aria-pressed', String(off)); room.classList.toggle('is-night', off); viewer.lights(!off); glow(); }
+  function glow() { const on = room.classList.contains('is-night'); $('vGlow').textContent = on ? (GLOW[pieces[index].key] || APPROX)[ar() ? 0 : 1] : ''; }
+  $('vLoupe').onclick = () => loupe(lens.hidden);
+  $('vNight').onclick = () => lights(!room.classList.contains('is-night'));
+  let grab = null; // a finger holds the glass by its handle; a mouse simply carries it
+  lens.addEventListener('pointerdown', e => { grab = [e.clientX - glass.x, e.clientY - glass.y]; lens.setPointerCapture(e.pointerId); e.preventDefault(); });
+  lens.addEventListener('pointermove', e => { if (grab) hold(e.clientX - grab[0], e.clientY - grab[1]); });
+  for (const n of ['pointerup', 'pointercancel']) lens.addEventListener(n, () => { grab = null; });
+  stage.addEventListener('pointermove', e => { if (lens.hidden || e.pointerType !== 'mouse') return; const b = stage.getBoundingClientRect(); hold(e.clientX - b.left, e.clientY - b.top); });
+  lens.addEventListener('keydown', e => { const k = { ArrowLeft: [-14, 0], ArrowRight: [14, 0], ArrowUp: [0, -14], ArrowDown: [0, 14] }[e.key]; if (k) { e.preventDefault(); hold(glass.x + k[0], glass.y + k[1]); } else if (e.key === 'Escape') { loupe(false); $('vLoupe').focus(); } });
+  addEventListener('resize', () => { if (!lens.hidden) requestAnimationFrame(() => loupe(true)); });
+
   function caption() {
+    glow();
     const p = pieces[index], w = p.w, name = ar() ? w.nameAr : w.nameEn;
     $('vMaison').textContent = ar() ? (MAISON_AR[w.brand] || w.brand) : w.brand;
     $('vTitle').textContent = name;
@@ -94,7 +122,9 @@ async function start() {
   const tools = { viewer, ar, digits };
   const esc = s => String(s).replace(/[<&]/g, c => c === '<' ? '&lt;' : '&amp;');
   function sync() { if (step < 0) return; const s = lesson()[step]; panel.querySelectorAll('[data-act]').forEach(b => { const a = s.acts[+b.dataset.act], on = a.on ? !!a.on(tools) : null; if (on !== null) b.setAttribute('aria-pressed', String(on)); const l = a.label(tools)[ar() ? 0 : 1]; if (b.textContent !== l) b.textContent = l; }); }
+  let tone = '';
   function follow() { // names stay on their parts while the watch turns
+    if (viewer && viewer.paper !== tone) { tone = viewer.paper; room.style.backgroundColor = viewer.night ? tone : ''; }
     if (step < 0) return;
     const s = lesson()[step], r = s.read && s.read(tools); if (r != null && r !== readout) { readout = r; const o = panel.querySelector('.v-read'); if (o) o.textContent = r; }
     const [w, h] = viewer.size; let k = 0;
@@ -113,7 +143,7 @@ async function start() {
   }
   function teach(i) {
     if (step >= 0) lesson()[step].leave?.(tools);
-    const first = step < 0; step = i; panel.hidden = false; room.classList.add('is-lesson'); $('vHow').setAttribute('aria-expanded', 'true');
+    const first = step < 0; step = i; loupe(false); lights(false); panel.hidden = false; room.classList.add('is-lesson'); $('vHow').setAttribute('aria-expanded', 'true');
     const s = lesson()[i], wide = innerWidth > 760; beside(); viewer.look({ ...s.view, zoom: s.view.zoom * (wide ? 1 : s.view.phone || 1) }); draw(true); s.enter?.(tools); sync();
     if (first) { $('vHint').classList.add('is-gone'); room.scrollIntoView({ block: 'start', behavior: reduced ? 'auto' : 'smooth' }); }
   }

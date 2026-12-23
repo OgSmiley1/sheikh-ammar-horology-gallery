@@ -24,6 +24,13 @@ test('each step is written in both languages, short enough to read beside the wa
   assert.equal(new Set(steps.map(([, s]) => s.text[1])).size, steps.length, 'a text is repeated');
 });
 
+test('the dark is explained in both languages, and only a stated glow colour is stated as fact', () => {
+  const page = readFileSync(new URL('../dist/vitrine.js', import.meta.url), 'utf8'), block = page.slice(page.indexOf('const APPROX'), page.indexOf('const ar ='));
+  const pairs = [...block.matchAll(/\['([^']+)', '([^']+)'\]/g)].map(m => [m[1], m[2]]);
+  assert.equal(pairs.length, 4);
+  for (const [ar, en] of pairs) { assert.doesNotMatch(ar, /[A-Za-z]/); assert.match(ar, /[؀-ۿ]/); assert.doesNotMatch(en, /[؀-ۿ]/); if (/green|blue/i.test(en)) assert.match(en, /Chromalight/); }
+});
+
 test('every watch can be opened, and the chronograph and the tourbillon are taught', () => {
   for (const [key, list] of Object.entries(LESSONS)) assert.equal(list.at(-1).view.open, 1, `${key} ends opened`);
   assert.match(LESSONS['paul-newman'].map(s => s.text[1]).join(' '), /chronograph/);

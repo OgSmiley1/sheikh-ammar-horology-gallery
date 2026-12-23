@@ -8,18 +8,19 @@
 // Models: scripts/vitrine/*.js. Bundled by scripts/build-vitrine3d.mjs (three.js, MIT).
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { THREE, MOBILE, canvas, clamp, smooth, bake, reseed, dropMaterials } from './vitrine/kit.js';
+import { occlude } from './vitrine/occlusion.js';
 import { buildRoyalOak, buildRoyalOakTourbillon } from './vitrine/royaloak.js';
 import { buildPepsi, buildPaulNewman } from './vitrine/rolex.js';
 import { buildNautilus } from './vitrine/nautilus.js';
 import { buildRM } from './vitrine/rm.js';
 
 export const PIECES = [
-  { id: 60005, key: 'royal-oak-tourbillon', build: buildRoyalOakTourbillon },
-  { id: 60020, key: 'nautilus', build: buildNautilus },
-  { id: 60006, key: 'royal-oak', build: buildRoyalOak },
-  { id: 60011, key: 'paul-newman', build: buildPaulNewman },
-  { id: 60009, key: 'pepsi', build: buildPepsi },
-  { id: 60026, key: 'rm-67-02', build: buildRM }
+  { id: 60005, key: 'royal-oak-tourbillon', glow: [0x7dffc0, .8], build: buildRoyalOakTourbillon },
+  { id: 60020, key: 'nautilus', glow: [0x8dffb4, 1], build: buildNautilus },
+  { id: 60006, key: 'royal-oak', glow: [0x7dffc0, 1], build: buildRoyalOak },
+  { id: 60011, key: 'paul-newman', glow: [0xcfd98a, .1], build: buildPaulNewman },
+  { id: 60009, key: 'pepsi', glow: [0x3f9bff, 1.15], build: buildPepsi },
+  { id: 60026, key: 'rm-67-02', glow: [0x7dffc0, 1], build: buildRM }
 ];
 
 // ————— the studio: soft boxes with graded edges, black flags between them, so steel has something to say
@@ -66,6 +67,24 @@ export function mount(stage, { background = 0xf4f2ee, onReady, onSelect, onFrame
   const setRatio = r => { r = Math.min(r, cap); if (Math.abs(r - ratio) > .01) { ratio = r; renderer.setPixelRatio(r); renderer.setSize(w, h, false); } };
   function resize() { const r = stage.getBoundingClientRect(); if (!r.width || !r.height) return; w = r.width; h = r.height; cap = Math.min(top, Math.sqrt(maxPixels / (w * h))); ratio = 0; setRatio(top); camera.aspect = w / h; camera.updateProjectionMatrix(); aside(); fit(); draw(); dirty(); }
 
+  // lights out: the studio goes dark in a second and the luminous material gives back what it took in
+  const day = new THREE.Color(background), dark = new THREE.Color(0x0b0c0e), hueA = new THREE.Color(), hueB = new THREE.Color(); let night = 0, nightGoal = 0;
+  function dusk() {
+    const e = smooth(night); scene.background.copy(day).lerp(dark, e); scene.environmentIntensity = 1 - .955 * e; key.intensity = 1.7 * (1 - .975 * e);
+    if (!current) return; const [hue, power] = current.glow || [0xffffff, 0];
+    current.group.traverse(o => { if (!o.isMesh) return; const m = o.material; if (!m.emissive) return; const u = m.userData; if (u.e0 == null) { u.e0 = m.emissiveIntensity; u.hex = m.emissive.getHex(); } if (u.lume) { m.emissive.copy(hueA.setHex(u.hex)).lerp(hueB.setHex(hue), e); m.emissiveIntensity = u.e0 + (1.15 * power - u.e0) * e; } else m.emissiveIntensity = u.e0 * (1 - .97 * e); });
+  }
+  // what glows also glows into the air round it
+  const halo = canvas(2); halo.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:screen;filter:contrast(1.5) blur(7px) saturate(1.4);display:none'; halo.setAttribute('aria-hidden', 'true'); stage.appendChild(halo);
+  function shine() { const on = night > .02; if (on !== (halo.style.display !== 'none')) halo.style.display = on ? 'block' : 'none'; if (!on) return; const W = Math.round(w / 2), H = Math.round(h / 2); if (halo.width !== W || halo.height !== H) { halo.width = W; halo.height = H; } halo.style.opacity = .85 * night; halo.getContext('2d').drawImage(canvasEl, 0, 0, W, H); }
+  // the loupe: the same watch, drawn again through a narrower window and copied under the glass
+  let glassAt = null;
+  function magnify() {
+    const { x, y, r, ctx } = glassAt, m = Math.max(1.6, Math.min(glassAt.m, zoom / .085)), D = Math.floor(2 * r * ratio); if (D > canvasEl.width || D > canvasEl.height) return;
+    camera.setViewOffset(w, h, side * w + x - r / m, y - r / m, 2 * r / m, 2 * r / m); renderer.setViewport(0, 0, 2 * r, 2 * r); renderer.setScissor(0, 0, 2 * r, 2 * r); renderer.setScissorTest(true); renderer.render(scene, camera);
+    ctx.drawImage(canvasEl, 0, canvasEl.height - D, D, D, 0, 0, ctx.canvas.width, ctx.canvas.height); renderer.setScissorTest(false); renderer.setViewport(0, 0, w, h); aside();
+  }
+
   let dist = 120, zoom = 1, zoomGoal = 1, open = 0, openGoal = 0;
   const ZMIN = .13, ZMAX = 1.7;
   function fit() { const f = THREE.MathUtils.degToRad(camera.fov) / 2, fh = Math.atan(Math.tan(f) * Math.min(1, camera.aspect)); dist = radius / Math.sin(fh) * 1.02; }
@@ -81,7 +100,8 @@ export function mount(stage, { background = 0xf4f2ee, onReady, onSelect, onFrame
   function layers() { if (!current || !current.layers) return; for (const [n, l] of Object.entries(current.layers)) { const [z, late] = LIFT[n] || [0, 0], e = smooth(clamp((open * 1.5 - late) / .98, 0, 1)); l.position.z = l.userData.z + z * e; if (n === 'crystal') l.traverse(o => { if (o.isMesh) o.material.opacity = .045 + .16 * open; }); } }
   function draw() {
     holder.quaternion.copy(q); layers(); target.copy(focus).applyQuaternion(q).add(shift);
-    camera.position.set(target.x, target.y, target.z + dist * zoom); camera.lookAt(target); renderer.render(scene, camera); onFrame && onFrame();
+    camera.position.set(target.x, target.y, target.z + dist * zoom); camera.lookAt(target);
+    if (glassAt) { magnify(); renderer.shadowMap.autoUpdate = false; } renderer.render(scene, camera); renderer.shadowMap.autoUpdate = true; shine(); onFrame && onFrame();
   }
   // the picture steps aside for a panel of text: a share of the stage's width
   let side = 0, sideGoal = 0;
@@ -101,16 +121,20 @@ export function mount(stage, { background = 0xf4f2ee, onReady, onSelect, onFrame
     if (Math.abs(openGoal - open) > 1e-3) { open += Math.sign(openGoal - open) * Math.min(Math.abs(openGoal - open), dt * .62); moving = true; } else open = openGoal;
     if (homing) { homing.t = Math.min(1, homing.t + dt / homing.d); q.slerpQuaternions(homing.from, homing.to, 1 - (1 - homing.t) ** 3); if (homing.t < 1) moving = true; else homing = null; }
     if (Math.abs(sideGoal - side) > 5e-4) { side += (sideGoal - side) * (1 - Math.exp(-dt * 5)); aside(); moving = true; } else if (side !== sideGoal) { side = sideGoal; aside(); }
+    if (night !== nightGoal) { night += Math.sign(nightGoal - night) * Math.min(Math.abs(nightGoal - night), dt * 1.05); dusk(); moving = true; }
     if (dragging) moving = true;
-    const manual = window.__vitrineManualClock, breathing = alive() && !manual; let changed = false;
+    const manual = window.__vitrineManualClock, breathing = alive() && !manual; let changed = false, shading = false;
+    if (current && current.shade) { // some twenty frames' work, and lighter still under a visitor's hand
+      if (current.shade.next(dragging ? 5 : 12)) { current.shade = null; changed = true; } else shading = true;
+    }
     if (!manual) { clock += dt * slow; if (setTime()) changed = true; if (current && current.act && current.act(dt, gap / 1000)) changed = moving = true; if (fast) moving = true; if (breathing && current.run) { current.run(clock); changed = true; } }
     if (moving || breathing) { // hold a smooth pace
-      if (gap < 120) avg += (gap - avg) * .08;
+      if (gap < 120 && !shading) avg += (gap - avg) * .08;
       if (avg > 21) { live = Math.max(1, live * .88); avg = 14; good = 0; } else if (avg < 17.5 && ++good > 90 && live < top) { live = Math.min(top, live + .25); good = 0; }
       setRatio(live);
     } else if (ratio < Math.min(top, cap) - .01) { setRatio(top); changed = true; }
     if (moving || changed) draw();
-    if (moving || breathing) raf = requestAnimationFrame(frame); else if (!reduced && !manual && current) wait();
+    if (moving || breathing || shading) raf = requestAnimationFrame(frame); else if (!reduced && !manual && current) wait();
   }
   let timer = 0; // between two beats of a still watch the phone sleeps
   function wait() { clearTimeout(timer); const b = current.beat || .25, ms = 1000 / b; timer = setTimeout(dirty, ms - Date.now() % ms + 2); }
@@ -152,8 +176,9 @@ export function mount(stage, { background = 0xf4f2ee, onReady, onSelect, onFrame
 
   function get(piece) {
     if (cache.has(piece.key)) return cache.get(piece.key);
-    reseed(7 + piece.id % 97); const b = piece.build(); b.group = new THREE.Group();
+    reseed(7 + piece.id % 97); const b = piece.build(); b.group = new THREE.Group(); b.glow = piece.glow;
     for (const l of Object.values(b.layers)) { l.userData.z = l.position.z; bake(l); b.group.add(l); }
+    b.shade = occlude(renderer, Object.values(b.layers)); if (window.__vitrineManualClock) { b.shade.next(1e9); b.shade = null; } // the film and the thumbnails wait for it; a visitor does not
     b.group.traverse(o => { if (!o.isMesh) return; o.frustumCulled = false; if (!o.material.transparent) o.castShadow = o.receiveShadow = true; });
     cache.set(piece.key, b); return b;
   }
@@ -161,7 +186,7 @@ export function mount(stage, { background = 0xf4f2ee, onReady, onSelect, onFrame
   async function show(piece, { intro = true } = {}) {
     if (document.fonts && document.fonts.load) await Promise.race([Promise.all(['400 20px Amiri', '600 20px Jost', '500 20px Jost'].map(f => document.fonts.load(f, f.includes('Amiri') ? 'عجمان' : '20'))), new Promise(r => setTimeout(r, 1500))]).catch(() => {});
     if (disposed) return; const b = piece.glb && !cache.has(piece.key) ? await loadGLB(piece).catch(() => get(piece)) : get(piece);
-    if (current) { holder.remove(current.group); current.reset && current.reset(); } current = b; holder.add(b.group); radius = b.radius; fit(); step = -1; fast = null; setTime();
+    if (current) { holder.remove(current.group); current.reset && current.reset(); } current = b; holder.add(b.group); radius = b.radius; fit(); step = -1; fast = null; setTime(); dusk();
     open = openGoal = 0; slow = 1; focus.set(0, 0, 0); focusGoal.set(0, 0, 0); q.copy(HOME); zoom = zoomGoal = 1; vel.set(0, 0); homing = null;
     if (intro && !reduced) { turn(-1.05, .22); go(HOME); zoom = 1.12; }
     if (b.run) b.run(clock); canvasEl.setAttribute('aria-label', piece.label || ''); onSelect && onSelect(piece); draw(); dirty();
@@ -181,6 +206,10 @@ export function mount(stage, { background = 0xf4f2ee, onReady, onSelect, onFrame
     get velocity() { return [vel.x, vel.y]; }, get orientation() { return q.toArray().map(v => +v.toFixed(3)); }, get zoom() { return +zoom.toFixed(3); }, get open() { return open; }, get sharpness() { return ratio; }, get model() { return current; }, get size() { return [w, h]; },
     show, home, look, project, zoomBy, thumbnail, restoreView, renderer, scene, wake: dirty,
     speed(k) { slow = k; dirty(); },
+    // the room's own colour follows the studio, so the edge of the stage never shows
+    get paper() { return '#' + scene.background.getHexString(); }, get night() { return night; }, get shaded() { return !!current && !current.shade; },
+    lights(on) { nightGoal = on ? 0 : 1; if (reduced) { night = nightGoal; dusk(); draw(); } dirty(); },
+    loupe(o) { glassAt = o; draw(); dirty(); },
     aside(k) { sideGoal = k; if (reduced) { side = k; aside(); draw(); } dirty(); },
     // the hands may run ahead for a lesson: from → to (ms), taking `secs`
     timeLapse(from, to, secs, done) { const t0 = Date.now(); if (reduced) { current.time(ajman(to)); draw(); done && done(); return; } fast = { at(ms) { const k = clamp((ms - t0) / secs / 1000, 0, 1); if (k === 1 && done) { const d = done; done = null; setTimeout(d, 0); } return from + (to - from) * k; } }; dirty(); },
@@ -190,6 +219,6 @@ export function mount(stage, { background = 0xf4f2ee, onReady, onSelect, onFrame
     tickAt(t, ms) { if (current) { if (ms != null && current.time) current.time(ajman(ms), ms); current.run && current.run(t); } draw(); },
     pose(x, y, z = 0, zm = 1, at, o = 0) { homing = null; vel.set(0, 0); q.setFromEuler(new THREE.Euler(x, y, z)); zoom = zoomGoal = zm; open = openGoal = o; focus.set(...(at || [0, 0, 0])); focusGoal.copy(focus); draw(); },
     aim(x, y) { shift.set(x, y, 0); draw(); },
-    dispose() { disposed = true; cancelAnimationFrame(raf); clearTimeout(timer); ro.disconnect(); io.disconnect(); for (const b of cache.values()) b.group.traverse(o => o.geometry && o.geometry.dispose()); dropMaterials(); scene.environment.dispose(); renderer.dispose(); canvasEl.remove(); }
+    dispose() { disposed = true; cancelAnimationFrame(raf); clearTimeout(timer); ro.disconnect(); io.disconnect(); for (const b of cache.values()) b.group.traverse(o => o.geometry && o.geometry.dispose()); dropMaterials(); scene.environment.dispose(); for (const b of cache.values()) b.shade && b.shade.dispose(); renderer.dispose(); canvasEl.remove(); halo.remove(); }
   };
 }
