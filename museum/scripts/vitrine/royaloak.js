@@ -16,7 +16,7 @@ function shell(k, F, metal) { // case, bezel, screws, crown, bracelet. k scales 
   L.bezel.add(ringOf([[o(.12), .62], [o(), .8], [o(), 1.25], [o(1.15), 2.12], [circ(15.55), 2.2], [circ(15.2), 2.05], [circ(15.05), .75]], [P, P, P, S, P, P], { corners: CORNERS, n: 256 }));
   for (let i = 0; i < 8; i++) {
     const a = CORNERS[i], r = F * .905, hex = q => Array.from({ length: 6 }, (_, j) => V2(cos(j / 6 * TAU) * q, sin(j / 6 * TAU) * q)), g = group();
-    g.add(plate(hex(1.24), 2.0, .16, [matte(0x0c0d0e, .8), matte(0x0c0d0e, .8)], { bevel: 0 }), plate(hex(1.14), 1.9, .44, [P, P], { bevel: .1 }));
+    g.add(plate(hex(1.24), 2.0, .16, [matte(0x0c0d0e, .8), matte(0x0c0d0e, .8)], { bevel: 0 }), plate(hex(1.14), 1.9, .44, [S, P], { bevel: .13, segs: 2 }));
     const slot = mesh(new THREE.BoxGeometry(.24, 1.92, .05), matte(0x050506, .9)); slot.position.z = 2.35; g.add(slot);
     const bolt = cyl(.42, 5.2, P, 20); bolt.position.z = -.75; g.add(bolt);
     L.bezel.add(at3(g, cos(a) * r, sin(a) * r, 0, a + PI / 2 + PI / 2)); g.rotation.z = a;
@@ -45,9 +45,9 @@ const crystal = (r, z) => dome([[r + .1, z - .5], [r, z - .08], [r - .4, z], [0,
 export function buildRoyalOak() {
   const { L, P } = shell(1, 19.25, 'whiteGold'), W = polish('whiteGold'), dial = group(), R = 14.55;
   // Petite Tapisserie: small raised squares with engine-turned ground between them
-  const Q = 1.06, g = guilloche(R, [216, 160, 96], (x, y) => {
-    const r = hypot(x, y); if (r > 13.35) return [.5, .93]; const u = abs(((x / Q % 1) + 1) % 1 - .5) * 2, v = abs(((y / Q % 1) + 1) % 1 - .5) * 2, m = max(u, v), z = clamp((.74 - m) / .13, 0, 1);
-    return [z * .8 + .12 * (z < .02 ? sin((x + y) * 34) * .5 + .5 : 0), z > .5 ? 1.05 + .05 * sin(y * 40) : .8 + .16 * z + .08 * sin((x - y) * 34)];
+  const Q = .8, g = guilloche(R, [196, 143, 80], (x, y) => {
+    const r = hypot(x, y), lit = 1.13 - .0016 * r * r; if (r > 13.35) return [.5, .95 * lit]; const u = abs(((x / Q % 1) + 1) % 1 - .5) * 2, v = abs(((y / Q % 1) + 1) % 1 - .5) * 2, m = max(u, v), z = clamp((.74 - m) / .13, 0, 1);
+    return [z * .8 + .12 * (z < .02 ? sin((x + y) * 34) * .5 + .5 : 0), (z > .5 ? 1.08 + .07 * sin(y * 46) : .7 + .2 * z + .09 * sin((x - y) * 34)) * lit];
   }, c => { ticks(c, 60, 13.55, 14.2, .13, '#2a1a0c'); word(c, 'عجمان', 0, -6.5, '400 2.7px Amiri,serif', '#33200f'); word(c, 'SWISS MADE', 0, 14.33, `500 .5px ${SANS}`, 'rgba(60,34,14,.85)'); }, 2.6);
   dial.add(disc(R, dialMat({ ...g, roughness: .34, metalness: .72, envMapIntensity: 1.05 }), .55));
   dial.add(lathe([[15.05, 1.7], [14.5, .57]], P));
@@ -55,14 +55,14 @@ export function buildRoyalOak() {
   dial.add(at3(around(12, 10.85, i => i === 0 ? group(at3(mark(.68, 4.7), -.52, 0), at3(mark(.68, 4.7), .52, 0)) : mark(.7, 4.6), [3]), 0, 0, .55));
   const dw = dateWheel(2.35, 1.95, 600, '#241708', '#f0c78f'); dw.position.set(11.2, 0, .5 + .08); dial.add(dw, plate(bar(3, 2.6), .52, .24, [W, W], { bevel: .1, holes: [bar(2.35, 1.95)] }).translateX(11.2));
   const h = pivot(1.05, handOf(rounded(1.15, 8.6).map(p => V2(p.x, p.y + 3.7)), W, { inlay: rounded(.55, 7).map(p => V2(p.x, p.y + 4)), fill: lume() }), lathe([[1.1, 0], [1.1, .3], [.5, .36]], W, 40)), m = pivot(1.4, handOf(rounded(1.02, 12.9).map(p => V2(p.x, p.y + 5.85)), W, { inlay: rounded(.48, 11.2).map(p => V2(p.x, p.y + 6.2)), fill: lume() }), lathe([[.95, 0], [.95, .3], [.6, .42], [0, .42]], W, 40));
-  const mv = movement(14.2, { rotor: 'gold', z: -3, beat: 2.75 });
+  const mv = movement(14.2, { rotor: 'gold', z: -1.55, beat: 2.75 });
   return { layers: { ...L, movement: mv.group, dial, hands: group(h, m), crystal: group(crystal(15.1, 2.3)) }, radius: 31, time(T) { h.rotation.z = angleOf.h(T.h, T.m, T.s); m.rotation.z = angleOf.m(T.m, T.s); return dw.userData.set(T.d); }, run: t => mv.tick(t), rotor: mv };
 }
 
 export function buildRoyalOakTourbillon() {
   const { L, P, S } = shell(41 / 39, 19.25, 'titanium'), W = polish('whiteGold'), St = polish('steel'), G = polish('gold'), k = 41 / 39, dial = group(), tour = group(), R = 15.4, AY = -8.15, AR = 6.15;
   // the tapisserie radiates from the tourbillon: rays from the cage, and cells that grow with their distance from it
-  const N = 72, Q = Math.log(1 + TAU / N * 1.02), g = guilloche(R, [208, 148, 118], (x, y) => {
+  const N = 84, Q = Math.log(1 + TAU / N * 1.02), g = guilloche(R, [200, 139, 112], (x, y) => {
     const r = hypot(x, y - AY); if (hypot(x, y) > 15.05 || r < AR + .3) return [.5, .9];
     const u = abs(((atan2(y - AY, x) / TAU * N) % 1 + 1) % 1 - .5) * 2, v = abs(((Math.log(r / AR) / Q) % 1 + 1) % 1 - .5) * 2, m = max(u, v), z = clamp((.82 - m) / .12, 0, 1), warm = 1 - r / 46;
     return [z * .85, (z > .5 ? 1 + .1 * warm : .74 + .3 * z) * (.92 + .14 * warm)];
@@ -72,7 +72,7 @@ export function buildRoyalOakTourbillon() {
   dial.add(at3(lathe([[AR + .28, .5], [AR + .24, .72], [AR + .02, .74], [AR, .5], [AR, -.4]], W, 120), 0, AY));
   // applied Eastern Arabic numerals; six gives its place to the tourbillon
   const D = '٠١٢٣٤٥٦٧٨٩', ar = n => String(n).replace(/\d/g, d => D[d]);
-  for (let i = 1; i <= 12; i++) { if (i === 6) continue; const low = i === 5 || i === 7, a = i / 12 * TAU + (i === 5 ? -.04 : i === 7 ? .04 : 0), r = low ? 12.9 : 12.1; dial.add(at3(numeral(ar(i), low ? 4.5 : i > 9 ? 5.2 : 5.5, W), sin(a) * r, cos(a) * r, .5)); }
+  for (let i = 1; i <= 12; i++) { if (i === 6) continue; const low = i === 5 || i === 7, a = i / 12 * TAU + (i === 5 ? -.04 : i === 7 ? .04 : 0), r = low ? 12.9 : 12.1; dial.add(at3(numeral(ar(i), low ? 4.5 : i > 9 ? 5.2 : 5.5, satin('whiteGold')), sin(a) * r, cos(a) * r, .5)); }
   const h = pivot(1.1, handOf(rounded(1.1, 8.4).map(p => V2(p.x, p.y + 3.6)), W, { inlay: rounded(.5, 6.6).map(p => V2(p.x, p.y + 4)), fill: lume() }), lathe([[1.15, 0], [1.15, .3], [.5, .36]], W, 40)), m = pivot(1.45, handOf(rounded(.95, 13.5).map(p => V2(p.x, p.y + 6.15)), W, { inlay: rounded(.42, 11.6).map(p => V2(p.x, p.y + 6.6)), fill: lume() }), lathe([[.95, 0], [.95, .3], [.6, .42], [0, .42]], W, 40));
   // ——— the flying tourbillon: held from below only, so nothing crosses in front of it
   tour.position.set(0, AY, 0);
@@ -90,7 +90,8 @@ export function buildRoyalOakTourbillon() {
   const esc = pivot(-.62, gear(1.35, 15, St, { h: .16, tooth: .42, rim: .18, spokes: 4 }), cyl(.13, 1, St, 10)); esc.position.set(-2.75, -2, -.62);
   const fork = pivot(-.5, plate([V2(-.16, -1.1), V2(.16, -1.1), V2(.2, .6), V2(.95, 1.05), V2(.85, 1.3), V2(0, .95), V2(-.85, 1.3), V2(-.95, 1.05), V2(-.2, .6)], 0, .18, [St, St], { bevel: .04 }), at3(cyl(.12, .5, ruby(), 10), .85, 1.12, .1), at3(cyl(.12, .5, ruby(), 10), -.85, 1.12, .1)); fork.position.set(-1.35, -1.05, -.5); fork.rotation.z = 2.2;
   cage.add(esc, fork, at3(jewel(.3), -2.75, -2, -.2)); tour.add(cage);
-  const mv = movement(14.6, { rotor: 'gold', z: -3.95, beat: 3 }); 
+  const mv = movement(14.6, { rotor: 'gold', z: -3.68, beat: 3, flat: .46 }); 
+  tour.userData.air = .45;
   const lays = { ...L, movement: mv.group, tourbillon: group(tour), dial, hands: group(h, m), crystal: group(crystal(15.9, 2.42)) };
   return { layers: lays, radius: 32.5, live: true, anchors: Object.fromEntries([['escape', -2.75, -2, -1.5], ['fork', -1.35, -1.05, -1.4], ['balance', 2.6, 2.6, -1], ['arm', 0, 4.95, .3]].map(([n, x, y, z]) => [n, () => { const a = cage.rotation.z; return [x * cos(a) - y * sin(a), AY + x * sin(a) + y * cos(a), z]; }])),
     time(T) { h.rotation.z = angleOf.h(T.h, T.m, T.s); m.rotation.z = angleOf.m(T.m, T.s); return false; },

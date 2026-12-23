@@ -53,10 +53,9 @@ export const satin = (k = 'steel') => once('s' + k, () => {
 });
 export const matte = (hex, r = .6, m = 0) => once(`m${hex}-${r}-${m}`, () => mat({ color: hex, roughness: r, metalness: m, envMapIntensity: m ? 1 : .5 }));
 export const gloss = (hex, r = .12) => once(`g${hex}-${r}`, () => mat({ color: hex, roughness: r, clearcoat: 1, clearcoatRoughness: .05, envMapIntensity: .5 }));
-export const lume = (hex = 0xf3f0e4) => once('l' + hex, () => mat({ color: hex, roughness: .5, emissive: hex, emissiveIntensity: .12, envMapIntensity: .6 }));
+export const lume = (hex = 0xf3f0e4) => once('l' + hex, () => mat({ color: hex, roughness: .5, emissive: hex, emissiveIntensity: .12, envMapIntensity: .6, userData: { lume: true } }));
 export const blued = () => once('blued', () => mat({ color: 0x2a3f9a, metalness: 1, roughness: .16 }));
 export const ruby = () => once('ruby', () => mat({ color: 0xc91a4e, roughness: .04, clearcoat: 1, emissive: 0x52001c, emissiveIntensity: .8 }));
-export const gem = () => once('gem', () => mat({ color: 0xf6f9fd, metalness: .82, roughness: .02, flatShading: true, envMapIntensity: 2.1, emissive: 0xdfe8f4, emissiveIntensity: .1 }));
 export const lens = () => once('lens', () => new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0, transparent: true, opacity: .13, clearcoat: 1, clearcoatRoughness: 0, envMapIntensity: 1.1, depthWrite: false }));
 export const glass = () => once('glass', () => new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0, transparent: true, opacity: .045, clearcoat: 1, clearcoatRoughness: 0, envMapIntensity: .8, depthWrite: false }));
 
@@ -246,27 +245,42 @@ export function jewel(r = .5) { return group(cyl(r * 1.45, .14, polish('gold'), 
 export function screw(r = .5, h = .24, m = polish()) { const s = at3(mesh(new THREE.BoxGeometry(r * 1.9, r * .24, .06), matte(0x08090a, .8)), 0, 0, h / 2 + .01, rnd() * PI); return group(lathe([[r, -h / 2], [r, h / 2 - .06], [r - .06, h / 2], [0, h / 2]], m, 28), s); }
 export function spiral(r0, r1, turns, z, m, wire = .024) { const p = []; for (let k = 0; k <= turns * 40; k++) { const t = k / (turns * 40), a = t * turns * TAU, r = lerp(r0, r1, t); p.push(new THREE.Vector3(cos(a) * r, sin(a) * r, z)); } return mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(p), turns * 44, wire, 4, false), m); }
 export function balanceWheel(r, m = polish('gold')) { const g = group(lathe([[r, -.2], [r, .2], [r - .3, .2], [r - .3, -.2]], m, 72)); for (let i = 0; i < 3; i++) g.add(at3(plate(bar(.3, r - .1), -.08, .16, [m, m], { bevel: .03 }), sin(i / 3 * TAU) * (r - .1) / 2, cos(i / 3 * TAU) * (r - .1) / 2, 0, -i / 3 * TAU)); for (let i = 0; i < 6; i++) { const a = (i + .5) / 6 * TAU, s = cyl(.17, .3, m, 12); s.rotation.set(0, PI / 2, 0); g.add(at3(group(s), cos(a) * (r + .08), sin(a) * (r + .08), 0, a)); } return g; }
-const striped = () => once('striped', () => { // Geneva stripes, by normals
-  const c = canvas(512), g = c.getContext('2d'); for (let i = 0; i < 4; i++) { const q = g.createLinearGradient(0, i * 128, 0, i * 128 + 128); q.addColorStop(0, '#303030'); q.addColorStop(.92, '#f0f0f0'); q.addColorStop(1, '#303030'); g.fillStyle = q; g.fillRect(0, i * 128, 512, 128); }
-  return mat({ color: 0xd9dbde, metalness: 1, roughness: .2, normalMap: normalsFrom(c, 5, { repeat: [1 / 9, 1 / 9] }), anisotropy: .5 });
+const striped = () => once('striped', () => { // Geneva stripes: each band is dressed at its own angle, so one is bright where the next is dark
+  const c = canvas(512), h = canvas(512), g = c.getContext('2d'), q = h.getContext('2d');
+  for (let y = 0; y < 512; y++) { const u = y % 128 / 128, v = 150 + 92 * u | 0, z = 40 + 170 * u ** 1.4 | 0; g.fillStyle = `rgb(${v},${v},${v + 2})`; g.fillRect(0, y, 512, 1); q.fillStyle = `rgb(${z},${z},${z})`; q.fillRect(0, y, 512, 1); }
+  for (let i = 0; i < 1500; i++) { const y = rnd() * 512, k = rnd() * 40 - 20 | 0; g.fillStyle = `rgba(${200 + k},${200 + k},${200 + k},.28)`; g.fillRect(rnd() * 512 - 200, y, 420, 1); }
+  const rep = [1 / 8, 1 / 8]; return mat({ color: 0xdfe1e4, metalness: 1, roughness: .27, map: toTex(c, { repeat: rep }), normalMap: normalsFrom(h, 7, { repeat: rep }), anisotropy: .4 });
 });
-const pearled = () => once('pearled', () => { const c = canvas(512), g = c.getContext('2d'); g.fillStyle = '#808080'; g.fillRect(0, 0, 512, 512); for (let y = 0; y < 512; y += 32) for (let x = 0; x < 512; x += 32) { const q = g.createRadialGradient(x + 16, y + 16, 1, x + 16, y + 16, 22); q.addColorStop(0, '#b8b8b8'); q.addColorStop(.8, '#5a5a5a'); q.addColorStop(1, 'rgba(90,90,90,0)'); g.fillStyle = q; g.fillRect(x - 8, y - 8, 48, 48); } return mat({ color: 0xc6c8cc, metalness: 1, roughness: .27, normalMap: normalsFrom(c, 2.2, { repeat: [1 / 7, 1 / 7] }) }); });
+const pearled = () => once('pearled', () => { // perlage: overlapping turned spots
+  const c = canvas(512), g = c.getContext('2d'); g.fillStyle = '#808080'; g.fillRect(0, 0, 512, 512); const spot = (x, y) => { g.save(); g.beginPath(); g.arc(x, y, 40, 0, TAU); g.clip(); g.fillStyle = '#8c8c8c'; g.fillRect(x - 40, y - 40, 80, 80); g.lineWidth = 1.4; for (let r = 39; r > 1; r -= 3) { const v = 110 + rnd() * 70 | 0; g.strokeStyle = `rgb(${v},${v},${v})`; g.beginPath(); g.arc(x, y, r, 0, TAU); g.stroke(); } g.restore(); };
+  for (let y = 0; y <= 576; y += 64) for (let x = 0; x <= 576; x += 64) spot(x, y); return mat({ color: 0xb6b9be, metalness: 1, roughness: .3, normalMap: normalsFrom(c, 1.6, { repeat: [1 / 8, 1 / 8] }) }); });
 export { striped, pearled };
 // A self-winding or hand-wound movement seen from the back, turning: a schematic, not a maker's calibre.
-export function movement(R, { rotor = 'gold', z = 0, beat = 4, chrono = false, front = null } = {}) {
-  const g = group(), st = striped(), P = polish(), G = polish('gold'), back = group(); back.rotation.y = PI; g.add(plate(circlePts(R, 120), -.9, 1.4, [front || pearled(), P], { bevel: .15 }), back); g.position.z = z;
-  const b = (pts, zz = .9) => back.add(plate(chaikin(pts, 2), zz, .75, [st, P], { bevel: .16, segs: 2, dir: 'x' }));
-  const k = R / 14; const S = l => l.map(([x, y]) => V2(x * k, y * k));
+export function movement(R, { rotor = 'gold', z = 0, beat = 4, chrono = false, front = null, flat = 1 } = {}) {
+  const g = group(), st = striped(), P = polish(), G = polish('gold'), back = group(); back.rotation.y = PI; g.add(plate(circlePts(R, 120), -.9, 1.4, [front || pearled(), P], { bevel: .15 }), back); g.position.z = z; g.scale.z = flat;
+  const b = (pts, zz = .9) => back.add(plate(chaikin(pts, 3), zz, .8, [st, P], { bevel: .24, segs: 3, dir: 'x' }));
+  const k = R / 14, gem = (x, y, z, r = .5) => back.add(at3(group(lathe([[r * 1.75, 0], [r * 1.6, .1], [r * 1.05, .1], [r, -.05]], G, 36), at3(jewel(r), 0, 0, -.12)), x * k, y * k, z)), S = l => l.map(([x, y]) => V2(x * k, y * k));
   b(S([[-13, -1], [-12.4, 5], [-8, 10.5], [-1, 13.2], [3.4, 12.6], [3, 7], [-2, 3.4], [-4, -1]]));
   b(S([[4.4, 12.4], [9, 10], [12.8, 4.2], [13, 0], [8.4, -.8], [4.6, 2], [4.2, 7]]));
   b(S([[-13, -2.2], [-4.4, -2.2], [-2.8, -5.4], [-6, -8], [-10, -8.8], [-12.4, -5.4]]));
-  b(S([[2.4, -13], [6, -12.6], [8.4, -8.2], [6, -4.8], [3.4, -5.6]]), 1.2); // the balance cock
-  const wheels = [[[-5.4, 6.6], 4.3, 64, .5, .12], [[4.4, 5.2], 3.1, 52, .35, -.35], [[8.2, .2], 2.4, 44, .3, 1], [[3.2, -.6], 2.1, 40, .62, -2.4]].map(([[x, y], r, n, zz, w]) => { const q = pivot(0, gear(r * k, n, G, { h: .22 }), cyl(.3, .9, P, 16)); q.position.set(x * k, y * k, zz + .1); q.userData.w = w; back.add(q); return q; });
-  for (const [x, y] of [[-5.4, 6.6], [4.4, 5.2], [8.2, .2], [-1, 10.4], [-9, -4.6], [5.2, -8.4]]) back.add(at3(jewel(.42), x * k, y * k, 1.68));
-  for (const [x, y] of [[-11, 2.6], [1.8, 11.4], [11.4, 3], [-10.8, -6.8], [5.6, -11.6], [-5, -4]]) back.add(at3(screw(.62, .3, chrono ? blued() : P), x * k, y * k, 1.76));
-  const bal = pivot(0, balanceWheel(3.5 * k)); bal.position.set(1.2 * k, -8.6 * k, .65); const sp = spiral(.35, 1.9 * k, 9, .5, blued()); bal.add(sp); back.add(bal);
+  b(S([[1, -12.9], [6, -12.6], [8.4, -8.2], [5.6, -6.4], [1.4, -7.4], [.2, -8.6], [1.2, -9.8], [3, -10]]), 1.45); // the balance cock, reaching over the wheel
+  if (!front) { // under the dial: the wheels that carry the hands, the winding stem and its levers
+    const on = (o, x, y, z = .9) => g.add(at3(o, x * k, y * k, z)), lev = pts => g.add(plate(chaikin(S(pts), 3), .9, .3, [satin(), P], { bevel: .1, segs: 2 }));
+    on(gear(2.3 * k, 30, G, { h: .24, spokes: 0 }), 0, 0); on(gear(2.9 * k, 48, P, { h: .18, spokes: 5 }), 4.6, 1.6); on(gear(1.5 * k, 20, G, { h: .3, spokes: 0 }), 7.9, -1.2); on(gear(3.6 * k, 62, G, { h: .16, spokes: 6 }), -5, -5.4);
+    lev([[13.4, -.7], [9.6, -.7], [9.6, .7], [13.4, .7]]); lev([[11.6, 1.8], [8.8, 5.6], [5, 7.2], [4.6, 6], [7.6, 4.4], [10, 1.4]]); lev([[-12.6, 2], [-9, 7.6], [-3, 10.6], [-2.6, 9.4], [-7.6, 6.4], [-11, 1.6]]); lev([[3, -12.8], [9, -9.6], [11.6, -5], [10.2, -4.6], [7.6, -8.2], [2.4, -11.2]]);
+    for (const [x, y] of [[6, 6.4], [10.6, 2.6], [-11.4, 2.6], [-3.6, 9.6], [3.6, -11.8], [10.6, -5.6], [-1, -11.6], [-12, -3]]) on(screw(.6, .3, P), x, y, 1.25); for (const [x, y] of [[4.6, 1.6], [-5, -5.4], [-6, 2.4], [1, 7], [.6, -6.6]]) on(jewel(.46), x, y, .95);
+  }
+  const wheels = [[[-5.4, 6.6], 4.3, 64, .5, .12], [[4.4, 5.2], 3.1, 52, .35, -.35], [[8.2, .2], 2.4, 44, .3, 1], [[3.2, -.6], 2.1, 40, .62, -2.4], [[-1.9, -3], 1.5, 15, .7, 5]].map(([[x, y], r, n, zz, w], i) => { const q = pivot(0, gear(r * k, n, i < 4 ? G : P, i < 4 ? { h: .22 } : { h: .18, tooth: .4, rim: .2, spokes: 4 }), cyl(.3, .9, P, 16)); q.position.set(x * k, y * k, zz + .1); q.userData.w = w; back.add(q); return q; });
+  for (const [x, y] of [[-5.4, 6.6], [4.4, 5.2], [8.2, .2], [-1, 10.4], [-9, -4.6]]) gem(x, y, 1.7); gem(1.2, -8.6, 2.25, .55); gem(3.2, -.6, 1.2, .4);
+  for (const [x, y, z] of [[-11, 2.6], [1.8, 11.4], [11.4, 3], [-10.8, -6.8], [6, -11.4, 2.3], [-5, -4], [6.6, 10.4], [-3, 1]]) { const o = at3(screw(.68, .3, chrono ? blued() : P), x * k, y * k, z || 1.76); back.add(at3(lathe([[1.02, .02], [.7, -.02]], P, 32), x * k, y * k, z || 1.72), o); }
+  const bal = pivot(0, balanceWheel(3.7 * k)); bal.position.set(1.2 * k, -8.6 * k, 1.02); const sp = spiral(.35, 1.9 * k, 9, .3, blued()); bal.add(sp); back.add(bal);
   let rot = null;
-  if (rotor) { const m = polish(rotor), a = Array.from({ length: 41 }, (_, i) => PI + i / 40 * PI); rot = pivot(2.35, plate([...a.map(t => V2(cos(t) * (R - .5), sin(t) * (R - .5))), ...a.reverse().map(t => V2(cos(t) * (R - 3.2), sin(t) * (R - 3.2)))], 0, .8, [m, m], { bevel: .14 }), plate([V2(-R + 2, -.6), V2(R - 2, -.6), V2(R - 3, .5), V2(2.4, 2.2), V2(-2.4, 2.2), V2(-R + 3, .5)], .12, .34, [satin(rotor), m], { bevel: .08, holes: [circlePts(1.1, 24), ...[-1, 1].map(s => circlePts(1.5, 24, s * 5.4, .3).map(p => V2(p.x, p.y * .35)))] }), lathe([[1.7, 0], [1.7, .8], [1.4, .95], [.5, .95]], P, 40)); back.add(rot); }
+  if (rotor) { // a heavy rim, brushed and bevelled, engraved with the name of the emirate
+    const m = polish(rotor), f = satin(rotor), arc = (r0, z0, r1, z1, k, t) => { const q = sheet(range(0, k, k).map(j => range(0, 72, 72).map(i => { const a = PI + i / 72 * PI, r = lerp(r0, r1, j / k); return [cos(a) * r, sin(a) * r, lerp(z0, z1, j / k)]; }))); return mesh(grain(q, 'r'), t); }, wing = s => { const x0 = R - 3.5, x1 = R - .5, q = sheet([[[x0 + .2, .9], [x1 - .2, .9]], [[x0, 0], [x1, 0]]].map(r => r.map(([x, z]) => [x * s, 0, z]))); return mesh(s > 0 ? flip(q) : q, m); }, ink = canvas(1024, 160), q = ink.getContext('2d');
+    q.fillStyle = '#2a1c08'; q.font = '700 92px Amiri,serif'; q.textAlign = 'center'; q.textBaseline = 'middle'; for (const x of [180, 512, 844]) q.fillText('عجمان', x, 74); for (const x of [346, 678]) { q.beginPath(); q.arc(x, 84, 7, 0, TAU); q.fill(); }
+    const band = sheet([R - 3, R - .75].map(r => range(0, 60, 60).map(i => { const t = PI + .55 + i / 60 * (PI - 1.1); return [cos(t) * r, sin(t) * r, .925]; }))), uv = []; for (let j = 0; j < 2; j++) for (let i = 0; i <= 60; i++) uv.push(i / 60, j ? 0 : 1); band.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); if (band.attributes.normal.getZ(0) < 0) flip(band);
+    const cutIn = mesh(band, once('cutIn' + rotor, () => mat({ map: toTex(ink), transparent: true, metalness: .6, roughness: .5, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 })));
+    rot = pivot(2.35, arc(R - .7, .9, R - 3.3, .9, 6, f), arc(R - .5, .68, R - .7, .9, 1, m), arc(R - .5, 0, R - .5, .68, 1, m), arc(R - 3.3, .9, R - 3.5, .68, 1, m), arc(R - 3.5, .68, R - 3.5, 0, 1, m), wing(1), wing(-1), cutIn, plate([V2(-R + 2, -.6), V2(R - 2, -.6), V2(R - 3, .5), V2(2.6, 2.3), V2(-2.6, 2.3), V2(-R + 3, .5)], .12, .4, [f, m], { bevel: .12, segs: 2, holes: [circlePts(1.1, 24), ...[-1, 1].map(s => circlePts(1.9, 32, s * 5.6, .32).map(p => V2(p.x, (p.y - .32) * .36 + .42)))] }), lathe([[1.8, 0], [1.8, .7], [1.55, .9], [1.15, .92], [1.1, .8], [.45, .8]], P, 48)); back.add(rot); }
   return { group: g, rotor: rot, tick(t, spin = 0) { for (const q of wheels) q.rotation.z = Math.floor(t * beat * 2) / (beat * 2) * q.userData.w * .6; bal.rotation.z = 2.2 * sin(t * TAU * beat); if (rot) rot.rotation.z = .5 + spin + .12 * sin(t * .5); } };
 }
 

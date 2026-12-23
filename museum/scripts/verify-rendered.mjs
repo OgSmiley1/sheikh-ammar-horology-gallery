@@ -149,6 +149,16 @@ try {
      if(i<5)await page.locator('#vLesson [data-go="1"]').evaluate(e=>e.click());
     }
     await page.keyboard.press('Escape');assert.ok(await page.locator('#vLesson').isHidden(),'Escape closes the lesson');
+    // the loupe draws what is under it, larger; with the lights out the words stay readable and only the lume shines
+    await page.locator('#vLoupe').evaluate(e=>e.click());assert.ok(await page.locator('#vLens').isVisible(),'the loupe is on the watch');
+    const seen=()=>page.locator('#vLens canvas').evaluate(c=>{const d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;let lo=255,hi=0;for(let i=0;i<d.length;i+=4){lo=Math.min(lo,d[i]);hi=Math.max(hi,d[i])}return hi-lo});
+    assert.ok(await seen()>80,'the loupe shows the watch');
+    const place=()=>page.locator('#vLens').evaluate(e=>e.style.transform),was=await place();await page.locator('#vLens').focus();await page.keyboard.press('ArrowDown');assert.notEqual(await place(),was,'the loupe moves by keyboard');
+    await page.keyboard.press('Escape');assert.ok(await page.locator('#vLens').isHidden(),'Escape puts the loupe away');
+    await page.locator('#vNight').evaluate(e=>e.click());await page.waitForFunction(()=>window.__vitrine.night===1,null,{timeout:30000});
+    const faint=await page.locator('#vitrine').evaluate(e=>{const L=s=>{const v=s.match(/[\d.]+/g).slice(0,3).map(x=>{x/=255;return x<=.03928?x/12.92:((x+.055)/1.055)**2.4});return .2126*v[0]+.7152*v[1]+.0722*v[2]},bg=L(getComputedStyle(e).backgroundColor);return['#vMaison','#vTitle','#vRef','#vGlow','.v-worn figcaption','#vRecord'].filter(q=>{const a=L(getComputedStyle(document.querySelector(q)).color);return (Math.max(a,bg)+.05)/(Math.min(a,bg)+.05)<7})});
+    assert.deepEqual(faint,[],'every word holds AAA with the lights out');assert.ok((await page.locator('#vGlow').innerText()).length>10,'the dark is explained');
+    await page.locator('#vNight').evaluate(e=>e.click());await page.waitForFunction(()=>window.__vitrine.night===0,null,{timeout:30000});
    }
    if(route==='/exhibition/'){
     assert.match(await page.locator('#tourRef').innerText(),/6263/);
