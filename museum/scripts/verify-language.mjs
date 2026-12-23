@@ -18,7 +18,6 @@ const all = app + '\n' + pages + '\n' + read('dist/lessons.js');
 // Arabic spelling and register.
 for (const [bad, preferred] of [
   ['السوع', 'الساعات'],
-  ['وللسوع حكاية', 'وللساعات حكاية'],
   ['اقترب من المينا ', 'اقترب من الميناء'],
   ['شخصية المينا ', 'شخصية الميناء'],
   ['من القلائل', 'واحدةٌ من قِلّة'],
@@ -28,7 +27,14 @@ for (const [bad, preferred] of [
 ]) {
   if (all.includes(bad) || JSON.stringify(data).includes(bad)) fail(`language gate: found "${bad}", prefer "${preferred}"`);
 }
-if (!pages.includes('للوقت قدر.<em>وللساعات حكاية.</em>')) fail('language gate: the hero must read «للوقت قدر. وللساعات حكاية.»');
+// The owner's words of 23 Dec 2026: no «حكاية» and no «صناعة / صنعة / حرفة» anywhere a visitor reads.
+{
+  const tired = /حكاي|حكايت|صناعة|صنعة|الصنعة|الحِ?رفة|المهارة الحرفية/, keeper = read('dist/admin/admin.js') + read('dist/vitrine/index.html') + read('dist/hour.js');
+  const found = (all + keeper + JSON.stringify(data)).match(new RegExp(`.{0,30}(?:${tired.source}).{0,20}`));
+  if (found) fail(`language gate: the owner retired this wording: «${found[0]}»`);
+}
+if (!pages.includes('سمو الشيخ عمّار<em>بن حميد النعيمي</em>')) fail('language gate: the home page opens on his name');
+if (!pages.includes('الوقتُ يمضي، والأثرُ يبقى.')) fail('language gate: the hero line must read «الوقتُ يمضي، والأثرُ يبقى.»');
 
 // The haute-horlogerie glossary (owner's brief, 17 Dec 2026): one term per thing, everywhere.
 const ledger = JSON.stringify(data);
@@ -59,7 +65,7 @@ for (const [bad, preferred] of [['Functions', 'Complications'], ['Dual Time / GM
   if (all.includes(bad)) fail(`language gate: found "${bad}", prefer "${preferred}"`);
 for (const required of ['Haute Horlogerie', 'craftsmanship', 'horological heritage', 'Calibre / movement', 'Case material', 'Case dimensions', 'Complications', 'Three timepieces. Three expressions of time.', 'When a moment deserves to last.'])
   if (!all.includes(required)) fail(`language gate: missing "${required}"`);
-for (const required of ['صناعة الساعات الراقية', 'المهارة الحرفية', 'إرث صناعة الساعات', 'التعقيدات', 'العيار / الحركة', 'مادة العلبة', 'أبعاد العلبة', 'الميناء', 'ثلاث قطع. ثلاث لغات للوقت.', 'حين تستحق اللحظة أن تطول.', 'السجل التقني'])
+for (const required of ['التعقيدات', 'العيار / الحركة', 'مادة العلبة', 'أبعاد العلبة', 'الميناء', 'ثلاث قطع. ثلاث لغات للوقت.', 'حين تستحق اللحظة أن تطول.', 'السجل التقني'])
   if (!all.includes(required)) fail(`language gate: missing Arabic "${required}"`);
 
 // The owner's phrase, exactly.

@@ -147,7 +147,15 @@ if (gz('dist/hour.js') / 1024 > 7) fail(`hour.js weighs ${(gz('dist/hour.js') / 
 if (/<audio|new Audio\(|\.(?:mp3|ogg|wav|m4a)\b/i.test(hour + homeDoc)) fail('hour.js: the gongs are synthesised; no sound file and no audio element');
 if ((hour.match(/\bwake\(\)/g) || []).length !== 2 || !/function strike\(\) \{[\s\S]{0,200}wake\(\)/.test(hour) || (hour.match(/[^.]\bstrike\(\)/g) || []).length !== 2 || !/button\.addEventListener\('click', \(\) => ringing \? stop\(\) : strike\(\)\)/.test(hour)) fail('hour.js: sound may start only from the visitor\'s own press');
 const homeSections = (homeDoc.split('<main')[1].match(/<section\b/g) || []).length;
-if (homeSections > 6) fail(`home: ${homeSections} sections; the page was cut to six on 22 Dec 2026, so move something out before adding`);
+if (homeSections > 7) fail(`home: ${homeSections} sections; the page holds seven, so move something out before adding`);
+// The home page is his (owner, 23 Dec 2026): his portrait alone, then his life, then the timepieces.
+{
+  const at = ['class="hero hero-his"', 'id="life"', 'id="light"', 'id="today"', 'id="dialRoom"', 'id="hour"', 'id="rest"'].map(k => homeDoc.indexOf(k));
+  if (at.some((x, i) => x < 0 || (i && x < at[i - 1]))) fail('home: the order is his portrait, his life, then his timepieces');
+  const hero = homeDoc.slice(at[0], at[1]);
+  if ((hero.match(/<img/g) || []).length !== 1 || !hero.includes('/images/sheikh/official/studio-') || /data-watch|assets\/royal/.test(hero)) fail('home: the hero is his official portrait and nothing else');
+  if (/data-watch|assets\/(royal|studio)/.test(homeDoc.slice(at[1], at[2]))) fail('home: no watch stands inside his life');
+}
 // The wall changes with the hour: its text must hold AAA on the wall at noon, at sunset, and under the moonlit lattice.
 {
   const hexLum = c => lumRGB([1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16) / 255)), mix = (a, b, f) => '#' + [1, 3, 5].map(i => Math.round(parseInt(a.slice(i, i + 2), 16) * f + parseInt(b.slice(i, i + 2), 16) * (1 - f)).toString(16).padStart(2, '0')).join('');

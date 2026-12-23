@@ -59,6 +59,9 @@ export const ruby = () => once('ruby', () => mat({ color: 0xc91a4e, roughness: .
 export const lens = () => once('lens', () => new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0, transparent: true, opacity: .13, clearcoat: 1, clearcoatRoughness: 0, envMapIntensity: 1.1, depthWrite: false }));
 export const glass = () => once('glass', () => new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0, transparent: true, opacity: .045, clearcoat: 1, clearcoatRoughness: 0, envMapIntensity: .8, depthWrite: false }));
 
+// what a sapphire gives back: the room itself, faintly, laid over the dial. Black glass, added to the picture.
+export const sheen = () => once('sheen', () => new THREE.MeshPhysicalMaterial({ color: 0x000000, roughness: .015, ior: 1.77, specularIntensity: .32, specularColor: 0xdae6ff, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, userData: { sheen: true } }));
+
 // ————— geometry helpers
 export const mesh = (g, m) => new THREE.Mesh(g, m);
 export const group = (...o) => { const g = new THREE.Group(); if (o.length) g.add(...o); return g; };

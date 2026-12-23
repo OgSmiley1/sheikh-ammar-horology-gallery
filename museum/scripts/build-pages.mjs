@@ -7,7 +7,6 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { SITE, ROUTES } from './site.mjs';
-import { HERO_SLIDES } from './hero-slides.mjs';
 import { readFileSync } from 'node:fs';
 
 const dist = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../dist');
@@ -27,7 +26,7 @@ const NAV = [
   ['/collection/', 'المجموعة', 'The Collection'],
   ['/exhibition/', 'المعرض', 'The Exhibition'],
   ['/his-highness/', 'صاحب السمو', 'His Highness'],
-  ['/watchmaking/', 'صناعة الساعات', 'Watchmaking'],
+  ['/watchmaking/', 'أسرار الساعة', 'Watchmaking'],
   ['/vitrine/', 'بين يديك', 'In Your Hands']
 ];
 const arabicDigits = n => String(n).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
@@ -54,7 +53,7 @@ ${rosette('rosette-left')}
 <div class="inner center">
 ${b('p', 'الموكب', 'The Procession', 'class="label"')}
 ${b('h2', 'المجموعة كلّها، على معصمه.', 'The whole collection, on his wrist.', 'class="title" id="processionTitle"')}
-${b('p', 'تمرّ القطع أمامك كما ارتداها سموّه. المس أيّ صورةٍ لتقرأ حكايتها.', 'The pieces pass before you as His Highness wore them. Touch any photograph to read its story.', 'class="body-2" style="margin-inline:auto"')}
+${b('p', 'تمرّ القطع أمامك كما ارتداها سموّه. المس أيّ صورةٍ لتعرفها عن قُرب.', 'The pieces pass before you as His Highness wore them. Touch any photograph to read its story.', 'class="body-2" style="margin-inline:auto"')}
 </div>
 <div class="proc-rows" dir="ltr"><div class="proc-row" id="procRowA"></div><div class="proc-row rev" id="procRowB"></div></div>
 <p class="center proc-foot"><button type="button" class="proc-pause" id="procPause" aria-pressed="false">${b('span', 'إيقاف الموكب', 'Pause the procession')}</button></p>
@@ -136,34 +135,42 @@ ${sheet ? `<dialog class="sheet" id="detail" aria-labelledby="detailTitle">
 }
 
 // ————— Home —————
-// ————— the home hero: a slideshow of His Highness with his pieces —————
-// The official portrait leads (and stays alone under reduced motion). Only the first slide
-// loads with the page; each next one is fetched shortly before it is shown. A diptych is
-// shown whole over its own colour field, so neither His Highness nor the piece is cut, and
-// no text is ever laid over him.
-const ledger = JSON.parse(readFileSync(path.join(dist, 'watches.json'), 'utf8')).watches;
-const heroShow = (() => {
-  const SIZES = '(min-width: 900px) 50vw, 100vw';
-  const slides = HERO_SLIDES.map((sl, i) => {
-    const w = sl.slug && ledger.find(x => x.slug === sl.slug);
-    if (sl.slug && !w) throw new Error(`hero slide ${sl.slug} is not in the ledger`);
-    const altAr = w ? `صاحب السمو الشيخ عمّار بن حميد النعيمي مع ${w.nameAr}` : 'صاحب السمو الشيخ عمّار بن حميد النعيمي';
-    const altEn = w ? `His Highness Sheikh Ammar bin Humaid Al Nuaimi with the ${w.nameEn}` : 'His Highness Sheikh Ammar bin Humaid Al Nuaimi';
-    const [wd, ht] = sl.kind === 'portrait' ? [840, 1280] : [800, 800];
-    const first = i === 0;
-    const img = first
-      ? `<img class="slide" src="${sl.src}" srcset="${sl.webp}" sizes="${SIZES}" alt="${altAr}" data-alt-ar="${altAr}" data-alt-en="${esc(altEn)}" width="${wd}" height="${ht}" fetchpriority="high">`
-      : `<img class="slide" src="${sl.ambient}" data-src="${sl.src}" data-srcset="${sl.webp}" sizes="${SIZES}" alt="${altAr}" data-alt-ar="${altAr}" data-alt-en="${esc(altEn)}" width="${wd}" height="${ht}" decoding="async">`;
-    return `<div class="royal-hero-slide ${sl.kind}${first ? ' is-active' : ''}"${first ? '' : ' aria-hidden="true"'} data-slug="${sl.slug || ''}" data-name-ar="${w ? esc(w.nameAr) : ''}" data-name-en="${w ? esc(w.nameEn) : ''}">`
-      + `<img class="ambient" src="${sl.ambient}" alt="" aria-hidden="true">`
-      + `<picture><source type="image/avif" ${first ? 'srcset' : 'data-srcset'}="${sl.avif}" sizes="${SIZES}">${img}</picture></div>`;
-  }).join('\n');
-  const dots = HERO_SLIDES.map((_, i) => `<i${i ? '' : ' class="on"'}></i>`).join('');
-  return `<figure class="hero-media royal-hero-slideshow" id="heroShow" aria-roledescription="carousel" aria-label="صاحب السمو مع مقتنياته" data-label-ar="صاحب السمو مع مقتنياته" data-label-en="His Highness with his timepieces">
-${slides}
-<figcaption class="hero-caption"><button type="button" class="hero-piece" id="heroPiece" hidden></button><span class="hero-dots" aria-hidden="true">${dots}</span><button type="button" class="hero-pause" id="heroPause" aria-pressed="false">${b('span', 'إيقاف العرض', 'Pause')}</button></figcaption>
-</figure>`;
-})();
+// His official photographs (build_official_media.py): sizes, never retouched, credited to his own site
+const official = (name, widths, w, h, ar, en, sizes, extra = 'loading="lazy" decoding="async"') => {
+  const s = `/images/sheikh/official/${name}`;
+  return `<picture><source type="image/avif" srcset="${widths.map(x => `${s}-${x}.avif ${x}w`).join(', ')}" sizes="${sizes}"><source type="image/webp" srcset="${widths.slice(1).map(x => `${s}-${x}.webp ${x}w`).join(', ')}" sizes="${sizes}"><img src="${s}-${widths[1]}.webp" alt="${ar}" data-alt-ar="${ar}" data-alt-en="${en}" width="${w}" height="${h}" ${extra}></picture>`;
+};
+
+// ————— The home page is his (owner, 23 Dec 2026): his portrait, his life, then his timepieces —————
+// One photograph, alone, and no text over it. The same studio wall runs on behind the words.
+const homeHero = `<section class="hero hero-his" aria-labelledby="heroTitle">
+<figure class="hero-media">${official('studio', [2000, 1200, 640], 1200, 1472, 'صاحب السمو الشيخ عمّار بن حميد النعيمي', 'His Highness Sheikh Ammar bin Humaid Al Nuaimi', '(min-width: 900px) 56vw, 100vw', 'fetchpriority="high"')}</figure>
+<div class="hero-copy">
+<p class="invite" id="invite" hidden></p>
+${b('p', 'عجمان · الإمارات العربية المتحدة', 'Ajman · United Arab Emirates', 'class="label"')}
+${b('h1', 'سمو الشيخ عمّار<em>بن حميد النعيمي</em>', 'His Highness Sheikh Ammar<em>bin Humaid Al Nuaimi</em>', 'class="display" id="heroTitle"')}
+${b('p', 'ولي عهد عجمان · رئيس المجلس التنفيذي', 'Crown Prince of Ajman · Chairman of the Executive Council', 'class="role"')}
+${b('p', 'الوقتُ يمضي، والأثرُ يبقى.', 'Time passes. What we leave in it remains.', 'class="standfirst"')}
+<p class="hero-ways"><a class="button" href="#life">${b('span', 'سيرة سموّه', 'His life')}</a><a class="link" href="#light">${b('span', 'ساعات سموّه', 'His timepieces')}</a></p>
+</div>
+</section>`;
+// Every fact here is one the His Highness page already carries, with its source, in `timeline`.
+const lifeRoom = `<section class="section his-life" id="life" aria-labelledby="lifeTitle">
+<div class="his-grid">
+<figure class="his-photo reveal"><div class="life-frame">${official('arabian', [1600, 1000, 560], 1000, 1244, 'صاحب السمو مع حصانٍ عربيّ أشهب', 'His Highness with a grey Arabian horse', '(min-width: 900px) 42vw, 92vw')}</div></figure>
+<div class="his-words">
+${b('p', 'سيرة سموّه', 'His life', 'class="label"')}
+${b('h2', 'من عجمان، ولعجمان.', 'From Ajman, for Ajman.', 'class="title" id="lifeTitle"')}
+${b('p', 'وُلد سموّه في عجمان ونشأ فيها، وتعلّم في مدارسها. ثم التحق بالدفعة الأولى من كلية الشرطة، وأكمل تدريبه المتخصص في المملكة المتحدة، قبل أن يتولّى ولاية العهد ورئاسة المجلس التنفيذي.', 'His Highness was born and raised in Ajman, and went to school there. He joined the first cohort of the Police College and completed specialist training in the United Kingdom, before becoming Crown Prince and leading the Executive Council.', 'class="his-text"')}
+${b('p', 'وله مع الخيل والصقور صحبة، ومع الساعات اهتمامٌ تسجّله سيرته الرسمية. وهنا بعضُ ما اجتمع له منها.', 'He keeps the company of horses and falcons, and his official biography records an interest in horology. What he has gathered is shown here.', 'class="his-text"')}
+<a class="link" href="/his-highness/">${b('span', 'السيرة كاملة', 'Read his full biography')}</a>
+</div>
+</div>
+<ol class="his-dates">
+${[[1969, 'المولد', 'Born', 'في عجمان، ٣١ مارس', 'In Ajman, 31 March'], [1993, 'ولاية العهد', 'Crown Prince', 'ولياً لعهد عجمان، ٩ أكتوبر', 'Of Ajman, 9 October'], [2003, 'المجلس التنفيذي', 'Executive Council', 'رئيساً للمجلس التنفيذي للإمارة', 'Chairman of the emirate’s council'], [2024, 'رؤية عجمان ٢٠٣٠', 'Ajman Vision 2030', 'أطلقها سموّه في ٧ مارس', 'Launched on 7 March']].map(([y, ar, en, pAr, pEn]) => `<li class="reveal"><time datetime="${y}" data-year="${y}">${arabicDigits(y)}</time>${b('h3', ar, en)}${b('p', pAr, pEn)}</li>`).join('\n')}
+</ol>
+</section>
+<figure class="his-wide"><div class="life-frame">${official('stallion', [2560, 1600, 800], 1600, 1014, 'صاحب السمو على صهوة حصانٍ أدهم', 'His Highness riding a rearing black horse', '100vw')}</div><figcaption>${b('span', 'الصور من المعرض الرسمي لسموّه', 'Photographs from His Highness’s official gallery')} <a class="link" href="https://www.ammarbinhumaid.ae/en/media-gallery-photos" target="_blank" rel="noopener"><span dir="ltr" lang="en">ammarbinhumaid.ae</span></a></figcaption></figure>`;
 
 // ————— In the light: seven details, as their makers photographed them —————
 // Three stand on the home page; the other four belong to the watchmaking page.
@@ -184,11 +191,14 @@ const lightPic = (n, ar, en) => {
 };
 const lightSection = pick => `<section class="light on-night" id="light" aria-labelledby="lightTitle">
 <div class="inner center light-head">
-${b('p', 'في الضوء', 'In the light', 'class="label"')}
-${b('h2', 'اقترب. الحكاية في التفاصيل.', 'Come closer. The story is in the detail.', 'class="title" id="lightTitle"')}
 ${pick.length === 3
-  ? b('p', 'ثلاث تفاصيل من مجموعة سموّه، كما صوّرتها دورُها.', 'Three details from His Highness’s collection, as their makers photographed them.', 'class="body-2" style="margin-inline:auto"')
-  : b('p', 'أربع تفاصيل من مجموعة سموّه، كما صوّرتها دورُها.', 'Four details from His Highness’s collection, as their makers photographed them.', 'class="body-2" style="margin-inline:auto"')}
+  ? [b('p', 'ساعات سموّه', 'His timepieces', 'class="label"'),
+     b('h2', 'ما اختاره ليبقى.', 'What he chose to keep.', 'class="title" id="lightTitle"'),
+     b('p', 'الوقتُ سِرٌّ ما يُقاسُ بعقربٍ<br>لكنّه في كفِّ عمّارٍ يُصان', 'Time is a secret no hand can measure;<br>in Ammar’s keeping, it is held in trust.', 'class="verse-line"'),
+     b('p', 'أربعٌ وخمسون ساعة من إحدى عشرة داراً. هذه ثلاثٌ منها عن قُرب، كما صوّرتها دورُها.', 'Fifty-four timepieces from eleven maisons. Here are three of them up close, as their makers photographed them.', 'class="body-2" style="margin-inline:auto"')].join('\n')
+  : [b('p', 'في الضوء', 'In the light', 'class="label"'),
+     b('h2', 'كلّما اقتربت، رأيت أكثر.', 'The closer you look, the more you see.', 'class="title" id="lightTitle"'),
+     b('p', 'أربع تفاصيل من مجموعة سموّه، كما صوّرتها دورُها.', 'Four details from His Highness’s collection, as their makers photographed them.', 'class="body-2" style="margin-inline:auto"')].join('\n')}
 </div>
 <ol class="light-scenes">
 ${pick.map(n => [n, ...LIGHT[n - 1]]).map(([n, slug, maker, ar, en, pAr, pEn]) => `<li class="light-scene"><div class="light-pic">${lightPic(n, ar, en)}</div>
@@ -262,22 +272,10 @@ const home = shell({
   page: 'home', route: '/',
   titleAr: 'الشيخ عمّار بن حميد النعيمي | مجموعة الساعات',
   titleEn: 'Sheikh Ammar bin Humaid Al Nuaimi | The Horological Collection',
-  descAr: 'مجموعة ساعات صاحب السمو الشيخ عمّار بن حميد النعيمي، ولي عهد عجمان.',
-  main: `<section class="hero" aria-labelledby="heroTitle">
-${heroShow}
-<div class="hero-copy">
-<svg class="hero-ring" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="98" pathLength="1"/></svg>
-<p class="invite" id="invite" hidden></p>
-${b('p', 'عجمان · الإمارات العربية المتحدة', 'Ajman · United Arab Emirates', 'class="label"')}
-${b('h1', 'للوقت قدر.<em>وللساعات حكاية.</em>', 'Time has its measure.<em>Every timepiece, its story.</em>', 'class="display" id="heroTitle"')}
-${b('p', 'الوقتُ سِرٌّ ما يُقاسُ بعقربٍ<br>لكنّه في كفِّ عمّارٍ يُصان', 'Time is a secret no hand can measure;<br>in Ammar’s keeping, it is held in trust.', 'class="hero-verse"')}
-${b('p', 'مجموعة ساعات صاحب السمو الشيخ عمّار بن حميد النعيمي، ولي عهد عجمان — حيث يُحتفى بالصنعة، ويُحفظ الوقت.', 'The horological collection of His Highness Sheikh Ammar bin Humaid Al Nuaimi, Crown Prince of Ajman — where craft is honoured and time is kept.', 'class="standfirst"')}
-<a class="button" href="/collection/">${b('span', 'اكتشف المجموعة', 'Discover the collection')}</a>
-<span class="scroll-cue" aria-hidden="true"></span>
-</div>
-</section>
+  descAr: 'صاحب السمو الشيخ عمّار بن حميد النعيمي، ولي عهد عجمان: سيرته، وساعاته.',
+  main: `${homeHero}
 
-${hourSection}
+${lifeRoom}
 
 ${lightSection([3, 4, 6])}
 
@@ -321,6 +319,8 @@ ${b('p', 'كلّ خطٍّ على هذا الميناء ساعةٌ من المج�
 <p class="center dial-all"><a class="button" href="/collection/">${b('span', 'المجموعة كاملة', 'The full collection')}</a></p>
 </section>
 
+${hourSection}
+
 ${restSection}`
 });
 
@@ -328,7 +328,7 @@ ${restSection}`
 // taken from the piece's own ledger record; no prices, by the collection's discretion.
 const STORY = [
   ['rolex-daytona-6263-quraysh-hawk', 'رولكس · دايتونا 6263', 'Rolex · Daytona 6263', 'الصقر', 'The hawk',
-    'تبدأ الحكاية برمزٍ يعرفه أهل الخليج قبل أن يعرفوا الساعات: صقر قريش، مستقرٌّ بين عدّادات دايتونا الكلاسيكية. التكوين المألوف يبقى متزناً، لكن حضوره يصبح مختلفاً — كأن الميناء صار شارةً لا أداةً لقياس الوقت فحسب.',
+    'البداية رمزٌ يعرفه أهل الخليج قبل أن يعرفوا الساعات: صقر قريش، مستقرٌّ بين عدّادات دايتونا الكلاسيكية. التكوين المألوف يبقى متزناً، لكن حضوره يصبح مختلفاً — كأن الميناء صار شارةً لا أداةً لقياس الوقت فحسب.',
     'The story begins with an emblem the Gulf knew long before it knew watches: the Quraysh hawk, settled among the counters of a classical Daytona. The familiar composition keeps its balance, yet its presence changes — the dial becomes an insignia, not only an instrument.'],
   ['rolex-6100-chinese-dragon-cloisonne', 'رولكس · 6100', 'Rolex · 6100', 'التنين', 'The dragon',
     'ثم ينتقل النظر إلى الفن الزخرفي: أسلاكٌ من الذهب ترسم هيئة التنين أولاً، ثم تمنحه المينا المقصوصة (كلوازونيه) ألوانه. في علبةٍ بقطر ٣٤ مم يلتقي فن «غراند فو» بالميكانيكا — لقاءٌ نادرٌ لا يتكرر كثيراً.',
@@ -340,7 +340,7 @@ const STORY = [
     'عند جورن يهدأ الإيقاع: أخضر اليشم الطبيعي يجاور قفص التوربيون في تكوين خاص. عمق الحجر يقابل انتظام الحركة، فتلتقي الأرض والآلة على ميناءٍ واحد.',
     'With Journe the rhythm slows: natural green jade sits beside the tourbillon cage in a special configuration. The depth of the stone answers the regularity of the movement — earth and machine on one dial.'],
   ['patek-philippe-world-time-5230g-013-manama', 'باتيك فيليب · 5230G-013', 'Patek Philippe · 5230G-013', 'المنامة', 'Manama',
-    'وتنتهي الحكاية حيث بدأت: في الخليج. على حلقة مدن التوقيت العالمي تظهر المنامة بين عواصم العالم — لمسةٌ خليجية داخل عرضٍ يجمع مناطق الأرض في نظرة واحدة.',
+    'والختام حيث كانت البداية: في الخليج. على حلقة مدن التوقيت العالمي تظهر المنامة بين عواصم العالم — لمسةٌ خليجية داخل عرضٍ يجمع مناطق الأرض في نظرة واحدة.',
     'And the story ends where it began: in the Gulf. On the world-time city ring, Manama appears among the capitals — a Gulf touch within a display that gathers the earth’s time zones in a single glance.']
 ];
 // ————— Collection —————
@@ -356,7 +356,7 @@ const collection = shell({
 ${b('p', 'المجموعة', 'The Collection', 'class="label"')}
 ${b('h1', 'للنفائس تفاصيلها.', 'Distinction is in the details.', 'class="display" id="collectionTitle"')}
 <span class="rule" aria-hidden="true"></span>
-${b('p', 'أربعٌ وخمسون ساعة من إحدى عشرة داراً، امتدّت عبر أكثر من ثمانية عقود — كلٌّ منها في صورةٍ لصاحب السمو مرتديًا إياها، ولكلٍّ منها حكايتُها.', 'Fifty-four timepieces from eleven maisons, spanning more than eight decades — each shown on the wrist of His Highness, each with a story of its own.', 'class="lede"')}
+${b('p', 'أربعٌ وخمسون ساعة من إحدى عشرة داراً، امتدّت عبر أكثر من ثمانية عقود — كلٌّ منها في صورةٍ لصاحب السمو مرتديًا إياها، ولكلٍّ منها مقامُها.', 'Fifty-four timepieces from eleven maisons, spanning more than eight decades — each shown on the wrist of His Highness, each with a story of its own.', 'class="lede"')}
 </section>
 <section class="films on-night" id="films" aria-labelledby="filmsTitle">
 <div class="inner center">
@@ -369,9 +369,9 @@ ${b('h2', 'المجموعة بعدسة الإعلام.', 'The collection, throug
 </section>
 <section class="section story" id="story" aria-labelledby="storyTitle">
 <div class="inner center">
-${b('p', 'حكاية المجموعة', 'The story of the collection', 'class="label"')}
-${b('h2', 'لكل ساعةٍ رمزها. ولكل رمزٍ حكايتُه.', 'Each watch, its emblem. Each emblem, its story.', 'class="title" id="storyTitle"')}
-${b('p', 'لا تُروى المجموعة بالأرقام، بل بالرموز التي تحملها: صقرٌ وتنين، وحصانٌ وحجرٌ كريم، ومدينةٌ خليجية على ميناء يجمع العالم.', 'A collection is not told in figures, but in the emblems it carries: a hawk and a dragon, a horse and a stone, and a Gulf city on a dial that gathers the world.', 'class="body-2" style="margin-inline:auto"')}
+${b('p', 'رموز المجموعة', 'The emblems of the collection', 'class="label"')}
+${b('h2', 'لكلّ ساعةٍ رمز. ولكلّ رمزٍ معنى.', 'Each watch, its emblem. Each emblem, its meaning.', 'class="title" id="storyTitle"')}
+${b('p', 'لا تُعرف المجموعة بالأرقام، بل بالرموز التي تحملها: صقرٌ وتنين، وحصانٌ وحجرٌ كريم، ومدينةٌ خليجية على ميناء يجمع العالم.', 'A collection is not told in figures, but in the emblems it carries: a hawk and a dragon, a horse and a stone, and a Gulf city on a dial that gathers the world.', 'class="body-2" style="margin-inline:auto"')}
 </div>
 <ol class="story-chapters">
 ${STORY.map(([slug, nAr, nEn, hAr, hEn, pAr, pEn], i) => `<li class="chapter reveal">
@@ -462,14 +462,8 @@ const timeline = [
   [2026, 'برنامج عجمان للذكاء الاصطناعي', 'Ajman Artificial Intelligence Programme', '١٣ مايو — إطلاق البرنامج لتطوير الخدمات والقرار الحكومي، مع استهداف مئة مبادرة للذكاء الاصطناعي.', '13 May — launched to advance public services and government decisions, targeting one hundred AI initiatives.', ['https://www.wam.ae/en/article/c06xcpu-ammar-bin-humaid-chairs-executive-council-meeting', 'وكالة أنباء الإمارات', 'Emirates News Agency']],
   [2026, 'أجندة بلدية عجمان للمشاريع الثلاثين', 'Ajman Municipality AM30x30 Agenda', '٧ يوليو — إطلاق ثلاثين مشروعاً ضمن خمس حزم، بقيمة إجمالية ١٫٨ مليار درهم، لتطوير البنية التحتية وجودة الحياة.', '7 July — thirty projects in five packages, worth AED 1.8 billion in total, for infrastructure and quality of life.', ['https://www.wam.ae/en/article/c13o6u0-ammar-bin-humaid-launches-ajman-municipality', 'وكالة أنباء الإمارات', 'Emirates News Agency']]
 ];
-// His official photographs (build_official_media.py): sizes, never retouched, credited to his own site
-const official = (name, widths, w, h, ar, en, sizes, extra = 'loading="lazy" decoding="async"') => {
-  const s = `/images/sheikh/official/${name}`;
-  return `<picture><source type="image/avif" srcset="${widths.map(x => `${s}-${x}.avif ${x}w`).join(', ')}" sizes="${sizes}"><source type="image/webp" srcset="${widths.slice(1).map(x => `${s}-${x}.webp ${x}w`).join(', ')}" sizes="${sizes}"><img src="${s}-${widths[1]}.webp" alt="${ar}" data-alt-ar="${ar}" data-alt-en="${en}" width="${w}" height="${h}" ${extra}></picture>`;
-};
 const life = [
   ['falcon', [1600, 1000, 560], 1000, 1244, 'الصقارة', 'Falconry', 'صاحب السمو يحمل صقراً تحت سماءٍ غائمة', 'His Highness with a falcon under a clouded sky'],
-  ['arabian', [1600, 1000, 560], 1000, 1244, 'الخيل العربية', 'The Arabian horse', 'صاحب السمو مع حصانٍ عربيّ أشهب', 'His Highness with a grey Arabian horse'],
   ['snow', [1179, 800, 480], 800, 922, 'خلف العدسة', 'Behind the lens', 'صاحب السمو يحمل آلة تصوير بين الجبال الثلجية', 'His Highness with a camera among snow-covered mountains'],
   ['camel', [1179, 800, 480], 800, 1000, 'في البرّ', 'In the desert', 'صاحب السمو مع جملٍ في الصحراء', 'His Highness with a camel in the desert']
 ];
@@ -478,9 +472,8 @@ const lifeSection = `<section class="life night" aria-labelledby="lifeTitle">
 ${b('p', 'بعيداً عن الميناء', 'Beyond the dial', 'class="label"')}
 ${b('h2', 'حياةٌ أوسع من أن تُقاس بساعة.', 'A life wider than any watch can measure.', 'class="title" id="lifeTitle"')}
 </div>
-<figure class="life-wide"><div class="life-frame">${official('stallion', [2560, 1600, 800], 1600, 1014, 'صاحب السمو على صهوة حصانٍ أدهم', 'His Highness riding a rearing black horse', '100vw')}</div><figcaption>${b('span', 'الفروسية', 'Horsemanship')}</figcaption></figure>
 <div class="life-grid">
-${life.map(([n, ws, w, h, ar, en, altAr, altEn]) => `<figure class="life-${n} reveal"><div class="life-frame">${official(n, ws, w, h, altAr, altEn, '(max-width: 700px) 92vw, 46vw')}</div><figcaption>${b('span', ar, en)}</figcaption></figure>`).join('\n')}
+${life.map(([n, ws, w, h, ar, en, altAr, altEn]) => `<figure class="life-${n} reveal"><div class="life-frame">${official(n, ws, w, h, altAr, altEn, '(max-width: 760px) 92vw, 31vw')}</div><figcaption>${b('span', ar, en)}</figcaption></figure>`).join('\n')}
 </div>
 <p class="life-credit">${b('span', 'الصور من المعرض الرسمي لسموّه', 'Photographs from His Highness’s official gallery')} <a class="link" href="https://www.ammarbinhumaid.ae/en/media-gallery-photos" target="_blank" rel="noopener"><span dir="ltr" lang="en">ammarbinhumaid.ae</span></a></p>
 </section>`;
@@ -489,7 +482,7 @@ const highness = shell({
   titleAr: 'صاحب السمو | الشيخ عمّار بن حميد النعيمي', titleEn: 'His Highness | Sheikh Ammar bin Humaid Al Nuaimi',
   descAr: 'سيرة صاحب السمو الشيخ عمّار بن حميد النعيمي، ولي عهد عجمان ورئيس المجلس التنفيذي.',
   main: `<section class="portrait-hero" id="biography" aria-labelledby="bioTitle">
-<figure>${official('studio', [2000, 1200, 640], 1200, 1472, 'صاحب السمو الشيخ عمّار بن حميد النعيمي', 'His Highness Sheikh Ammar bin Humaid Al Nuaimi', '(max-width: 979px) 100vw, 50vw', 'fetchpriority="high"')}</figure>
+<figure><picture><source type="image/avif" srcset="/images/sheikh/v/sheikh-portrait-1-420.avif 420w, /images/sheikh/v/sheikh-portrait-1-840.avif 840w" sizes="(max-width: 979px) 100vw, 50vw"><img src="/images/sheikh/sheikh-portrait-1.webp" srcset="/images/sheikh/v/sheikh-portrait-1-420.webp 420w, /images/sheikh/sheikh-portrait-1.webp 840w" sizes="(max-width: 979px) 100vw, 50vw" alt="صاحب السمو الشيخ عمّار بن حميد النعيمي" data-alt-ar="صاحب السمو الشيخ عمّار بن حميد النعيمي" data-alt-en="His Highness Sheikh Ammar bin Humaid Al Nuaimi" width="840" height="1280" fetchpriority="high"></picture></figure>
 <div class="words">
 ${b('p', 'صاحب السمو', 'His Highness', 'class="label"')}
 ${b('h1', 'سمو الشيخ عمّار<br>بن حميد النعيمي', 'His Highness Sheikh Ammar<br>bin Humaid Al Nuaimi', 'class="display" id="bioTitle"')}
@@ -515,7 +508,7 @@ ${b('h2', 'مكانٌ، وسيرة، وشغفٌ يدوم.', 'A place. A life. A 
 <div class="records">
 <article><span class="index" aria-hidden="true">01</span>${b('h3', 'التعلّم والخدمة', 'Learning and service')}${b('p', 'من مدارس عجمان إلى الدفعة الأولى من كلية الشرطة، ثم التدريب المتخصص في المملكة المتحدة؛ محطاتٌ تسبق مسيرة سموّه في الخدمة العامة.', 'Schools in Ajman, the inaugural Police College cohort, then specialist training in the United Kingdom: an education preceding a life of public service.')}</article>
 <article><span class="index" aria-hidden="true">02</span>${b('h3', 'إرثٌ حيّ', 'A living heritage')}${b('p', 'تُوثّق السيرة الرسمية اهتمام سموّه بالفروسية والصقارة؛ حضورٌ للتراث الإماراتي في الممارسة، إلى جانب اهتمامه بالرياضة المعاصرة.', 'The official biography records his interest in horsemanship and falconry: Emirati heritage in practice, alongside contemporary sport.')}</article>
-<article><span class="index" aria-hidden="true">03</span>${b('h3', 'عينٌ على الحِرفة', 'An eye for craft')}${b('p', 'وتسجّل السيرة ذاتها اهتمامه بصناعة الساعات والمهارة الحرفية. من هنا تعبر الزيارة إلى الميناء والحركة، والتفاصيل التي تمنح كل قطعة هويتها. ذائقةٌ يعرفها هواة الصنعة ويقدّرونها.', 'The same biography records an interest in horology and craftsmanship. From here the visit continues through dials, movements and the details that give each timepiece its identity. A discernment that connoisseurs of the craft recognise.')}</article>
+<article><span class="index" aria-hidden="true">03</span>${b('h3', 'عينٌ تعرف الإتقان', 'An eye for craft')}${b('p', 'وتسجّل السيرة ذاتها اهتمامه بالساعات وبدقّة العمل فيها. ومن هنا تمضي الزيارة إلى الميناء والحركة، وإلى التفاصيل التي تمنح كلّ ساعةٍ هويتها. ذائقةٌ يعرفها أهل الخبرة ويقدّرونها.', 'The same biography records an interest in horology and craftsmanship. From here the visit continues through dials, movements and the details that give each timepiece its identity. A discernment that connoisseurs of the craft recognise.')}</article>
 </div>
 </section>
 <section class="section white" aria-labelledby="milestonesTitle">
@@ -711,13 +704,13 @@ const PART_HINT = ['المس أيّ اسمٍ على الساعة.<em>تقترب 
   'Touch any name on the watch.<em>It comes closer and tells you what it does. Drag to turn the watch; pinch to zoom.</em>'];
 const watchmaking = shell({
   page: 'watchmaking', route: '/watchmaking/',
-  titleAr: 'صناعة الساعات | الشيخ عمّار بن حميد النعيمي', titleEn: 'Watchmaking | Sheikh Ammar bin Humaid Al Nuaimi',
-  descAr: 'فن صناعة الساعات — دليل ثنائي اللغة إلى تشريح الساعة والتعقيدات وقراءة السجل التقني.',
+  titleAr: 'أسرار الساعة | الشيخ عمّار بن حميد النعيمي', titleEn: 'Watchmaking | Sheikh Ammar bin Humaid Al Nuaimi',
+  descAr: 'أسرار الساعة — دليلٌ بلغتين إلى أجزائها وتعقيداتها، وإلى قراءة سجلّها التقني.',
   main: `<section class="craft-hero on-night" aria-labelledby="craftTitle">
 <canvas class="dust" id="tmDust" aria-hidden="true"></canvas>
 <div class="craft-words">
-${b('p', 'فن صناعة الساعات', 'The Art of Watchmaking', 'class="label"')}
-${b('h1', 'حيث يصير الوقتُ صنعةً.', 'Where time becomes craft.', 'class="display" id="craftTitle"')}
+${b('p', 'أسرار الساعة', 'The Art of Watchmaking', 'class="label"')}
+${b('h1', 'تحت الزجاج، قلبٌ ينبض.', 'Where time becomes craft.', 'class="display" id="craftTitle"')}
 <p class="craft-manifesto" data-ar="واحدةٌ من قِلّة." data-en="One of not many">واحدةٌ من قِلّة.</p>
 ${b('p', 'كيف تعمل الساعة، بكلماتٍ سهلة. أدِرها، وافتحها، والمس أيّ جزءٍ منها لتعرف اسمه وما يفعله.', 'How a watch works, in plain words. Turn it, open it, and touch any part to learn its name and what it does.', 'class="body-2"')}
 <a class="link" href="#anatomy">${b('span', 'تعرّف على أجزاء الساعة', 'Meet the parts of a watch')}<span aria-hidden="true">↓</span></a>
@@ -734,7 +727,7 @@ ${timeMachineSVG}
 <div class="era-cards" id="eraCards" aria-live="polite"></div>
 </section>
 ${journeySection}
-<nav class="chapters" aria-label="فصول فن صناعة الساعات" data-label-ar="فصول فن صناعة الساعات" data-label-en="Watchmaking chapters">
+<nav class="chapters" aria-label="فصول أسرار الساعة" data-label-ar="فصول أسرار الساعة" data-label-en="Watchmaking chapters">
 <a href="#anatomy">${b('span', '٠١', '01', 'aria-hidden="true"')}${b('b', 'أجزاء الساعة', 'The parts')}</a>
 <a href="#complications">${b('span', '٠٢', '02', 'aria-hidden="true"')}${b('b', 'التعقيدات', 'Complications')}</a>
 <a href="#technical-record">${b('span', '٠٣', '03', 'aria-hidden="true"')}${b('b', 'السجل التقني', 'The technical record')}</a>
@@ -776,7 +769,7 @@ ${anatomy.map(([ar, en, pAr, pEn, part], i) => `<article><button type="button" c
 <div class="inner center">
 ${b('p', '٠٢ · التعقيدات والآليات', '02 · Complications & mechanisms', 'class="label"')}
 ${b('h2', 'حين تعرف الساعة أكثر من الوقت.', 'When a watch knows more than the time.', 'class="title" id="complicationsTitle"')}
-${b('p', 'في صناعة الساعات الراقية، «التعقيد» هو كلّ ما تفعله الساعة فوق عرض الوقت: تقيس سباقاً، أو تعرف أيام الشهر، أو تُسمعك الساعة في الظلام. ومعها هنا التوربيون، وهو آليةٌ تخدم الدقّة.', 'In Haute Horlogerie, a “complication” is anything a watch does beyond showing the time: it times a race, knows the length of the month, or tells you the hour in the dark. The tourbillon is here too, as a mechanism that serves precision.', 'class="body-2" style="margin-inline:auto"')}
+${b('p', 'عند كبار الدور، «التعقيد» هو كلّ ما تفعله الساعة فوق عرض الوقت: تقيس سباقاً، أو تعرف أيام الشهر، أو تُسمعك الساعة في الظلام. ومعها هنا التوربيون، وهو آليةٌ تخدم الدقّة.', 'In Haute Horlogerie, a “complication” is anything a watch does beyond showing the time: it times a race, knows the length of the month, or tells you the hour in the dark. The tourbillon is here too, as a mechanism that serves precision.', 'class="body-2" style="margin-inline:auto"')}
 </div>
 <nav class="complication-index" aria-label="اختر تعقيداً" data-label-ar="اختر تعقيداً" data-label-en="Choose a complication">
 ${complications.map(([id, , ar, en]) => b('a', ar, en, `href="#complication-${id}"`)).join('')}
@@ -808,7 +801,7 @@ ${records.map(([ar, en, dAr, dEn]) => `<div>${b('dt', ar, en)}${b('dd', dAr, dEn
 <div class="inner center">
 ${b('p', 'مختاراتٌ من المجموعة', 'Selected from the collection', 'class="label"')}
 ${b('h2', 'ثلاث قطع. ثلاث لغات للوقت.', 'Three timepieces. Three expressions of time.', 'class="title" id="featuredTitle"')}
-${b('p', 'شخصية الميناء، وذكاء الحركة، وحضور التصميم — ثلاث قراءات في المهارة الحرفية وإرث صناعة الساعات.', 'Dial character, mechanical ingenuity and presence of design — three readings of craftsmanship and horological heritage.', 'class="body-2" style="margin-inline:auto"')}
+${b('p', 'شخصية الميناء، وذكاء الحركة، وحضور التصميم. ثلاث ساعات، ولكلٍّ منها ما يميّزها.', 'Dial character, mechanical ingenuity and presence of design — three readings of craftsmanship and horological heritage.', 'class="body-2" style="margin-inline:auto"')}
 </div>
 <div class="featured-grid" id="featuredGrid" aria-busy="true"></div>
 </section>
@@ -862,6 +855,7 @@ ${b('h1', 'مختاراتٌ من الساعات التي يرتديها صاحب
 <div class="v-tools">
 <button type="button" id="vLoupe" aria-pressed="false" aria-label="العدسة" data-label-ar="العدسة" data-label-en="The loupe"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.2"/><path d="M15.2 15.2 20 20"/></svg></button>
 <button type="button" id="vNight" aria-pressed="false" aria-label="أطفئوا الأنوار" data-label-ar="أطفئوا الأنوار" data-label-en="Lights out"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M19 14.4A7.6 7.6 0 0 1 9.6 5 7.6 7.6 0 1 0 19 14.4Z"/></svg></button>
+<button type="button" id="vTilt" aria-pressed="false" aria-label="أمِلْ هاتفك فيتحرّك الضوء" data-label-ar="أمِلْ هاتفك فيتحرّك الضوء" data-label-en="Tilt your phone to move the light" hidden><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="4.5" width="8" height="14" rx="1.6" transform="rotate(14 12 11.5)"/><path d="M4.6 8.2a9 9 0 0 0-.4 6.4M19.4 14.8a9 9 0 0 0 .4-6.4"/></svg></button>
 <button type="button" id="vZoomIn" aria-label="صورة مقرّبة" data-label-ar="صورة مقرّبة" data-label-en="Close-up">+</button>
 <button type="button" id="vZoomOut" aria-label="عرض أوسع" data-label-ar="عرض أوسع" data-label-en="Wider view">−</button>
 <button type="button" id="vHome" aria-label="عرض أمامي" data-label-ar="عرض أمامي" data-label-en="Front view">⟲</button>

@@ -105,6 +105,9 @@ MUSEUM_URL=http://127.0.0.1:3000 npm run test:rendered   # 192 real-browser chec
   (`magnify()`), moves by finger, mouse or arrow keys, and Escape puts it away. Lights out darkens the room and leaves only the
   luminous material (`userData.lume`, colour in `PIECES[].glow`). Only Chromalight's blue comes from its maker; every other glow
   colour is labelled approximate on the page. Keep that label until a maker's own page says otherwise.
+- **Glass, shadow and living light** (`/vitrine/`, 23 Dec 2026): each crystal carries a second skin (`sheen()` in `kit.js`) that adds the room's
+  reflection over the dial; a soft shadow lies behind the watch; and the studio turns with the mouse or a tilted phone (`viewer.tilt`). An iPhone
+  asks its owner first, so there the tilt button must be pressed. The readings never leave the device.
 - **The parts of a watch** (`#anatomy`, The Craft): 19 parts, all real objects on the 3D watch, each named on it by
   the label layer in `watch3d.src.js` (`ANCHORS`). The names and explanations come from `anatomy` in
   `build-pages.mjs`. On a phone the watch, the rail of names and the explanation share one screen; keep it so.
@@ -114,9 +117,12 @@ MUSEUM_URL=http://127.0.0.1:3000 npm run test:rendered   # 192 real-browser chec
   the page without it. One WebGL context is moved between stages, never duplicated.
 - **`.paper` keeps `opacity:.999`.** At exactly 1 the compositor paints a frozen black band behind
   the sticky bar. The gate checks it. The grain's strength lives in `grain.png`, not in CSS.
-- **The home page is six rooms** (owner's yes, 22 Dec 2026; the gate refuses a seventh): the hero, the hour (`#hour`),
-  in the light (three scenes), the piece of the day on its sunlit wall (`#today`), the dial, the rest (`#rest`).
-  The crown pieces and the screening moved to the Exhibition; the curated three and the other four light scenes to Watchmaking.
+- **The home page is his** (owner, 23 Dec 2026): his official portrait alone, then his life (`#life`), and only then the timepieces:
+  `#light` (three scenes, headed «ساعات سموّه»), `#today`, `#dialRoom`, `#hour`, `#rest`. Seven sections; the gate checks the order, refuses an
+  eighth, and refuses a watch inside the hero or his life. Every date on it is one the His Highness page carries with its source.
+  No official photograph is used on both pages: the studio, Arabian and stallion pictures are on the home page, the rest on his.
+- **Retired Arabic** (owner, 23 Dec 2026): no «حكاية», «صناعة», «صنعة» or «حرفة» anywhere a visitor reads. The Watchmaking page is
+  «أسرار الساعة». `verify-language.mjs` refuses the old words, in the ledger too.
 - **The hour** (`dist/hour.js`, home page only, ≤ 7 KB gzip) strikes Ajman's real time as a minute repeater does: hours low,
   quarters in two notes, then the minutes after the quarter. The gongs are synthesised; no sound file, and nothing sounds
   before a visitor presses. Every strike also lights its place on the dial, so it can be read in silence.
@@ -136,7 +142,7 @@ MUSEUM_URL=http://127.0.0.1:3000 npm run test:rendered   # 192 real-browser chec
   `scripts/build-essays.mjs` (complication essays), `scripts/build-variants.mjs` (phone-sized
   AVIF/WebP, `royalSrcset`), `scripts/build-pages.mjs`. Fonts: `scripts/build-fonts.mjs`.
   The GitHub Pages snapshot is made with `scripts/pages-snapshot.py` (never run it on `dist/`).
-- **No text is ever laid over His Highness** — the home hero slideshow keeps the title beside it.
+- **No text is ever laid over His Highness** — on the home page his name stands beside the portrait, on a phone below it.
 - **Release:** merge to `main`, then rebuild the snapshot (§2). Rollback: revert the last commit on `gh-pages-preview`.
 
 ---
