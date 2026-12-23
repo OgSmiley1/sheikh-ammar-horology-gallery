@@ -1,0 +1,321 @@
+// The workshop: geometry, finishes and dial tools shared by the study models.
+// Units are millimetres. Case centre at the origin, dial facing +z, twelve o'clock at +y.
+import * as THREE from 'three';
+import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+import GLYPHS from '../glyphs.json';
+
+export { THREE };
+export const TAU = Math.PI * 2, { sin, cos, abs, min, max, hypot, atan2, PI } = Math;
+export const MOBILE = typeof matchMedia === 'function' && (matchMedia('(pointer: coarse)').matches || innerWidth < 760);
+export const TEX = MOBILE ? 1536 : 2048;
+export const V2 = (x, y) => new THREE.Vector2(x, y);
+export const lerp = (a, b, t) => a + (b - a) * t, clamp = (v, a, b) => max(a, min(b, v)), smooth = t => t * t * (3 - 2 * t);
+let seed = 7;
+export const reseed = n => { seed = n; };
+export const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+
+// ————— canvases and textures
+export function canvas(w, h = w) { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; }
+export function toTex(c, { srgb = true, repeat = null, aniso = 12 } = {}) {
+  const t = new THREE.CanvasTexture(c);
+  if (srgb) t.colorSpace = THREE.SRGBColorSpace;
+  t.anisotropy = aniso;
+  if (repeat) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(repeat[0], repeat[1]); }
+  return t;
+}
+// a grey height field → tangent-space normals
+export function normalsFrom(c, strength = 2, opts = {}) {
+  const w = c.width, h = c.height, g = c.getContext('2d'), src = g.getImageData(0, 0, w, h).data, out = g.createImageData(w, h), o = out.data, wrap = !!opts.repeat;
+  const H = (x, y) => src[((wrap ? (y + h) % h : clamp(y, 0, h - 1)) * w + (wrap ? (x + w) % w : clamp(x, 0, w - 1))) * 4] / 255;
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const dx = (H(x + 1, y) - H(x - 1, y)) * strength, dy = (H(x, y + 1) - H(x, y - 1)) * strength, l = Math.sqrt(dx * dx + dy * dy + 1), i = (y * w + x) * 4;
+    o[i] = (-dx / l * .5 + .5) * 255; o[i + 1] = (dy / l * .5 + .5) * 255; o[i + 2] = (1 / l * .5 + .5) * 255; o[i + 3] = 255;
+  }
+  const n = canvas(w, h); n.getContext('2d').putImageData(out, 0, 0); return toTex(n, { srgb: false, ...opts });
+}
+
+// ————— finishes. Every material is made once, so parts that share one can be merged into one draw.
+const lib = new Map(), once = (k, f) => { if (!lib.has(k)) lib.set(k, f()); return lib.get(k); };
+const mat = o => new THREE.MeshPhysicalMaterial({ vertexColors: true, ...o });
+export const dropMaterials = () => { for (const m of lib.values()) { for (const k in m) if (m[k] && m[k].isTexture) m[k].dispose(); m.dispose && m.dispose(); } lib.clear(); };
+// satin grain: lines run along u, 1 uv unit = 1 mm
+const grainCanvas = () => once('grain', () => {
+  const S = 1024, c = canvas(S), g = c.getContext('2d'); g.fillStyle = '#d6d6d6'; g.fillRect(0, 0, S, S);
+  for (let i = 0; i < 260; i++) { const v = 196 + rnd() * 42 | 0; g.fillStyle = `rgba(${v},${v},${v},.35)`; g.fillRect(0, rnd() * S, S, 4 + rnd() * 16); }
+  for (let i = 0; i < 5200; i++) { const v = 172 + rnd() * 83 | 0, L = S * (.25 + rnd()), x = rnd() * S, y = rnd() * S; g.fillStyle = `rgba(${v},${v},${v},${.25 + rnd() * .5})`; g.fillRect(x, y, L, .7 + rnd() * 1.5); g.fillRect(x - S, y, L, 1); }
+  return c;
+});
+const HUE = { steel: 0xd3d5d8, whiteGold: 0xdcdcda, titanium: 0xbfc0c1, gold: 0xe9c583, rose: 0xe0ad8c, rhodium: 0xc4c6ca, ruthenium: 0x6e7176, black: 0x26282c };
+export const polish = (k = 'steel') => once('p' + k, () => mat({ color: HUE[k], metalness: 1, roughness: .07, envMapIntensity: 1.06 }));
+export const satin = (k = 'steel') => once('s' + k, () => {
+  const rep = [1 / 26, 1 / 11];
+  return mat({ color: HUE[k], metalness: 1, roughness: .46, map: toTex(grainCanvas(), { repeat: rep }), roughnessMap: toTex(grainCanvas(), { srgb: false, repeat: rep }), bumpMap: toTex(grainCanvas(), { srgb: false, repeat: rep }), bumpScale: .35, anisotropy: .72, anisotropyRotation: PI / 2, envMapIntensity: 1.02 });
+});
+export const matte = (hex, r = .6, m = 0) => once(`m${hex}-${r}-${m}`, () => mat({ color: hex, roughness: r, metalness: m, envMapIntensity: m ? 1 : .5 }));
+export const gloss = (hex, r = .12) => once(`g${hex}-${r}`, () => mat({ color: hex, roughness: r, clearcoat: 1, clearcoatRoughness: .05, envMapIntensity: .5 }));
+export const lume = (hex = 0xf3f0e4) => once('l' + hex, () => mat({ color: hex, roughness: .5, emissive: hex, emissiveIntensity: .12, envMapIntensity: .6 }));
+export const blued = () => once('blued', () => mat({ color: 0x2a3f9a, metalness: 1, roughness: .16 }));
+export const ruby = () => once('ruby', () => mat({ color: 0xc91a4e, roughness: .04, clearcoat: 1, emissive: 0x52001c, emissiveIntensity: .8 }));
+export const gem = () => once('gem', () => mat({ color: 0xf6f9fd, metalness: .82, roughness: .02, flatShading: true, envMapIntensity: 2.1, emissive: 0xdfe8f4, emissiveIntensity: .1 }));
+export const lens = () => once('lens', () => new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0, transparent: true, opacity: .13, clearcoat: 1, clearcoatRoughness: 0, envMapIntensity: 1.1, depthWrite: false }));
+export const glass = () => once('glass', () => new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0, transparent: true, opacity: .045, clearcoat: 1, clearcoatRoughness: 0, envMapIntensity: .8, depthWrite: false }));
+
+// ————— geometry helpers
+export const mesh = (g, m) => new THREE.Mesh(g, m);
+export const group = (...o) => { const g = new THREE.Group(); if (o.length) g.add(...o); return g; };
+// planar grain: mm-true uv with the brushing along `dir`; walls fall back to their own plane
+export function grain(geo, dir = 'y') {
+  const p = geo.attributes.position, n = geo.attributes.normal, uv = new Float32Array(p.count * 2);
+  for (let i = 0; i < p.count; i++) {
+    const x = p.getX(i), y = p.getY(i), z = p.getZ(i); let u, v;
+    if (dir === 'r') { const a = atan2(y, x); u = a * hypot(x, y); v = hypot(x, y) + z * .7; }
+    else if (dir === 'ray') { u = hypot(x, y); v = atan2(y, x) * 14; }
+    else { const nx = abs(n.getX(i)); if (abs(n.getY(i)) > .72) { u = z; v = x; } else if (dir === 'y') { u = y; v = nx > .72 ? z : x; } else { u = x; v = nx > .72 ? z : y + z * .5; } }
+    uv[i * 2] = u; uv[i * 2 + 1] = v;
+  }
+  geo.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); return geo;
+}
+// hand-placed occlusion: f(x,y,z,normal z) → 0…1 multiplies the metal
+export function shade(geo, f) {
+  const p = geo.attributes.position, n = geo.attributes.normal, c = new Float32Array(p.count * 3);
+  for (let i = 0; i < p.count; i++) { const v = f(p.getX(i), p.getY(i), p.getZ(i), n.getZ(i)); c[i * 3] = c[i * 3 + 1] = c[i * 3 + 2] = v; }
+  geo.setAttribute('color', new THREE.BufferAttribute(c, 3)); return geo;
+}
+function strips(rows, closed = false) { // rows: arrays of [x,y,z] of one length; one smooth sheet
+  const pos = [], idx = [], N = rows[0].length;
+  for (const r of rows) for (const p of r) pos.push(p[0], p[1], p[2]);
+  for (let i = 0; i < rows.length - 1; i++) for (let j = 0; j < (closed ? N : N - 1); j++) { const a = i * N + j, b = i * N + (j + 1) % N, c = a + N, d = b + N; idx.push(a, b, c, b, d, c); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals(); return g;
+}
+export const flip = g => { const i = g.index.array; for (let k = 0; k < i.length; k += 3) { const t = i[k]; i[k] = i[k + 1]; i[k + 1] = t; } g.computeVertexNormals(); return g; };
+export const sheet = strips;
+// A turned or milled ring, from the outside bottom, over the top, to the inside. rows: [fn θ→[x,y], z | fn θ→z];
+// each step between rows is a machined facet with hard edges. `corners` splits the outline so its corners stay sharp.
+export function ringOf(rows, mats, { n = 192, corners = null, dirs = [] } = {}) {
+  const g = group(), spans = corners ? corners.map((c, i) => [c, corners[(i + 1) % corners.length] + (i === corners.length - 1 ? TAU : 0)]) : [[0, TAU]], per = Math.ceil(n / spans.length);
+  for (let i = 0; i < rows.length - 1; i++) {
+    const m = [].concat(mats)[min(i, [].concat(mats).length - 1)]; if (!m) continue;
+    const geos = spans.map(([a, b]) => strips([rows[i], rows[i + 1]].map(([f, z]) => Array.from({ length: per + 1 }, (_, k) => { const t = a + (b - a) * k / per, p = f(t); return [p[0], p[1], typeof z === 'function' ? z(t) : z]; }))));
+    if (!corners) for (const q of geos) seam(q, per + 1);
+    for (const q of geos) g.add(mesh(grain(q, dirs[i] || 'y'), m));
+  }
+  return g;
+}
+function seam(g, N) { const n = g.attributes.normal; for (let r = 0; r < n.count / N; r++) { const a = r * N, b = a + N - 1, v = new THREE.Vector3(n.getX(a) + n.getX(b), n.getY(a) + n.getY(b), n.getZ(a) + n.getZ(b)).normalize(); n.setXYZ(a, v.x, v.y, v.z); n.setXYZ(b, v.x, v.y, v.z); } }
+export const circ = r => t => [cos(t) * r, sin(t) * r];
+// an outline given as points, read as a radius by angle; `d` moves it inwards
+export function outline(pts) {
+  const P = pts.map(p => [p.x ?? p[0], p.y ?? p[1]]);
+  const R = t => { const dx = cos(t), dy = sin(t); let best = 0; for (let i = 0; i < P.length; i++) { const [ax, ay] = P[i], [bx, by] = P[(i + 1) % P.length], ex = bx - ax, ey = by - ay, den = dx * ey - dy * ex; if (abs(den) < 1e-9) continue; const s = (ax * ey - ay * ex) / den, q = (ax * dy - ay * dx) / den; if (s > 0 && q >= -1e-6 && q <= 1 + 1e-6 && s > best) best = s; } return best; };
+  return (d = 0) => t => { const r = R(t) - d; return [cos(t) * r, sin(t) * r]; };
+}
+export function chaikin(pts, n = 2) { for (let k = 0; k < n; k++) { const o = []; for (let i = 0; i < pts.length; i++) { const a = pts[i], b = pts[(i + 1) % pts.length]; o.push(V2(a.x * .75 + b.x * .25, a.y * .75 + b.y * .25), V2(a.x * .25 + b.x * .75, a.y * .25 + b.y * .75)); } pts = o; } return pts; }
+export const circlePts = (r, n = 96, cx = 0, cy = 0) => Array.from({ length: n }, (_, i) => V2(cx + r * cos(i * TAU / n), cy + r * sin(i * TAU / n)));
+export const shapeOf = (pts, holes = []) => { const s = new THREE.Shape(pts); for (const h of holes) s.holes.push(new THREE.Path(h.slice().reverse())); return s; };
+export function extrude(shape, depth, bevel = 0, segs = 1, curve = 24) {
+  const g = new THREE.ExtrudeGeometry(shape, { depth: max(.01, depth - 2 * bevel), bevelEnabled: bevel > 0, bevelThickness: bevel, bevelSize: bevel, bevelOffset: -bevel, bevelSegments: segs, curveSegments: curve });
+  g.translate(0, 0, bevel); return g;
+}
+// a flat part with a machined edge: [face, edge]
+export function plate(pts, z, depth, mats, { bevel = .15, holes = [], segs = 1, dir = 'y' } = {}) { const g = extrude(pts.isShape ? pts : shapeOf(pts, holes), depth, bevel, segs); g.translate(0, 0, z); return mesh(grain(g, dir), mats); }
+export function lathe(profile, m, segs = 160, dir = 'r') { // hard edge at every step of the profile
+  const g = group(); for (let i = 0; i < profile.length - 1; i++) { const q = strips([profile[i], profile[i + 1]].map(([r, z]) => Array.from({ length: segs + 1 }, (_, k) => [cos(k / segs * TAU) * r, sin(k / segs * TAU) * r, z]))); seam(q, segs + 1); g.add(mesh(grain(q, dir), m)); } return g;
+}
+export function dome(profile, m, segs = 128) { const q = strips(profile.map(([r, z]) => Array.from({ length: segs + 1 }, (_, k) => [cos(k / segs * TAU) * r, sin(k / segs * TAU) * r, z]))); return mesh(grain(q, 'r'), m); }
+export const cyl = (r, h, m, seg = 40, r2 = r) => { const g = new THREE.CylinderGeometry(r2, r, h, seg); g.rotateX(PI / 2); return mesh(g, m); };
+export const at3 = (o, x, y, z = 0, rz = 0) => { o.position.set(x, y, z); o.rotation.z = rz; return o; };
+// A solid lofted along y. f(y) → section points [x,z] from inside-bottom round the outside to inside-top.
+// `faces`: [from, to, material] point ranges; a range is one smooth face, ranges meet at hard edges.
+export function loft(ys, f, faces, { dir = 'y', caps = null, mirror = false } = {}) {
+  const S = ys.map(f), g = group();
+  for (const [a, b, m] of faces) {
+    const rows = []; for (let k = a; k <= b; k++) rows.push(ys.map((y, i) => [mirror ? -S[i][k][0] : S[i][k][0], y, S[i][k][1]]));
+    const q = strips(rows); if (mirror) flip(q); g.add(mesh(grain(q, dir), m));
+  }
+  if (caps) for (const e of [0, ys.length - 1]) {
+    const sh = new THREE.ShapeGeometry(shapeOf(S[e].filter((q, i, a) => !i || hypot(q[0] - a[0][0], q[1] - a[0][1]) > 1e-6).map(p => V2(mirror ? -p[0] : p[0], p[1])))), p = sh.attributes.position;
+    for (let i = 0; i < p.count; i++) p.setXYZ(i, p.getX(i), ys[e], p.getY(i));
+    sh.computeVertexNormals(); const out = sh.attributes.normal.getY(0) * (e ? 1 : -1) > 0; if (!out) flip(sh); g.add(mesh(grain(sh, 'x'), caps));
+  }
+  return g;
+}
+// monotone table look-up with smooth interpolation
+export function curve(t) { return x => { const a = abs(x); if (a <= t[0][0]) return t[0][1]; for (let i = 0; i < t.length - 1; i++) if (a <= t[i + 1][0]) { const p = t[max(0, i - 1)][1], q = t[i][1], r = t[i + 1][1], s = t[min(t.length - 1, i + 2)][1], u = (a - t[i][0]) / (t[i + 1][0] - t[i][0]); return .5 * (2 * q + (r - p) * u + (2 * p - 5 * q + 4 * r - s) * u * u + (3 * q - p - 3 * r + s) * u ** 3); } return t[t.length - 1][1]; }; }
+export const range = (a, b, n) => Array.from({ length: n + 1 }, (_, i) => a + (b - a) * i / n);
+
+// ————— bracelet links. x across, y along, z outward; bottoms and end walls are shaded like a real joint
+const linkShade = (d, l) => (x, y, z, nz) => (nz > .4 ? 1 : .34 + .4 * clamp(z / d + .5, 0, 1)) * (abs(y) > l * .49 && nz < .4 ? .5 : 1);
+export function cbox(w, l, d, c, face, edge, side = edge, dir = 'y', w2 = w) { // flat top, polished chamfers; w at the lower end, w2 at the upper
+  const g = group(), W = w / 2, U = w2 / 2, L = l / 2, D = d / 2, r = (i, z) => [[-W + i, -L + i, z], [W - i, -L + i, z], [U - i, L - i, z], [-U + i, L - i, z]];
+  const quad = (p, m) => { const q = new THREE.BufferGeometry(); q.setAttribute('position', new THREE.Float32BufferAttribute(p.flat(), 3)); q.setIndex([0, 1, 2, 0, 2, 3]); q.computeVertexNormals(); g.add(mesh(shade(grain(q, dir), linkShade(d, l)), m)); };
+  const b = r(0, -D), m = r(0, D - c), t = r(c, D);
+  quad(t, face); quad([b[3], b[2], b[1], b[0]], side);
+  for (let i = 0; i < 4; i++) { const j = (i + 1) % 4; quad([m[i], m[j], t[j], t[i]], edge); quad([b[i], b[j], m[j], m[i]], side); }
+  return g;
+}
+export function barrel(w, l, d, crown, c, face, side = face, dir = 'y', seg = 10) { // rounded over its length, as a Jubilee link
+  const L = l / 2, D = d / 2, arc = i => range(-L + i, L - i, seg).map(y => [y, D - crown * (y / L) ** 2 - i]);
+  const row = (x, i) => arc(i).map(([y, z]) => [x, y, z]), g = group(), S = linkShade(d, l);
+  const add = (q, m) => g.add(mesh(shade(grain(q, dir), S), m));
+  add(flip(strips([row(-w / 2 + c, 0), row(w / 2 - c, 0)])), face);
+  add(flip(strips([row(-w / 2, c * .8), row(-w / 2 + c, 0)])), side); add(flip(strips([row(w / 2 - c, 0), row(w / 2, c * .8)])), side);
+  for (const s of [-1, 1]) { const q = strips([row(s * w / 2, c * .8), arc(c * .8).map(([y]) => [s * w / 2, y, -D])]); add(s > 0 ? flip(q) : q, side); }
+  for (const s of [-1, 1]) { const y = s * L, z = D - crown, q = strips([[[-w / 2, y, -D], [w / 2, y, -D]], [[-w / 2, y, z], [w / 2, y, z]]]); add(s > 0 ? flip(q) : q, side); }
+  return g;
+}
+
+// ————— the closed wrist loop, in the y–z plane; the watch sits on its front arc
+export function wristLoop({ y, z, ry = 27, rz = 21.5 }) {
+  const p0 = Math.asin(min(.985, y / ry)), zc = z - rz * cos(p0), P = f => new THREE.Vector3(0, ry * sin(f), zc + rz * cos(f));
+  const N = 700, tab = [0]; let prev = P(p0);
+  for (let i = 1; i <= N; i++) { const q = P(p0 + (TAU - 2 * p0) * i / N); tab.push(tab[i - 1] + q.distanceTo(prev)); prev = q; }
+  const fAt = s => { let lo = 0, hi = N; while (hi - lo > 1) { const mid = (lo + hi) >> 1; tab[mid] < s ? lo = mid : hi = mid; } return p0 + (TAU - 2 * p0) * (lo + (s - tab[lo]) / (tab[hi] - tab[lo] || 1)) / N; };
+  const X = new THREE.Vector3(1, 0, 0);
+  return { L: tab[N], frame(s) { const f = fAt(s), T = new THREE.Vector3(0, ry * cos(f), -rz * sin(f)).normalize(); return { pos: P(f), T, X, N: new THREE.Vector3().crossVectors(X, T) }; } };
+}
+export function along(loop, s, o) { const { pos, T, N, X } = loop.frame(s); o.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(X, T, N)); o.position.copy(pos); return o; }
+// make(i, n, k): k runs 0 at the case to 1 at the clasp
+export function chain(loop, pitch, make, { start = 0, clasp = 0 } = {}) {
+  const g = group(), half = loop.L / 2 - start - clasp / 2, n = Math.round(half / pitch), p = half / n;
+  for (let i = 0; i < n; i++) { const k = (i + .5) / n; g.add(along(loop, start + (i + .5) * p, make(i, n, k, p, 1)), along(loop, loop.L - start - (i + .5) * p, make(i, n, k, p, -1))); }
+  return g;
+}
+export function clasp(loop, w, l, face, edge, d = 2.6) { const sag = l * l / 8 / 21.4, g = group(barrel(w, l, d, sag, .35, face, edge, 'y', 24)); for (const y of [-l * .3, l * .3]) g.add(at3(cbox(w - .5, .16, .1, .02, matte(0x0b0c0d, .9), matte(0x0b0c0d, .9)), 0, y, d / 2 - sag * .36 - .02)); return along(loop, loop.L / 2, g); }
+
+// a strap swept along the loop: padded, with a real section
+export function strap(loop, w0, w1, t, m, { from = 0, to = loop.L, steps = 200, pad = .8, thin = .72, len = 40 } = {}) {
+  const K = 26, sec = Array.from({ length: K }, (_, k) => { const a = k / K * TAU, c = cos(a), s = sin(a); return [Math.sign(c) * abs(c) ** .22, Math.sign(s) * abs(s) ** .55]; }), rows = [], uv = [];
+  for (let i = 0; i <= steps; i++) {
+    const s = lerp(from, to, i / steps), k = 1 - abs(s / loop.L - .5) * 2, w = lerp(w0, w1, smooth(min(1, k * 1.25))), th = t * lerp(1, thin, min(1, k * 3)), { pos, N, X } = loop.frame(s);
+    rows.push([...sec, sec[0]].map(([x, y], j) => { const h = y * th / 2 + (y > 0 ? pad * (1 - x * x) * (1 - k * .8) : 0); uv.push((1 - x) / 2, s / len); return [X.x * x * w / 2, pos.y + N.y * h, pos.z + N.z * h]; }));
+  }
+  const g = strips(rows); const n = g.attributes.normal; g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+  let out = 0; for (let i = 0; i < n.count; i++) out += n.getX(i) * g.attributes.position.getX(i); if (out < 0) flip(g);
+  return mesh(g, m);
+}
+
+// ————— dials
+export const pt = (r, a) => [sin(a) * r, -cos(a) * r]; // canvas is y-down; a from twelve, clockwise
+export function face(R, draw, size = TEX) { const c = canvas(size), g = c.getContext('2d', { willReadFrequently: true }), k = size / (2 * R); g.setTransform(k, 0, 0, k, size / 2, size / 2); draw(g, R, k); return c; }
+export function ticks(g, n, r1, r2, w, col, skip = null) { g.strokeStyle = col; g.lineWidth = w; g.beginPath(); for (let i = 0; i < n; i++) { if (skip && skip(i)) continue; const a = i * TAU / n; g.moveTo(...pt(r1, a)); g.lineTo(...pt(r2, a)); } g.stroke(); }
+export function word(g, t, x, y, font, col, rot = 0, align = 'center') { g.save(); g.translate(x, y); g.rotate(rot); g.fillStyle = col; g.font = font; g.textAlign = align; g.textBaseline = 'middle'; g.fillText(t, 0, 0); g.restore(); }
+export const SANS = '"Jost","Helvetica Neue",Arial,sans-serif', NASKH = '"Amiri",serif';
+// the study models carry the name of the emirate where the maker's name would stand
+export const sign = (g, y, size, col) => word(g, 'عجمان', 0, y, `400 ${size}px ${NASKH}`, col);
+export function disc(R, mats, z = 0, holes = []) { // flat dial with uv over ±R
+  const g = holes.length ? new THREE.ShapeGeometry(shapeOf(circlePts(R, 180), holes), 24) : new THREE.CircleGeometry(R, 160), p = g.attributes.position, uv = g.attributes.uv;
+  for (let i = 0; i < p.count; i++) uv.setXY(i, p.getX(i) / (2 * R) + .5, p.getY(i) / (2 * R) + .5);
+  const m = mesh(g, mats); m.position.z = z; return m;
+}
+export const dialMat = o => mat({ roughness: .35, metalness: .3, clearcoat: .35, clearcoatRoughness: .2, ...o });
+export function annulus(r0, r1, R, m, z) { const g = new THREE.RingGeometry(r0, r1, 192, 1), p = g.attributes.position, uv = g.attributes.uv; for (let i = 0; i < p.count; i++) uv.setXY(i, p.getX(i) / (2 * R) + .5, p.getY(i) / (2 * R) + .5); const o = mesh(g, m); o.position.z = z; return o; }
+export const canvasMat = (c, o = {}) => mat({ map: toTex(c), roughness: .5, envMapIntensity: .5, ...o });
+
+// applied markers and hands. A faceted bar has a roof ridge that splits the light, as a real applied index does
+export const rounded = (w, l, n = 6) => { const r = w / 2, L = l / 2 - r, p = []; for (let i = 0; i <= n; i++) p.push(V2(cos(i / n * PI) * r, L + sin(i / n * PI) * r)); for (let i = 0; i <= n; i++) p.push(V2(-cos(i / n * PI) * r, -L - sin(i / n * PI) * r)); return p; };
+export const bar = (w, l) => [V2(-w / 2, -l / 2), V2(w / 2, -l / 2), V2(w / 2, l / 2), V2(-w / 2, l / 2)];
+export function applied(pts, h, metal, inlay = null, fill = null, bevel = .12) { const g = group(plate(pts, 0, h, [metal, metal], { bevel, segs: 2 })); if (inlay) { const q = extrude(shapeOf(inlay), .14, .04, 2); q.translate(0, 0, h - .06); g.add(mesh(q, fill)); } return g; }
+export const around = (n, r, make, skip = []) => { const g = group(); for (let i = 0; i < n; i++) if (!skip.includes(i)) { const a = i * TAU / n, m = make(i); if (m) g.add(at3(m, sin(a) * r, cos(a) * r, 0, -a)); } return g; };
+export function handOf(pts, metal, { h = .24, bevel = .09, inlay = null, fill = null, holes = [] } = {}) { const g = group(plate(pts, 0, h, [metal, metal], { bevel, segs: 2, holes })); if (inlay) { const q = extrude(shapeOf(inlay), .1, .03, 1); q.translate(0, 0, h - .04); g.add(mesh(q, fill)); } return g; }
+export const pivot = (z, ...o) => { const g = group(...o); g.position.z = z; g.userData.live = true; return g; };
+export const angleOf = { h: (h, m, s = 0) => -((h % 12) + m / 60 + s / 3600) / 12 * TAU, m: (m, s = 0) => -(m + s / 60) / 60 * TAU, s: s => -s / 60 * TAU };
+export function glyphs(ch, size) {
+  const G = GLYPHS[ch], k = size / 1000, sp = new THREE.ShapePath(), tok = G.d.match(/[MLQCZ]|-?[\d.]+/g); let i = 0, c = 'M'; const n = () => +tok[i++] * k, ny = () => -tok[i++] * k;
+  while (i < tok.length) { if (/[MLQCZ]/.test(tok[i])) c = tok[i++]; if (c === 'M') sp.moveTo(n(), ny()); else if (c === 'L') sp.lineTo(n(), ny()); else if (c === 'Q') sp.quadraticCurveTo(n(), ny(), n(), ny()); else if (c === 'C') sp.bezierCurveTo(n(), ny(), n(), ny(), n(), ny()); else if (c === 'Z') { const s = sp.currentPath; if (s) s.autoClose = true; } }
+  return { shapes: sp.toShapes(true), w: (G.bb[2] - G.bb[0]) * k, x0: G.bb[0] * k, cy: -(G.bb[1] + G.bb[3]) / 2 * k };
+}
+export function numeral(str, size, m) {
+  const g = group(), parts = [...str].map(ch => glyphs(ch, size)), gap = size * .06; let x = 0; const total = parts.reduce((s, p) => s + p.w, 0) + gap * (parts.length - 1);
+  for (const p of parts) { const q = new THREE.ExtrudeGeometry(p.shapes, { depth: .2, bevelEnabled: true, bevelThickness: .12, bevelSize: .06, bevelSegments: 3, curveSegments: 10 }); q.translate(-total / 2 + x - p.x0, -p.cy, 0); g.add(mesh(q, m)); x += p.w + gap; }
+  return g;
+}
+export function dateWheel(w, h, font = 700, ink = '#141414', paper = '#fbfaf6') { // the day in Ajman, on its own small wheel
+  const c = canvas(256, Math.round(256 * h / w)), t = toTex(c), m = mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshStandardMaterial({ map: t, roughness: .7 })); let shown = 0;
+  m.userData.live = true;
+  m.userData.set = d => { if (d === shown) return false; shown = d; const g = c.getContext('2d'); g.fillStyle = paper; g.fillRect(0, 0, c.width, c.height); g.fillStyle = ink; g.font = `${font} ${c.height * .82}px ${SANS}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(String(d), c.width / 2, c.height * .54, c.width * .9); t.needsUpdate = true; return true; };
+  m.userData.set(20); return m;
+}
+
+// ————— wheels and the movement
+export function gear(r, teeth, m, { h = .25, tooth = r * .07 + .08, rim = r * .16, spokes = 5, hub = r * .2, z = 0 } = {}) {
+  const pts = []; for (let i = 0; i < teeth; i++) for (const [f, k] of [[0, 0], [.22, 1], [.42, 1], [.62, 0]]) { const a = (i + f) / teeth * TAU, q = k ? r : r - tooth; pts.push(V2(cos(a) * q, sin(a) * q)); }
+  const holes = [], ri = r - tooth - rim; if (spokes && ri > hub * 1.3) for (let i = 0; i < spokes; i++) { const a0 = (i + .1) / spokes * TAU, a1 = (i + .9) / spokes * TAU, p = []; for (let k = 0; k <= 8; k++) { const a = lerp(a0, a1, k / 8); p.push(V2(cos(a) * ri, sin(a) * ri)); } for (let k = 8; k >= 0; k--) { const a = lerp(a0 + .12, a1 - .12, k / 8); p.push(V2(cos(a) * hub, sin(a) * hub)); } holes.push(p); }
+  return plate(pts, z, h, [m, m], { bevel: min(.04, h / 4), holes, dir: 'r' });
+}
+export function jewel(r = .5) { return group(cyl(r * 1.45, .14, polish('gold'), 28), at3(dome([[r, 0], [r * .8, .1], [r * .3, .13], [r * .28, .02]], ruby(), 28), 0, 0, .08)); }
+export function screw(r = .5, h = .24, m = polish()) { const s = at3(mesh(new THREE.BoxGeometry(r * 1.9, r * .24, .06), matte(0x08090a, .8)), 0, 0, h / 2 + .01, rnd() * PI); return group(lathe([[r, -h / 2], [r, h / 2 - .06], [r - .06, h / 2], [0, h / 2]], m, 28), s); }
+export function spiral(r0, r1, turns, z, m, wire = .024) { const p = []; for (let k = 0; k <= turns * 40; k++) { const t = k / (turns * 40), a = t * turns * TAU, r = lerp(r0, r1, t); p.push(new THREE.Vector3(cos(a) * r, sin(a) * r, z)); } return mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(p), turns * 44, wire, 4, false), m); }
+export function balanceWheel(r, m = polish('gold')) { const g = group(lathe([[r, -.2], [r, .2], [r - .3, .2], [r - .3, -.2]], m, 72)); for (let i = 0; i < 3; i++) g.add(at3(plate(bar(.3, r - .1), -.08, .16, [m, m], { bevel: .03 }), sin(i / 3 * TAU) * (r - .1) / 2, cos(i / 3 * TAU) * (r - .1) / 2, 0, -i / 3 * TAU)); for (let i = 0; i < 6; i++) { const a = (i + .5) / 6 * TAU, s = cyl(.17, .3, m, 12); s.rotation.set(0, PI / 2, 0); g.add(at3(group(s), cos(a) * (r + .08), sin(a) * (r + .08), 0, a)); } return g; }
+const striped = () => once('striped', () => { // Geneva stripes, by normals
+  const c = canvas(512), g = c.getContext('2d'); for (let i = 0; i < 4; i++) { const q = g.createLinearGradient(0, i * 128, 0, i * 128 + 128); q.addColorStop(0, '#303030'); q.addColorStop(.92, '#f0f0f0'); q.addColorStop(1, '#303030'); g.fillStyle = q; g.fillRect(0, i * 128, 512, 128); }
+  return mat({ color: 0xd9dbde, metalness: 1, roughness: .2, normalMap: normalsFrom(c, 5, { repeat: [1 / 9, 1 / 9] }), anisotropy: .5 });
+});
+const pearled = () => once('pearled', () => { const c = canvas(512), g = c.getContext('2d'); g.fillStyle = '#808080'; g.fillRect(0, 0, 512, 512); for (let y = 0; y < 512; y += 32) for (let x = 0; x < 512; x += 32) { const q = g.createRadialGradient(x + 16, y + 16, 1, x + 16, y + 16, 22); q.addColorStop(0, '#b8b8b8'); q.addColorStop(.8, '#5a5a5a'); q.addColorStop(1, 'rgba(90,90,90,0)'); g.fillStyle = q; g.fillRect(x - 8, y - 8, 48, 48); } return mat({ color: 0xc6c8cc, metalness: 1, roughness: .27, normalMap: normalsFrom(c, 2.2, { repeat: [1 / 7, 1 / 7] }) }); });
+export { striped, pearled };
+// A self-winding or hand-wound movement seen from the back, turning: a schematic, not a maker's calibre.
+export function movement(R, { rotor = 'gold', z = 0, beat = 4, chrono = false, front = null } = {}) {
+  const g = group(), st = striped(), P = polish(), G = polish('gold'), back = group(); back.rotation.y = PI; g.add(plate(circlePts(R, 120), -.9, 1.4, [front || pearled(), P], { bevel: .15 }), back); g.position.z = z;
+  const b = (pts, zz = .9) => back.add(plate(chaikin(pts, 2), zz, .75, [st, P], { bevel: .16, segs: 2, dir: 'x' }));
+  const k = R / 14; const S = l => l.map(([x, y]) => V2(x * k, y * k));
+  b(S([[-13, -1], [-12.4, 5], [-8, 10.5], [-1, 13.2], [3.4, 12.6], [3, 7], [-2, 3.4], [-4, -1]]));
+  b(S([[4.4, 12.4], [9, 10], [12.8, 4.2], [13, 0], [8.4, -.8], [4.6, 2], [4.2, 7]]));
+  b(S([[-13, -2.2], [-4.4, -2.2], [-2.8, -5.4], [-6, -8], [-10, -8.8], [-12.4, -5.4]]));
+  b(S([[2.4, -13], [6, -12.6], [8.4, -8.2], [6, -4.8], [3.4, -5.6]]), 1.2); // the balance cock
+  const wheels = [[[-5.4, 6.6], 4.3, 64, .5, .12], [[4.4, 5.2], 3.1, 52, .35, -.35], [[8.2, .2], 2.4, 44, .3, 1], [[3.2, -.6], 2.1, 40, .62, -2.4]].map(([[x, y], r, n, zz, w]) => { const q = pivot(0, gear(r * k, n, G, { h: .22 }), cyl(.3, .9, P, 16)); q.position.set(x * k, y * k, zz + .1); q.userData.w = w; back.add(q); return q; });
+  for (const [x, y] of [[-5.4, 6.6], [4.4, 5.2], [8.2, .2], [-1, 10.4], [-9, -4.6], [5.2, -8.4]]) back.add(at3(jewel(.42), x * k, y * k, 1.68));
+  for (const [x, y] of [[-11, 2.6], [1.8, 11.4], [11.4, 3], [-10.8, -6.8], [5.6, -11.6], [-5, -4]]) back.add(at3(screw(.62, .3, chrono ? blued() : P), x * k, y * k, 1.76));
+  const bal = pivot(0, balanceWheel(3.5 * k)); bal.position.set(1.2 * k, -8.6 * k, .65); const sp = spiral(.35, 1.9 * k, 9, .5, blued()); bal.add(sp); back.add(bal);
+  let rot = null;
+  if (rotor) { const m = polish(rotor), a = Array.from({ length: 41 }, (_, i) => PI + i / 40 * PI); rot = pivot(2.35, plate([...a.map(t => V2(cos(t) * (R - .5), sin(t) * (R - .5))), ...a.reverse().map(t => V2(cos(t) * (R - 3.2), sin(t) * (R - 3.2)))], 0, .8, [m, m], { bevel: .14 }), plate([V2(-R + 2, -.6), V2(R - 2, -.6), V2(R - 3, .5), V2(2.4, 2.2), V2(-2.4, 2.2), V2(-R + 3, .5)], .12, .34, [satin(rotor), m], { bevel: .08, holes: [circlePts(1.1, 24), ...[-1, 1].map(s => circlePts(1.5, 24, s * 5.4, .3).map(p => V2(p.x, p.y * .35)))] }), lathe([[1.7, 0], [1.7, .8], [1.4, .95], [.5, .95]], P, 40)); back.add(rot); }
+  return { group: g, rotor: rot, tick(t, spin = 0) { for (const q of wheels) q.rotation.z = Math.floor(t * beat * 2) / (beat * 2) * q.userData.w * .6; bal.rotation.z = 2.2 * sin(t * TAU * beat); if (rot) rot.rotation.z = .5 + spin + .12 * sin(t * .5); } };
+}
+
+// ————— assembly: named layers that can be lifted apart, each merged down to one draw per finish
+export function bake(root) {
+  root.updateMatrixWorld(true); const inv = root.matrixWorld.clone().invert(), bins = new Map(), gone = [];
+  (function walk(o) {
+    for (const c of [...o.children]) { if (c.userData.live) { if (c.isMesh) continue; const home = c.parent, m = c.matrix.clone(); bakeLive(c); if (home !== root) { const w = new THREE.Matrix4().multiplyMatrices(inv, home.matrixWorld).multiply(m); if (home.userData.live) continue; if (home.matrixWorld.equals(root.matrixWorld)) root.add(c); else { const holder = group(c); holder.applyMatrix4(new THREE.Matrix4().multiplyMatrices(inv, home.matrixWorld)); holder.userData.keep = true; root.add(holder); } } continue; } if (c.userData.keep) continue; walk(c); }
+    if (o.isMesh && o !== root && !o.userData.live) {
+      const M = new THREE.Matrix4().multiplyMatrices(inv, o.matrixWorld);
+      for (const [geo, m] of split(o)) { geo.applyMatrix4(M); if (M.determinant() < 0 && geo.index) { const i = geo.index.array; for (let k = 0; k < i.length; k += 3) { const t = i[k]; i[k] = i[k + 1]; i[k + 1] = t; } } if (!bins.has(m)) bins.set(m, []); bins.get(m).push(geo); }
+      gone.push(o);
+    }
+  })(root);
+  for (const o of gone) o.parent && o.parent.remove(o);
+  const keep = new Set(); root.traverse(o => { if (o.isMesh || o.userData.live) for (let p = o; p && p !== root; p = p.parent) keep.add(p); }); (function prune(o) { for (const c of [...o.children]) keep.has(c) ? prune(c) : o.remove(c); })(root);
+  for (const [m, list] of bins) root.add(new THREE.Mesh(mergeGeometries(list, false), m));
+  return root;
+}
+function bakeLive(g) { const live = g.userData.live; g.userData.live = false; const p = g.position.clone(), r = g.rotation.clone(), s = g.scale.clone(), parent = g.parent; if (parent) parent.remove(g); g.position.set(0, 0, 0); g.rotation.set(0, 0, 0); g.scale.set(1, 1, 1); bake(g); g.position.copy(p); g.rotation.copy(r); g.scale.copy(s); if (parent) parent.add(g); g.userData.live = live; }
+function split(o) {
+  const src = o.geometry, mats = [].concat(o.material), parts = mats.length > 1 && src.groups.length ? src.groups.map(g => [g.start, g.count, mats[g.materialIndex] || mats[0]]) : [[0, Infinity, mats[0]]];
+  return parts.map(([start, count, m]) => {
+    const g = new THREE.BufferGeometry(), whole = count === Infinity;
+    for (const [k, n] of [['position', 3], ['normal', 3], ['uv', 2], ['color', 3]]) {
+      const a = src.attributes[k]; let arr;
+      if (a) arr = whole || src.index ? new Float32Array(a.array) : new Float32Array(a.array.subarray(start * n, (start + count) * n)); else arr = new Float32Array((whole || src.index ? src.attributes.position.count : count) * n).fill(k === 'color' ? 1 : 0);
+      g.setAttribute(k, new THREE.BufferAttribute(arr, n));
+    }
+    const N = g.attributes.position.count; g.setIndex(new THREE.BufferAttribute(src.index ? new Uint32Array(whole ? src.index.array : src.index.array.slice(start, start + count)) : Uint32Array.from({ length: N }, (_, i) => i), 1));
+    return [g, m];
+  });
+}
+
+// a dial cut by an engine: f(x, y) → [height 0…1, light 0…1.2]; returns colour and relief
+export function guilloche(R, rgb, f, after, strength = 2.4, size = TEX) {
+  const c = canvas(size), h = canvas(size), g = c.getContext('2d', { willReadFrequently: true }), q = h.getContext('2d', { willReadFrequently: true }), C = g.createImageData(size, size), H = q.createImageData(size, size), k = 2 * R / size;
+  for (let j = 0; j < size; j++) for (let i = 0; i < size; i++) { const [z, l] = f((i + .5) * k - R, R - (j + .5) * k), n = (j * size + i) * 4; for (let m = 0; m < 3; m++) { C.data[n + m] = rgb[m] * l; H.data[n + m] = z * 255; } C.data[n + 3] = H.data[n + 3] = 255; }
+  g.putImageData(C, 0, 0); q.putImageData(H, 0, 0);
+  if (after) { g.setTransform(1 / k, 0, 0, 1 / k, size / 2, size / 2); after(g); }
+  return { map: toTex(c), normalMap: normalsFrom(h, strength) };
+}
+
+// both flanks of a case, hollow in the middle: `inner(y)` is where the metal stops
+export function flanks(ys, { w, top, bot, inner, c = .4, cb = .4, lean = 1.25, face, edge, side = face, under = face }) {
+  const g = group(); for (const mirror of [false, true]) g.add(loft(ys, y => { const W = w(y), t = top(y), b = bot(y), n = inner(y); return [[n, b], [W - cb, b], [W, b + cb], [W, t - c], [W - c * lean, t], [n, t], [n, b]]; }, [[0, 1, under], [1, 2, edge], [2, 3, side], [3, 4, edge], [4, 5, face], [5, 6, side]], { caps: face, mirror })); return g;
+}
+export const hole = r => y => abs(y) >= r ? 0 : Math.sqrt(r * r - y * y);
+export function crownOf(r, len, n, metal, end) { // fluted grip, along +x
+  const R = t => { const u = (t / TAU * n % 1 + 1) % 1, k = r - .3 * max(0, 1 - abs(u - .5) * 5); return [cos(t) * k, sin(t) * k]; }, g = group(ringOf([[circ(r - .6), 0], [R, .4], [R, len - .5], [circ(r - .55), len]], metal, { n: n * 10 }), at3(end || cyl(r - .5, .12, metal, 48), 0, 0, len)); g.rotation.y = PI / 2; return g;
+}
+export const ease = (v, to, dt, k = 14) => abs(to - v) < 1e-4 ? to : v + (to - v) * (1 - Math.exp(-dt * k));

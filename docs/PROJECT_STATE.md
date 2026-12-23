@@ -2,6 +2,21 @@
 
 Updated: 22 December 2026
 
+## 22 December 2026 — the six watches rebuilt, and they teach
+The owner: the 3D watches did not look like the real ones; make the details impress a watchmaker, and explain real parts
+such as the chronograph and the tourbillon.
+- **All six models were rebuilt** against the photographs already in the collection: hollow cases with a movement inside, brushed and
+  polished faces, cut guilloche dials, stepped baguettes, jewels, gears, a balance and a hairspring. The hands show Ajman's
+  real time.
+- **«كيف تعمل؟ / How it works»** opens a lesson on each watch, 26 steps in all, in both languages. The parts work: the
+  chronograph from its own two buttons, its counters and speed scale; the tourbillon at true pace, faster or slower;
+  London, New York and Tokyo on the GMT hand; the turning bezel; the date at midnight; every watch opened into its layers.
+- The thumbnails, the film and its poster are rendered from the new models (`scripts/build-vitrine-media.mjs`).
+- **Fixed on the way:** on a phone the room sat partly under the header, so its lowest buttons were cut; and a watch could stay
+  frozen side-on if the page reported it on and off the screen in one go.
+- **Illustrative, and said so on the page:** the wheels and bridges show how such a movement works; they are not the makers' drawings.
+- **Not tested**: a physical iPhone or Android. Checked in Chromium with software drawing, which is slower than a real phone.
+
 ## 22 December 2026 — the hour, the sun and the rest
 The owner said yes to four ideas and asked for the highest level possible.
 - **The hour**: a drawn dial with Eastern Arabic numerals strikes Ajman's real time as a minute repeater does. Sound is

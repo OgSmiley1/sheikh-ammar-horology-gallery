@@ -64,8 +64,11 @@
 <h2 class="v-title" id="vTitle"></h2>
 <p class="v-ref" id="vRef"></p>
 <figure class="v-worn" id="vWorn"><img id="vWornImg" src="/images/sheikh/sheikh-portrait-2.jpg" alt="" width="96" height="96" loading="lazy"><figcaption data-ar="صاحب السمو مرتديًا هذه الساعة" data-en="His Highness wearing this watch">صاحب السمو مرتديًا هذه الساعة</figcaption></figure>
-<button type="button" class="v-record link" id="vRecord"><span data-ar="اكتشف المزيد" data-en="Discover more">اكتشف المزيد</span><span class="arrow" aria-hidden="true">→</span></button>
+<div class="v-go"><button type="button" class="v-how" id="vHow" aria-controls="vLesson" aria-expanded="false"><span data-ar="كيف تعمل؟" data-en="How it works">كيف تعمل؟</span></button>
+<button type="button" class="v-record link" id="vRecord"><span data-ar="اكتشف المزيد" data-en="Discover more">اكتشف المزيد</span><span class="arrow" aria-hidden="true">→</span></button></div>
 </div>
+<div class="v-labels" id="vLabels" aria-hidden="true"></div>
+<section class="v-lesson" id="vLesson" aria-labelledby="vLessonTitle" hidden></section>
 <div class="v-tools">
 <button type="button" id="vZoomIn" aria-label="صورة مقرّبة" data-label-ar="صورة مقرّبة" data-label-en="Close-up">+</button>
 <button type="button" id="vZoomOut" aria-label="عرض أوسع" data-label-ar="عرض أوسع" data-label-en="Wider view">−</button>
@@ -76,7 +79,7 @@
 <section class="v-specs" aria-labelledby="vSpecsTitle">
 <h2 id="vSpecsTitle" class="v-specs-title" data-ar="مواصفات الساعة" data-en="Watch specifications">مواصفات الساعة</h2>
 <dl class="v-specs-list" id="vSpecs"></dl>
-<p class="v-note" data-ar="نماذج ثلاثية الأبعاد أعدّها المتحف للدراسة، وليست ملفات الدور الصانعة، ولا تحمل شعاراتها." data-en="Three-dimensional study models prepared by the museum — not the maisons’ own files, and without their marks.">نماذج ثلاثية الأبعاد أعدّها المتحف للدراسة، وليست ملفات الدور الصانعة، ولا تحمل شعاراتها.</p>
+<p class="v-note" data-ar="نماذج ثلاثية الأبعاد أعدّها المتحف للدراسة، وليست ملفات الدور الصانعة، ولا تحمل شعاراتها. والحركة الظاهرة في داخلها رسمٌ توضيحي. تعمل الساعات كلها بتوقيت عجمان." data-en="Three-dimensional study models prepared by the museum — not the maisons’ own files, and without their marks. The movement shown inside them is illustrative. Every watch keeps Ajman time.">نماذج ثلاثية الأبعاد أعدّها المتحف للدراسة، وليست ملفات الدور الصانعة، ولا تحمل شعاراتها. والحركة الظاهرة في داخلها رسمٌ توضيحي. تعمل الساعات كلها بتوقيت عجمان.</p>
 <noscript><p class="v-note" data-ar="يتطلّب هذا العرض JavaScript وWebGL." data-en="This view requires JavaScript and WebGL.">يتطلّب هذا العرض JavaScript وWebGL.</p></noscript>
 </section>
 <script type="module" src="/vitrine.js"></script>

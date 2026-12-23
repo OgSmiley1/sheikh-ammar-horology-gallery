@@ -852,8 +852,11 @@ ${b('h1', 'مختاراتٌ من الساعات التي يرتديها صاحب
 <h2 class="v-title" id="vTitle"></h2>
 <p class="v-ref" id="vRef"></p>
 <figure class="v-worn" id="vWorn"><img id="vWornImg" src="/images/sheikh/sheikh-portrait-2.jpg" alt="" width="96" height="96" loading="lazy">${b('figcaption', 'صاحب السمو مرتديًا هذه الساعة', 'His Highness wearing this watch')}</figure>
-<button type="button" class="v-record link" id="vRecord">${b('span', 'اكتشف المزيد', 'Discover more')}${arrow}</button>
+<div class="v-go"><button type="button" class="v-how" id="vHow" aria-controls="vLesson" aria-expanded="false">${b('span', 'كيف تعمل؟', 'How it works')}</button>
+<button type="button" class="v-record link" id="vRecord">${b('span', 'اكتشف المزيد', 'Discover more')}${arrow}</button></div>
 </div>
+<div class="v-labels" id="vLabels" aria-hidden="true"></div>
+<section class="v-lesson" id="vLesson" aria-labelledby="vLessonTitle" hidden></section>
 <div class="v-tools">
 <button type="button" id="vZoomIn" aria-label="صورة مقرّبة" data-label-ar="صورة مقرّبة" data-label-en="Close-up">+</button>
 <button type="button" id="vZoomOut" aria-label="عرض أوسع" data-label-ar="عرض أوسع" data-label-en="Wider view">−</button>
@@ -864,7 +867,7 @@ ${b('p', 'اسحب لتدوير الساعة · قرّب بإصبعين أو ب�
 <section class="v-specs" aria-labelledby="vSpecsTitle">
 ${b('h2', 'مواصفات الساعة', 'Watch specifications', 'id="vSpecsTitle" class="v-specs-title"')}
 <dl class="v-specs-list" id="vSpecs"></dl>
-${b('p', 'نماذج ثلاثية الأبعاد أعدّها المتحف للدراسة، وليست ملفات الدور الصانعة، ولا تحمل شعاراتها.', 'Three-dimensional study models prepared by the museum — not the maisons’ own files, and without their marks.', 'class="v-note"')}
+${b('p', 'نماذج ثلاثية الأبعاد أعدّها المتحف للدراسة، وليست ملفات الدور الصانعة، ولا تحمل شعاراتها. والحركة الظاهرة في داخلها رسمٌ توضيحي. تعمل الساعات كلها بتوقيت عجمان.', 'Three-dimensional study models prepared by the museum — not the maisons’ own files, and without their marks. The movement shown inside them is illustrative. Every watch keeps Ajman time.', 'class="v-note"')}
 <noscript>${b('p', 'يتطلّب هذا العرض JavaScript وWebGL.', 'This view requires JavaScript and WebGL.', 'class="v-note"')}</noscript>
 </section>
 <script type="module" src="/vitrine.js"></script>`
