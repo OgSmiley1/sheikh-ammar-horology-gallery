@@ -123,15 +123,18 @@ export function mount(stage, { background = 0xf4f2ee, onReady, onSelect, onFrame
     if (Math.abs(sideGoal - side) > 5e-4) { side += (sideGoal - side) * (1 - Math.exp(-dt * 5)); aside(); moving = true; } else if (side !== sideGoal) { side = sideGoal; aside(); }
     if (night !== nightGoal) { night += Math.sign(nightGoal - night) * Math.min(Math.abs(nightGoal - night), dt * 1.05); dusk(); moving = true; }
     if (dragging) moving = true;
-    const manual = window.__vitrineManualClock, breathing = alive() && !manual; let changed = false;
+    const manual = window.__vitrineManualClock, breathing = alive() && !manual; let changed = false, shading = false;
+    if (current && current.shade) { // some twenty frames' work, and lighter still under a visitor's hand
+      if (current.shade.next(dragging ? 5 : 12)) { current.shade = null; changed = true; } else shading = true;
+    }
     if (!manual) { clock += dt * slow; if (setTime()) changed = true; if (current && current.act && current.act(dt, gap / 1000)) changed = moving = true; if (fast) moving = true; if (breathing && current.run) { current.run(clock); changed = true; } }
     if (moving || breathing) { // hold a smooth pace
-      if (gap < 120) avg += (gap - avg) * .08;
+      if (gap < 120 && !shading) avg += (gap - avg) * .08;
       if (avg > 21) { live = Math.max(1, live * .88); avg = 14; good = 0; } else if (avg < 17.5 && ++good > 90 && live < top) { live = Math.min(top, live + .25); good = 0; }
       setRatio(live);
     } else if (ratio < Math.min(top, cap) - .01) { setRatio(top); changed = true; }
     if (moving || changed) draw();
-    if (moving || breathing) raf = requestAnimationFrame(frame); else if (!reduced && !manual && current) wait();
+    if (moving || breathing || shading) raf = requestAnimationFrame(frame); else if (!reduced && !manual && current) wait();
   }
   let timer = 0; // between two beats of a still watch the phone sleeps
   function wait() { clearTimeout(timer); const b = current.beat || .25, ms = 1000 / b; timer = setTimeout(dirty, ms - Date.now() % ms + 2); }
@@ -175,7 +178,7 @@ export function mount(stage, { background = 0xf4f2ee, onReady, onSelect, onFrame
     if (cache.has(piece.key)) return cache.get(piece.key);
     reseed(7 + piece.id % 97); const b = piece.build(); b.group = new THREE.Group(); b.glow = piece.glow;
     for (const l of Object.values(b.layers)) { l.userData.z = l.position.z; bake(l); b.group.add(l); }
-    if (!window.__noShade) occlude(renderer, Object.values(b.layers));
+    b.shade = occlude(renderer, Object.values(b.layers)); if (window.__vitrineManualClock) { b.shade.next(1e9); b.shade = null; } // the film and the thumbnails wait for it; a visitor does not
     b.group.traverse(o => { if (!o.isMesh) return; o.frustumCulled = false; if (!o.material.transparent) o.castShadow = o.receiveShadow = true; });
     cache.set(piece.key, b); return b;
   }
@@ -204,7 +207,7 @@ export function mount(stage, { background = 0xf4f2ee, onReady, onSelect, onFrame
     show, home, look, project, zoomBy, thumbnail, restoreView, renderer, scene, wake: dirty,
     speed(k) { slow = k; dirty(); },
     // the room's own colour follows the studio, so the edge of the stage never shows
-    get paper() { return '#' + scene.background.getHexString(); }, get night() { return night; },
+    get paper() { return '#' + scene.background.getHexString(); }, get night() { return night; }, get shaded() { return !!current && !current.shade; },
     lights(on) { nightGoal = on ? 0 : 1; if (reduced) { night = nightGoal; dusk(); draw(); } dirty(); },
     loupe(o) { glassAt = o; draw(); dirty(); },
     aside(k) { sideGoal = k; if (reduced) { side = k; aside(); draw(); } dirty(); },
@@ -216,6 +219,6 @@ export function mount(stage, { background = 0xf4f2ee, onReady, onSelect, onFrame
     tickAt(t, ms) { if (current) { if (ms != null && current.time) current.time(ajman(ms), ms); current.run && current.run(t); } draw(); },
     pose(x, y, z = 0, zm = 1, at, o = 0) { homing = null; vel.set(0, 0); q.setFromEuler(new THREE.Euler(x, y, z)); zoom = zoomGoal = zm; open = openGoal = o; focus.set(...(at || [0, 0, 0])); focusGoal.copy(focus); draw(); },
     aim(x, y) { shift.set(x, y, 0); draw(); },
-    dispose() { disposed = true; cancelAnimationFrame(raf); clearTimeout(timer); ro.disconnect(); io.disconnect(); for (const b of cache.values()) b.group.traverse(o => o.geometry && o.geometry.dispose()); dropMaterials(); scene.environment.dispose(); renderer.dispose(); canvasEl.remove(); halo.remove(); }
+    dispose() { disposed = true; cancelAnimationFrame(raf); clearTimeout(timer); ro.disconnect(); io.disconnect(); for (const b of cache.values()) b.group.traverse(o => o.geometry && o.geometry.dispose()); dropMaterials(); scene.environment.dispose(); for (const b of cache.values()) b.shade && b.shade.dispose(); renderer.dispose(); canvasEl.remove(); halo.remove(); }
   };
 }

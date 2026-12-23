@@ -81,7 +81,7 @@ house's provenance essay crossed with an Islamic manuscript.
 ```bash
 cd museum
 npm ci
-npm test                 # gates + 61 unit tests — must be green before any push
+npm test                 # gates + 62 unit tests — must be green before any push
 npm start                # serves dist/ on :3000
 node scripts/build-pages.mjs        # regenerates the six HTML pages from one template
 MUSEUM_URL=http://127.0.0.1:3000 npm run test:rendered   # 192 real-browser checks
@@ -93,13 +93,18 @@ MUSEUM_URL=http://127.0.0.1:3000 npm run test:rendered   # 192 real-browser chec
 - `dist/app.js` is the runtime; `dist/royal.js` is the motion layer; `dist/watch3d.js` is the
   3D anatomy watch, bundled by `scripts/build-watch3d.mjs` from `scripts/watch3d.src.js`;
   `dist/vitrine3d.js` is built by `scripts/build-vitrine3d.mjs` from `scripts/vitrine3d.src.js` (the room) and `scripts/vitrine/`
-  (`kit.js` the toolkit; one file per maker for the six watches).
+  (`kit.js` the toolkit; `leather.js` the strap; `diamond.js` the baguettes, traced through a real step cut; `occlusion.js` the
+  contact shade worked out once per layer; one file per maker for the six watches).
 - **In Your Hands teaches** (`/vitrine/`, owner's request, 22 Dec 2026): «كيف تعمل؟» opens a lesson of four or five steps on each
   watch, written once in both languages in `dist/lessons.js`. The mechanisms work: the chronograph starts, stops and returns to zero from its
   own buttons, the tourbillon cage turns once a minute, the GMT hand and bezel read other cities, the date jumps at midnight, and
   every watch opens into its layers. The hands show Ajman's real time. The movements are illustrative and the page says so; the dials
   carry «عجمان», never a maker's name. The six thumbnails, the film and its poster are rendered from the same models:
   after changing a model run `scripts/build-vitrine-media.mjs` (its head explains the three jobs).
+- **The loupe and the lights** (`/vitrine/`, 23 Dec 2026): two round buttons above the zoom. The loupe redraws the watch under the glass
+  (`magnify()`), moves by finger, mouse or arrow keys, and Escape puts it away. Lights out darkens the room and leaves only the
+  luminous material (`userData.lume`, colour in `PIECES[].glow`). Only Chromalight's blue comes from its maker; every other glow
+  colour is labelled approximate on the page. Keep that label until a maker's own page says otherwise.
 - **The parts of a watch** (`#anatomy`, The Craft): 19 parts, all real objects on the 3D watch, each named on it by
   the label layer in `watch3d.src.js` (`ANCHORS`). The names and explanations come from `anatomy` in
   `build-pages.mjs`. On a phone the watch, the rail of names and the explanation share one screen; keep it so.
@@ -157,7 +162,7 @@ MUSEUM_URL=http://127.0.0.1:3000 npm run test:rendered   # 192 real-browser chec
 - **Arabic-first**, RTL, both registers present on every page.
 - **WCAG AAA contrast**, including against the marbled-paper shader's darkest vein.
 - **Three easing curves only**, the same in CSS and GSAP.
-- **Weight budgets** — page scripts ≤ 84 KB gzip; the 3D watch ≤ 164 KB, loaded on demand; the six watches of /vitrine/ ≤ 236 KB; the ambient film ≤ 5.5 MB.
+- **Weight budgets** — page scripts ≤ 84 KB gzip; the 3D watch ≤ 164 KB, loaded on demand; the six watches of /vitrine/ ≤ 244 KB; the ambient film ≤ 5.5 MB.
 - **The lessons** — every watch in the room has one, bilingual, ending opened; the browser checks work the chronograph as a visitor would.
 - **The film rule** — one film, on the Collection page only, nothing from the video host
   loading until a visitor presses play.

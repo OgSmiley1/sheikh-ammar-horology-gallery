@@ -1,6 +1,16 @@
 # Sheikh Ammar Horology Museum — Current Project State
 
-Updated: 22 December 2026
+Updated: 23 December 2026
+
+## 23 December 2026 — finer watches, a loupe, and the lights out
+The owner: close the gap at the Paul Newman's strap, and raise the detail of all six 3D watches.
+- **The strap** meets the case: curved ends, alligator scales, saddle stitching, lining, a pin buckle and two keepers.
+- **All six**: contact shade in every joint; movements finished on both faces, with the wheels under the dial visible when a watch is
+  opened; the Nautilus baguettes bend and split light through a real step cut; engraved counters on the Daytona; an engraved inner
+  ring and darker ceramic on the GMT; an openworked plate on the RM 67-02. Rotors no longer sit outside the case backs.
+- **The loupe** and **lights out** are new on `/vitrine/`. Glow colours are approximate except Chromalight blue, and the page says so.
+- The thumbnails, the film and its poster were rendered again from these models.
+- **Not tested**: a physical iPhone or Android.
 
 ## 22 December 2026 — the six watches rebuilt, and they teach
 The owner: the 3D watches did not look like the real ones; make the details impress a watchmaker, and explain real parts
