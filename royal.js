@@ -202,14 +202,14 @@ void main(){
       const tl = gsap.timeline({ defaults: { ease: EASE.entry } });
       if (ring) tl.fromTo(ring, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 2.6 }, 0);
       tl.fromTo(words, { yPercent: 105, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 1.3, stagger: .08 }, .15)
-        .fromTo($$('.hero-copy .label, .hero-copy .standfirst, .hero-copy .button'), { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 1.1, stagger: .12 }, .55)
+        .fromTo($$('.hero-copy .label, .hero-copy .role, .hero-copy .standfirst, .hero-ways'), { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 1.1, stagger: .12 }, .55)
         .add(() => { heroTitle.classList.remove('splitting'); gsap.set(words, { clearProps: 'all' }); });
     };
     if ($('#veil') && !$('#veil').hidden && root.dataset.veil !== 'lifted') {
       // the hero waits under the veil, already in its opening pose
       if (heroTitle) { gsap.set(splitWords(heroTitle), { yPercent: 105, opacity: 0 }); heroTitle.classList.add('splitting'); }
       if (ring) gsap.set(ring, { strokeDashoffset: 1 });
-      gsap.set($$('.hero-copy .label, .hero-copy .standfirst, .hero-copy .button'), { opacity: 0, y: 18 });
+      gsap.set($$('.hero-copy .label, .hero-copy .role, .hero-copy .standfirst, .hero-ways'), { opacity: 0, y: 18 });
       document.addEventListener('museum:veil', finale, { once: true });
       setTimeout(finale, 7000); // never later than seven seconds, whatever happens
     }

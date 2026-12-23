@@ -68,7 +68,7 @@ async function start() {
   let index = Math.max(0, pieces.findIndex(p => p.w.slug === decodeURIComponent(location.hash.slice(1))));
   let step = -1, readout = '', shown = []; // the lesson, when one is open
   const room = $('vitrine'), panel = $('vLesson'), labels = $('vLabels');
-  let viewer = null; viewer = mount(stage, { background: 0xf6f3ee, reduced, onFrame: () => follow(), onAct: n => { if (n === 'home') viewer.home(); else { viewer.act(n, 1); sync(); } } });
+  let viewer = null; viewer = mount(stage, { background: 0xf6f3ee, reduced, onFrame: () => follow(), onAct: n => { if (n === 'home') viewer.home(); else { viewer.act(n, 1); navigator.vibrate?.(9); sync(); } } });
   window.__vitrine = viewer; // for the rendered tests
 
   rail.innerHTML = pieces.map((p, i) => `<button type="button" data-i="${i}"><img src="${THUMBS[p.key]}" alt="" width="120" height="168" decoding="async"></button>`).join('');
@@ -97,6 +97,20 @@ async function start() {
   stage.addEventListener('pointermove', e => { if (lens.hidden || e.pointerType !== 'mouse') return; const b = stage.getBoundingClientRect(); hold(e.clientX - b.left, e.clientY - b.top); });
   lens.addEventListener('keydown', e => { const k = { ArrowLeft: [-14, 0], ArrowRight: [14, 0], ArrowUp: [0, -14], ArrowDown: [0, 14] }[e.key]; if (k) { e.preventDefault(); hold(glass.x + k[0], glass.y + k[1]); } else if (e.key === 'Escape') { loupe(false); $('vLoupe').focus(); } });
   addEventListener('resize', () => { if (!lens.hidden) requestAnimationFrame(() => loupe(true)); });
+
+  // ——— in the hand: tilt the phone and the light travels over the watch. The reading is used here and sent nowhere.
+  const tiltButton = $('vTilt'), Tilt = window.DeviceOrientationEvent, rad = Math.PI / 180; let level = null, tilting = false;
+  function onTilt(e) {
+    if (e.beta == null || e.gamma == null) return; const turn = (screen.orientation?.angle || 0) * rad, c = Math.cos(turn), s = Math.sin(turn), x = e.gamma * c + e.beta * s, y = e.beta * c - e.gamma * s;
+    if (!level || Math.abs(x - level[0]) > 60 || Math.abs(y - level[1]) > 60) level = [x, y]; // turned over or put down: begin again from here
+    level[0] += (x - level[0]) * .004; level[1] += (y - level[1]) * .004; viewer.tilt((x - level[0]) * rad, (y - level[1]) * rad);
+  }
+  function tilt(on) { tilting = on; tiltButton.setAttribute('aria-pressed', String(on)); level = null; window[on ? 'addEventListener' : 'removeEventListener']('deviceorientation', onTilt); if (!on) viewer.tilt(0, 0); }
+  if (Tilt && matchMedia('(pointer:coarse)').matches && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
+    const ask = Tilt.requestPermission, probe = e => { if (e.beta == null) return; removeEventListener('deviceorientation', probe); if (!tilting) tilt(true); };
+    tiltButton.hidden = false; addEventListener('deviceorientation', probe); // an iPhone stays silent until its owner has pressed and agreed
+    tiltButton.onclick = async () => { removeEventListener('deviceorientation', probe); if (tilting) return tilt(false); try { if (ask && await ask.call(Tilt) !== 'granted') return; } catch { return; } tilt(true); };
+  }
 
   function caption() {
     glow();

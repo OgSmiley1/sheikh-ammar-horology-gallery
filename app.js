@@ -23,7 +23,7 @@ const words = {
     note3d: 'نموذجٌ ثلاثي الأبعاد أعدّه المتحف للدراسة، وليس ملف الدار الصانعة.',
     reference: 'المرجع', material: 'مادة العلبة', movement: 'العيار / الحركة', caseSize: 'أبعاد العلبة',
     powerReserve: 'احتياطي الطاقة', complications: 'التعقيدات', yearReleased: 'عام طرح الطراز',
-    editorialRecord: 'حكاية القطعة', technicalRecord: 'السجل التقني', understandCraft: 'اكتشف العيار والتعقيدات', essayTitle: 'الصنعة في هذه القطعة',
+    editorialRecord: 'عن هذه الساعة', technicalRecord: 'السجل التقني', understandCraft: 'اكتشف العيار والتعقيدات', essayTitle: 'تعقيداتها، بكلماتٍ واضحة',
     pairedPhotograph: 'صاحب السمو مرتديًا هذه الساعة.',
     pairedPortrait: 'صورة رسمية لصاحب السمو، تُعرض إلى جانب القطعة.',
     royalAlt: w => `صاحب السمو الشيخ عمّار بن حميد النعيمي — ${w}`,
@@ -67,7 +67,7 @@ const words = {
   }
 };
 // Register reminders for editors: Haute Horlogerie, craftsmanship, horological heritage;
-// صناعة الساعات الراقية، المهارة الحرفية، إرث صناعة الساعات، الميناء.
+// الميناء، التعقيدات، العيار / الحركة.
 const t = k => words[state.ar ? 'ar' : 'en'][k];
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const local = (w, k) => w[k + (state.ar ? 'Ar' : 'En')] || w[k] || '';
@@ -252,7 +252,7 @@ function renderMaisons() {
   list.innerHTML = [...new Set(state.all.map(w => w.brand))].map(b => `<li>${esc(state.ar ? maisonAr[b] || b : b)}</li>`).join('');
 }
 function renderAll() {
-  renderFilters(); renderGrid(); renderFeatured(); renderMaisons(); buildFrames(); buildReel(); renderToday(); renderDial(); renderGuest(); renderTimeMachine(); renderCrowns(); renderHotspotNumbers(); initHeroShow(); buildProcession(); window.museumHour?.();
+  renderFilters(); renderGrid(); renderFeatured(); renderMaisons(); buildFrames(); buildReel(); renderToday(); renderDial(); renderGuest(); renderTimeMachine(); renderCrowns(); renderHotspotNumbers();  buildProcession(); window.museumHour?.();
   observeReveals();
 }
 
@@ -459,13 +459,13 @@ function initDetail() {
 // A projection of photographs of His Highness: never a third-party reel, never
 // player chrome. One trigger, then a discreet pause and a way out.
 const FRAMES = [
-  { img: '/sheikh-ammar-horology-gallery/images/sheikh/sheikh-portrait-1.webp', ar: 'من عجمان تبدأ الحكاية.', en: 'The story begins in Ajman.' },
+  { img: '/sheikh-ammar-horology-gallery/images/sheikh/sheikh-portrait-1.webp', ar: 'من عجمان، كانت البداية.', en: 'It begins in Ajman.' },
   { slug: 'rolex-daytona-6263-quraysh-hawk', ar: 'صقر قريش على ميناء دايتونا — أثرٌ من التاريخ على المعصم.', en: 'The Hawk of Quraysh on a Daytona dial — history, worn on the wrist.' },
   { slug: 'fp-journe-tourbillon-souverain', ar: 'توربيونٌ يدور على مرأى العين، إلى جانب ميناءٍ من اليشم.', en: 'A tourbillon turning in plain sight beside a jade dial.' },
   { slug: 'patek-philippe-perpetual-calendar-5270p-green', ar: 'تقويمٌ دائم وكرونوغراف، في أخضرٍ عميق.', en: 'A perpetual calendar and chronograph, in deep green.' },
   { slug: 'audemars-piguet-royal-oak-flying-tourbillon-salmon-26530ti', ar: 'رويال أوك بتوربيون طائر، على ميناءٍ بلون السلمون.', en: 'A Royal Oak flying tourbillon on a salmon dial.' },
   { slug: 'rolex-6100-chinese-dragon-cloisonne', ar: 'تنّينٌ من المينا المقصوصة (كلوازونيه) — من أندر ما صنعت رولكس.', en: 'A dragon in cloisonné enamel — among the rarest Rolex ever made.' },
-  { img: '/sheikh-ammar-horology-gallery/images/sheikh-examining-watches.webp', ar: 'للوقت قدر. وللساعات حكاية.', en: 'Time has its measure. Every timepiece, its story.' }
+  { img: '/sheikh-ammar-horology-gallery/images/sheikh-examining-watches.webp', ar: 'الوقتُ يمضي، والأثرُ يبقى.', en: 'Time passes. What we leave in it remains.' }
 ];
 const screen = { i: 0, playing: false, timer: null };
 function buildFrames() {
@@ -538,7 +538,7 @@ function initScreen() {
 const REEL_FRAMES = [
   { slug: 'rolex-daytona-6263-quraysh-hawk', ar: 'قطعةٌ يتحدّث عنها هواة الساعات حيث اجتمعوا — صقر قريش، نادرًا ما يُرى خارج صالات المزادات.', en: 'A piece collectors speak of wherever they gather — the Hawk of Quraysh, rarely seen outside an auction room.' },
   { slug: 'fp-journe-chronometre-a-resonance-platinum-grey', ar: 'من الساعات التي يعرفها الهواة بالاسم قبل أن يروها — والآن، على معصم سموّه.', en: 'A watch connoisseurs know by name before they ever see one — and here, on His Highness’s wrist.' },
-  { slug: 'richard-mille-rm-68-01-tourbillon-cyril-kongo', ar: 'عملٌ فنيٌّ بقدر ما هو آلة، اختاره سموّه لأن الصنعة عنده لا تقلّ عن الفن.', en: 'As much artwork as mechanism — chosen because, to His Highness, craft and art ask the same standard.' },
+  { slug: 'richard-mille-rm-68-01-tourbillon-cyril-kongo', ar: 'عملٌ فنيٌّ بقدر ما هو آلة: كلّ لونٍ فيه وُضع باليد.', en: 'As much artwork as mechanism: every colour in it was laid by hand.' },
   { slug: 'audemars-piguet-royal-oak-flying-tourbillon-salmon-26530ti', ar: 'توربيونٌ طائر يتابعه الهواة بإعجاب — واحدةٌ من قِلّة حول العالم.', en: 'A flying tourbillon collectors follow with real admiration — one of very few in the world.' },
   { slug: 'fp-journe-chronographe-fb', ar: 'إضافةٌ حديثة إلى المجموعة، توثّق ذائقةً لا تتوقف عن الاكتشاف.', en: 'A recent addition to the collection — proof that this eye for craft never stops looking.' },
   { slug: 'rolex-6100-chinese-dragon-cloisonne', ar: 'من أندر ما صنعت رولكس على الإطلاق — قطعةٌ يحلم بها كثيرون، وامتلكها القليل.', en: 'Among the rarest pieces Rolex ever made — a piece many dream of, and very few have owned.' }
@@ -604,7 +604,7 @@ function partInspector(part) {
   const pieces = state.all.filter(p.in).slice(0, 4);
   const links = lang => pieces.length ? `<span class="callout-links"><b>${lang === 'ar' ? 'في مجموعة سموّه' : 'In His Highness’s collection'}</b>${pieces.map(w => `<button type="button" class="link" data-watch="${esc(w.slug)}">${esc(lang === 'ar' ? (w.nameAr || w.nameEn) : w.nameEn)}</button>`).join('')}</span>` : '';
   return {
-    ar: `<span class="callout-fr" lang="fr" dir="ltr">${esc(p.fr)}</span><span class="callout-craft"><b>الصنعة</b> ${esc(p.ar)}</span>${links('ar')}`,
+    ar: `<span class="callout-fr" lang="fr" dir="ltr">${esc(p.fr)}</span><span class="callout-craft"><b>الإتقان</b> ${esc(p.ar)}</span>${links('ar')}`,
     en: `<span class="callout-fr" lang="fr">${esc(p.fr)}</span><span class="callout-craft"><b>Craft</b> ${esc(p.en)}</span>${links('en')}`
   };
 }
@@ -716,54 +716,6 @@ function initMovementControls(w3d) {
   names.onclick = () => names.setAttribute('aria-pressed', String(w3d.setNames(names.getAttribute('aria-pressed') !== 'true')));
   turn.onclick = () => { clear(); turn.setAttribute('aria-pressed', String(w3d.turn())); };
   $('#mvReset').onclick = () => { slow.setAttribute('aria-pressed', 'false'); w3d.setSpeed(1); w3d.reset(); w3d.resetZoom(); turn.setAttribute('aria-pressed', 'false'); clear(); };
-}
-// ————— the home hero slideshow —————
-function initHeroShow() {
-  const show = $('#heroShow');
-  if (!show || show.dataset.ready) return;
-  show.dataset.ready = '1';
-  const slides = $$('.royal-hero-slide', show), dots = $$('.hero-dots i', show), piece = $('#heroPiece'), pause = $('#heroPause');
-  let i = 0, timer = 0, early = 0, paused = reduceMotion(), onScreen = true;
-  const load = sl => {
-    if (!sl || sl.dataset.loaded) return;
-    sl.dataset.loaded = '1';
-    const source = sl.querySelector('source'), img = sl.querySelector('img.slide');
-    if (source?.dataset.srcset) source.srcset = source.dataset.srcset;
-    if (img?.dataset.srcset) img.srcset = img.dataset.srcset;
-    if (img?.dataset.src) img.src = img.dataset.src;
-  };
-  const caption = () => {
-    const sl = slides[i];
-    piece.hidden = !sl.dataset.slug;
-    piece.dataset.watch = sl.dataset.slug;
-    piece.dataset.ar = sl.dataset.nameAr; piece.dataset.en = sl.dataset.nameEn;
-    piece.textContent = state.ar ? sl.dataset.nameAr : sl.dataset.nameEn;
-  };
-  const go = n => {
-    slides[i].classList.remove('is-active'); slides[i].setAttribute('aria-hidden', 'true');
-    i = (n + slides.length) % slides.length;
-    load(slides[i]);
-    slides[i].classList.add('is-active'); slides[i].removeAttribute('aria-hidden');
-    dots.forEach((d, k) => d.classList.toggle('on', k === i));
-    caption();
-  };
-  const SHOW = 7500;
-  const run = () => {
-    clearTimeout(timer); clearTimeout(early);
-    if (paused || !onScreen) return;
-    early = setTimeout(() => load(slides[(i + 1) % slides.length]), SHOW - 1500); // the next slide, 1.5 s ahead
-    timer = setTimeout(() => { if (!document.hidden) go(i + 1); run(); }, SHOW);
-  };
-  const setPaused = p => {
-    paused = p; pause.setAttribute('aria-pressed', String(p)); show.classList.toggle('is-paused', p);
-    const t = pause.querySelector('span'); t.dataset.ar = p ? 'تشغيل العرض' : 'إيقاف العرض'; t.dataset.en = p ? 'Play' : 'Pause'; t.textContent = state.ar ? t.dataset.ar : t.dataset.en;
-    run();
-  };
-  pause.addEventListener('click', () => setPaused(!paused));
-  piece.addEventListener('click', () => { const w = bySlug(piece.dataset.watch); if (w) openDetail(w); });
-  if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; run(); }).observe(show);
-  caption();
-  setPaused(paused);
 }
 function renderHotspotNumbers() {
   $$('.hotspot text[data-num]').forEach(el => { el.textContent = state.ar ? indic(el.dataset.num) : el.dataset.num; });
