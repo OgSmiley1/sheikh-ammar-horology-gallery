@@ -27,7 +27,9 @@ try {
    const onError=e=>errors.push(e.message);
    const onResponse=r=>{if(r.url().startsWith(base)&&r.status()>=400)errors.push(`${r.status()} ${r.url()}`)};
    page.on('pageerror',onError);page.on('response',onResponse);
-   await page.goto(base+route,{waitUntil:'networkidle'});
+   // the vitrine's film streams for as long as it plays, so that page is never idle: wait for its rail instead
+   await page.goto(base+route,{waitUntil:route==='/vitrine/'?'load':'networkidle'});
+   if(route==='/vitrine/')await page.locator('#vRail button').nth(5).waitFor({timeout:60000});
    await page.evaluate(()=>document.fonts.ready);
    if(route==='/'){await page.locator('#dialMarks [data-dial]').first().waitFor({state:'attached'});assert.equal(await page.locator('#voices button').count(),5,'his five repeaters stand beside the chime')}
    if(route==='/collection/') await page.locator('#grid[aria-busy="false"]').waitFor({state:'attached'});
@@ -127,6 +129,26 @@ try {
     await page.locator('#vStage.is-ready').waitFor({timeout:60000});
     const [rail,cap]=await page.evaluate(()=>['.v-rail','.v-caption'].map(q=>document.querySelector(q).getBoundingClientRect()));
     assert.ok(rail.bottom<=cap.top,'the vitrine rail must end above the caption');
+   }
+   if(route==='/vitrine/'&&[390,1440].includes(width)){
+    // the lessons: every step of the open watch fits its panel, then the chronograph is worked as a visitor would
+    await page.locator('#vStage.is-ready').waitFor({timeout:60000});
+    const pick=k=>page.locator(`#vRail button:has(img[src*="/${k}.webp"])`).evaluate(e=>e.click());
+    await pick('paul-newman');await page.waitForFunction(()=>window.__vitrine?.model.do);
+    await page.locator('#vHow').evaluate(e=>e.click());
+    for(let i=1;i<=5;i++){
+     const bad=await page.locator('#vLesson').evaluate(e=>{const out=[];if(e.hidden)out.push('closed');if(e.scrollHeight>e.clientHeight+2)out.push('cut below');if(e.scrollWidth>e.clientWidth+2)out.push('cut at the side');for(const b of e.querySelectorAll('button')){const r=b.getBoundingClientRect();if(r.width<43.5||r.height<43.5)out.push('small control '+b.textContent)}return out});
+     assert.deepEqual(bad,[],`lesson step ${i} ${lang} ${width}`);
+     if(i===2){
+      const run=page.locator('#vLesson [data-act="0"]'),zero=page.locator('#vLesson [data-act="1"]'),t=()=>page.evaluate(()=>window.__vitrine.model.do('read'));
+      await run.evaluate(e=>e.click());await page.waitForFunction(()=>window.__vitrine.model.do('read').t>.4,null,{timeout:30000});
+      await zero.evaluate(e=>e.click());assert.ok((await t()).t>.3,'reset does nothing while the hand runs');
+      await run.evaluate(e=>e.click());assert.equal((await t()).on,false,'the upper button stops the hand');
+      await zero.evaluate(e=>e.click());assert.equal((await t()).t,0,'the lower button returns it to zero');
+     }
+     if(i<5)await page.locator('#vLesson [data-go="1"]').evaluate(e=>e.click());
+    }
+    await page.keyboard.press('Escape');assert.ok(await page.locator('#vLesson').isHidden(),'Escape closes the lesson');
    }
    if(route==='/exhibition/'){
     assert.match(await page.locator('#tourRef').innerText(),/6263/);

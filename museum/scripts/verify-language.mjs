@@ -13,7 +13,7 @@ const watchmaking = read('dist/watchmaking/index.html');
 const manifestPath = path.join(root, '../release/v1-manifest.json');
 const manifest = existsSync(manifestPath) ? JSON.parse(readFileSync(manifestPath, 'utf8')) : null;
 const data = JSON.parse(read('dist/watches.json'));
-const all = app + '\n' + pages;
+const all = app + '\n' + pages + '\n' + read('dist/lessons.js');
 
 // Arabic spelling and register.
 for (const [bad, preferred] of [

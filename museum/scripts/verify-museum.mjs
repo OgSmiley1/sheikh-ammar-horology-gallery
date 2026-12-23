@@ -305,6 +305,10 @@ for (const [id, key] of vitrineIds) {
   if (!w || w.wornClaim !== true || !w.royalImage) fail(`vitrine: piece ${id} is not a photographed-wearing record`);
   if (!existsSync(path.join(root, 'dist/assets/vitrine', key + '.webp'))) fail(`vitrine: thumbnail for ${key} missing`);
 }
+// The room's own weight: the engine and six watches load only on /vitrine/ or when a visitor asks for 3D.
+if (gz('dist/vitrine3d.js') / 1024 > 236) fail(`vitrine3d.js weighs ${(gz('dist/vitrine3d.js') / 1024).toFixed(0)} KB gzip, over its 236 KB budget`);
+for (const f of ['dist/lessons.js', 'dist/vitrine.js']) if (gz(f) / 1024 > 9) fail(`${f} is over its 9 KB gzip budget`);
+if (statSync(path.join(root, 'dist/assets/vitrine/film.mp4')).size > 5.5e6) fail('vitrine: the film is over 5.5 MB');
 if (!read('dist/vitrine.js').includes('wornClaim === true')) fail('vitrine.js: must filter to worn pieces');
 // The detail sheet may open the same study model on request: one on-demand import, with WebGL,
 // and only for the pieces the viewer actually has.
