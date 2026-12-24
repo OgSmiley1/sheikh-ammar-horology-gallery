@@ -268,6 +268,7 @@ def leaf(s, d=.20):                    # one door: stars in the panels, brass at
     return Q.p
 def light_door(main, mats):
     for s in (-1, 1): spot((s * 2.2, -4.2, 7.6), (s * 2.0, 0, 4.2), 900, 92, 1); spot((s * .9, -3.6, 6.4), (s * .7, .2, 1.9), 620, 62, 1); spot((s * 1.4, -2.6, 5.6), (s * 1.2, -1.6, 0), 130, 80, 1)
+    for s in (-1, 1): spot((s * .8, -2.3, .12), (s * .62, .2, 2.95), 130, 60, 1)      # from the floor: without these the arch leaves its shadow on the leaves, and they carry it with them when they open
     emit('sill', quad((-1.6, .32, .004), (3.2, 0, 0), (0, .3, 0)), (1, 1), WARM, 6, (0, 0, 1))
 
 LOOKB = ((-.6, -2 * B + 1.2, 1.7), (.5, B, 2.3), 74, 960, 640)

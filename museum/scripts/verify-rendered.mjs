@@ -59,7 +59,11 @@ try {
     const portrait=document.querySelector('.hero-media img,.portrait-hero figure img');
     if(portrait&&visible(portrait)){const p=portrait.getBoundingClientRect();for(const e of document.querySelectorAll('.hero-copy h1,.hero-copy p,.portrait-hero .words h1')){if(!visible(e))continue;const r=e.getBoundingClientRect();if(Math.min(r.right,p.right)-Math.max(r.left,p.left)>2&&Math.min(r.bottom,p.bottom)-Math.max(r.top,p.top)>2)bad.push(`text over His Highness: ${e.textContent.slice(0,40)}`)}}
     // Contrast: every visible run of text on a solid ground must reach WCAG AAA (7:1).
-    const rgb=c=>{const n=(c.match(/[\d.]+/g)||[]).map(Number);return /^color\(srgb/.test(c)?n.map((v,i)=>i<3?v*255:v):n}; // a mixed colour is reported from 0 to 1
+    const rgb=c=>{const n=(c.match(/-?[\d.]+(?:e-?\d+)?/g)||[]).map(Number);
+     if(/^oklab/.test(c)){ // a colour caught halfway through its fade
+      const [L,A,B,o]=n,[l,m,q]=[L+.3963377774*A+.2158037573*B,L-.1055613458*A-.0638541728*B,L-.0894841775*A-1.291485548*B].map(v=>v**3);
+      const out=[4.0767416621*l-3.3077115913*m+.2309699292*q,-1.2684380046*l+2.6097574011*m-.3413193965*q,-.0041960863*l-.7034186147*m+1.707614701*q].map(v=>{v=Math.min(1,Math.max(0,v));return 255*(v<=.0031308?12.92*v:1.055*v**(1/2.4)-.055)});return o===undefined?out:[...out,o]}
+     return /^color\(srgb/.test(c)?n.map((v,i)=>i<3?v*255:v):n}; // a mixed colour is reported from 0 to 1
     const lum=([r,g,b])=>[r,g,b].map(v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4}).reduce((a,v,i)=>a+v*[.2126,.7152,.0722][i],0);
     const ground=e=>{for(let n=e;n;n=n.parentElement){const s=getComputedStyle(n);if(s.backgroundImage!=='none'&&!n.matches('body'))return null;const c=rgb(s.backgroundColor);if(c.length>=3&&(c[3]===undefined||c[3]>.9))return c;if(n.matches('.hero-media,.royal,.screen,.zoom,figure,.masthead.over'))return null}return rgb('rgb(246,243,238)')};
     const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
