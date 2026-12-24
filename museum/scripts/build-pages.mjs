@@ -90,7 +90,7 @@ function shell({ page, route, titleAr, titleEn, descAr, main, sheet = true }) {
 <link rel="stylesheet" href="/fonts/fonts.css">
 <link rel="stylesheet" href="/styles.css">
 <script defer src="/app.js"></script>
-<script defer src="/royal.js"></script>${page === 'collection' ? '\n<script defer src="/hour.js"></script>\n<script defer src="/living.js"></script>' : ''}
+<script defer src="/royal.js"></script>${page === 'collection' ? '\n<script defer src="/hour.js"></script>\n<script defer src="/living.js"></script>' : page === 'exhibition' ? '\n<script type="module" src="/hall.js"></script>' : ''}
 </head>
 <body data-page="${page}">
 ${b('a', 'انتقل إلى المحتوى', 'Skip to content', 'class="skip" href="#main"')}
@@ -200,7 +200,7 @@ ${pick.map(n => [n, ...LIGHT[n - 1]]).map(([n, slug, maker, ar, en, pAr, pEn]) =
 <button type="button" class="light-open" data-watch="${slug}"><img src="/assets/royal/v/${slug}-400.webp" alt="صاحب السمو الشيخ عمّار بن حميد النعيمي مرتديًا هذه الساعة" data-alt-ar="صاحب السمو الشيخ عمّار بن حميد النعيمي مرتديًا هذه الساعة" data-alt-en="His Highness Sheikh Ammar bin Humaid Al Nuaimi wearing this timepiece" width="400" height="400" loading="lazy" decoding="async">${b('span', 'اكتشف القطعة', 'Discover the timepiece')}</button>
 <p class="light-credit">${b('span', 'تصوير:', 'Photograph:')} <span dir="ltr" lang="en">${maker}</span></p></div></li>`).join('\n')}
 </ol>
-${pick.length === 3 ? `<p class="center light-all"><a class="button" href="/collection/">${b('span', 'اكتشف المجموعة', 'Discover the collection')}</a></p>` : ''}
+${pick.length === 3 ? `<p class="center light-all"><a class="button" href="/exhibition/">${b('span', 'تفضّلوا إلى القاعة', 'Come into the hall')}</a><a class="link" href="/collection/">${b('span', 'اكتشف المجموعة', 'Discover the collection')}${arrow}</a></p>` : ''}
 </section>`;
 
 // ————— The hour: a repeater that strikes Ajman's real time (dist/hour.js) —————
@@ -407,15 +407,48 @@ ${restSection}`
 });
 
 // ————— Exhibition —————
+// The hall: closed doors, and behind them a dome and four galleries that hold the whole ledger (dist/hall.js, dist/hall3d.js).
+// The picture is the hall's own doors, rendered by scripts/build-hall3d.mjs gate. Where the hall can be entered, the three
+// stops below step aside; where it cannot (no WebGL2), they remain the exhibition.
+const icon = d => `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const named = (id, ar, en, d, more = '') => `<button type="button" id="${id}" class="hall-key" aria-label="${ar}" data-label-ar="${ar}" data-label-en="${en}"${more}>${d}</button>`;
+const hallSection = `<section class="gate on-night" id="hall" aria-labelledby="hallTitle">
+<picture class="gate-door"><source media="(orientation:portrait)" srcset="/assets/hall/gate-tall.webp"><img src="/assets/hall/gate.webp" alt="" width="1800" height="1125" fetchpriority="high"></picture>
+<div class="gate-words">
+${b('p', 'المعرض', 'The Exhibition', 'class="label"')}
+${b('h1', 'بابٌ يُفتح لكم.', 'A door opens for you.', 'class="title" id="hallTitle"')}
+${b('p', 'قبّةٌ وأربعة أروقة تحتضن ساعات سموّه، لكلٍّ منها قوسُها وضوؤها. تمضي الجولة وحدها، ولكم أن تتوقّفوا أينما شئتم.', 'A dome and four galleries hold his timepieces, each in its own arch and its own light. The tour leads by itself; stop wherever you wish.', 'class="body-2"')}
+<button type="button" class="button gate-enter" id="hallEnter">${b('span', 'تفضّلوا', 'Welcome, come in')}</button>
+</div>
+<div class="hall-room" id="hallRoom" role="dialog" aria-modal="true" aria-labelledby="hallTitle" data-lenis-prevent hidden>
+<div class="hall-stage" id="hallStage" data-lenis-prevent></div>
+<p class="hall-wait" role="status">${b('span', 'لحظات، ويُفتح الباب.', 'One moment, and the doors open.', 'class="w"')}${b('span', 'تعذّر فتح القاعة على هذا الجهاز. ساعات سموّه كلّها في صفحة المجموعة.', 'The hall could not be opened on this device. All his timepieces are on the Collection page.', 'class="s"')}<i aria-hidden="true"></i></p>
+<div class="hall-top">
+${named('hallClose', 'الخروج من القاعة', 'Leave the hall', icon('<path d="M6 6l12 12M18 6L6 18"/>'))}
+<button type="button" id="hallMap" class="hall-key hall-map" aria-expanded="false" aria-controls="hallList">${b('span', 'الأروقة', 'The galleries')}</button>
+${named('hallFull', 'ملء الشاشة', 'Full screen', icon('<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>'), ' hidden')}
+</div>
+<nav class="hall-list" id="hallList" aria-label="أروقة القاعة" data-label-ar="أروقة القاعة" data-label-en="The galleries of the hall" hidden><ul id="hallHouses"></ul></nav>
+<div class="hall-foot">
+<div class="hall-words" aria-live="polite"><p class="maison" id="hallMaison"></p><p class="name" id="hallName"></p><p class="ref" id="hallRef"></p><button type="button" class="link" id="hallMore" hidden><span id="hallMoreText"></span>${arrow}</button></div>
+<div class="hall-keys">
+${named('hallPrev', 'القطعة السابقة', 'Previous piece', icon('<path d="M9 5l7 7-7 7"/>'), ' data-turn')}
+${named('hallPlay', 'إيقاف الجولة', 'Pause the tour', '<span aria-hidden="true">❚❚</span>')}
+${named('hallNext', 'القطعة التالية', 'Next piece', icon('<path d="M15 5l-7 7 7 7"/>'), ' data-turn')}
+<span class="hall-n" id="hallCount" dir="ltr"></span>
+</div>
+</div>
+</div>
+</section>`;
 const exhibition = shell({
   page: 'exhibition', route: '/exhibition/',
   titleAr: 'المعرض | الشيخ عمّار بن حميد النعيمي', titleEn: 'The Exhibition | Sheikh Ammar bin Humaid Al Nuaimi',
-  descAr: 'المعرض — ثلاث محطات مختارة من مجموعة صاحب السمو الشيخ عمّار بن حميد النعيمي.',
-  main: `<section class="hall on-night" id="exhibition" aria-labelledby="tourTitle">
+  descAr: 'قاعةٌ تحت قبّة، وأربعة أروقة تضمّ ساعات صاحب السمو الشيخ عمّار بن حميد النعيمي.',
+  main: `${hallSection}
+<section class="hall on-night" id="exhibition" aria-labelledby="tourTitle">
 ${rosette('rosette-hall')}
 <div class="hall-head">
-${b('p', 'المعرض', 'The Exhibition', 'class="label"')}
-${b('h1', 'قطعة. ولحظة تأمّل.', 'One piece. A moment to look.', 'class="title" id="tourTitle"')}
+${b('h2', 'قطعة. ولحظة تأمّل.', 'One piece. A moment to look.', 'class="title" id="tourTitle"')}
 ${b('p', 'ثلاث محطات، من شخصية الميناء إلى جرأة الحركة. تنقّل على مهل، واكتشف تفاصيل كلّ قطعةٍ متى شئت.', 'Three encounters, from the character of a dial to the daring of a movement. Move at your own pace, and open each timepiece whenever you wish.', 'class="body-2"')}
 </div>
 <div class="vitrine">

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f6f3ee">
-<meta name="description" content="المعرض — ثلاث محطات مختارة من مجموعة صاحب السمو الشيخ عمّار بن حميد النعيمي.">
+<meta name="description" content="قاعةٌ تحت قبّة، وأربعة أروقة تضمّ ساعات صاحب السمو الشيخ عمّار بن حميد النعيمي.">
 <title data-ar="المعرض | الشيخ عمّار بن حميد النعيمي" data-en="The Exhibition | Sheikh Ammar bin Humaid Al Nuaimi">المعرض | الشيخ عمّار بن حميد النعيمي</title>
 <link rel="canonical" href="https://ogsmiley1.github.io/sheikh-ammar-horology-gallery/exhibition/">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -15,7 +15,7 @@
 <meta property="og:locale" content="ar_AE">
 <meta property="og:locale:alternate" content="en_AE">
 <meta property="og:title" content="المعرض | الشيخ عمّار بن حميد النعيمي">
-<meta property="og:description" content="المعرض — ثلاث محطات مختارة من مجموعة صاحب السمو الشيخ عمّار بن حميد النعيمي.">
+<meta property="og:description" content="قاعةٌ تحت قبّة، وأربعة أروقة تضمّ ساعات صاحب السمو الشيخ عمّار بن حميد النعيمي.">
 <!-- 1200×630 card from scripts/build-og-cover.mjs; a portrait crops to a strip when shared -->
 <meta property="og:image" content="https://ogsmiley1.github.io/sheikh-ammar-horology-gallery/og-cover.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -24,13 +24,14 @@
 <meta property="og:image:alt" content="صاحب السمو الشيخ عمّار بن حميد النعيمي، ولي عهد عجمان — مجموعة الساعات">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="المعرض | الشيخ عمّار بن حميد النعيمي">
-<meta name="twitter:description" content="المعرض — ثلاث محطات مختارة من مجموعة صاحب السمو الشيخ عمّار بن حميد النعيمي.">
+<meta name="twitter:description" content="قاعةٌ تحت قبّة، وأربعة أروقة تضمّ ساعات صاحب السمو الشيخ عمّار بن حميد النعيمي.">
 <meta name="twitter:image" content="https://ogsmiley1.github.io/sheikh-ammar-horology-gallery/og-cover.jpg">
 <meta name="twitter:image:alt" content="صاحب السمو الشيخ عمّار بن حميد النعيمي، ولي عهد عجمان — مجموعة الساعات">
 <link rel="stylesheet" href="/fonts/fonts.css">
 <link rel="stylesheet" href="/styles.css">
 <script defer src="/app.js"></script>
 <script defer src="/royal.js"></script>
+<script type="module" src="/hall.js"></script>
 </head>
 <body data-page="exhibition">
 <a class="skip" href="#main" data-ar="انتقل إلى المحتوى" data-en="Skip to content">انتقل إلى المحتوى</a>
@@ -47,11 +48,38 @@
 </div>
 
 <main id="main" tabindex="-1">
+<section class="gate on-night" id="hall" aria-labelledby="hallTitle">
+<picture class="gate-door"><source media="(orientation:portrait)" srcset="/assets/hall/gate-tall.webp"><img src="/assets/hall/gate.webp" alt="" width="1800" height="1125" fetchpriority="high"></picture>
+<div class="gate-words">
+<p class="label" data-ar="المعرض" data-en="The Exhibition">المعرض</p>
+<h1 class="title" id="hallTitle" data-ar="بابٌ يُفتح لكم." data-en="A door opens for you.">بابٌ يُفتح لكم.</h1>
+<p class="body-2" data-ar="قبّةٌ وأربعة أروقة تحتضن ساعات سموّه، لكلٍّ منها قوسُها وضوؤها. تمضي الجولة وحدها، ولكم أن تتوقّفوا أينما شئتم." data-en="A dome and four galleries hold his timepieces, each in its own arch and its own light. The tour leads by itself; stop wherever you wish.">قبّةٌ وأربعة أروقة تحتضن ساعات سموّه، لكلٍّ منها قوسُها وضوؤها. تمضي الجولة وحدها، ولكم أن تتوقّفوا أينما شئتم.</p>
+<button type="button" class="button gate-enter" id="hallEnter"><span data-ar="تفضّلوا" data-en="Welcome, come in">تفضّلوا</span></button>
+</div>
+<div class="hall-room" id="hallRoom" role="dialog" aria-modal="true" aria-labelledby="hallTitle" data-lenis-prevent hidden>
+<div class="hall-stage" id="hallStage" data-lenis-prevent></div>
+<p class="hall-wait" role="status"><span class="w" data-ar="لحظات، ويُفتح الباب." data-en="One moment, and the doors open.">لحظات، ويُفتح الباب.</span><span class="s" data-ar="تعذّر فتح القاعة على هذا الجهاز. ساعات سموّه كلّها في صفحة المجموعة." data-en="The hall could not be opened on this device. All his timepieces are on the Collection page.">تعذّر فتح القاعة على هذا الجهاز. ساعات سموّه كلّها في صفحة المجموعة.</span><i aria-hidden="true"></i></p>
+<div class="hall-top">
+<button type="button" id="hallClose" class="hall-key" aria-label="الخروج من القاعة" data-label-ar="الخروج من القاعة" data-label-en="Leave the hall"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+<button type="button" id="hallMap" class="hall-key hall-map" aria-expanded="false" aria-controls="hallList"><span data-ar="الأروقة" data-en="The galleries">الأروقة</span></button>
+<button type="button" id="hallFull" class="hall-key" aria-label="ملء الشاشة" data-label-ar="ملء الشاشة" data-label-en="Full screen" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+</div>
+<nav class="hall-list" id="hallList" aria-label="أروقة القاعة" data-label-ar="أروقة القاعة" data-label-en="The galleries of the hall" hidden><ul id="hallHouses"></ul></nav>
+<div class="hall-foot">
+<div class="hall-words" aria-live="polite"><p class="maison" id="hallMaison"></p><p class="name" id="hallName"></p><p class="ref" id="hallRef"></p><button type="button" class="link" id="hallMore" hidden><span id="hallMoreText"></span><span class="arrow" aria-hidden="true">→</span></button></div>
+<div class="hall-keys">
+<button type="button" id="hallPrev" class="hall-key" aria-label="القطعة السابقة" data-label-ar="القطعة السابقة" data-label-en="Previous piece" data-turn><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+<button type="button" id="hallPlay" class="hall-key" aria-label="إيقاف الجولة" data-label-ar="إيقاف الجولة" data-label-en="Pause the tour"><span aria-hidden="true">❚❚</span></button>
+<button type="button" id="hallNext" class="hall-key" aria-label="القطعة التالية" data-label-ar="القطعة التالية" data-label-en="Next piece" data-turn><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+<span class="hall-n" id="hallCount" dir="ltr"></span>
+</div>
+</div>
+</div>
+</section>
 <section class="hall on-night" id="exhibition" aria-labelledby="tourTitle">
 <svg class="rosette rosette-hall" viewBox="0 0 400 400" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width=".6"><ellipse cx="200" cy="200" rx="188" ry="74" transform="rotate(0.00 200 200)"/><ellipse cx="200" cy="200" rx="188" ry="74" transform="rotate(3.75 200 200)"/><ellipse cx="200" cy="200" rx="188" ry="74" transform="rotate(7.50 200 200)"/><ellipse cx="200" cy="200" rx="188" ry="74" transform="rotate(11.25 200 200)"/><ellipse cx="200" cy="200" rx="188" ry="74" transform="rotate(15.00 200 200)"/><ellipse cx="200" cy="200" rx="188" ry="74" transform="rotate(18.75 200 200)"/><ellipse cx="200" cy="200" rx="188" ry="74" transform="rotate(22.50 200 200)"/><ellipse cx="200" cy="200" rx="188" ry="74" transform="rotate(26.25 200 200)"/><ellipse cx="200" cy="200" rx="188" ry="74" transform="rotate(30.00 200 200)"/><ellipse cx="200" cy="200" rx="188" ry="74" transform="rotate(33.75 200 200)"/><ellipse cx="200" cy="200" rx="188" ry="74" transform="rotate(37.50 200 200)"/><ellipse cx="200" cy="200" rx="188" ry="74" transform="rotate(41.25 200 200)"/><ellipse cx="200" cy="200" rx="188" ry="74" transform="rotate(45.00 200 200)"/><ellipse cx="200" cy="200" rx="188" ry="74" transform="rotate(48.75 200 200)"/><ellipse cx="200" cy="200" rx="188" ry="74" transform="rotate(52.50 200 200)"/><ellipse cx="200" cy="200" rx="188" ry="74" transform="rotate(56.25 200 200)"/><ellipse cx="200" cy="200" rx="188" ry="74" transform="rotate(60.00 200 200)"/><ellipse cx="200" cy="200" rx="188" ry="74" transform="rotate(63.75 200 200)"/><ellipse cx="200" cy="200" rx="188" ry="74" transform="rotate(67.50 200 200)"/><ellipse cx="200" cy="200" rx="188" ry="74" transform="rotate(71.25 200 200)"/><ellipse cx="200" cy="200" rx="188" ry="74" transform="rotate(75.00 200 200)"/><ellipse cx="200" cy="200" rx="188" ry="74" transform="rotate(78.75 200 200)"/><ellipse cx="200" cy="200" rx="188" ry="74" transform="rotate(82.50 200 200)"/><ellipse cx="200" cy="200" rx="188" ry="74" transform="rotate(86.25 200 200)"/><ellipse cx="200" cy="200" rx="188" ry="74" transform="rotate(90.00 200 200)"/><ellipse cx="200" cy="200" rx="188" ry="74" transform="rotate(93.75 200 200)"/><ellipse cx="200" cy="200" rx="188" ry="74" transform="rotate(97.50 200 200)"/><ellipse cx="200" cy="200" rx="188" ry="74" transform="rotate(101.25 200 200)"/><ellipse cx="200" cy="200" rx="188" ry="74" transform="rotate(105.00 200 200)"/><ellipse cx="200" cy="200" rx="188" ry="74" transform="rotate(108.75 200 200)"/><ellipse cx="200" cy="200" rx="188" ry="74" transform="rotate(112.50 200 200)"/><ellipse cx="200" cy="200" rx="188" ry="74" transform="rotate(116.25 200 200)"/><ellipse cx="200" cy="200" rx="188" ry="74" transform="rotate(120.00 200 200)"/><ellipse cx="200" cy="200" rx="188" ry="74" transform="rotate(123.75 200 200)"/><ellipse cx="200" cy="200" rx="188" ry="74" transform="rotate(127.50 200 200)"/><ellipse cx="200" cy="200" rx="188" ry="74" transform="rotate(131.25 200 200)"/><ellipse cx="200" cy="200" rx="188" ry="74" transform="rotate(135.00 200 200)"/><ellipse cx="200" cy="200" rx="188" ry="74" transform="rotate(138.75 200 200)"/><ellipse cx="200" cy="200" rx="188" ry="74" transform="rotate(142.50 200 200)"/><ellipse cx="200" cy="200" rx="188" ry="74" transform="rotate(146.25 200 200)"/><ellipse cx="200" cy="200" rx="188" ry="74" transform="rotate(150.00 200 200)"/><ellipse cx="200" cy="200" rx="188" ry="74" transform="rotate(153.75 200 200)"/><ellipse cx="200" cy="200" rx="188" ry="74" transform="rotate(157.50 200 200)"/><ellipse cx="200" cy="200" rx="188" ry="74" transform="rotate(161.25 200 200)"/><ellipse cx="200" cy="200" rx="188" ry="74" transform="rotate(165.00 200 200)"/><ellipse cx="200" cy="200" rx="188" ry="74" transform="rotate(168.75 200 200)"/><ellipse cx="200" cy="200" rx="188" ry="74" transform="rotate(172.50 200 200)"/><ellipse cx="200" cy="200" rx="188" ry="74" transform="rotate(176.25 200 200)"/><circle cx="260.00" cy="200.00" r="60"/><circle cx="257.96" cy="215.53" r="60"/><circle cx="251.96" cy="230.00" r="60"/><circle cx="242.43" cy="242.43" r="60"/><circle cx="230.00" cy="251.96" r="60"/><circle cx="215.53" cy="257.96" r="60"/><circle cx="200.00" cy="260.00" r="60"/><circle cx="184.47" cy="257.96" r="60"/><circle cx="170.00" cy="251.96" r="60"/><circle cx="157.57" cy="242.43" r="60"/><circle cx="148.04" cy="230.00" r="60"/><circle cx="142.04" cy="215.53" r="60"/><circle cx="140.00" cy="200.00" r="60"/><circle cx="142.04" cy="184.47" r="60"/><circle cx="148.04" cy="170.00" r="60"/><circle cx="157.57" cy="157.57" r="60"/><circle cx="170.00" cy="148.04" r="60"/><circle cx="184.47" cy="142.04" r="60"/><circle cx="200.00" cy="140.00" r="60"/><circle cx="215.53" cy="142.04" r="60"/><circle cx="230.00" cy="148.04" r="60"/><circle cx="242.43" cy="157.57" r="60"/><circle cx="251.96" cy="170.00" r="60"/><circle cx="257.96" cy="184.47" r="60"/><circle cx="200" cy="200" r="196"/><circle cx="200" cy="200" r="122"/></g></svg>
 <div class="hall-head">
-<p class="label" data-ar="المعرض" data-en="The Exhibition">المعرض</p>
-<h1 class="title" id="tourTitle" data-ar="قطعة. ولحظة تأمّل." data-en="One piece. A moment to look.">قطعة. ولحظة تأمّل.</h1>
+<h2 class="title" id="tourTitle" data-ar="قطعة. ولحظة تأمّل." data-en="One piece. A moment to look.">قطعة. ولحظة تأمّل.</h2>
 <p class="body-2" data-ar="ثلاث محطات، من شخصية الميناء إلى جرأة الحركة. تنقّل على مهل، واكتشف تفاصيل كلّ قطعةٍ متى شئت." data-en="Three encounters, from the character of a dial to the daring of a movement. Move at your own pace, and open each timepiece whenever you wish.">ثلاث محطات، من شخصية الميناء إلى جرأة الحركة. تنقّل على مهل، واكتشف تفاصيل كلّ قطعةٍ متى شئت.</p>
 </div>
 <div class="vitrine">

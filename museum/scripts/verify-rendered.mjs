@@ -36,7 +36,7 @@ try {
     if(motion==='reduce')assert.equal(await page.locator('#livingWatch canvas').count(),0,'a visitor who asked for calm gets the still picture');
     else await page.locator('.living.runs').waitFor({state:'attached',timeout:90000})}
    if(route==='/collection/') await page.locator('#grid[aria-busy="false"]').waitFor({state:'attached'});
-   if(route==='/exhibition/') await page.locator('#tourName:not(:empty)').waitFor();
+   if(route==='/exhibition/') await page.locator('#tourName:not(:empty)').waitFor({state:'attached'});
    assert.equal(await page.locator('html').getAttribute('lang'),lang);
    const findings=await page.evaluate(()=>{
     const visible=e=>{const r=e.getBoundingClientRect();const s=getComputedStyle(e);return r.width>0&&r.height>0&&s.visibility!=='hidden'&&s.display!=='none'};
@@ -138,6 +138,7 @@ try {
     await page.locator('#vStage.is-ready').waitFor({timeout:60000});
     // close to, no words are written over the watch; the wider view brings them back
     const words=v=>page.waitForFunction(v=>['.v-title','.v-ref','.v-rail','.v-record'].every(q=>getComputedStyle(document.querySelector(q)).visibility===v),v,{timeout:20000});
+    await page.locator('#vStage').evaluate(e=>e.scrollIntoView());
     await page.evaluate(()=>window.__vitrine.zoomBy(.3));await words('hidden');await page.evaluate(()=>window.__vitrine.home());await words('visible');
     const pick=k=>page.locator(`#vRail button:has(img[src*="/${k}.webp"])`).evaluate(e=>e.click());
     await pick('paul-newman');await page.waitForFunction(()=>window.__vitrine?.model.do);
@@ -167,7 +168,21 @@ try {
     await page.locator('#vNight').evaluate(e=>e.click());await page.waitForFunction(()=>window.__vitrine.night===0,null,{timeout:30000});
    }
    if(route==='/exhibition/'){
-    assert.match(await page.locator('#tourRef').innerText(),/6263/);
+    assert.match(await page.locator('#tourRef').textContent(),/6263/);
+    // the hall: entered on a phone and on a desk, in both languages
+    if([390,1440].includes(width)){
+     await page.locator('#hallEnter').evaluate(e=>e.click());await page.waitForFunction(()=>window.__hall?.inside||document.querySelector('.is-sorry'),null,{timeout:90000});
+     assert.equal(await page.evaluate(()=>window.__hall.list.filter(s=>s.kind==='piece').length),54,'every piece hangs in the hall');
+     await page.evaluate(()=>window.__hall.play(false));
+     for(const stop of [0,1,2,29,55]){
+      await page.evaluate(i=>window.__hall.go(i,true),stop);await page.waitForFunction(i=>window.__hall.at===i&&!window.__hall.moving,stop,{timeout:30000});await page.waitForTimeout(700);
+      const seen=await page.evaluate(()=>{const q=s=>document.querySelector(s),b=q('.hall-words').getBoundingClientRect(),k=q('.hall-keys').getBoundingClientRect(),d=q('.hall-top').getBoundingClientRect();return {name:q('#hallName').textContent,top:Math.min(b.top,innerWidth<768?b.top:k.top),bottom:Math.max(b.bottom,k.bottom),bar:d.bottom,h:innerHeight,w:innerWidth,picture:window.__hall.picture}});
+      assert.ok(seen.name.trim(),'the hall names where the guest stands');assert.ok(seen.bottom<=seen.h,'the hall controls fit the screen');
+      if(seen.picture){const [x0,y0,x1,y1]=seen.picture;assert.ok(y1<=seen.top+1,`no words over His Highness in the hall (${y1.toFixed(0)} > ${seen.top.toFixed(0)}, stop ${stop})`);assert.ok(x0>=0&&x1<=seen.w&&y0>=0,'the whole picture is in view')}
+     }
+     await page.locator('#hallMore').evaluate(e=>e.click());assert.equal(await page.locator('#detail').evaluate(e=>e.open),true,'a piece in the hall opens its folio');await page.locator('#detailClose').evaluate(e=>e.click());
+     await page.locator('#hallClose').evaluate(e=>e.click());assert.equal(await page.locator('#hallRoom').isVisible(),false);
+    }
    }
    results.push({route,lang,width,height,motion,status:'passed'});
    page.off('pageerror',onError);page.off('response',onResponse);

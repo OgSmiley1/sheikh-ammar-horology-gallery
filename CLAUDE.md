@@ -83,6 +83,7 @@ cd museum
 npm ci
 npm test                 # gates + 62 unit tests — must be green before any push
 npm start                # serves dist/ on :3000
+node scripts/build-hall3d.mjs       # bundles the hall
 node scripts/build-pages.mjs        # regenerates the six HTML pages from one template
 MUSEUM_URL=http://127.0.0.1:3000 npm run test:rendered   # 192 real-browser checks
 # faster: QA_SHARD=1/4 … 4/4 in parallel, each with its own MUSEUM_QA_DIR
@@ -130,6 +131,15 @@ MUSEUM_URL=http://127.0.0.1:3000 npm run test:rendered   # 192 real-browser chec
   «الساعات الراقية». `verify-language.mjs` refuses the old words, in the ledger too.
 - **The maisons' Arabic** (owner, 24 Dec 2026): describe as their own Arabic pages do: إبداعات الدار، التعقيدات الساعاتية، يزدان، تحتضن العلبة، عيار ذاتي/يدوي
   التعبئة، احتياطي الطاقة، لمسات أخيرة يدوية، إصدار محدود. One word per part: عجلة التوازن، الإفلات، العروات، تاج التعبئة، زجاج الياقوت. The gate refuses the others.
+- **The hall** (`/exhibition/`, 24 Dec 2026): a room a guest walks through. Carved doors open on «تفضّلوا», his portrait faces them, the working tourbillon
+  hangs in the dome above him, and four galleries hold the whole ledger, one arch to a piece. The tour leads by itself; a guest may take over by hand,
+  wheel, keys or the list of galleries. `dist/hall.js` is the page side (≤ 5 KB) and fetches `dist/hall3d.js` (≤ 12 KB, from `scripts/hall/hall3d.src.js`)
+  only when a guest enters; that file borrows three.js and the watch from `vitrine3d.js` (`GL`, `finished`), so nothing ships twice.
+  The rooms are modelled and lit in Blender's own Cycles by `scripts/hall/hall.py` + `rooms.py` (`python hall.py bake <part> <size> <samples> <out>`, needs `bpy`),
+  then stored with `node scripts/build-hall3d.mjs rooms <out>`. The still of the closed doors is rendered from the hall itself.
+  New pieces hang themselves: the hall reads the ledger. **Nothing may hang between the doors and his portrait, and no caption may cross a picture** (browser check).
+  Without WebGL2 the three stops (`STOPS`) remain the exhibition.
+- **The collection on a phone** shows one piece across the page, then four in pairs (24 Dec 2026): under half the former length. Keep the rhythm.
 - **The hour** (`dist/hour.js`, collection page only, ≤ 7 KB gzip) strikes Ajman's real time as a minute repeater does: hours low,
   quarters in two notes, then the minutes after the quarter. The gongs are synthesised; no sound file, and nothing sounds
   before a visitor presses. Every strike also lights its place on the dial, so it can be read in silence.

@@ -47,6 +47,15 @@ const LIFT = { back: [-13, 0], bracelet: [0, 0], body: [0, 0], movement: [9, .5]
 
 export function ajman(ms = Date.now()) { const d = new Date(ms + 144e5); return { h: d.getUTCHours(), m: d.getUTCMinutes(), s: d.getUTCSeconds() + d.getUTCMilliseconds() / 1000, d: d.getUTCDate(), ms }; }
 
+// The hall of The Exhibition (scripts/hall/hall3d.src.js) runs on this same engine: it borrows these parts, and one finished watch.
+const { WebGLRenderer, Scene, PerspectiveCamera, Group, Mesh, BufferGeometry, BufferAttribute, PlaneGeometry, MeshBasicMaterial, Texture, CanvasTexture, Vector3, Color, DirectionalLight, PMREMGenerator, AdditiveBlending, DoubleSide, RepeatWrapping, SRGBColorSpace, NeutralToneMapping } = THREE;
+export const GL = { WebGLRenderer, Scene, PerspectiveCamera, Group, Mesh, BufferGeometry, BufferAttribute, PlaneGeometry, MeshBasicMaterial, Texture, CanvasTexture, Vector3, Color, DirectionalLight, PMREMGenerator, AdditiveBlending, DoubleSide, RepeatWrapping, SRGBColorSpace, NeutralToneMapping };
+export function finished(piece, renderer) {
+  reseed(7 + piece.id % 97); const b = piece.build(); b.group = new THREE.Group(); b.glow = piece.glow;
+  for (const l of Object.values(b.layers)) { l.userData.z = l.position.z; bake(l); b.group.add(l); }
+  b.shade = occlude(renderer, Object.values(b.layers)); return b;
+}
+
 export function mount(stage, { background = 0xf4f2ee, onReady, onSelect, onFrame, onAct, reduced = false } = {}) {
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: 'high-performance' });
   renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.NeutralToneMapping; renderer.toneMappingExposure = 1.02;
@@ -106,7 +115,7 @@ export function mount(stage, { background = 0xf4f2ee, onReady, onSelect, onFrame
 
   // ——— drawing: only when something has changed, and never off screen
   let raf = 0, last = 0, seen = true, step = -1, slow = 1, clock = 0, avg = 12, good = 0, disposed = false, fast = null;
-  const dirty = () => { if (!raf && seen && !disposed) { last = performance.now(); raf = requestAnimationFrame(frame); } };
+  const dirty = () => { if (near !== zoomGoal < .74) stage.classList.toggle('is-near', near = zoomGoal < .74); /* close to, the page's words step aside for the watch */ if (!raf && seen && !disposed) { last = performance.now(); raf = requestAnimationFrame(frame); } };
   function layers() { if (!current || !current.layers) return; for (const [n, l] of Object.entries(current.layers)) { const [z, late] = LIFT[n] || [0, 0], e = smooth(clamp((open * 1.5 - late) / .98, 0, 1)); l.position.z = l.userData.z + z * e; if (n === 'crystal') l.traverse(o => { if (o.isMesh && !o.material.userData.own) o.material.opacity = .045 + .16 * open; }); } }
   function draw() {
     holder.quaternion.copy(q).premultiply(leanQ.setFromEuler(leanE.set(lean.y, lean.x, 0))); carry(); shadow(); layers(); target.copy(focus).applyQuaternion(q).add(shift);
@@ -127,7 +136,6 @@ export function mount(stage, { background = 0xf4f2ee, onReady, onSelect, onFrame
     const gap = now - last, dt = Math.min(.1, gap / 1000); last = now; raf = 0; if (disposed || !seen) return; let moving = false;
     if (!dragging && vel.lengthSq() > 1e-6) { turn(vel.x * dt, vel.y * dt); vel.multiplyScalar(Math.exp(-dt * 3.2)); moving = vel.lengthSq() > 1e-5; if (!moving) vel.set(0, 0); }
     if (Math.abs(zoomGoal - zoom) > 1e-4) { zoom += (zoomGoal - zoom) * (1 - Math.exp(-dt * 5)); moving = true; } else zoom = zoomGoal;
-    if (near !== zoom < .74) stage.classList.toggle('is-near', near = zoom < .74); // close to, the page's words step aside for the watch
     if (focus.distanceToSquared(focusGoal) > 1e-5) { focus.lerp(focusGoal, 1 - Math.exp(-dt * 5)); moving = true; } else focus.copy(focusGoal);
     if (Math.abs(openGoal - open) > 1e-3) { open += Math.sign(openGoal - open) * Math.min(Math.abs(openGoal - open), dt * .62); moving = true; } else open = openGoal;
     if (homing) { homing.t = Math.min(1, homing.t + dt / homing.d); q.slerpQuaternions(homing.from, homing.to, 1 - (1 - homing.t) ** 3); if (homing.t < 1) moving = true; else homing = null; }
@@ -192,9 +200,7 @@ export function mount(stage, { background = 0xf4f2ee, onReady, onSelect, onFrame
 
   function get(piece) {
     if (cache.has(piece.key)) return cache.get(piece.key);
-    reseed(7 + piece.id % 97); const b = piece.build(); b.group = new THREE.Group(); b.glow = piece.glow;
-    for (const l of Object.values(b.layers)) { l.userData.z = l.position.z; bake(l); b.group.add(l); }
-    b.shade = occlude(renderer, Object.values(b.layers)); if (window.__vitrineManualClock) { b.shade.next(1e9); b.shade = null; } // the film and the thumbnails wait for it; a visitor does not
+    const b = finished(piece, renderer); if (window.__vitrineManualClock) { b.shade.next(1e9); b.shade = null; } // the film and the thumbnails wait for it; a visitor does not
     b.group.traverse(o => { if (!o.isMesh) return; o.frustumCulled = false; if (!o.material.transparent) o.castShadow = o.receiveShadow = true; });
     if (b.layers.crystal) for (const o of [...b.layers.crystal.children]) if (o.isMesh && !o.material.userData.own) { const s = new THREE.Mesh(o.geometry, sheen()); s.frustumCulled = false; s.renderOrder = 2; o.parent.add(s); }
     cache.set(piece.key, b); return b;

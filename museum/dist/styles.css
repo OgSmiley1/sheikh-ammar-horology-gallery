@@ -1336,3 +1336,70 @@ body:is([data-page=home],[data-page=collection]) .colophon :is(p,.sub){color:var
   .living-doors{justify-content:center;gap:.4rem 1.4rem}
   .living-note{display:none}
 }
+
+/* ————— The hall (dist/hall.js): the closed doors on the page, then the room itself, edge to edge ————— */
+.gate{position:relative;isolation:isolate;min-height:100svh;display:flex;align-items:flex-end;justify-content:center;background:var(--night);color:var(--moon);padding:calc(var(--header) + 2rem) var(--gutter) clamp(2.5rem,7vh,5rem);overflow:clip}
+.gate-door,.gate-door img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.gate::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(to bottom,rgba(15,15,14,.5),rgba(15,15,14,0) 22%,rgba(15,15,14,0) 34%,rgba(15,15,14,.93) 66%,#0f0f0e 90%)}
+.gate-words{text-align:center;max-width:640px;padding-top:44svh}
+.gate-words .title{margin-bottom:.9rem}
+.gate-words .body-2{margin-inline:auto;color:var(--moon)}
+.gate-enter{display:none;margin-top:1.9rem;border-color:var(--gold);background:rgba(15,15,14,.5)}
+.can-enter .gate-enter{display:inline-flex}
+.can-enter + #exhibition{display:none}
+.in-hall,.in-hall body{overflow:hidden}
+.in-hall::after,.in-hall .cursor,.in-hall .cursor-dot{display:none}
+.hall-room[hidden],.hall-list[hidden],.hall-room .hall-key[hidden],.hall-words .link[hidden]{display:none}
+.hall-room{position:fixed;inset:0;z-index:80;background:#0b0a09 url('/assets/hall/gate.webp') center/cover;color:var(--moon);user-select:none;-webkit-user-select:none}
+.hall-stage{position:absolute;inset:0;opacity:0;transition:opacity 1.1s var(--ease-ambient)}
+.is-ready .hall-stage{opacity:1}
+.hall-wait{position:absolute;inset:auto 0 0;margin:0;padding:3.5rem var(--gutter) max(2.4rem,env(safe-area-inset-bottom));text-align:center;font:400 1.05rem/1.6 var(--sans);background:linear-gradient(to top,#0f0f0e 55%,rgba(15,15,14,0));transition:opacity .6s var(--ease-ambient)}
+.hall-wait .s,.is-sorry .hall-wait .w,.is-sorry .hall-wait i{display:none}
+.is-sorry .hall-wait .s{display:inline}
+.hall-wait i{display:block;width:min(260px,60vw);height:1px;margin:1.1rem auto 0;background:linear-gradient(var(--gold),var(--gold)) center/calc(var(--got,0)*100%) 100% no-repeat,rgba(243,239,231,.22);transition:background-size .5s var(--ease-entry)}
+.is-ready .hall-wait{opacity:0;visibility:hidden}
+.hall-top{position:absolute;inset:max(.9rem,env(safe-area-inset-top)) max(1rem,env(safe-area-inset-right)) auto max(1rem,env(safe-area-inset-left));display:flex;align-items:center;gap:.6rem}
+.hall-key{display:inline-grid;place-items:center;min-width:48px;height:48px;border-radius:24px;background:rgba(15,15,14,.72);color:var(--moon);border:1px solid rgba(243,239,231,.24);transition:background var(--hover),border-color var(--hover)}
+.hall-key:hover,.hall-key[aria-expanded=true]{background:#0f0f0e;border-color:var(--gold)}
+.hall-room button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.hall-map{padding:0 1.3rem;font:400 .95rem/1 var(--sans);margin-inline-start:auto}
+:root[lang=en] .hall-map{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase}
+.hall-keys [data-turn] svg{transition:transform var(--hover)}
+:root[lang=en] .hall-keys [data-turn] svg{transform:scaleX(-1)}
+.hall-room:not(.is-ready) .hall-foot,.hall-room:not(.is-ready) .hall-map{visibility:hidden}
+.hall-foot{position:absolute;inset:auto 0 0;display:flex;align-items:flex-end;justify-content:space-between;gap:1.5rem;padding:4.5rem max(var(--gutter),env(safe-area-inset-right)) max(1.6rem,env(safe-area-inset-bottom)) max(var(--gutter),env(safe-area-inset-left));background:linear-gradient(to top,rgba(15,15,14,.96) 40%,rgba(15,15,14,.8) 68%,rgba(15,15,14,0));pointer-events:none}
+.hall-foot>*{pointer-events:auto}
+.hall-words{opacity:0;transform:translateY(10px);visibility:hidden;transition:opacity .5s var(--ease-entry),transform .7s var(--ease-entry),visibility 0s .5s}
+.has-words .hall-words{opacity:1;transform:none;visibility:visible;transition-delay:0s}
+.hall-words p{margin:0}
+.hall-words .maison{font:400 .95rem/1.5 var(--sans);color:var(--gold)}
+.hall-words .name{font:400 clamp(1.35rem,2.4vw,2.1rem)/1.3 var(--serif);margin:.1rem 0 .15rem}
+.hall-words .ref{font:300 .98rem/1.5 var(--sans);color:var(--moon-2)}
+.hall-words .link{min-height:44px;padding:.6rem 0;color:var(--moon)}
+.hall-keys{display:flex;align-items:center;gap:.6rem;flex:none}
+.hall-n{min-width:4.2rem;text-align:center;font:300 1rem/1 var(--sans);color:var(--moon-2);font-variant-numeric:tabular-nums}
+.hall-list{position:absolute;z-index:2;inset-block-start:calc(max(.9rem,env(safe-area-inset-top)) + 60px);inset-inline-end:max(1rem,env(safe-area-inset-right));width:min(320px,calc(100vw - 2rem));max-height:calc(100svh - 200px);overflow:auto;background:rgba(15,15,14,.96);border:1px solid rgba(243,239,231,.2);padding:.5rem 0;overscroll-behavior:contain}
+.hall-list ul{list-style:none;margin:0;padding:0}
+.hall-list button{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:46px;padding:.5rem 1.2rem;font:400 1.02rem/1.4 var(--sans);text-align:start;color:var(--moon)}
+.hall-list button:hover,.hall-list button[aria-current=true]{color:var(--gold)}
+.hall-list i{font-style:normal;color:var(--moon-2)}
+.light-all{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:1rem 2.4rem}
+@media (max-width:767px){
+.hall-foot{flex-direction:column;align-items:stretch;gap:.7rem;padding-top:3.2rem}
+.hall-words{text-align:center}
+.hall-keys{justify-content:center;position:relative}
+.hall-n{position:absolute;inset-inline-end:0}
+.gate-words{padding-top:48svh}
+}
+@media (orientation:portrait){.hall-room{background-image:url('/assets/hall/gate-tall.webp')}}
+@media (max-height:520px){.hall-foot{padding-top:2.4rem;padding-bottom:.9rem}.hall-words .link{min-height:44px;padding:.2rem 0}.gate-words{padding-top:22svh}}
+@media (prefers-reduced-motion:reduce){.hall-stage,.hall-words,.hall-wait,.hall-wait i{transition:none}}
+
+/* The collection on a phone: one piece across the page, then four in pairs, so the hand travels far less and the eye still rests */
+@media (max-width:619px){
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:2.2rem .8rem}
+.grid>:not(.piece),.grid .piece:nth-child(5n+1),.grid .piece:last-child:is(:nth-child(5n+2),:nth-child(5n+4)){grid-column:1/-1}
+.grid .piece:not(:nth-child(5n+1),:last-child:is(:nth-child(5n+2),:nth-child(5n+4))) :is(.discover,.provenance-note){display:none}
+.grid .piece:not(:nth-child(5n+1),:last-child:is(:nth-child(5n+2),:nth-child(5n+4))) .meta{padding-top:.8rem}
+.grid .piece:not(:nth-child(5n+1),:last-child:is(:nth-child(5n+2),:nth-child(5n+4))) h3{font-size:1.08rem;line-height:1.5}
+}

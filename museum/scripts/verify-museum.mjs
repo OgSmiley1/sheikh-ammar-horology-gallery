@@ -30,8 +30,9 @@ for (const [route, doc] of Object.entries(html)) {
   // that also carries his photograph with that same piece (checked below).
   // The one other exception is the owner's own request (24 Dec 2026): the still picture of the
   // museum's model behind the title of the collection page, where the working watch runs.
+  // The hall's closed doors are not a timepiece: they stand on the exhibition page, before the hall opens.
   for (const [, src] of doc.matchAll(/<img[^>]+src="([^"]+)"/g))
-    if (!(route === 'dist/collection/index.html' && src === '/assets/vitrine/living.webp') && !/^\/assets\/studio\/light-\d-/.test(src) && !/^\/(images\/sheikh|images\/sheikh-examining-watches|assets\/royal)\b/.test(src)) fail(`${route}: image ${src} is not a photograph of His Highness`);
+    if (!(route === 'dist/collection/index.html' && src === '/assets/vitrine/living.webp') && !(route === 'dist/exhibition/index.html' && src === '/assets/hall/gate.webp') && !/^\/assets\/studio\/light-\d-/.test(src) && !/^\/(images\/sheikh|images\/sheikh-examining-watches|assets\/royal)\b/.test(src)) fail(`${route}: image ${src} is not a photograph of His Highness`);
   if (doc.includes('watchmaking-event.webp')) fail(`${route}: watchmaking-event.webp is truncated and must not be published until re-supplied`);
 }
 
@@ -334,6 +335,18 @@ if (!/has3d = MODEL_IDS\.has\(w\.id\) && !!window\.WebGL2RenderingContext/.test(
 // mouse wheel zooms the watch and scrolls the page at once (found 21 Dec 2026).
 for (const [route, id] of [['dist/watchmaking/index.html', 'watchStage'], ['dist/vitrine/index.html', 'vStage']]) {
   if (!new RegExp(`id="${id}"[^>]*data-lenis-prevent`).test(read(route))) fail(`${route}: #${id} must carry data-lenis-prevent so the wheel zooms the watch instead of scrolling the page`);
+}
+// The hall (24 Dec 2026): nothing of it loads before a guest presses «تفضّلوا»; it hangs the ledger's own photographs,
+// his portrait has a wall of its own, and the caption is always outside his picture (checked in the browser).
+{
+  const hall = read('dist/hall.js'), room = read('scripts/hall/hall3d.src.js'), page = read('dist/exhibition/index.html'), dir = path.join(root, 'dist/assets/hall');
+  if (/^import /m.test(hall) || (hall.match(/import\('\/hall3d\.js'\)/g) || []).length !== 1 || page.includes('hall3d.js')) fail('hall.js: the hall is fetched in one place, when a guest enters');
+  if (!hall.includes('items: state.all') || !room.includes('w.royalImage')) fail('the hall must hang the whole ledger, each piece by its photograph of His Highness');
+  if (gz('dist/hall.js') / 1024 > 5) fail('hall.js is over its 5 KB gzip budget');
+  if (gz('dist/hall3d.js') / 1024 > 12) fail('hall3d.js is over its 12 KB gzip budget');
+  const files = readdirSync(dir), weigh = f => statSync(path.join(dir, f)).size;
+  for (const [tag, limit] of [['-3k', 5.2e6], ['-2k', 3.2e6]]) { const sum = files.filter(f => !/-[23]k\.webp$/.test(f) || f.includes(tag)).reduce((s, f) => s + weigh(f), 0); if (sum > limit) fail(`the hall weighs ${(sum / 1e6).toFixed(1)} MB (${tag}), over ${limit / 1e6} MB`); }
+  for (const id of ['hallRoom', 'hallStage']) if (!new RegExp(`id="${id}"[^>]*data-lenis-prevent`).test(page)) fail(`#${id} must carry data-lenis-prevent`);
 }
 if (!/id="sheet3dWrap"[^>]*data-lenis-prevent/.test(app)) fail('app.js: #sheet3dWrap must carry data-lenis-prevent');
 

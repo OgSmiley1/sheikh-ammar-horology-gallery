@@ -7,7 +7,7 @@ import re, sys, pathlib
 root = pathlib.Path(sys.argv[1])
 prefix = "/sheikh-ammar-horology-gallery"
 
-names = r"(admin|owner|assets|images|fonts|vendor|collection|exhibition|watchmaking|his-highness|app\.js|royal\.js|hour\.js|living\.js|watch3d\.js|styles\.css|favicon\.svg|site\.webmanifest|watches\.json|og-cover\.jpg|vitrine3d\.js|vitrine\.js|lessons\.js|vitrine)"
+names = r"(admin|owner|assets|images|fonts|vendor|collection|exhibition|watchmaking|his-highness|app\.js|royal\.js|hour\.js|living\.js|watch3d\.js|styles\.css|favicon\.svg|site\.webmanifest|watches\.json|og-cover\.jpg|vitrine3d\.js|vitrine\.js|lessons\.js|hall\.js|hall3d\.js|vitrine)"
 # a root path starts after a quote, a backtick, a paren, or a srcset comma
 pattern = re.compile(r"([\"'(`]|,\s?)/" + names)
 
