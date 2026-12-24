@@ -2,6 +2,7 @@
 
   python hall.py preview <bay|dome|end|portrait|door> out.png     one look, a minute
   python hall.py bake <part> <size> <samples> outdir              light painted into one texture + a light mesh
+  python hall.py mesh <part> <size> outdir                        the light mesh again, for a texture already painted at that size
 
 Needs `pip install bpy` (Blender as a module). Metres, z up. Every surface is a patch
 P(u,v) with its own rectangle in the texture, so nothing is unwrapped by hand: Cycles sees a
@@ -84,8 +85,10 @@ def pack(patches, size):              # a skyline: each strip goes to the lowest
         else: hi = m
     print(f'  {lo * size:.0f} px per metre'); return tryk(lo)
 
-def grid(p, res, rect):
-    nu, nv = res; u, v = np.meshgrid(np.linspace(0, 1, nu + 1), np.linspace(0, 1, nv + 1), indexing='ij'); X = np.stack([np.broadcast_to(np.asarray(c, float), u.shape) for c in p['f'](u, v)], -1).reshape(-1, 3)
+def grid(p, res, rect, light=False):  # the light mesh may lay its lines along the edges ('warp') and leave fine relief to the painting ('plain')
+    nu, nv = res; u, v = np.meshgrid(np.linspace(0, 1, nu + 1), np.linspace(0, 1, nv + 1), indexing='ij'); f = p['f']
+    if light: u, v = p['warp'](u, v) if 'warp' in p else (u, v); f = p.get('plain', f)
+    X = np.stack([np.broadcast_to(np.asarray(c, float), u.shape) for c in f(u, v)], -1).reshape(-1, 3)
     if p['move']: X = np.stack(p['move'](*X.T), -1)
     x, y, w, t, turn = rect; s, r = (v, u) if turn else (u, v); uv = np.stack([x + s * w, y + r * t], -1).reshape(-1, 2)
     i = np.arange(nu)[:, None] * (nv + 1) + np.arange(nv)[None]; q = np.stack([i, i + nv + 1, i + nv + 2, i + 1], -1).reshape(-1, 4)
@@ -169,6 +172,7 @@ if __name__ == '__main__':
         scene(kind, 1024); sc = bpy.context.scene; sc.cycles.samples = int(os.environ.get('SPP', 40)); sc.cycles.use_denoising = True; c = bpy.data.cameras.new('c'); at, to, fov, w, h = ROOMS[kind]['look'][int(os.environ.get('LOOK', 0))]; c.angle = math.radians(fov); o = bpy.data.objects.new('c', c); o.location = at
         from mathutils import Vector
         o.rotation_euler = (Vector(to) - Vector(at)).to_track_quat('-Z', 'Y').to_euler(); bpy.context.collection.objects.link(o); sc.camera = o; k = float(os.environ.get('K', 1)); sc.render.resolution_x, sc.render.resolution_y = int(w * k), int(h * k); sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Medium High Contrast'; sc.view_settings.exposure = float(os.environ.get('EV', 0)); sc.render.filepath = sys.argv[3]; sc.render.image_settings.file_format = 'PNG'; bpy.ops.render.render(write_still=True)
+    if mode == 'mesh': size, out = int(sys.argv[3]), sys.argv[4]; part = ROOMS[kind]['make']()
     if mode == 'bake':
         size, spp, out = int(sys.argv[3]), int(sys.argv[4]), sys.argv[5]; os.makedirs(out, exist_ok=True); part, main = scene(kind, size); sc = bpy.context.scene; sc.cycles.samples = spp; sc.cycles.use_denoising = False
         im = bpy.data.images.new('baked', size, size, float_buffer=True); im.colorspace_settings.name = 'Linear Rec.709'
@@ -181,11 +185,12 @@ if __name__ == '__main__':
         me = bpy.data.meshes.new('flat'); me.from_pydata([(0, 0, 0), (1, 0, 0), (1, 1, 0), (0, 1, 0)], [], [(0, 1, 2, 3)]); l = me.uv_layers.new(name='uv'); l.data.foreach_set('uv', [0, 0, 1, 0, 1, 1, 0, 1]); me.materials.append(m); bpy.context.collection.objects.link(bpy.data.objects.new('flat', me))
         c = bpy.data.cameras.new('c'); c.type = 'ORTHO'; c.ortho_scale = 1; sc.camera = bpy.data.objects.new('c', c); sc.camera.location = (.5, .5, 1); bpy.context.collection.objects.link(sc.camera); sc.cycles.samples = 1; sc.cycles.pixel_filter_type = 'BOX'; sc.cycles.filter_width = .01; sc.cycles.use_denoising = True; sc.cycles.denoiser = 'OPENIMAGEDENOISE'; sc.cycles.denoising_input_passes = 'RGB'
         sc.render.resolution_x = sc.render.resolution_y = size; sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Medium High Contrast'; sc.view_settings.exposure = float(os.environ.get('EV', .35)); sc.render.image_settings.file_format = 'PNG'; sc.render.filepath = os.path.join(out, kind + '.png'); bpy.ops.render.render(write_still=True)
+    if mode in ('bake', 'mesh'):
         # the light mesh: positions and texture coordinates in 16 bits, one block per moving piece
         rects = pack(part.p, size); blocks = {}
         for i, p in enumerate(part.p):
             if p['mat'] == 'picture': continue
-            X, uv, q = grid(p, p['lo'], rects[i]); blocks.setdefault('floor' if p.get('floor') else {None: 'body', 1: 'right', -1: 'left'}[p.get('leaf')], []).append((X, uv, q))
+            X, uv, q = grid(p, p['lo'], rects[i], True); blocks.setdefault('floor' if p.get('floor') else {None: 'body', 1: 'right', -1: 'left'}[p.get('leaf')], []).append((X, uv, q))
         head, body = {}, b''
         for name, L in blocks.items():
             n = 0; idx = []

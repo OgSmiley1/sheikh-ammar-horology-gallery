@@ -15,12 +15,12 @@ def strapwork(P, place, arch, ref, d0, d1, x, cell, name='stone', relief=.028, h
     n = max(4, round(arch.length / cell) // 2 * 2); w = d1 - d0
     def f(u, v):
         h = strap(girih(u * n * 2 + 1, (v - .5) * 2 * (w / (arch.length / n))), .105, .05); edge = ss(0, .05, v) * ss(0, .05, 1 - v); y, z = arch.at(u, d0 + v * w); return place(y, z, x + relief * (1 - h) * edge)
-    P.add(f, (int(arch.length * 150), int(w * 170)), (56, 1), name, (arch.length, w), ref)
+    P.add(f, (int(arch.length * 150), int(w * 170)), (60 if arch is NICHE else 128, 1), name, (arch.length, w), ref)
 
 def opening(P, place, inward, arch, depth, edge, top, mats=('stone', 'stone'), band=(.10, .40), cx=(0, 0, 0)):
     """a pointed arch in a wall: carved band, mouldings, reveal"""
     ref = np.array(inward, float); toward = lambda mid: np.array(cx) - mid
-    d0, d1 = band; S = 60
+    d0, d1 = band; S = 60 if arch is NICHE else 128
     P.add(lambda u, v: place(*[p + (q - p) * v for p, q in zip(arch.at(u, d1 + .09), outline_rect(arch, edge, top, u))], 0 * u), (160, 40), (S, 1), mats[0], (arch.length * 1.15, .7), ref, .85)
     prof, L, k = along([(d1 + .09, 0), (d1 + .075, -.03), (d1 + .035, -.045), (d1 + .012, -.02), (d1, .0)]); P.add(lambda u, v: place(*arch.at(u, prof(v)[0]), prof(v)[1]), (240, 16), (S, 4), mats[0], (arch.length, L), ref)
     strapwork(P, place, arch, ref, d0, d1, .0, .30)
@@ -170,8 +170,8 @@ def make_dome():
         c0 = np.array([s * (S8 - .02), A - .05]); rr = .19
         def shaft(u, v, c0=c0, s=s):
             z = .46 + v * (ZD - .46 - .55); a = (u - .5) * pi; tw = .011 * np.cos(a * 12 + z * 4.2); q = rr + tw; ang = -pi / 2 - s * pi / 8 * 1.0 + (u - .5) * pi * .82; return c0[0] + q * np.cos(ang), c0[1] + q * np.sin(ang), z
-        P.add(shaft, (90, 700), (10, 1), 'stone', (.5, ZD - 1.0), lambda m, c0=c0: np.stack([m[:, 0] - c0[0], m[:, 1] - c0[1] , 0 * m[:, 2]], -1), .9)
-        for prof, mat in (([(.30, 0), (.30, .30), (.25, .33), (.26, .37), (.22, .40), (.19, .46)], 'dado'), ([(.19, ZD - .55), (.23, ZD - .53), (.23, ZD - .48), (.20, ZD - .46), (.22, ZD - .30), (.30, ZD - .10), (.32, ZD - .08), (.32, ZD)], 'brass')):
+        if s == 1: P.add(shaft, (90, 700), (10, 1), 'stone', (.5, ZD - 1.0), lambda m, c0=c0: np.stack([m[:, 0] - c0[0], m[:, 1] - c0[1] , 0 * m[:, 2]], -1), .9)
+        for prof, mat in (([(.30, 0), (.30, .30), (.25, .33), (.26, .37), (.22, .40), (.19, .46)], 'dado'), ([(.19, ZD - .55), (.23, ZD - .53), (.23, ZD - .48), (.20, ZD - .46), (.22, ZD - .30), (.30, ZD - .10), (.32, ZD - .08), (.32, ZD)], 'brass')) if s == 1 else ():   # its neighbour brings the other
             p, L, n = along(prof); P.add(lambda u, v, p=p, c0=c0, s=s: (c0[0] + p(v)[0] * np.cos(-pi / 2 - s * pi / 8 + (u - .5) * pi * .86), c0[1] + p(v)[0] * np.sin(-pi / 2 - s * pi / 8 + (u - .5) * pi * .86), p(v)[1]), (40, 40), (8, n - 1), mat, (.8, L), lambda m, c0=c0: np.stack([m[:, 0] - c0[0], m[:, 1] - c0[1], 0 * m[:, 2]], -1))
         a0, a1 = GATE.w + .02, S8 - .1
         run(P, lambda u, a, z, s=s: (s * (GATE.w + u * (S8 - GATE.w)), A + a, z), DADO, S8 - GATE.w, 'dado', IN, 20)
@@ -185,9 +185,15 @@ def make_dome():
     run(P, lambda u, a, z: (wide(u, a), A + a, z), prof, 2 * S8, 'stone', lambda m: np.array((0, A - 1.5, ZM - .6)) - m, 80)
     def shell(u, v): th = (u * 2 - 1) * pi / 8; r, z, _ = dome_r(th, v); return r * np.sin(th), r * np.cos(th), z
     inward = lambda m: np.array((0, 0, 9.5)) - m
-    P.add(lambda u, v: shell(u, v * .30), (520, 520), (36, 32), 'stone', (2 * S8, 2.6), inward, .8)
+    P.add(lambda u, v: shell(u, v * .30), (520, 520), (60, 20), 'stone', (2 * S8, 2.6), inward, .8)
+    def tiers(u, v):                   # five rows to a tier, laid along the edge of its little arches
+        row = np.rint(v * 20).astype(int); k = np.minimum(row // 5, 3); j = row - 5 * k; c = (u * np.array((3, 4, 5, 6))[k]) % 1 * 2 - 1; a = .10 + .74 * (1 - np.abs(c) ** 1.7) ** .8
+        return u, (k + np.select([j == 0, j == 1, j == 2, j == 3, j == 4], [0 * a, .45 * a, a - .045, a + .005, a + .05], 1.0)) / 4
+    P.p[-1]['warp'] = tiers
     def upper(u, v): s = .30 + v * .70; th = (u * 2 - 1) * pi / 8; r, z, _ = dome_r(th, s); return r * np.sin(th), r * np.cos(th), z
     DRAW['img:heaven'] = image('heaven', heaven()); P.add(upper, (520, 760), (20, 26), 'img:heaven', (4.6, 7.6), inward, .72)
+    def calm(u, v): s = .30 + v * .70; th = (u * 2 - 1) * pi / 8; r, z, rib = dome_r(th, s); r = r + .085 * rib; return r * np.sin(th), r * np.cos(th), z
+    P.p[-1]['plain'] = calm
     P.add(lambda u, v: ((.95 - .12 * v) * np.sin((u * 2 - 1) * pi / 8), (.95 - .12 * v) * np.cos((u * 2 - 1) * pi / 8), ZT + v * .3), (20, 8), (4, 1), 'brass', (.75, .3), lambda m: np.array((0, 0, 1)) * m - m)
     # the dais
     p, L, n = along([(1.72, 0), (1.72, .13), (1.69, .15), (1.52, .15), (1.52, .30), (1.49, .32)]); P.add(lambda u, v: (p(v)[0] * np.sin((u * 2 - 1) * pi / 8), p(v)[0] * np.cos((u * 2 - 1) * pi / 8), p(v)[1]), (30, 40), (6, n - 1), 'dado', (1.35, L), lambda m: m * [1, 1, 0] + [0, 0, 1])

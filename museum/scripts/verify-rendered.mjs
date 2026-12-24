@@ -174,6 +174,7 @@ try {
      await page.locator('#hallEnter').evaluate(e=>e.click());await page.waitForFunction(()=>window.__hall?.inside||document.querySelector('.is-sorry'),null,{timeout:90000});
      assert.equal(await page.evaluate(()=>window.__hall.list.filter(s=>s.kind==='piece').length),54,'every piece hangs in the hall');
      await page.evaluate(()=>window.__hall.play(false));
+     assert.deepEqual(await page.evaluate(()=>window.__hall.list.map((_,i,l)=>[i,window.__hall.strays(i,(i+1)%l.length)]).filter(x=>x[1]<.3)),[],'the tour never walks through a wall or the dais');
      for(const stop of [0,1,2,29,55]){
       await page.evaluate(i=>window.__hall.go(i,true),stop);await page.waitForFunction(i=>window.__hall.at===i&&!window.__hall.moving,stop,{timeout:30000});await page.waitForTimeout(700);
       const seen=await page.evaluate(()=>{const q=s=>document.querySelector(s),b=q('.hall-words').getBoundingClientRect(),k=q('.hall-keys').getBoundingClientRect(),d=q('.hall-top').getBoundingClientRect();return {name:q('#hallName').textContent,top:Math.min(b.top,innerWidth<768?b.top:k.top),bottom:Math.max(b.bottom,k.bottom),bar:d.bottom,h:innerHeight,w:innerWidth,picture:window.__hall.picture}});
