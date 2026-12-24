@@ -26,13 +26,16 @@ export function toTex(c, { srgb = true, repeat = null, aniso = 12 } = {}) {
 // a grey height field → tangent-space normals
 export function normalsFrom(c, strength = 2, opts = {}) {
   const w = c.width, h = c.height, g = c.getContext('2d'), src = g.getImageData(0, 0, w, h).data, out = g.createImageData(w, h), o = out.data, wrap = !!opts.repeat;
-  const H = (x, y) => src[((wrap ? (y + h) % h : clamp(y, 0, h - 1)) * w + (wrap ? (x + w) % w : clamp(x, 0, w - 1))) * 4] / 255;
-  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
-    const dx = (H(x + 1, y) - H(x - 1, y)) * strength, dy = (H(x, y + 1) - H(x, y - 1)) * strength, l = Math.sqrt(dx * dx + dy * dy + 1), i = (y * w + x) * 4;
+  const H = new Uint8Array(w * h); for (let i = 0; i < H.length; i++) H[i] = src[i * 4]; const s = strength / 1020; // each slope is read over nine neighbours, so a cut edge stays clean under the loupe
+  for (let y = 0; y < h; y++) { const u = (y ? y - 1 : wrap ? h - 1 : 0) * w, v = y * w, d = (y < h - 1 ? y + 1 : wrap ? 0 : y) * w; for (let x = 0; x < w; x++) {
+    const a = x ? x - 1 : wrap ? w - 1 : 0, b = x < w - 1 ? x + 1 : wrap ? 0 : x, dx = (H[u + b] + 2 * H[v + b] + H[d + b] - H[u + a] - 2 * H[v + a] - H[d + a]) * s, dy = (H[d + a] + 2 * H[d + x] + H[d + b] - H[u + a] - 2 * H[u + x] - H[u + b]) * s, l = Math.sqrt(dx * dx + dy * dy + 1), i = (y * w + x) * 4;
     o[i] = (-dx / l * .5 + .5) * 255; o[i + 1] = (dy / l * .5 + .5) * 255; o[i + 2] = (1 / l * .5 + .5) * 255; o[i + 3] = 255;
-  }
+  } }
   const n = canvas(w, h); n.getContext('2d').putImageData(out, 0, 0); return toTex(n, { srgb: false, ...opts });
 }
+
+// brushing that runs out from the centre: the light gathers into two opposite beams and turns with the watch
+export function sunray(k = .8) { const S = 256, c = canvas(S), g = c.getContext('2d'), I = g.createImageData(S, S); for (let j = 0; j < S; j++) for (let i = 0; i < S; i++) { const a = atan2(S / 2 - j - .5, i + .5 - S / 2), n = (j * S + i) * 4; I.data[n] = cos(a) * 127 + 128; I.data[n + 1] = sin(a) * 127 + 128; I.data[n + 2] = I.data[n + 3] = 255; } g.putImageData(I, 0, 0); return { anisotropy: k, anisotropyMap: toTex(c, { srgb: false }) }; }
 
 // ————— finishes. Every material is made once, so parts that share one can be merged into one draw.
 const lib = new Map(), once = (k, f) => { if (!lib.has(k)) lib.set(k, f()); return lib.get(k); };
@@ -42,37 +45,40 @@ export const dropMaterials = () => { for (const m of lib.values()) { for (const 
 const grainCanvas = () => once('grain', () => {
   const S = 1024, c = canvas(S), g = c.getContext('2d'); g.fillStyle = '#d6d6d6'; g.fillRect(0, 0, S, S);
   for (let i = 0; i < 260; i++) { const v = 196 + rnd() * 42 | 0; g.fillStyle = `rgba(${v},${v},${v},.35)`; g.fillRect(0, rnd() * S, S, 4 + rnd() * 16); }
-  for (let i = 0; i < 5200; i++) { const v = 172 + rnd() * 83 | 0, L = S * (.25 + rnd()), x = rnd() * S, y = rnd() * S; g.fillStyle = `rgba(${v},${v},${v},${.25 + rnd() * .5})`; g.fillRect(x, y, L, .7 + rnd() * 1.5); g.fillRect(x - S, y, L, 1); }
+  for (let i = 0; i < 6400; i++) { const v = 184 + rnd() * 71 | 0, L = S * (.25 + rnd()), x = rnd() * S, y = rnd() * S; g.fillStyle = `rgba(${v},${v},${v},${.14 + rnd() * .38})`; g.fillRect(x, y, L, .7 + rnd() * 1.5); g.fillRect(x - S, y, L, 1); }
   return c;
 });
 const HUE = { steel: 0xd3d5d8, whiteGold: 0xdcdcda, titanium: 0xbfc0c1, gold: 0xe9c583, rose: 0xe0ad8c, rhodium: 0xc4c6ca, ruthenium: 0x6e7176, black: 0x26282c };
 export const polish = (k = 'steel') => once('p' + k, () => mat({ color: HUE[k], metalness: 1, roughness: .07, envMapIntensity: 1.06 }));
 export const satin = (k = 'steel') => once('s' + k, () => {
   const rep = [1 / 26, 1 / 11];
-  return mat({ color: HUE[k], metalness: 1, roughness: .46, map: toTex(grainCanvas(), { repeat: rep }), roughnessMap: toTex(grainCanvas(), { srgb: false, repeat: rep }), bumpMap: toTex(grainCanvas(), { srgb: false, repeat: rep }), bumpScale: .35, anisotropy: .72, anisotropyRotation: PI / 2, envMapIntensity: 1.02 });
+  return mat({ color: HUE[k], metalness: 1, roughness: .46, map: toTex(grainCanvas(), { repeat: rep }), roughnessMap: toTex(grainCanvas(), { srgb: false, repeat: rep }), bumpMap: toTex(grainCanvas(), { srgb: false, repeat: rep }), bumpScale: .28, anisotropy: .78, anisotropyRotation: PI / 2, envMapIntensity: 1.02 });
 });
 export const matte = (hex, r = .6, m = 0) => once(`m${hex}-${r}-${m}`, () => mat({ color: hex, roughness: r, metalness: m, envMapIntensity: m ? 1 : .5 }));
 export const gloss = (hex, r = .12) => once(`g${hex}-${r}`, () => mat({ color: hex, roughness: r, clearcoat: 1, clearcoatRoughness: .05, envMapIntensity: .5 }));
 // luminous compound is a fine powder set in lacquer: close to, it has a grain
 const powder = () => { const S = 128, c = canvas(S), g = c.getContext('2d'); g.fillStyle = '#999'; g.fillRect(0, 0, S, S); for (let i = 0; i < 2600; i++) { const v = 90 + rnd() * 165 | 0; g.fillStyle = `rgba(${v},${v},${v},.6)`; g.beginPath(); g.arc(rnd() * S, rnd() * S, .7 + rnd() * 1.5, 0, TAU); g.fill(); } return toTex(c, { srgb: false, repeat: [1 / 1.3, 1 / 1.3] }); };
-export const lume = (hex = 0xf3f0e4) => once('l' + hex, () => mat({ color: hex, roughness: .62, bumpMap: powder(), bumpScale: 1.1, emissive: hex, emissiveIntensity: .12, envMapIntensity: .34, userData: { lume: true } }));
+export const lume = (hex = 0xf3f0e4) => once('l' + hex, () => mat({ color: new THREE.Color(hex).multiplyScalar(.86), roughness: .62, bumpMap: powder(), bumpScale: 1.1, emissive: hex, emissiveIntensity: .12, envMapIntensity: .34, userData: { lume: true } }));
 export const blued = () => once('blued', () => mat({ color: 0x2a3f9a, metalness: 1, roughness: .16 }));
 export const ruby = () => once('ruby', () => mat({ color: 0xc91a4e, roughness: .04, clearcoat: 1, emissive: 0x52001c, emissiveIntensity: .8 }));
 export const lens = () => once('lens', () => new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0, transparent: true, opacity: .13, clearcoat: 1, clearcoatRoughness: 0, envMapIntensity: 1.1, depthWrite: false }));
 export const glass = () => once('glass', () => new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0, transparent: true, opacity: .045, clearcoat: 1, clearcoatRoughness: 0, envMapIntensity: .8, depthWrite: false }));
 
 // what a sapphire gives back: the room itself, faintly, laid over the dial. Black glass, added to the picture.
-export const sheen = () => once('sheen', () => new THREE.MeshPhysicalMaterial({ color: 0x000000, roughness: .015, ior: 1.77, specularIntensity: .15, specularColor: 0xcfd6ff, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, userData: { sheen: true } }));
+export const sheen = () => once('sheen', () => new THREE.MeshPhysicalMaterial({ color: 0x000000, roughness: .015, ior: 1.77, specularIntensity: .105, specularColor: 0xd6dcff, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, userData: { own: true } }));
+// the polished chamfer of a sapphire: where the glass ends, it catches a thread of light
+export const rim = () => once('rim', () => new THREE.MeshPhysicalMaterial({ color: 0xf4f8ff, roughness: .12, metalness: .2, transparent: true, opacity: .2, clearcoat: 1, envMapIntensity: 1.3, depthWrite: false, side: THREE.DoubleSide, userData: { own: true } }));
+export const pane = (r, z, h, c = .42) => group(dome([[r - c, z], [0, z + h]], glass(), 96), dome([[r, z - .9], [r, z - c]], glass(), 96), dome([[r, z - c], [r - c, z]], rim(), 128));
 
 // ————— geometry helpers
 export const mesh = (g, m) => new THREE.Mesh(g, m);
 export const group = (...o) => { const g = new THREE.Group(); if (o.length) g.add(...o); return g; };
 // planar grain: mm-true uv with the brushing along `dir`; walls fall back to their own plane
 export function grain(geo, dir = 'y') {
-  const p = geo.attributes.position, n = geo.attributes.normal, uv = new Float32Array(p.count * 2);
+  const p = geo.attributes.position, n = geo.attributes.normal, uv = new Float32Array(p.count * 2), turn = max(1, Math.round(TAU * hypot(p.getX(0), p.getY(0)) / 26)) * 26 / TAU; // round a ring the grain closes on itself: a whole number of repeats, the same at every radius
   for (let i = 0; i < p.count; i++) {
     const x = p.getX(i), y = p.getY(i), z = p.getZ(i); let u, v;
-    if (dir === 'r') { const a = atan2(y, x); u = a * hypot(x, y); v = hypot(x, y) + z * .7; }
+    if (dir === 'r') { const a = atan2(y, x) + (y < 0 ? TAU : 0); u = a * turn; v = hypot(x, y) + z * .7; }
     else if (dir === 'ray') { u = hypot(x, y); v = atan2(y, x) * 14; }
     else { const nx = abs(n.getX(i)); if (abs(n.getY(i)) > .72) { u = z; v = x; } else if (dir === 'y') { u = y; v = nx > .72 ? z : x; } else { u = x; v = nx > .72 ? z : y + z * .5; } }
     uv[i * 2] = u; uv[i * 2 + 1] = v;
@@ -233,21 +239,30 @@ export function annulus(r0, r1, R, m, z) { const g = new THREE.RingGeometry(r0, 
 export const canvasMat = (c, o = {}) => mat({ map: toTex(c), roughness: .5, envMapIntensity: .5, ...o });
 
 // applied markers and hands. A faceted bar has a roof ridge that splits the light, as a real applied index does
+// The top of a hand or a marker is never dead flat: the last polish leaves it slightly crowned, and the light runs across it.
+export function crowned(o, k = .22) {
+  const g = o.geometry, p = g.attributes.position, n = g.attributes.normal, b = new THREE.Box3().setFromBufferAttribute(p), c = b.getCenter(new THREE.Vector3()), s = b.getSize(new THREE.Vector3()), v = new THREE.Vector3();
+  for (let i = 0; i < p.count; i++) if (n.getZ(i) > .98) { v.set((p.getX(i) - c.x) / s.x * 2 * k, (p.getY(i) - c.y) / s.y * k * .7, 1).normalize(); n.setXYZ(i, v.x, v.y, v.z); } return o;
+}
 export const rounded = (w, l, n = 6) => { const r = w / 2, L = l / 2 - r, p = []; for (let i = 0; i <= n; i++) p.push(V2(cos(i / n * PI) * r, L + sin(i / n * PI) * r)); for (let i = 0; i <= n; i++) p.push(V2(-cos(i / n * PI) * r, -L - sin(i / n * PI) * r)); return p; };
 export const bar = (w, l) => [V2(-w / 2, -l / 2), V2(w / 2, -l / 2), V2(w / 2, l / 2), V2(-w / 2, l / 2)];
-export function applied(pts, h, metal, inlay = null, fill = null, bevel = .12) { const g = group(plate(pts, 0, h, [metal, metal], { bevel, segs: 2 })); if (inlay) { const q = extrude(shapeOf(inlay), .14, .04, 2); q.translate(0, 0, h - .06); g.add(mesh(q, fill)); } return g; }
+// luminous material poured into its bed: a fine dark line where metal and paint meet, the paint itself slightly domed
+function bed(g, pts, h, fill, d, b) { const c = new THREE.Box2().setFromPoints(pts), m = c.getCenter(V2(0, 0)), s = c.getSize(V2(0, 0)), out = k => pts.map(p => V2(m.x + (p.x - m.x) * (1 + k / s.x), m.y + (p.y - m.y) * (1 + k / s.y))); g.add(plate(out(.09), h - .06, .064, [matte(0x34363a, .5, .6), matte(0x34363a, .5, .6)], { bevel: 0 }), crowned(at3(mesh(extrude(shapeOf(pts), d, b, 2), fill), 0, 0, h - d + .07), .34)); }
+export function applied(pts, h, metal, inlay = null, fill = null, bevel = .12) { const g = group(crowned(plate(pts, 0, h, [metal, metal], { bevel, segs: 2 }))); if (inlay) bed(g, inlay, h, fill, .14, .04); return g; }
 export const around = (n, r, make, skip = []) => { const g = group(); for (let i = 0; i < n; i++) if (!skip.includes(i)) { const a = i * TAU / n, m = make(i); if (m) g.add(at3(m, sin(a) * r, cos(a) * r, 0, -a)); } return g; };
-export function handOf(pts, metal, { h = .24, bevel = .09, inlay = null, fill = null, holes = [] } = {}) { const g = group(plate(pts, 0, h, [metal, metal], { bevel, segs: 2, holes })); if (inlay) { const q = extrude(shapeOf(inlay), .1, .03, 1); q.translate(0, 0, h - .04); g.add(mesh(q, fill)); } return g; }
+export function handOf(pts, metal, { h = .24, bevel = .09, inlay = null, fill = null, holes = [] } = {}) { const g = group(crowned(plate(pts, 0, h, [metal, metal], { bevel, segs: 2, holes }), .3)); if (inlay) bed(g, inlay, h, fill, .1, .03); return g; }
 export const pivot = (z, ...o) => { const g = group(...o); g.position.z = z; g.userData.live = true; return g; };
+// something set on a sloping bezel: at angle `a`, radius `r`; `up` keeps a figure upright instead of following the ring
+export const onCone = (o, a, r, z, tilt, up = 0) => { const q = group(o); o.rotation.z += up ? a : 0; q.rotation.x = -tilt; q.position.set(0, r, z); const p = group(q); p.rotation.z = -a; return p; };
 export const angleOf = { h: (h, m, s = 0) => -((h % 12) + m / 60 + s / 3600) / 12 * TAU, m: (m, s = 0) => -(m + s / 60) / 60 * TAU, s: s => -s / 60 * TAU };
 export function glyphs(ch, size) {
   const G = GLYPHS[ch], k = size / 1000, sp = new THREE.ShapePath(), tok = G.d.match(/[MLQCZ]|-?[\d.]+/g); let i = 0, c = 'M'; const n = () => +tok[i++] * k, ny = () => -tok[i++] * k;
   while (i < tok.length) { if (/[MLQCZ]/.test(tok[i])) c = tok[i++]; if (c === 'M') sp.moveTo(n(), ny()); else if (c === 'L') sp.lineTo(n(), ny()); else if (c === 'Q') sp.quadraticCurveTo(n(), ny(), n(), ny()); else if (c === 'C') sp.bezierCurveTo(n(), ny(), n(), ny(), n(), ny()); else if (c === 'Z') { const s = sp.currentPath; if (s) s.autoClose = true; } }
   return { shapes: sp.toShapes(true), w: (G.bb[2] - G.bb[0]) * k, x0: G.bb[0] * k, cy: -(G.bb[1] + G.bb[3]) / 2 * k };
 }
-export function numeral(str, size, m) {
-  const g = group(), parts = [...str].map(ch => glyphs(ch, size)), gap = size * .06; let x = 0; const total = parts.reduce((s, p) => s + p.w, 0) + gap * (parts.length - 1);
-  for (const p of parts) { const q = new THREE.ExtrudeGeometry(p.shapes, { depth: .2, bevelEnabled: true, bevelThickness: .12, bevelSize: .06, bevelSegments: 3, curveSegments: 10 }); q.translate(-total / 2 + x - p.x0, -p.cy, 0); g.add(mesh(q, m)); x += p.w + gap; }
+export function numeral(str, size, m, { depth = .2, bt = .12, bs = .06, seg = 10 } = {}) { // a word that is drawn whole stays whole, its letters joined
+  const g = group(), parts = (GLYPHS[str] ? [str] : [...str]).map(ch => glyphs(ch, size)), gap = size * .06; let x = 0; const total = parts.reduce((s, p) => s + p.w, 0) + gap * (parts.length - 1);
+  for (const p of parts) { const q = new THREE.ExtrudeGeometry(p.shapes, { depth, bevelEnabled: bt > 0, bevelThickness: bt, bevelSize: bs, bevelSegments: 3, curveSegments: seg }); q.translate(-total / 2 + x - p.x0, -p.cy, 0); g.add(mesh(q, m)); x += p.w + gap; }
   return g;
 }
 export function dateWheel(w, h, font = 700, ink = '#141414', paper = '#fbfaf6') { // the day in Ajman, on its own small wheel
@@ -348,7 +363,7 @@ export function guilloche(R, rgb, f, after, strength = 2.4, size = TEX) {
 
 // both flanks of a case, hollow in the middle: `inner(y)` is where the metal stops
 export function flanks(ys, { w, top, bot, inner, c = .4, cb = .4, lean = 1.25, face, edge, side = face, under = face }) {
-  const g = group(); for (const mirror of [false, true]) g.add(loft(ys, y => { const W = w(y), t = top(y), b = bot(y), n = inner(y); return [[n, b], [W - cb, b], [W, b + cb], [W, t - c], [W - c * lean, t], [n, t], [n, b]]; }, [[0, 1, under], [1, 2, edge], [2, 3, side], [3, 4, edge], [4, 5, face], [5, 6, side]], { caps: face, mirror })); return g;
+  const g = group(); for (const mirror of [false, true]) g.add(loft(ys, y => { const W = w(y), t = top(y), b = bot(y), n = inner(y) || -.012; return [[n, b], [W - cb, b], [W, b + cb], [W, t - c], [W - c * lean, t], [n, t], [n, b]]; }, [[0, 1, under], [1, 2, edge], [2, 3, side], [3, 4, edge], [4, 5, face], [5, 6, side]], { caps: face, mirror })); return g;
 }
 export const hole = r => y => abs(y) >= r ? 0 : Math.sqrt(r * r - y * y);
 export function crownOf(r, len, n, metal, end) { // fluted grip, along +x
