@@ -11,15 +11,15 @@ function hide([r, g, b]) {
     const nx = x / 80, ny = y / 80, U = clamp(x / W + (noise(nx, ny) - .5) * .05, 0, .9999); let k = 0; while (cols[k + 1] < U) k++;
     const V = y / H * rows * sub[k] + (k % 2) * .5 + (noise(nx + 9, ny + 31) - .5) * .42, j = Math.floor(V), wrap = ((j % (rows * sub[k])) + rows * sub[k]) % (rows * sub[k]);
     const du = min(U - cols[k], cols[k + 1] - U) * W, dv = min(V - j, j + 1 - V) * H / rows / sub[k], a = max(0, 13 - du), b2 = max(0, 13 - dv), d = 13 - Math.sqrt(a * a + b2 * b2); // a rounded cell
-    const h = smooth(clamp((d + 1) / 11, 0, 1)), crease = noise(x / 7, y / 26) * .5 + noise(x / 3.2, y / 3.2) * .5, z = h * (.82 + .1 * min(1, d / 13)) + (crease - .5) * .075 * h, t = (.34 + .66 * h) * (.86 + .28 * tone[(k * 97 + wrap * 13) % 999]) * (.93 + .14 * crease), n = (y * W + x) * 4;
+    const h = smooth(clamp((d + 1) / 11, 0, 1)), crease = noise(x / 7, y / 26) * .5 + noise(x / 3.2, y / 3.2) * .5, z = h * (.82 + .1 * min(1, d / 13)) + (crease - .5) * .075 * h, t = (.5 + .5 * h) * (.86 + .28 * tone[(k * 97 + wrap * 13) % 999]) * (.93 + .14 * crease), n = (y * W + x) * 4;
     I.data[n] = r * t; I.data[n + 1] = g * t; I.data[n + 2] = b * t; J.data[n] = J.data[n + 1] = J.data[n + 2] = z * 255; I.data[n + 3] = J.data[n + 3] = 255;
   }
   C.putImageData(I, 0, 0); Q.putImageData(J, 0, 0);
-  return new THREE.MeshPhysicalMaterial({ map: toTex(c, { repeat: [1, 1] }), normalMap: normalsFrom(q, 2.1, { repeat: [1, 1] }), aoMap: toTex(q, { srgb: false, repeat: [1, 1] }), aoMapIntensity: .85, roughness: .44, clearcoat: .1, clearcoatRoughness: .4, envMapIntensity: .55, vertexColors: true });
+  return new THREE.MeshPhysicalMaterial({ map: toTex(c, { repeat: [1, 1] }), normalMap: normalsFrom(q, 2.1, { repeat: [1, 1] }), aoMap: toTex(q, { srgb: false, repeat: [1, 1] }), aoMapIntensity: .6, roughness: .44, clearcoat: .1, clearcoatRoughness: .4, envMapIntensity: .55, vertexColors: true });
 }
 
 export function leatherStrap(loop, { w0, w1, t, lug, z0, lead = 7.5, rgb = [15, 26, 62], thread = 0x141f47, lining = 0x3a3d4d, metal = 'steel' }) {
-  const g = group(), top = hide(rgb), edge = matte(0x080d1f, .5), under = matte(lining, .82), sew = matte(thread, .7), P = polish(metal), S = satin(metal), X = new THREE.Vector3(1, 0, 0), L = loop.L, mid = L / 2;
+  const g = group(), top = hide(rgb), edge = matte(0x080d1f, .5), under = matte(lining, .82), sew = matte(thread, .7), band = matte(0x101b42, .62), P = polish(metal), S = satin(metal), X = new THREE.Vector3(1, 0, 0), L = loop.L, mid = L / 2;
   // the first millimetres leave the case almost level, pass the spring bar, then fall with the wrist
   const near = loop.frame(lead), p0 = new THREE.Vector3(0, lug, z0), m0 = new THREE.Vector3(0, .97, -.24).multiplyScalar(lead), m1 = near.T.clone().multiplyScalar(lead);
   const half = d => { if (d >= lead) return loop.frame(d); const u = d / lead, u2 = u * u, u3 = u2 * u, P1 = near.pos, f = (a, b, c, e) => p0.clone().multiplyScalar(a).addScaledVector(m0, b).addScaledVector(P1, c).addScaledVector(m1, e); const T = f(6 * u2 - 6 * u, 3 * u2 - 4 * u + 1, 6 * u - 6 * u2, 3 * u2 - 2 * u).normalize(); return { pos: f(2 * u3 - 3 * u2 + 1, u3 - 2 * u2 + u, 3 * u2 - 2 * u3, u3 - u2), T, X, N: new THREE.Vector3().crossVectors(X, T) }; };
@@ -38,9 +38,9 @@ export function leatherStrap(loop, { w0, w1, t, lug, z0, lead = 7.5, rgb = [15, 
     make('face', top); make('r', edge); make('l', edge); make('b', under);
     for (const i of [0, steps]) { const r = rows[i], n = r.face.length, lo = r.face.map((_, j) => { const a = r.b[0], b = r.b[8], u = 1 - j / (n - 1), f = r.face[j]; return [f[0], i ? lerp(b[1], a[1], u) : f[1] + (a[1] - r.face[0][1]), lerp(b[2], a[2], u)]; }), q = sheet([r.face, lo]), dir = (i ? 1 : -1) * (far ? -1 : 1); if (q.attributes.normal.getY(n >> 1) * at(i ? d1 : 0).T.y * dir * (far ? 1 : 1) < 0) flip(q); g.add(mesh(q, edge)); }
     // saddle stitch, a hand's width of thread at a time; a cross stitch closes it near the case
-    const st = new THREE.CapsuleGeometry(.17, 1.25, 2, 7), seat = (d, x, turn = 0) => { const { pos, T, N } = at(d), w = width(d) / 2, th = thick(d), pad = 1.05 * (1 - smooth(clamp(d / 34, 0, 1))) * smooth(clamp(d / 5 + .35, 0, 1)), u = x / w, o = mesh(st, sew); o.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(X, T, N)); o.rotateZ(turn); o.position.copy(pos).addScaledVector(N, lift(d) + th / 2 * h2(u) + pad * (1 - abs(u) ** 2.4) + .02).setX(x); g.add(o); };
+    const st = new THREE.CapsuleGeometry(.17, 1.25, 2, 7), seat = (d, x, turn = 0) => { const { pos, T, N } = at(d), w = width(d) / 2, th = thick(d), pad = 1.05 * (1 - smooth(clamp(d / 34, 0, 1))) * smooth(clamp(d / 5 + .35, 0, 1)), u = x / w, o = mesh(st, sew); o.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(X, T, N)); o.rotateZ(turn); o.scale.z = .8; o.position.copy(pos).addScaledVector(N, lift(d) + th / 2 * h2(u) + pad * (1 - abs(u) ** 2.4) - .05).setX(x); if (d < lead) o.position.y += (Math.sqrt(lug * lug - x * x) - lug) * (1 - d / lead) ** 1.4 * (far ? -1 : 1); g.add(o); };
     const stop = tip ? d1 - 9 : d1 - 2; for (let d = 5.4; d < stop; d += 2.05) for (const x of [-1, 1]) seat(d, x * (width(d) / 2 - 1.75), x * .06);
-    if (tip) for (let k = 0; k < 9; k++) { const a = (k + .5) / 9 * PI, w = width(d1) / 2 - 1.75; seat(d1 - 8.6 + sin(a) * 6.6, cos(a) * w * .98, a * -1 * (far ? -1 : 1)); }
+    if (tip) for (let k = 0; k < 9; k++) { const a = (k + .5) / 9 * PI, w = width(d1) / 2 - 1.75; seat(d1 - 8.6 + sin(a) * 6.6, cos(a) * w * .98, far ? -a : a); }
     else for (let x = -w0 / 2 + 3.4; x < w0 / 2 - 3; x += 2.05) seat(5.2, x + .4, PI / 2);
     return at;
   };
@@ -53,6 +53,6 @@ export function leatherStrap(loop, { w0, w1, t, lug, z0, lead = 7.5, rgb = [15, 
   const bw = w1 + 5, bh = 10.4, r = (w, h, k) => { const p = [], n = 8; for (const [sx, sy, a] of [[1, 1, 0], [-1, 1, 1], [-1, -1, 2], [1, -1, 3]]) for (let i = 0; i <= n; i++) { const q = (a + i / n) * PI / 2; p.push(V2(sx * (w / 2 - k) + cos(q) * k, sy * (h / 2 - k) + sin(q) * k)); } return p; };
   on(mid - 3.2, -.55, group(plate(r(bw, bh, 2.6), 0, 1.9, [S, P], { bevel: .5, segs: 3, holes: [r(w1 + 1.2, bh - 4.6, .8)], dir: 'x' }), at3(plate(rounded(1.7, 8.8), 1.55, .85, [P, P], { bevel: .3, segs: 3 }), 0, .7, 0)));
   // two keepers, one fixed and one free
-  for (const d of [mid + 8.6, mid + 17.5]) { const h = thick(d) + 2.75, ring = extrude(shapeOf(r(width(d) + 2, h + 1.7, 1), [r(width(d) + .5, h, .6)]), 4, .3, 2); ring.rotateX(PI / 2); ring.translate(0, 2, 0); on(d, -1.2, mesh(ring, edge)); }
+  for (const d of [mid + 8.6, mid + 17.5]) { const h = thick(d) + 2.75, ring = extrude(shapeOf(r(width(d) + 2, h + 1.7, 1), [r(width(d) + .5, h, .6)]), 4, .3, 2); ring.rotateX(PI / 2); ring.translate(0, 2, 0); on(d, -1.2, mesh(ring, band)); }
   return g;
 }

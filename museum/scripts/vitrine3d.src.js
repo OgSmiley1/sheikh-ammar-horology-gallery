@@ -107,7 +107,7 @@ export function mount(stage, { background = 0xf4f2ee, onReady, onSelect, onFrame
   // ——— drawing: only when something has changed, and never off screen
   let raf = 0, last = 0, seen = true, step = -1, slow = 1, clock = 0, avg = 12, good = 0, disposed = false, fast = null;
   const dirty = () => { if (!raf && seen && !disposed) { last = performance.now(); raf = requestAnimationFrame(frame); } };
-  function layers() { if (!current || !current.layers) return; for (const [n, l] of Object.entries(current.layers)) { const [z, late] = LIFT[n] || [0, 0], e = smooth(clamp((open * 1.5 - late) / .98, 0, 1)); l.position.z = l.userData.z + z * e; if (n === 'crystal') l.traverse(o => { if (o.isMesh && !o.material.userData.sheen) o.material.opacity = .045 + .16 * open; }); } }
+  function layers() { if (!current || !current.layers) return; for (const [n, l] of Object.entries(current.layers)) { const [z, late] = LIFT[n] || [0, 0], e = smooth(clamp((open * 1.5 - late) / .98, 0, 1)); l.position.z = l.userData.z + z * e; if (n === 'crystal') l.traverse(o => { if (o.isMesh && !o.material.userData.own) o.material.opacity = .045 + .16 * open; }); } }
   function draw() {
     holder.quaternion.copy(q).premultiply(leanQ.setFromEuler(leanE.set(lean.y, lean.x, 0))); carry(); shadow(); layers(); target.copy(focus).applyQuaternion(q).add(shift);
     camera.position.set(target.x, target.y, target.z + dist * zoom); camera.lookAt(target);
@@ -195,7 +195,7 @@ export function mount(stage, { background = 0xf4f2ee, onReady, onSelect, onFrame
     for (const l of Object.values(b.layers)) { l.userData.z = l.position.z; bake(l); b.group.add(l); }
     b.shade = occlude(renderer, Object.values(b.layers)); if (window.__vitrineManualClock) { b.shade.next(1e9); b.shade = null; } // the film and the thumbnails wait for it; a visitor does not
     b.group.traverse(o => { if (!o.isMesh) return; o.frustumCulled = false; if (!o.material.transparent) o.castShadow = o.receiveShadow = true; });
-    if (b.layers.crystal) for (const o of [...b.layers.crystal.children]) if (o.isMesh) { const s = new THREE.Mesh(o.geometry, sheen()); s.frustumCulled = false; s.renderOrder = 2; o.parent.add(s); }
+    if (b.layers.crystal) for (const o of [...b.layers.crystal.children]) if (o.isMesh && !o.material.userData.own) { const s = new THREE.Mesh(o.geometry, sheen()); s.frustumCulled = false; s.renderOrder = 2; o.parent.add(s); }
     cache.set(piece.key, b); return b;
   }
   async function loadGLB(piece) { const g = (await new GLTFLoader().loadAsync(piece.glb)).scene, box = new THREE.Box3().setFromObject(g); g.position.sub(box.getCenter(new THREE.Vector3())); const b = { group: new THREE.Group().add(g), radius: box.getSize(new THREE.Vector3()).length() / 2 }; cache.set(piece.key, b); return b; }

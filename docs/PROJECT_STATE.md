@@ -2,6 +2,18 @@
 
 Updated: 24 December 2026
 
+## 24 December 2026 — the six 3D watches, a closer look
+The owner: push the details of the 3D watches even more. Every watch was photographed from eight close angles, its faults listed, and fixed.
+- **All six**: hands and markers are slightly crowned, so light runs along them instead of bleaching them white; luminous paint sits in a bed with a
+  fine dark edge; sapphire crystals have a polished chamfer; brushing on round parts closes on itself (it used to lean, leaving a line at three o'clock).
+- **Both Royal Oaks**: «عجمان» is a piece of metal set on the dial (outline drawn from Amiri, in `glyphs.json`); the dial squares have clean edges.
+- **Paul Newman**: the bezel's figures are cut shapes and no longer run off its edge; the dial is two real levels with three wells; the red
+  «كرونوغراف» is clear of the lower counter; the stitches lie in the leather and turn with the tip; finer alligator.
+- **Pepsi**: metal figures set in the ceramic with a dark wall round each; calmer crown guards; the centre link no longer climbs onto the clasp.
+- **Nautilus**: brushing that runs out from the centre of the dial. **RM 67-02**: finer layers in the quartz.
+- A patch on the back of both Rolex cases (two surfaces in one plane) is gone. Thumbnails, the Collection's still picture, film and poster rendered again.
+- **Not tested**: a physical iPhone or Android.
+
 ## 24 December 2026 — his page first, a working watch behind the collection, the maisons' Arabic
 The owner: push the 3D detail further; the first page is the Sheikh's page, and the other page has the watch working in the
 background; use the words Vacheron Constantin and the other maisons use in Arabic.

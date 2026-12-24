@@ -101,6 +101,7 @@ MUSEUM_URL=http://127.0.0.1:3000 npm run test:rendered   # 192 real-browser chec
   every watch opens into its layers. The hands show Ajman's real time. The movements are illustrative and the page says so; the dials
   carry «عجمان», never a maker's name. The six thumbnails, the film and its poster are rendered from the same models:
   after changing a model run `scripts/build-vitrine-media.mjs` (its head explains the jobs).
+  Figures and names that are cut or applied in metal are outlines in `scripts/glyphs.json` (Amiri and Jost, 1000 units), set with `numeral()`; do not go back to painting them.
 - **The loupe and the lights** (`/vitrine/`, 23 Dec 2026): two round buttons above the zoom. The loupe redraws the watch under the glass
   (`magnify()`), moves by finger, mouse or arrow keys, and Escape puts it away. Lights out darkens the room and leaves only the
   luminous material (`userData.lume`, colour in `PIECES[].glow`). Only Chromalight's blue comes from its maker; every other glow
