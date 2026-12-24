@@ -2,6 +2,18 @@
 
 Updated: 24 December 2026
 
+## 24 December 2026 — the hall
+The owner: "Imagine you were the one who gonna present this to the sheikh. Will you give it to him like this?" The answer was no: it was a page
+to scroll. The Exhibition is now a room to be received in.
+- **The hall** (`/exhibition/`): carved doors open on «تفضّلوا»; his official portrait faces the guest from the far wall; above it, under a painted dome of
+  gold stars, hangs the working Royal Oak tourbillon on Ajman's time, some two and a half metres across; four galleries hold all 54 pieces, each in its own
+  arch. The tour leads by itself, piece after piece, and starts again at the end; every piece opens its folio. Hand, wheel, pinch, keys and a list of galleries.
+- **How it is made**: the architecture was modelled for this museum and its light calculated in advance (Blender's Cycles), so a phone only has to show it.
+  The architecture is imagined; it depicts no real building, and the emblem of Ajman is not used.
+- **The collection on a phone**: one piece across, then four in pairs; the grid went from about 30,200 px to 13,300 px.
+- **In Your Hands**: close to a watch, the page's words step aside.
+- **Not tested**: a physical phone or iPad.
+
 ## 24 December 2026 — the six 3D watches, a closer look
 The owner: push the details of the 3D watches even more. Every watch was photographed from eight close angles, its faults listed, and fixed.
 - **All six**: hands and markers are slightly crowned, so light runs along them instead of bleaching them white; luminous paint sits in a bed with a

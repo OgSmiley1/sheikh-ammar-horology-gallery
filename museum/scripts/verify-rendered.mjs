@@ -36,7 +36,7 @@ try {
     if(motion==='reduce')assert.equal(await page.locator('#livingWatch canvas').count(),0,'a visitor who asked for calm gets the still picture');
     else await page.locator('.living.runs').waitFor({state:'attached',timeout:90000})}
    if(route==='/collection/') await page.locator('#grid[aria-busy="false"]').waitFor({state:'attached'});
-   if(route==='/exhibition/') await page.locator('#tourName:not(:empty)').waitFor();
+   if(route==='/exhibition/') await page.locator('#tourName:not(:empty)').waitFor({state:'attached'});
    assert.equal(await page.locator('html').getAttribute('lang'),lang);
    const findings=await page.evaluate(()=>{
     const visible=e=>{const r=e.getBoundingClientRect();const s=getComputedStyle(e);return r.width>0&&r.height>0&&s.visibility!=='hidden'&&s.display!=='none'};
@@ -136,6 +136,10 @@ try {
    if(route==='/vitrine/'&&[390,1440].includes(width)){
     // the lessons: every step of the open watch fits its panel, then the chronograph is worked as a visitor would
     await page.locator('#vStage.is-ready').waitFor({timeout:60000});
+    // close to, no words are written over the watch; the wider view brings them back
+    const words=v=>page.waitForFunction(v=>['.v-title','.v-ref','.v-rail','.v-record'].every(q=>getComputedStyle(document.querySelector(q)).visibility===v),v,{timeout:20000});
+    await page.locator('#vStage').evaluate(e=>e.scrollIntoView());
+    await page.evaluate(()=>window.__vitrine.zoomBy(.3));await words('hidden');await page.evaluate(()=>window.__vitrine.home());await words('visible');
     const pick=k=>page.locator(`#vRail button:has(img[src*="/${k}.webp"])`).evaluate(e=>e.click());
     await pick('paul-newman');await page.waitForFunction(()=>window.__vitrine?.model.do);
     await page.locator('#vHow').evaluate(e=>e.click());
@@ -159,12 +163,28 @@ try {
     const place=()=>page.locator('#vLens').evaluate(e=>e.style.transform),was=await place();await page.locator('#vLens').focus();await page.keyboard.press('ArrowDown');assert.notEqual(await place(),was,'the loupe moves by keyboard');
     await page.keyboard.press('Escape');assert.ok(await page.locator('#vLens').isHidden(),'Escape puts the loupe away');
     await page.locator('#vNight').evaluate(e=>e.click());await page.waitForFunction(()=>window.__vitrine.night===1,null,{timeout:30000});
+    await page.waitForFunction(()=>{const v=getComputedStyle(document.querySelector('#vitrine')).backgroundColor.match(/\d+/g);return Math.max(...v.map(Number))<40},null,{timeout:10000}); // the room itself has gone dark, not only the watch
     const faint=await page.locator('#vitrine').evaluate(e=>{const L=s=>{const v=s.match(/[\d.]+/g).slice(0,3).map(x=>{x/=255;return x<=.03928?x/12.92:((x+.055)/1.055)**2.4});return .2126*v[0]+.7152*v[1]+.0722*v[2]},bg=L(getComputedStyle(e).backgroundColor);return['#vMaison','#vTitle','#vRef','#vGlow','.v-worn figcaption','#vRecord'].filter(q=>{const a=L(getComputedStyle(document.querySelector(q)).color);return (Math.max(a,bg)+.05)/(Math.min(a,bg)+.05)<7})});
     assert.deepEqual(faint,[],'every word holds AAA with the lights out');assert.ok((await page.locator('#vGlow').innerText()).length>10,'the dark is explained');
     await page.locator('#vNight').evaluate(e=>e.click());await page.waitForFunction(()=>window.__vitrine.night===0,null,{timeout:30000});
    }
    if(route==='/exhibition/'){
-    assert.match(await page.locator('#tourRef').innerText(),/6263/);
+    assert.match(await page.locator('#tourRef').textContent(),/6263/);
+    // the hall: entered on a phone and on a desk, in both languages
+    if([390,1440].includes(width)){
+     await page.locator('#hallEnter').evaluate(e=>e.click());await page.waitForFunction(()=>window.__hall?.inside||document.querySelector('.is-sorry'),null,{timeout:90000});
+     assert.equal(await page.evaluate(()=>window.__hall.list.filter(s=>s.kind==='piece').length),54,'every piece hangs in the hall');
+     await page.evaluate(()=>window.__hall.play(false));
+     assert.deepEqual(await page.evaluate(()=>window.__hall.list.map((_,i,l)=>[i,window.__hall.strays(i,(i+1)%l.length)]).filter(x=>x[1]<.3)),[],'the tour never walks through a wall or the dais');
+     for(const stop of [0,1,2,29,55]){
+      await page.evaluate(i=>window.__hall.go(i,true),stop);await page.waitForFunction(i=>window.__hall.at===i&&!window.__hall.moving,stop,{timeout:30000});await page.waitForTimeout(700);
+      const seen=await page.evaluate(()=>{const q=s=>document.querySelector(s),b=q('.hall-words').getBoundingClientRect(),k=q('.hall-keys').getBoundingClientRect(),d=q('.hall-top').getBoundingClientRect();return {name:q('#hallName').textContent,top:Math.min(b.top,innerWidth<768?b.top:k.top),bottom:Math.max(b.bottom,k.bottom),bar:d.bottom,h:innerHeight,w:innerWidth,picture:window.__hall.picture}});
+      assert.ok(seen.name.trim(),'the hall names where the guest stands');assert.ok(seen.bottom<=seen.h,'the hall controls fit the screen');
+      if(seen.picture){const [x0,y0,x1,y1]=seen.picture;assert.ok(y1<=seen.top+1,`no words over His Highness in the hall (${y1.toFixed(0)} > ${seen.top.toFixed(0)}, stop ${stop})`);assert.ok(x0>=0&&x1<=seen.w&&y0>=0,'the whole picture is in view')}
+     }
+     await page.locator('#hallMore').evaluate(e=>e.click());assert.equal(await page.locator('#detail').evaluate(e=>e.open),true,'a piece in the hall opens its folio');await page.locator('#detailClose').evaluate(e=>e.click());
+     await page.locator('#hallClose').evaluate(e=>e.click());assert.equal(await page.locator('#hallRoom').isVisible(),false);
+    }
    }
    results.push({route,lang,width,height,motion,status:'passed'});
    page.off('pageerror',onError);page.off('response',onResponse);

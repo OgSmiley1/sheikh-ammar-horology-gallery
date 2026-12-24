@@ -135,6 +135,8 @@ test('every rendered timepiece image shows His Highness', async () => {
     assert.ok(srcs.length > 0);
     // the owner's one exception: the working watch behind the title of the collection page
     if (route === 'collection') assert.deepEqual(srcs.splice(srcs.findIndex(s => s.startsWith('/assets/vitrine/')), 1), ['/assets/vitrine/living.webp']);
+    // the closed doors of the hall are not a timepiece
+    if (route === 'exhibition') assert.deepEqual(srcs.splice(srcs.findIndex(s => s.startsWith('/assets/hall/')), 1), ['/assets/hall/gate.webp']);
     // the makers' macro photographs are allowed only beside his own photograph with the piece
     for (const src of srcs.filter(s => !s.startsWith('/assets/studio/light-'))) assert.match(src, /^\/(images\/sheikh|images\/sheikh-examining-watches|assets\/royal\/)/, `${route}: ${src}`);
     for (const img of doc.querySelectorAll('main img[src^="/assets/studio/"]')) assert.ok(img.closest('.light-scene')?.querySelector('.light-open img[src^="/assets/royal/"]'), img.getAttribute('src'));
