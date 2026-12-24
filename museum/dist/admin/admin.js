@@ -9,7 +9,7 @@
 const EDITS = '/owner/edits.json', ROOT = EDITS.slice(0, -16);
 const REPO = 'OgSmiley1/sheikh-ammar-horology-gallery', BRANCH = 'gh-pages-preview', API = `https://api.github.com/repos/${REPO}`;
 const VAULT = 'museum-keeper', DRAFT = 'museum-keeper-draft', ROUNDS = 600000, IDLE = 30 * 60e3;
-const PAGES = [['', 'الرئيسية', 'Home'], ['collection/', 'المجموعة', 'The Collection'], ['exhibition/', 'المعرض', 'The Exhibition'], ['his-highness/', 'صاحب السمو', 'His Highness'], ['watchmaking/', 'أسرار الساعة', 'Watchmaking'], ['vitrine/', 'بين يديك', 'In Your Hands']];
+const PAGES = [['', 'الرئيسية', 'Home'], ['collection/', 'المجموعة', 'The Collection'], ['exhibition/', 'المعرض', 'The Exhibition'], ['his-highness/', 'صاحب السمو', 'His Highness'], ['watchmaking/', 'الساعات الراقية', 'Watchmaking'], ['vitrine/', 'بين يديك', 'In Your Hands']];
 const FIELDS = [['name', 'الاسم', 'Name'], ['reference', 'الرقم المرجعي', 'Reference'], ['editorial', 'النصّ', 'Story', 1], ['material', 'المادة', 'Material'], ['caseSize', 'القطر', 'Diameter'], ['movement', 'الحركة', 'Movement'], ['powerReserve', 'احتياطي الطاقة', 'Power reserve'], ['complications', 'التعقيدات', 'Complications']];
 const KEY_PAGE = 'https://github.com/settings/personal-access-tokens/new?' + new URLSearchParams({ name: 'Museum keeper', description: 'Edits the museum from its own page', target_name: 'OgSmiley1', expires_in: '365', contents: 'write' });
 

@@ -1249,8 +1249,8 @@ html[lang="en"] .v-film-eyebrow{letter-spacing:.16em;text-transform:uppercase;fo
   body.at-rest .progress-line{opacity:0}
 }
 /* the night goes on to the last line of the page */
-body[data-page=home] .colophon{background:#0b0b0a;color:var(--moon);border-color:rgba(243,239,231,.14)}
-body[data-page=home] .colophon :is(p,.sub){color:var(--moon-2)}
+body:is([data-page=home],[data-page=collection]) .colophon{background:#0b0b0a;color:var(--moon);border-color:rgba(243,239,231,.14)}
+body:is([data-page=home],[data-page=collection]) .colophon :is(p,.sub){color:var(--moon-2)}
 
 /* ————— The home page is his: his portrait, his life, then his timepieces (23 Dec 2026) —————
    The studio wall behind him is almost the page's own night, so it is let run on under the words:
@@ -1298,3 +1298,37 @@ body[data-page=home] .colophon :is(p,.sub){color:var(--moon-2)}
 .his-wide .link{color:var(--moon);margin-inline-start:.4rem;min-height:44px}
 .verse-line{margin:0 auto 1.6rem;max-width:30ch;color:var(--moon-2);font:400 clamp(1.2rem,1.8vw,1.5rem)/1.9 'Amiri',serif;text-align:center}
 :root[lang=en] .verse-line{font:italic 400 1.2rem/1.7 var(--serif)}
+
+/* ————— the collection opens on a watch that is running ————— */
+.living{position:relative;background:var(--night);color:var(--moon)}
+.living.moves{height:215vh;height:215svh}
+.living-hold{position:relative;height:100vh;height:100svh;min-height:600px;overflow:hidden;background:var(--night)}
+.living.moves .living-hold{position:sticky;top:0}
+.living-stage,.living-stage>div,.living-stage picture{position:absolute;inset:0;pointer-events:none}
+.living-stage img{position:absolute;top:50%;left:50%;height:100%;width:auto;max-width:none;aspect-ratio:2;transform:translate(calc(-50% - 20vw),-50%)}
+:root[lang=en] .living-stage img{transform:translate(calc(-50% + 20vw),-50%)}
+#livingWatch{opacity:0;transition:opacity 1.4s var(--ease-ambient)}
+.living.runs #livingWatch{opacity:1}
+.living-stage::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,rgba(15,15,14,.9),rgba(15,15,14,.74) 4.5rem,rgba(15,15,14,0) 10rem),linear-gradient(to left,var(--night) 30%,rgba(15,15,14,.86) 42%,rgba(15,15,14,0) 60%)}
+:root[lang=en] .living-stage::after{background:linear-gradient(to bottom,rgba(15,15,14,.9),rgba(15,15,14,.74) 4.5rem,rgba(15,15,14,0) 10rem),linear-gradient(to right,var(--night) 30%,rgba(15,15,14,.86) 42%,rgba(15,15,14,0) 60%)}
+.living-words,.living-close{position:absolute;inset-block:var(--header) 0;inset-inline-start:var(--gutter);width:min(36%,30rem);display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.living :is(.label){color:var(--gold)}
+.living-words .display{margin:.6rem 0 1.4rem}
+.living-words .lede{color:var(--moon);margin:0 0 2rem;max-width:34ch}
+.living-doors{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.8rem;margin:0}
+.living-doors .link{color:var(--moon);min-height:44px;display:inline-flex;align-items:center}
+.living-note{color:var(--moon-2);margin:2rem 0 0;max-width:36ch}
+.living.moves .living-words{opacity:calc(1 - var(--in,0)*3.2);visibility:visible}
+.living-close{display:none}
+.living.moves .living-close{display:flex;opacity:calc((var(--in,0) - .5)*3.4);pointer-events:none}
+.living-close .title{margin:.6rem 0 0;color:var(--moon);font-family:var(--serif)}
+.light-all{margin:clamp(3rem,7vw,5rem) 0 0}
+@media(max-width:767px){
+  .living-stage img,:root[lang=en] .living-stage img{height:auto;width:100%;aspect-ratio:.5;transform:translate(-50%,-50%)}
+  .living-stage::after,:root[lang=en] .living-stage::after{background:linear-gradient(to bottom,var(--night) 44%,rgba(15,15,14,.8) 52%,rgba(15,15,14,0) 64%)}
+  .living-words,.living-close{inset-block:calc(var(--header) + 1.2rem) auto;inset-inline:var(--gutter);width:auto;align-items:center;text-align:center}
+  .living-words .display{margin:.3rem 0 .8rem}
+  .living-words .lede{margin:0 0 1.2rem;font-size:1.05rem;line-height:1.7}
+  .living-doors{justify-content:center;gap:.4rem 1.4rem}
+  .living-note{display:none}
+}

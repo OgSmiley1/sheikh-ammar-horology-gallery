@@ -1,6 +1,22 @@
 # Sheikh Ammar Horology Museum — Current Project State
 
-Updated: 23 December 2026
+Updated: 24 December 2026
+
+## 24 December 2026 — his page first, a working watch behind the collection, the maisons' Arabic
+The owner: push the 3D detail further; the first page is the Sheikh's page, and the other page has the watch working in the
+background; use the words Vacheron Constantin and the other maisons use in Arabic.
+- **First page**: his portrait, his life, three of his timepieces, and one door to the collection. The piece of the day, the dial, the
+  chime and the thanks moved to the collection page whole; nothing was dropped.
+- **Collection**: opens on the Royal Oak tourbillon running on Ajman's time behind the title; scrolling goes into the tourbillon. A still
+  picture stands in for it under reduced motion, data saving, no WebGL2, or lost graphics.
+- **The six 3D watches**: folding clasps rebuilt with hinged blades and push-pieces, pins and screws in the bracelet links, closed barrels,
+  grained luminous paint, and studio lights that no longer wash out the dials. Thumbnails, film and poster rendered again.
+- **Arabic**: 49 watch descriptions, the anatomy, the complications, the glossary and the lessons follow the maisons' vocabulary; one word
+  for each part (the balance wheel had three names, the Submariner two). Movement lines lost their Latin commas. Facts unchanged.
+- **Sources of the vocabulary**: Richard Mille's Arabic pages were read directly. vacheron-constantin.com and rolex.com refuse automated
+  reading, so theirs comes from search quotations and the Gulf press; IWC's from search quotations.
+- **The Patek 1463 photograph**: the white left between its lugs and strap by the background removal is gone; nothing on the watch was touched.
+- **Not tested**: a physical iPhone or Android. The new Arabic has not been read by a second person.
 
 ## 23 December 2026 — the home page is his, new Arabic, and light on the glass
 The owner: the home page must be the picture of the Sheikh, then his history, then the timepieces; replace the «حكاية / صناعة»

@@ -1,5 +1,5 @@
 // The Royal Oak, twice: the Extra-Thin “Jumbo” 15202 and the Flying Tourbillon 26530TI.
-import { flanks, hole, THREE, TAU, sin, cos, PI, min, max, abs, hypot, atan2, V2, clamp, lerp, rnd, group, mesh, at3, polish, satin, matte, lume, blued, ruby, glass, gloss, ringOf, circ, plate, lathe, dome, cyl, loft, range, cbox, wristLoop, chain, along, clasp, sheet, shapeOf, circlePts, bar, rounded, applied, around, handOf, pivot, disc, dialMat, guilloche, ticks, word, pt, sign, SANS, dateWheel, gear, jewel, screw, spiral, balanceWheel, numeral, movement, pearled, chaikin, extrude, angleOf, shade } from './kit.js';
+import { flanks, hole, THREE, TAU, sin, cos, PI, min, max, abs, hypot, atan2, V2, clamp, lerp, rnd, group, mesh, at3, polish, satin, matte, lume, blued, ruby, glass, gloss, ringOf, circ, plate, lathe, dome, cyl, loft, range, cbox, wristLoop, chain, pin, along, clasp, sheet, shapeOf, circlePts, bar, rounded, applied, around, handOf, pivot, disc, dialMat, guilloche, ticks, word, pt, sign, SANS, dateWheel, gear, jewel, screw, spiral, balanceWheel, numeral, movement, pearled, chaikin, extrude, angleOf, shade } from './kit.js';
 
 const CORNERS = Array.from({ length: 8 }, (_, i) => (i + .5) * TAU / 8);
 // eight gently arched sides that meet at true corners
@@ -34,7 +34,7 @@ function shell(k, F, metal) { // case, bezel, screws, crown, bracelet. k scales 
   L.bracelet.add(chain(loop, 5.7, (i, n, q, p, side) => {
     const h = .5 / n, a = W(max(0, q - h)), b = W(q + h), g = cbox(side > 0 ? a : b, p - .22, 2.75, .42, S, P, S, 'y', side > 0 ? b : a), m = (a + b) / 2, w = m * .125, y = (side > 0 ? 1 : -1) * p / 2;
     if (i < n - 1) for (const s of [-1, 1]) { g.add(at3(cbox(w + .34, 4.5, 2.6, .05, matte(0x0b0c0d, .9), matte(0x0b0c0d, .9)), s * m * .25, y, .12)); g.add(at3(cbox(w, 4.3, 2.9, .3, S, P, P), s * m * .25, y, .2)); }
-    return g;
+    g.add(pin(m / 2, y * .55, .1, .46, i > n - 4)); return g;
   }, { start: .05, clasp: 22 }));
   L.bracelet.add(clasp(loop, 15.6, 21.6, S, P));
   if (k !== 1) for (const l of Object.values(L)) l.scale.setScalar(k);
