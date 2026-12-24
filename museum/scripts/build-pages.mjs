@@ -26,16 +26,10 @@ const NAV = [
   ['/collection/', 'المجموعة', 'The Collection'],
   ['/exhibition/', 'المعرض', 'The Exhibition'],
   ['/his-highness/', 'صاحب السمو', 'His Highness'],
-  ['/watchmaking/', 'أسرار الساعة', 'Watchmaking'],
+  ['/watchmaking/', 'الساعات الراقية', 'Watchmaking'],
   ['/vitrine/', 'بين يديك', 'In Your Hands']
 ];
 const arabicDigits = n => String(n).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
-
-// The collection's largest paint is the reel's first photograph, which app.js only builds
-// after the ledger arrives; this lets the browser start on it at once. Keep in step with
-// REEL_FRAMES[0] in dist/app.js.
-const REEL_FIRST = 'rolex-daytona-6263-quraysh-hawk';
-const REEL_PRELOAD = `\n<link rel="preload" as="image" type="image/avif" imagesrcset="/assets/royal/v/${REEL_FIRST}-400.avif 400w, /assets/royal/v/${REEL_FIRST}-600.avif 600w, /assets/royal/v/${REEL_FIRST}-800.avif 800w" imagesizes="min(100vw, 600px)" fetchpriority="high">`;
 
 // ————— motion graphics —————
 // A guilloché rosette in the site's gold: drawn, not photographed, so it carries no
@@ -53,7 +47,7 @@ ${rosette('rosette-left')}
 <div class="inner center">
 ${b('p', 'الموكب', 'The Procession', 'class="label"')}
 ${b('h2', 'المجموعة كلّها، على معصمه.', 'The whole collection, on his wrist.', 'class="title" id="processionTitle"')}
-${b('p', 'تمرّ القطع أمامك كما ارتداها سموّه. المس أيّ صورةٍ لتعرفها عن قُرب.', 'The pieces pass before you as His Highness wore them. Touch any photograph to read its story.', 'class="body-2" style="margin-inline:auto"')}
+${b('p', 'إبداعات الدور كما ارتداها سموّه. المس أيّ صورةٍ لتكتشفها عن قُرب.', 'The pieces pass before you as His Highness wore them. Touch any photograph to read its story.', 'class="body-2" style="margin-inline:auto"')}
 </div>
 <div class="proc-rows" dir="ltr"><div class="proc-row" id="procRowA"></div><div class="proc-row rev" id="procRowB"></div></div>
 <p class="center proc-foot"><button type="button" class="proc-pause" id="procPause" aria-pressed="false">${b('span', 'إيقاف الموكب', 'Pause the procession')}</button></p>
@@ -93,15 +87,15 @@ function shell({ page, route, titleAr, titleEn, descAr, main, sheet = true }) {
 <meta name="twitter:description" content="${esc(descAr)}">
 <meta name="twitter:image" content="${SITE}/og-cover.jpg">
 <meta name="twitter:image:alt" content="${esc(ogAlt)}">
-<link rel="stylesheet" href="/fonts/fonts.css">${page === 'collection' ? REEL_PRELOAD : ''}
+<link rel="stylesheet" href="/fonts/fonts.css">
 <link rel="stylesheet" href="/styles.css">
 <script defer src="/app.js"></script>
-<script defer src="/royal.js"></script>${page === 'home' ? '\n<script defer src="/hour.js"></script>' : ''}
+<script defer src="/royal.js"></script>${page === 'collection' ? '\n<script defer src="/hour.js"></script>\n<script defer src="/living.js"></script>' : ''}
 </head>
 <body data-page="${page}">
 ${b('a', 'انتقل إلى المحتوى', 'Skip to content', 'class="skip" href="#main"')}
 <div class="progress-line" aria-hidden="true"><i id="progressLine"></i></div>
-<header class="masthead${['home'].includes(page) ? ' over' : ''}" id="masthead">
+<header class="masthead${['home', 'collection'].includes(page) ? ' over' : ''}" id="masthead">
 <button class="menu-toggle" id="menu" aria-expanded="false" aria-controls="siteMenu"><span class="lines" aria-hidden="true"></span>${b('span', 'القائمة', 'Menu')}</button>
 <a class="wordmark" href="/" aria-label="الشيخ عمّار بن حميد النعيمي — الصفحة الرئيسية" data-label-ar="الشيخ عمّار بن حميد النعيمي — الصفحة الرئيسية" data-label-en="Sheikh Ammar bin Humaid Al Nuaimi — home"><span class="mark" data-ar="الشيخ عمّار بن حميد النعيمي" data-en="Sheikh Ammar bin Humaid Al Nuaimi">الشيخ عمّار بن حميد النعيمي</span><span class="sub" data-ar="مجموعة الساعات · ولي عهد عجمان" data-en="The Horological Collection · Crown Prince of Ajman">مجموعة الساعات · ولي عهد عجمان</span></a>
 <button class="lang-toggle" id="lang" lang="en" aria-label="Switch to English">EN</button>
@@ -177,13 +171,13 @@ ${[[1969, 'المولد', 'Born', 'في عجمان، ٣١ مارس', 'In Ajman, 
 // Every scene keeps his photograph with the piece beside the words (owner's directive: a
 // timepiece is shown with His Highness). The pictures are built by build_studio_media.py.
 const LIGHT = [
-  ['patek-philippe-nautilus-perpetual-calendar-5740', 'Patek Philippe', 'قمرٌ على ميناء نوتيلوس', 'A moon on the Nautilus dial', 'أطوار القمر في أرفع تقويمٍ دائم صنعته باتيك فيليب.', 'The phases of the moon, in the thinnest perpetual calendar Patek Philippe has made.'],
-  ['patek-philippe-perpetual-calendar-5270p-green', 'Patek Philippe', 'أخضرُ يحفظ الأيام', 'A green that keeps the days', 'ميناءٌ أخضر مطليٌّ باللك يغمق عند حافته، ونافذتان لليوم والشهر.', 'A lacquered green dial that darkens towards its edge, with two windows for the day and the month.'],
-  ['patek-philippe-grand-complications-minute-repeater', 'Patek Philippe', 'موجٌ تحت المينا', 'A wave beneath enamel', 'نقشٌ يدويّ على الذهب، تعلوه طبقةٌ من المينا الزرقاء الشفافة.', 'Hand-guilloched gold beneath a layer of translucent blue enamel.'],
-  ['richard-mille-rm-26-02-tourbillon-evil-eye', 'Richard Mille', 'عينٌ من نار', 'An eye of fire', 'ألسنةُ لهبٍ محفورة باليد في الذهب الأحمر، تحيط بعينٍ من المينا.', 'Flames carved by hand in red gold, around an eye of grand feu enamel.'],
-  ['patek-philippe-calatrava-5326g-001', 'Patek Philippe', 'ملمسُ الكاميرات القديمة', 'The grain of an old camera', 'ميناءٌ رماديّ فحميّ يستعيد ملمس علب الكاميرات القديمة.', 'A charcoal dial that recalls the texture of old camera cases.'],
-  ['patek-philippe-perpetual-calendar-5271p-blue-sapphire', 'Patek Philippe', 'طوقٌ من الياقوت الأزرق', 'A ring of blue sapphires', 'ياقوتٌ أزرق بقَطع الباغيت على البلاتين، حول ميناءٍ بلونه.', 'Baguette-cut blue sapphires set in platinum, around a dial of their own colour.'],
-  ['patek-philippe-grand-complications-110th-second-monopusher-chronograph', 'Patek Philippe', 'قلبٌ يعدّ أعشار الثانية', 'A heart that counts tenths', 'خمس ذبذباتٍ في كل ثانية، ليُقرأ عُشر الثانية على الميناء.', 'Five oscillations every second, so a tenth of a second can be read on the dial.']
+  ['patek-philippe-nautilus-perpetual-calendar-5740', 'Patek Philippe', 'قمرٌ على ميناء نوتيلوس', 'A moon on the Nautilus dial', 'مؤشر أطوار القمر في أنحف ساعةٍ بتقويمٍ دائم أبدعتها باتيك فيليب.', 'The phases of the moon, in the thinnest perpetual calendar Patek Philippe has made.'],
+  ['patek-philippe-perpetual-calendar-5270p-green', 'Patek Philippe', 'أخضرُ يحفظ الأيام', 'A green that keeps the days', 'ميناءٌ أخضر مطليّ باللك، يتدرّج لونه داكناً نحو الحافة، ونافذتان لليوم والشهر.', 'A lacquered green dial that darkens towards its edge, with two windows for the day and the month.'],
+  ['patek-philippe-grand-complications-minute-repeater', 'Patek Philippe', 'موجٌ تحت المينا', 'A wave beneath enamel', 'ذهبٌ مزيّن بنقش الغيوشيه اليدوي، تكسوه مينا زرقاء شفّافة.', 'Hand-guilloched gold beneath a layer of translucent blue enamel.'],
+  ['richard-mille-rm-26-02-tourbillon-evil-eye', 'Richard Mille', 'عينٌ من نار', 'An eye of fire', 'ألسنةُ لهبٍ من الذهب الأحمر منقوشةٌ يدوياً، تحتضن عيناً من المينا.', 'Flames carved by hand in red gold, around an eye of grand feu enamel.'],
+  ['patek-philippe-calatrava-5326g-001', 'Patek Philippe', 'ملمسُ الكاميرات القديمة', 'The grain of an old camera', 'ميناءٌ رماديّ فحميّ بارز الملمس، مستوحى من علب الكاميرات القديمة.', 'A charcoal dial that recalls the texture of old camera cases.'],
+  ['patek-philippe-perpetual-calendar-5271p-blue-sapphire', 'Patek Philippe', 'طوقٌ من الياقوت الأزرق', 'A ring of blue sapphires', 'إطارٌ من البلاتين مرصّع بالياقوت الأزرق بقَطع الباغيت، وميناءٌ يحاكي لونه.', 'Baguette-cut blue sapphires set in platinum, around a dial of their own colour.'],
+  ['patek-philippe-grand-complications-110th-second-monopusher-chronograph', 'Patek Philippe', 'قلبٌ يعدّ أعشار الثانية', 'A heart that counts tenths', 'عيارٌ ينبض بخمس ذبذباتٍ في الثانية، فيتيح قراءة عُشر الثانية على الميناء.', 'Five oscillations every second, so a tenth of a second can be read on the dial.']
 ];
 const lightPic = (n, ar, en) => {
   const s = `/assets/studio/light-${n}`, tall = '(max-aspect-ratio:1/1)';
@@ -195,7 +189,7 @@ ${pick.length === 3
   ? [b('p', 'ساعات سموّه', 'His timepieces', 'class="label"'),
      b('h2', 'ما اختاره ليبقى.', 'What he chose to keep.', 'class="title" id="lightTitle"'),
      b('p', 'الوقتُ سِرٌّ ما يُقاسُ بعقربٍ<br>لكنّه في كفِّ عمّارٍ يُصان', 'Time is a secret no hand can measure;<br>in Ammar’s keeping, it is held in trust.', 'class="verse-line"'),
-     b('p', 'أربعٌ وخمسون ساعة من إحدى عشرة داراً. هذه ثلاثٌ منها عن قُرب، كما صوّرتها دورُها.', 'Fifty-four timepieces from eleven maisons. Here are three of them up close, as their makers photographed them.', 'class="body-2" style="margin-inline:auto"')].join('\n')
+     b('p', 'أربعٌ وخمسون ساعة من إبداعات إحدى عشرة داراً. وهذه ثلاثٌ منها عن قُرب، كما صوّرتها دورُها.', 'Fifty-four timepieces from eleven maisons. Here are three of them up close, as their makers photographed them.', 'class="body-2" style="margin-inline:auto"')].join('\n')
   : [b('p', 'في الضوء', 'In the light', 'class="label"'),
      b('h2', 'كلّما اقتربت، رأيت أكثر.', 'The closer you look, the more you see.', 'class="title" id="lightTitle"'),
      b('p', 'أربع تفاصيل من مجموعة سموّه، كما صوّرتها دورُها.', 'Four details from His Highness’s collection, as their makers photographed them.', 'class="body-2" style="margin-inline:auto"')].join('\n')}
@@ -206,6 +200,7 @@ ${pick.map(n => [n, ...LIGHT[n - 1]]).map(([n, slug, maker, ar, en, pAr, pEn]) =
 <button type="button" class="light-open" data-watch="${slug}"><img src="/assets/royal/v/${slug}-400.webp" alt="صاحب السمو الشيخ عمّار بن حميد النعيمي مرتديًا هذه الساعة" data-alt-ar="صاحب السمو الشيخ عمّار بن حميد النعيمي مرتديًا هذه الساعة" data-alt-en="His Highness Sheikh Ammar bin Humaid Al Nuaimi wearing this timepiece" width="400" height="400" loading="lazy" decoding="async">${b('span', 'اكتشف القطعة', 'Discover the timepiece')}</button>
 <p class="light-credit">${b('span', 'تصوير:', 'Photograph:')} <span dir="ltr" lang="en">${maker}</span></p></div></li>`).join('\n')}
 </ol>
+${pick.length === 3 ? `<p class="center light-all"><a class="button" href="/collection/">${b('span', 'اكتشف المجموعة', 'Discover the collection')}</a></p>` : ''}
 </section>`;
 
 // ————— The hour: a repeater that strikes Ajman's real time (dist/hour.js) —————
@@ -233,14 +228,14 @@ const hourSection = `<section class="hour on-night" id="hour" aria-labelledby="h
 ${b('p', 'الوقت في عجمان الآن', 'The time in Ajman, now', 'class="label"')}
 ${b('h2', 'ساعةٌ تُسمعك الوقت.', 'A watch you can hear.', 'class="title" id="hourTitle"')}
 <p class="hour-now"><time id="bandTime" dir="ltr"></time><span id="bandHijri"></span><span id="bandDate"></span></p>
-${b('p', 'قبل الكهرباء، كانت الساعة تدقّ الوقت لصاحبها في الظلام. اضغط، فتسمع وقت عجمان: نغمةٌ غليظة لكلّ ساعة، ونغمتان لكلّ ربع، ونغمةٌ رقيقة لكلّ دقيقةٍ بعده.', 'Before electric light, a repeater struck the time for its owner in the dark. Press, and hear the time in Ajman: a low note for each hour, two notes for each quarter, and a high note for each minute after it.', 'class="body-2"')}
+${b('p', 'قبل عصر الكهرباء، كان مُكرِّر الدقائق يدقّ الوقت لصاحبه في الظلام. اضغط، فتسمع وقت عجمان: نغمةٌ خفيضة لكلّ ساعة، ونغمتان متعاقبتان لكلّ ربع، ونغمةٌ عالية لكلّ دقيقةٍ بعده.', 'Before electric light, a repeater struck the time for its owner in the dark. Press, and hear the time in Ajman: a low note for each hour, two notes for each quarter, and a high note for each minute after it.', 'class="body-2"')}
 <button type="button" class="button strike" id="strike" aria-pressed="false">${b('span', 'اسمع الوقت', 'Hear the time')}</button>
 <p class="strike-say" id="strikeSay" aria-hidden="true"></p><span class="sr-only" id="strikeLive" role="status"></span>
 ${b('p', 'إن كان هاتفك صامتاً، فاقرأ الدقّات على الميناء: كلّ دقّةٍ تُضيء مكانها.', 'If your phone is silent, read the strikes on the dial: each one lights its place.', 'class="fine"')}
 </div>
 </div>
 <div class="voices" id="voicesRoom" hidden>
-${b('p', 'وفي مجموعة سموّه، هذه الساعات تدقّ الوقت حقّاً', 'In His Highness’s collection, these watches truly strike the time', 'class="label"')}
+${b('p', 'من مجموعة سموّه، ساعاتٌ تحتضن مُكرِّر الدقائق', 'In His Highness’s collection, these watches truly strike the time', 'class="label"')}
 <ul class="voices-row" id="voices"></ul>
 </div>
 </section>`;
@@ -277,9 +272,30 @@ const home = shell({
 
 ${lifeRoom}
 
-${lightSection([3, 4, 6])}
+${lightSection([3, 4, 6])}`
+});
 
-<section class="section today" id="today" aria-labelledby="todayTitle">
+// The written story that replaced the second film (owner, 2 Oct 2026). Every claim is
+// taken from the piece's own ledger record; no prices, by the collection's discretion.
+const STORY = [
+  ['rolex-daytona-6263-quraysh-hawk', 'رولكس · دايتونا 6263', 'Rolex · Daytona 6263', 'الصقر', 'The hawk',
+    'تُستهلّ الزيارة برمزٍ يعرفه أهل الخليج قبل أن يعرفوا الساعات: صقر قريش، يزدان به ميناء دايتونا بين عدّاداته. يحافظ التصميم الكلاسيكي على توازنه المألوف، ويكتسب الميناء هويةً لا تشبه سواها.',
+    'The story begins with an emblem the Gulf knew long before it knew watches: the Quraysh hawk, settled among the counters of a classical Daytona. The familiar composition keeps its balance, yet its presence changes — the dial becomes an insignia, not only an instrument.'],
+  ['rolex-6100-chinese-dragon-cloisonne', 'رولكس · 6100', 'Rolex · 6100', 'التنين', 'The dragon',
+    'ثم إلى الفنون الزخرفية: أسلاكٌ دقيقة من الذهب ترسم هيئة التنين، ثم تمنحه المينا المقصوصة (كلوازونيه) ألوانه بتقنية «غراند فو». لقاءٌ نادر بين فنّ المينا وعالم الساعات، تحتضنه علبةٌ قطرها ٣٤ مم.',
+    'Then the eye turns to decorative art: gold wire draws the dragon first, and grand-feu enamel gives it colour. In a 34 mm case, cloisonné meets mechanics — a meeting rarely repeated.'],
+  ['patek-philippe-calatrava', 'باتيك فيليب · 5278/500G-001', 'Patek Philippe · 5278/500G-001', 'الحصان', 'The horse',
+    'تذكر السيرة الرسمية الفروسية بين اهتمامات سموّه، ومن هنا مكانة الحصان في المجموعة: يتصدّر الميناء، وتحته مُكرِّر دقائق يدقّ الوقت عند الطلب. إبداعٌ يُرى ويُسمع معاً.',
+    'And since the official biography records horsemanship among His Highness’s interests, the horse finds its place: worked into the dial beside the art of the minute repeater. A piece seen and heard at once — an image to contemplate, a chime that strikes the time on demand.'],
+  ['fp-journe-tourbillon-souverain', 'إف بي جورن · توربيون سوفران', 'F.P. Journe · Tourbillon Souverain', 'اليشم', 'The jade',
+    'عند إف بي جورن يهدأ الإيقاع: ميناءٌ من اليشم الأخضر الطبيعي يجاور قفص التوربيون في تكوينٍ خاص. يقابل عمقُ الحجر انتظامَ الحركة، فيلتقي سحر الطبيعة ودقّة الساعات على ميناءٍ واحد.',
+    'With Journe the rhythm slows: natural green jade sits beside the tourbillon cage in a special configuration. The depth of the stone answers the regularity of the movement — earth and machine on one dial.'],
+  ['patek-philippe-world-time-5230g-013-manama', 'باتيك فيليب · 5230G-013', 'Patek Philippe · 5230G-013', 'المنامة', 'Manama',
+    'تُختتم الزيارة حيث بدأت: في الخليج. تحمل حلقة المدن في ساعة التوقيت العالمي اسم المنامة بين عواصم العالم. لمسةٌ خليجية على ميناءٍ يقرأ الوقت في أنحاء الأرض في نظرةٍ واحدة.',
+    'And the story ends where it began: in the Gulf. On the world-time city ring, Manama appears among the capitals — a Gulf touch within a display that gathers the earth’s time zones in a single glance.']
+];
+// ————— Two rooms of the collection page: the piece of the day in the light of Ajman, and every piece on one dial —————
+const todaySection = `<section class="section today" id="today" aria-labelledby="todayTitle">
 ${latticeWindow}
 <div class="split">
 <figure class="royal-frame" id="todayFigure"></figure>
@@ -302,9 +318,8 @@ ${b('p', 'يتبع الشمس فوق عجمان، ساعةً بساعة. حرّ�
 <div class="sun-foot"><p>${b('span', 'الشروق', 'Sunrise')} <b id="sunRise" dir="ltr"></b></p><p id="sunSay" class="sun-say"></p><p>${b('span', 'الغروب', 'Sunset')} <b id="sunSet" dir="ltr"></b></p></div>
 <p class="center"><button type="button" class="sun-back" id="sunBack" disabled>${b('span', 'أعِد الشمس إلى الآن', 'Return the sun to now')}</button></p>
 </div>
-</section>
-
-<section class="section night dial-room" id="dialRoom" aria-labelledby="dialTitle">
+</section>`;
+const dialSection = `<section class="section night dial-room" id="dialRoom" aria-labelledby="dialTitle">
 <div class="inner center">
 ${b('p', 'المجموعة على ميناءٍ واحد', 'The collection on a single dial', 'class="label"')}
 ${b('h2', 'أكثر من ثمانية عقود، تدور حول سموّه.', 'More than eight decades, turning around His Highness.', 'class="title" id="dialTitle"')}
@@ -316,57 +331,37 @@ ${b('p', 'كلّ خطٍّ على هذا الميناء ساعةٌ من المج�
 <div class="dial-centre" id="dialCentre"></div>
 </div>
 <div class="dial-caption" id="dialCaption" aria-live="polite"></div>
-<p class="center dial-all"><a class="button" href="/collection/">${b('span', 'المجموعة كاملة', 'The full collection')}</a></p>
-</section>
+<p class="center dial-all"><a class="button" href="#collection">${b('span', 'المجموعة كاملة', 'The full collection')}</a></p>
+</section>`;
 
-${hourSection}
-
-${restSection}`
-});
-
-// The written story that replaced the second film (owner, 2 Oct 2026). Every claim is
-// taken from the piece's own ledger record; no prices, by the collection's discretion.
-const STORY = [
-  ['rolex-daytona-6263-quraysh-hawk', 'رولكس · دايتونا 6263', 'Rolex · Daytona 6263', 'الصقر', 'The hawk',
-    'البداية رمزٌ يعرفه أهل الخليج قبل أن يعرفوا الساعات: صقر قريش، مستقرٌّ بين عدّادات دايتونا الكلاسيكية. التكوين المألوف يبقى متزناً، لكن حضوره يصبح مختلفاً — كأن الميناء صار شارةً لا أداةً لقياس الوقت فحسب.',
-    'The story begins with an emblem the Gulf knew long before it knew watches: the Quraysh hawk, settled among the counters of a classical Daytona. The familiar composition keeps its balance, yet its presence changes — the dial becomes an insignia, not only an instrument.'],
-  ['rolex-6100-chinese-dragon-cloisonne', 'رولكس · 6100', 'Rolex · 6100', 'التنين', 'The dragon',
-    'ثم ينتقل النظر إلى الفن الزخرفي: أسلاكٌ من الذهب ترسم هيئة التنين أولاً، ثم تمنحه المينا المقصوصة (كلوازونيه) ألوانه. في علبةٍ بقطر ٣٤ مم يلتقي فن «غراند فو» بالميكانيكا — لقاءٌ نادرٌ لا يتكرر كثيراً.',
-    'Then the eye turns to decorative art: gold wire draws the dragon first, and grand-feu enamel gives it colour. In a 34 mm case, cloisonné meets mechanics — a meeting rarely repeated.'],
-  ['patek-philippe-calatrava', 'باتيك فيليب · 5278/500G-001', 'Patek Philippe · 5278/500G-001', 'الحصان', 'The horse',
-    'ولأن السيرة الرسمية تذكر الفروسية بين اهتمامات سموّه، يأتي الحصان في موضعه: مشغولٌ على الميناء، يجاور فن مُكرِّر الدقائق. قطعةٌ تُرى وتُسمع معاً — صورةٌ تتأملها، ونغمةٌ تقرع الوقت عند الطلب.',
-    'And since the official biography records horsemanship among His Highness’s interests, the horse finds its place: worked into the dial beside the art of the minute repeater. A piece seen and heard at once — an image to contemplate, a chime that strikes the time on demand.'],
-  ['fp-journe-tourbillon-souverain', 'إف بي جورن · توربيون سوفران', 'F.P. Journe · Tourbillon Souverain', 'اليشم', 'The jade',
-    'عند جورن يهدأ الإيقاع: أخضر اليشم الطبيعي يجاور قفص التوربيون في تكوين خاص. عمق الحجر يقابل انتظام الحركة، فتلتقي الأرض والآلة على ميناءٍ واحد.',
-    'With Journe the rhythm slows: natural green jade sits beside the tourbillon cage in a special configuration. The depth of the stone answers the regularity of the movement — earth and machine on one dial.'],
-  ['patek-philippe-world-time-5230g-013-manama', 'باتيك فيليب · 5230G-013', 'Patek Philippe · 5230G-013', 'المنامة', 'Manama',
-    'والختام حيث كانت البداية: في الخليج. على حلقة مدن التوقيت العالمي تظهر المنامة بين عواصم العالم — لمسةٌ خليجية داخل عرضٍ يجمع مناطق الأرض في نظرة واحدة.',
-    'And the story ends where it began: in the Gulf. On the world-time city ring, Manama appears among the capitals — a Gulf touch within a display that gathers the earth’s time zones in a single glance.']
-];
 // ————— Collection —————
 const collection = shell({
   page: 'collection', route: '/collection/',
   titleAr: 'المجموعة | الشيخ عمّار بن حميد النعيمي', titleEn: 'The Collection | Sheikh Ammar bin Humaid Al Nuaimi',
   descAr: 'أربعٌ وخمسون ساعة من إحدى عشرة داراً، كلٌّ منها على معصم صاحب السمو الشيخ عمّار بن حميد النعيمي.',
-  main: `<section class="reel">
+  main: `<section class="living on-night" id="living" aria-labelledby="collectionTitle">
+<div class="living-hold">
+<div class="living-stage" aria-hidden="true"><picture><source media="(max-width: 767px)" srcset="/assets/vitrine/living-phone.webp" width="1000" height="2000"><img src="/assets/vitrine/living.webp" alt="" width="2000" height="1000" fetchpriority="high"></picture><div id="livingWatch"></div></div>
+<div class="living-words">
+${b('p', 'المجموعة', 'The Collection', 'class="label"')}
+${b('h1', 'للنفائس تفاصيلها.', 'Distinction is in the details.', 'class="display" id="collectionTitle"')}
+${b('p', 'أربعٌ وخمسون ساعة من إبداعات إحدى عشرة داراً، على امتداد أكثر من ثمانية عقود. وكلٌّ منها في صورةٍ لصاحب السمو مرتديًا إياها.', 'Fifty-four timepieces from eleven maisons, spanning more than eight decades, each shown on the wrist of His Highness.', 'class="lede"')}
+<p class="living-doors"><a class="button" href="#collection">${b('span', 'اكتشف المجموعة', 'Discover the collection')}</a><a class="link" href="/vitrine/">${b('span', 'خذها بين يديك', 'Take it in your hands')}${arrow}</a></p>
+${b('p', 'الساعة خلف هذه الكلمات تعمل الآن، وتشير إلى وقت عجمان.', 'The watch behind these words is running now, and it shows the time in Ajman.', 'class="fine living-note"')}
+</div>
+<div class="living-close"><span></span>${b('p', 'التوربيون', 'The tourbillon', 'class="label"')}
+${b('p', 'قفصٌ صغير يدور حول محوره دورةً كلّ دقيقة.', 'A cage that completes its turn in one minute.', 'class="title"')}</div>
+</div>
+</section>
+<section class="reel">
 <div class="reel-frames" id="reelFrames"></div>
 <p class="reel-caption" id="reelCaption"></p>
 </section>
-<section class="page-hero">
-${b('p', 'المجموعة', 'The Collection', 'class="label"')}
-${b('h1', 'للنفائس تفاصيلها.', 'Distinction is in the details.', 'class="display" id="collectionTitle"')}
-<span class="rule" aria-hidden="true"></span>
-${b('p', 'أربعٌ وخمسون ساعة من إحدى عشرة داراً، امتدّت عبر أكثر من ثمانية عقود — كلٌّ منها في صورةٍ لصاحب السمو مرتديًا إياها، ولكلٍّ منها مقامُها.', 'Fifty-four timepieces from eleven maisons, spanning more than eight decades — each shown on the wrist of His Highness, each with a story of its own.', 'class="lede"')}
-</section>
-<section class="films on-night" id="films" aria-labelledby="filmsTitle">
-<div class="inner center">
-${b('p', 'بعدسة الإعلام', 'Through the media’s lens', 'class="label"')}
-${b('h2', 'المجموعة بعدسة الإعلام.', 'The collection, through the media’s lens.', 'class="title" id="filmsTitle"')}
-</div>
-<div class="film-grid single">
-<figure class="film" data-film="Air31Kly7Ys"><div class="film-frame"><img src="/images/sheikh/sheikh-portrait-1.webp" alt="" width="840" height="1280" loading="lazy"><button type="button" class="film-play" aria-label="شاهد الفيلم" data-label-ar="شاهد الفيلم" data-label-en="Watch the film"><span class="ring" aria-hidden="true"></span>${b('span', 'الفيلم', 'The film', 'class="film-name"')}</button></div></figure>
-</div>
-</section>
+
+${todaySection}
+
+${dialSection}
+
 <section class="section story" id="story" aria-labelledby="storyTitle">
 <div class="inner center">
 ${b('p', 'رموز المجموعة', 'The emblems of the collection', 'class="label"')}
@@ -386,6 +381,18 @@ ${b('p', pAr, pEn)}
 </li>`).join('\n')}
 </ol>
 </section>
+${hourSection}
+
+<section class="films on-night" id="films" aria-labelledby="filmsTitle">
+<div class="inner center">
+${b('p', 'بعدسة الإعلام', 'Through the media’s lens', 'class="label"')}
+${b('h2', 'المجموعة بعدسة الإعلام.', 'The collection, through the media’s lens.', 'class="title" id="filmsTitle"')}
+</div>
+<div class="film-grid single">
+<figure class="film" data-film="Air31Kly7Ys"><div class="film-frame"><img src="/images/sheikh/sheikh-portrait-1.webp" alt="" width="840" height="1280" loading="lazy"><button type="button" class="film-play" aria-label="شاهد الفيلم" data-label-ar="شاهد الفيلم" data-label-en="Watch the film"><span class="ring" aria-hidden="true"></span>${b('span', 'الفيلم', 'The film', 'class="film-name"')}</button></div></figure>
+</div>
+</section>
+
 <section class="section" id="collection" aria-labelledby="collectionTitle" style="padding-top:0">
 <div class="tools">
 <div class="filters" id="filters" role="group" aria-label="تصفية حسب الدار" data-label-ar="تصفية حسب الدار" data-label-en="Filter by maison"></div>
@@ -394,7 +401,9 @@ ${b('p', pAr, pEn)}
 <p class="count" id="resultCount" role="status" aria-live="polite"></p>
 <div class="grid" id="grid" aria-busy="true"><p class="status" data-ar="جارٍ فتح المجموعة…" data-en="Opening the collection…">جارٍ فتح المجموعة…</p></div>
 <button class="button retry" id="retry" hidden>${b('span', 'حاول مرة أخرى', 'Try again')}</button>
-</section>`
+</section>
+
+${restSection}`
 });
 
 // ————— Exhibition —————
@@ -407,7 +416,7 @@ ${rosette('rosette-hall')}
 <div class="hall-head">
 ${b('p', 'المعرض', 'The Exhibition', 'class="label"')}
 ${b('h1', 'قطعة. ولحظة تأمّل.', 'One piece. A moment to look.', 'class="title" id="tourTitle"')}
-${b('p', 'ثلاث محطات، من شخصية الميناء إلى جرأة الحركة. تنقّل على مهل، وافتح تفاصيل القطعة متى شئت.', 'Three encounters, from the character of a dial to the daring of a movement. Move at your own pace, and open each timepiece whenever you wish.', 'class="body-2"')}
+${b('p', 'ثلاث محطات، من شخصية الميناء إلى جرأة الحركة. تنقّل على مهل، واكتشف تفاصيل كلّ قطعةٍ متى شئت.', 'Three encounters, from the character of a dial to the daring of a movement. Move at your own pace, and open each timepiece whenever you wish.', 'class="body-2"')}
 </div>
 <div class="vitrine">
 <figure><img id="tourImage" src="/assets/royal/rolex-daytona-6263-quraysh-hawk.webp" alt="" width="800" height="800"></figure>
@@ -433,7 +442,7 @@ ${b('p', 'ثلاث محطات، من شخصية الميناء إلى جرأة �
 <div class="inner center">
 ${b('p', 'قطع التاج', 'The Crown Pieces', 'class="label"')}
 ${b('h2', 'ستُّ قطع. كلٌّ منها واحدةٌ من قِلّة.', 'Six pieces. Each, one of not many.', 'class="title" id="crownTitle"')}
-${b('p', 'لكلّ قطعةٍ هنا سببٌ يجعلها نادرة: أنها بقيت، أو رمزٌ تحمله، أو آليّتها، أو اليد التي صنعتها، أو فنّها، أو أنها خاتمة طرازها.', 'Each is rare for a reason of its own: that it survived, the emblem it bears, its mechanism, the hand that made it, its art, or that it closed a chapter.', 'class="body-2" style="margin-inline:auto"')}
+${b('p', 'لكلّ قطعةٍ هنا سرُّ ندرتها: بقاؤها عبر الزمن، أو الرمز الذي تحمله، أو تعقيدها الساعاتي، أو لمسات صانعها اليدوية، أو فنّها الزخرفي، أو كونها خاتمة طرازها.', 'Each is rare for a reason of its own: that it survived, the emblem it bears, its mechanism, the hand that made it, its art, or that it closed a chapter.', 'class="body-2" style="margin-inline:auto"')}
 </div>
 <ol class="crowns" id="crownPieces" aria-busy="true"></ol>
 </section>
@@ -508,7 +517,7 @@ ${b('h2', 'مكانٌ، وسيرة، وشغفٌ يدوم.', 'A place. A life. A 
 <div class="records">
 <article><span class="index" aria-hidden="true">01</span>${b('h3', 'التعلّم والخدمة', 'Learning and service')}${b('p', 'من مدارس عجمان إلى الدفعة الأولى من كلية الشرطة، ثم التدريب المتخصص في المملكة المتحدة؛ محطاتٌ تسبق مسيرة سموّه في الخدمة العامة.', 'Schools in Ajman, the inaugural Police College cohort, then specialist training in the United Kingdom: an education preceding a life of public service.')}</article>
 <article><span class="index" aria-hidden="true">02</span>${b('h3', 'إرثٌ حيّ', 'A living heritage')}${b('p', 'تُوثّق السيرة الرسمية اهتمام سموّه بالفروسية والصقارة؛ حضورٌ للتراث الإماراتي في الممارسة، إلى جانب اهتمامه بالرياضة المعاصرة.', 'The official biography records his interest in horsemanship and falconry: Emirati heritage in practice, alongside contemporary sport.')}</article>
-<article><span class="index" aria-hidden="true">03</span>${b('h3', 'عينٌ تعرف الإتقان', 'An eye for craft')}${b('p', 'وتسجّل السيرة ذاتها اهتمامه بالساعات وبدقّة العمل فيها. ومن هنا تمضي الزيارة إلى الميناء والحركة، وإلى التفاصيل التي تمنح كلّ ساعةٍ هويتها. ذائقةٌ يعرفها أهل الخبرة ويقدّرونها.', 'The same biography records an interest in horology and craftsmanship. From here the visit continues through dials, movements and the details that give each timepiece its identity. A discernment that connoisseurs of the craft recognise.')}</article>
+<article><span class="index" aria-hidden="true">03</span>${b('h3', 'عينٌ تعرف الإتقان', 'An eye for craft')}${b('p', 'وتسجّل السيرة ذاتها اهتمامه بالساعات وبدقّة إتقانها. ومن هنا تمضي الزيارة إلى الموانئ والعيارات، وإلى اللمسات الأخيرة التي تمنح كلّ ساعةٍ هويّتها. ذائقةٌ يعرفها أهل الخبرة ويقدّرونها.', 'The same biography records an interest in horology and craftsmanship. From here the visit continues through dials, movements and the details that give each timepiece its identity. A discernment that connoisseurs of the craft recognise.')}</article>
 </div>
 </section>
 <section class="section white" aria-labelledby="milestonesTitle">
@@ -527,46 +536,46 @@ ${timeline.map(([year, tAr, tEn, pAr, pEn, src]) => `<li><time datetime="${year}
 // From the outside in, in plain words: what it is, then what it does for the wearer. Each of
 // these is a real object on the 3D watch, and its name is written on it there.
 const anatomy = [
-  ['السوار', 'Strap', 'يحمل الساعة على المعصم. وهو هنا من جلد التمساح الأزرق، مخيطٌ على حافّتيه.', 'It holds the watch to the wrist. Here it is blue alligator leather, stitched along both edges.', 'strap'],
-  ['القرون', 'Lugs', 'الأذرع الأربع الخارجة من العلبة، وبينها يُثبَّت السوار. انحناؤها هو ما يجعل الساعة تستقرّ على المعصم.', 'The four horns that reach out from the case and grip the strap. Their curve is what lets a watch sit close to the wrist.', 'lugs'],
-  ['العلبة', 'Case', 'جسم الساعة. تحمي الحركة من الماء والغبار والصدمات، وتُصنع من الفولاذ أو الذهب أو التيتانيوم أو السيراميك، بل من الياقوت أيضاً.', 'The body of the watch. It guards the movement from water, dust and knocks, and may be steel, gold, titanium, ceramic, even sapphire.', 'case'],
-  ['الإطار', 'Bezel', 'الحلقة التي تحيط بالزجاج. قد تدور، وقد تحمل مقياساً لتقرأ به السرعة أو توقيتاً ثانياً.', 'The ring around the glass. It may turn, or carry a scale for reading speed or a second time zone.', 'bezel'],
+  ['السوار', 'Strap', 'يُحيط بالمعصم ويُكمل شخصية الساعة. وهو هنا من جلد التمساح الأزرق، بخياطةٍ على حافّتيه.', 'It holds the watch to the wrist. Here it is blue alligator leather, stitched along both edges.', 'strap'],
+  ['العروات', 'Lugs', 'الأذرع الأربع الممتدّة من العلبة، وبينها يُثبَّت السوار. ومن انحنائها يأتي استقرار الساعة على المعصم.', 'The four horns that reach out from the case and grip the strap. Their curve is what lets a watch sit close to the wrist.', 'lugs'],
+  ['العلبة', 'Case', 'تحتضن الحركة وتحميها من الماء والغبار والصدمات. تأتي من الفولاذ أو الذهب أو التيتانيوم أو السيراميك، بل من الياقوت أيضاً.', 'The body of the watch. It guards the movement from water, dust and knocks, and may be steel, gold, titanium, ceramic, even sapphire.', 'case'],
+  ['الإطار', 'Bezel', 'الحلقة التي تحيط بالزجاج. قد تكون دوّارة، وقد تحمل مقياساً يتيح قراءة السرعة أو توقيتٍ ثانٍ.', 'The ring around the glass. It may turn, or carry a scale for reading speed or a second time zone.', 'bezel'],
   ['زجاج الياقوت', 'Sapphire crystal', 'الزجاج الشفاف فوق الميناء، من زجاج الياقوت (السافير). لا يكاد يخدشه شيءٌ أقلّ صلابةً من الألماس.', 'The clear glass over the dial, made of sapphire. Very little short of a diamond will scratch it.', 'crystal'],
-  ['الميناء', 'Dial', 'وجه الساعة، وعليه تقرأ كلّ شيء: الأرقام والمؤشرات والعدّادات والنوافذ.', 'The face of the watch, where everything is read: numerals, markers, counters and windows.', 'dial'],
+  ['الميناء', 'Dial', 'وجه الساعة وعنوان شخصيتها، وعليه الأرقام والمؤشرات والعدّادات والنوافذ.', 'The face of the watch, where everything is read: numerals, markers, counters and windows.', 'dial'],
   ['العقارب', 'Hands', 'القصير للساعات، والطويل للدقائق، والنحيل للثواني. وهي هنا تمشي على توقيت عجمان.', 'The short one for hours, the long one for minutes, the slender one for seconds. Here they keep Ajman time.', 'hands'],
-  ['التاج', 'Crown', 'الزرّ المستدير على جانب الساعة. تُديره لتملأ النابض، وتسحبه لتضبط الوقت.', 'The round knob at the side. Turn it to wind the watch; pull it out to set the time.', 'crown'],
+  ['تاج التعبئة', 'Crown', 'الزرّ المستدير على جانب العلبة. تُديره لتعبئة النابض، وتسحبه لضبط الوقت.', 'The round knob at the side. Turn it to wind the watch; pull it out to set the time.', 'crown'],
   ['الأزرار', 'Pushers', 'زرّان على جانبي التاج: الأول يبدأ القياس ويوقفه، والثاني يعيده إلى الصفر.', 'Two buttons, above and below the crown. One starts and stops the chronograph; the other returns it to zero.', 'pushers'],
-  ['أطوار القمر', 'Moon phase', 'نافذةٌ تُريك القمر كما هو في السماء: هلالاً، فبدراً، ثم يغيب. وهذا هو قمر الليلة.', 'A window that shows the moon as it stands in the sky, from crescent to full and back again. This is tonight’s moon.', 'moon'],
-  ['عدّاد الدقائق', 'Minute counter', 'ميناءٌ صغير يعدّ الدقائق حين تقيس زمناً، حتى ثلاثين دقيقة.', 'A small dial that counts the minutes while you time something, up to thirty.', 'counters'],
-  ['العيار', 'Calibre', 'الحركة كلّها: محرّك الساعة. وما تراه هنا هو عجلاتها التي تنقل القوّة من النابض إلى العقارب.', 'The whole movement: the engine of the watch. What you see here are the wheels that carry power from the spring to the hands.', 'calibre'],
-  ['برميل النابض', 'Mainspring', 'خزّان الطاقة. في داخله نابضٌ ملفوف، ينفكّ ببطءٍ فيحرّك الساعة أياماً.', 'The power store. Inside is a coiled spring that unwinds slowly and drives the watch for days.', 'barrel'],
-  ['نظام الإفلات', 'Escapement', 'يُطلق قوّة النابض دفعةً بعد دفعة، لا مرّةً واحدة. ومنه صوت «التكتكة».', 'It lets the spring’s power out in small, even steps instead of all at once. This is where the tick comes from.', 'escapement'],
-  ['عجلة الاتزان', 'Balance wheel', 'قلب الساعة. تتأرجح ذهاباً وإياباً ثماني مرّاتٍ في الثانية، ومعها نابضٌ أدقّ من الشعرة، فتضبط الوقت.', 'The heart of the watch. It swings back and forth, eight beats a second, with a spring finer than a hair, and so keeps the time.', 'balance'],
-  ['التوربيون', 'Tourbillon', 'قفصٌ يدور بالقلب كلّه مرّةً كلّ دقيقة، كي لا تميل به الجاذبية إلى جهةٍ واحدة.', 'A cage that turns the whole heart once a minute, so that gravity never pulls it to one side for long.', 'tourbillon'],
-  ['الجسور والجواهر', 'Bridges & jewels', 'الجسور تُمسك العجلات في مواضعها. والنقاط الحمراء جواهر من الياقوت، تدور عليها المحاور فلا تتآكل.', 'The bridges hold the wheels in place. The red points are ruby jewels: the axles turn in them without wearing.', 'bridges'],
-  ['الدوّار', 'Rotor', 'ثِقلٌ من الذهب يدور كلّما تحرّكت يدك، فيملأ النابض من تلقاء نفسه.', 'A gold weight that swings whenever your hand moves, and winds the watch by itself.', 'rotor'],
-  ['مُكرِّر الدقائق', 'Minute repeater', 'مطرقتان صغيرتان تطرقان سلكين من الفولاذ، فتسمع الوقت: الساعات، فالأرباع، فالدقائق.', 'Two tiny hammers strike two steel wires, and you hear the time: first the hours, then the quarters, then the minutes.', 'repeater']
+  ['أطوار القمر', 'Moon phase', 'نافذةٌ تتبع القمر كما هو في السماء: هلالاً، فبدراً، ثم يغيب. وهذا هو قمر الليلة.', 'A window that shows the moon as it stands in the sky, from crescent to full and back again. This is tonight’s moon.', 'moon'],
+  ['عدّاد الدقائق', 'Minute counter', 'ميناءٌ فرعيّ يسجّل الدقائق المنقضية أثناء القياس، حتى ثلاثين دقيقة.', 'A small dial that counts the minutes while you time something, up to thirty.', 'counters'],
+  ['العيار', 'Calibre', 'الحركة بأكملها، ومنها تستمدّ الساعة حياتها. وما تراه هنا هو تروسها التي تنقل الطاقة من النابض إلى العقارب.', 'The whole movement: the engine of the watch. What you see here are the wheels that carry power from the spring to the hands.', 'calibre'],
+  ['برميل النابض', 'Mainspring', 'خزّان الطاقة. في داخله نابضٌ ملفوف ينبسط على مهل، فيمدّ الحركة بالطاقة أياماً.', 'The power store. Inside is a coiled spring that unwinds slowly and drives the watch for days.', 'barrel'],
+  ['نظام الإفلات', 'Escapement', 'يُطلق طاقة النابض دفعةً بعد دفعة، لا مرّةً واحدة. ومنه يأتي صوت «التكتكة».', 'It lets the spring’s power out in small, even steps instead of all at once. This is where the tick comes from.', 'escapement'],
+  ['عجلة التوازن', 'Balance wheel', 'قلب الساعة النابض. تتأرجح ذهاباً وإياباً ثماني مرّاتٍ في الثانية، ومعها نابضٌ أدقّ من الشعرة، فتنتظم بها دقّة الساعة.', 'The heart of the watch. It swings back and forth, eight beats a second, with a spring finer than a hair, and so keeps the time.', 'balance'],
+  ['التوربيون', 'Tourbillon', 'قفصٌ صغير يدور حول محوره مرّةً كلّ دقيقة حاملاً عجلة التوازن، ليعوّض أثر الجاذبية.', 'A cage that turns the whole heart once a minute, so that gravity never pulls it to one side for long.', 'tourbillon'],
+  ['الجسور والجواهر', 'Bridges & jewels', 'الجسور تُثبّت التروس في مواضعها. والنقاط الحمراء جواهر من الياقوت، تدور عليها المحاور بأقلّ احتكاك.', 'The bridges hold the wheels in place. The red points are ruby jewels: the axles turn in them without wearing.', 'bridges'],
+  ['الدوّار', 'Rotor', 'ثِقلٌ من الذهب يدور مع حركة المعصم، فيعبّئ النابض تلقائياً.', 'A gold weight that swings whenever your hand moves, and winds the watch by itself.', 'rotor'],
+  ['مُكرِّر الدقائق', 'Minute repeater', 'مطرقتان دقيقتان تطرقان جرسين من الفولاذ، فيصير الوقت نغماً: الساعات، فالأرباع، فالدقائق.', 'Two tiny hammers strike two steel wires, and you hear the time: first the hours, then the quarters, then the minutes.', 'repeater']
 ];
 // Parts visible only from the caseback; clicking one of these flips the stage.
 const BACK_PARTS = new Set(['calibre', 'escapement', 'balance', 'barrel', 'rotor', 'bridges', 'tourbillon', 'repeater']);
 const complications = [
-  ['chronograph', 'CH', 'الكرونوغراف', 'Chronograph', 'ساعة توقيتٍ داخل الساعة. ضغطةٌ تبدأ القياس، وضغطةٌ توقفه، وثالثةٌ تعيده إلى الصفر، بينما يمضي الوقت كما هو.', 'A stopwatch inside the watch. One press starts it, another stops it, a third returns it to zero, while the time runs on undisturbed.'],
-  ['tourbillon', 'TB', 'التوربيون', 'Tourbillon', 'قفصٌ يدور بقلب الساعة كلّه. كانت الساعة تتأخّر أو تتقدّم بحسب وضعها، فجاء التوربيون يديرها باستمرار ليوازن هذا الأثر.', 'A cage that turns the whole heart of the watch. A watch gains or loses with the way it lies; the tourbillon keeps turning it, so the errors even out.'],
-  ['dual-time', 'DT', 'التوقيت المزدوج وGMT', 'Dual Time & GMT', 'وقتان في ساعةٍ واحدة: حيث أنت، وحيث أهلك. وفي GMT عقربٌ إضافي يدور دورةً كلّ أربعٍ وعشرين ساعة.', 'Two times in one watch: where you are, and where home is. A GMT adds a hand that goes round once in twenty-four hours.', ['على المعصم', 'On the wrist', 'أثناء السفر، اقرأ التوقيت المحلي والتوقيت في عجمان معاً، دون إعادة ضبط الساعة.', 'While travelling, read local time and the time in Ajman together, without resetting the watch.']],
-  ['perpetual-calendar', 'PC', 'التقويم الدائم', 'Perpetual Calendar', 'يعرف أن هذا الشهر ثلاثون يوماً أو واحدٌ وثلاثون، ويعرف فبراير والسنة الكبيسة. ما دامت الساعة تعمل، فالتاريخ صحيح.', 'It knows which months have thirty days and which thirty-one, and it knows February and the leap year. While the watch runs, the date is right.'],
-  ['minute-repeater', 'MR', 'مُكرِّر الدقائق', 'Minute Repeater', 'ساعةٌ تُسمع. تطلب منها الوقت فتقرعه لك: الساعات، ثم الأرباع، ثم الدقائق، بمطارق صغيرة داخل العلبة.', 'A watch you can hear. Ask it the time and it chimes: the hours, then the quarters, then the minutes, on tiny gongs inside the case.'],
-  ['rattrapante', 'RT', 'كرونوغراف الثواني المنقسمة (راترابانت)', 'Split-seconds Chronograph / Rattrapante', 'عقربان للثواني، أحدهما فوق الآخر. توقف واحداً لتقرأ زمن الأول، ويواصل الثاني حتى يصل الأخير.', 'Two seconds hands, one above the other. Stop one to read the first finisher’s time; the other runs on for the next.'],
-  ['world-time', 'WT', 'التوقيت العالمي', 'World Time', 'أسماء المدن حول الميناء، وبجانبها حلقةٌ من أربعٍ وعشرين ساعة. نظرةٌ واحدة تُريك الوقت في العالم كلّه.', 'City names around the dial, beside a ring of twenty-four hours. One glance shows the time across the world.'],
-  ['flyback', 'FB', 'كرونوغراف فلاي باك', 'Flyback Chronograph', 'ضغطةٌ واحدة تكفي: يعود العقرب إلى الصفر ويبدأ من جديد في اللحظة نفسها، دون أن توقفه.', 'One press is enough: the hand flies back to zero and starts again at once, without being stopped.'],
-  ['moon-phase', 'MP', 'مؤشر أطوار القمر', 'Moon-phase Indication', 'قمرٌ صغير على الميناء يكبر ويصغر مع قمر السماء، على قرصٍ يدور خلف نافذة.', 'A small moon on the dial that waxes and wanes with the one in the sky, on a disc turning behind a window.']
+  ['chronograph', 'CH', 'الكرونوغراف', 'Chronograph', 'يقيس الأزمنة القصيرة بينما تواصل الساعة عرض الوقت. ضغطةٌ تبدأ القياس، وضغطةٌ توقفه، وثالثةٌ تعيد العقارب إلى الصفر.', 'A stopwatch inside the watch. One press starts it, another stops it, a third returns it to zero, while the time runs on undisturbed.'],
+  ['tourbillon', 'TB', 'التوربيون', 'Tourbillon', 'قفصٌ دوّار يحمل عجلة التوازن ونظام الإفلات. كانت الساعة تتأخّر أو تتقدّم بحسب وضعها، فابتُكر التوربيون ليعوّض هذا الأثر بدورانه المستمر.', 'A cage that turns the whole heart of the watch. A watch gains or loses with the way it lies; the tourbillon keeps turning it, so the errors even out.'],
+  ['dual-time', 'DT', 'التوقيت المزدوج وGMT', 'Dual Time & GMT', 'منطقتان زمنيتان في ساعةٍ واحدة: حيث أنت، وحيث أهلك. وفي GMT عقربٌ إضافي يُتمّ دورته كلّ أربعٍ وعشرين ساعة.', 'Two times in one watch: where you are, and where home is. A GMT adds a hand that goes round once in twenty-four hours.', ['على المعصم', 'On the wrist', 'أثناء السفر، اقرأ التوقيت المحلي والتوقيت في عجمان معاً، دون إعادة ضبط الساعة.', 'While travelling, read local time and the time in Ajman together, without resetting the watch.']],
+  ['perpetual-calendar', 'PC', 'التقويم الدائم', 'Perpetual Calendar', 'يحفظ أطوال الشهور كلّها، ومعها فبراير والسنة الكبيسة. ما دامت الساعة تعمل، بقي التاريخ صحيحاً.', 'It knows which months have thirty days and which thirty-one, and it knows February and the leap year. While the watch runs, the date is right.'],
+  ['minute-repeater', 'MR', 'مُكرِّر الدقائق', 'Minute Repeater', 'من أرفع التعقيدات الساعاتية. يدقّ الوقت عند الطلب: الساعات، ثم الأرباع، ثم الدقائق، بمطارق دقيقة داخل العلبة.', 'A watch you can hear. Ask it the time and it chimes: the hours, then the quarters, then the minutes, on tiny gongs inside the case.'],
+  ['rattrapante', 'RT', 'كرونوغراف الثواني المنقسمة (راترابانت)', 'Split-seconds Chronograph / Rattrapante', 'عقربا ثوانٍ متراكبان. يتوقّف أحدهما لقراءة زمن الأول، ويواصل الثاني حتى يصل الأخير.', 'Two seconds hands, one above the other. Stop one to read the first finisher’s time; the other runs on for the next.'],
+  ['world-time', 'WT', 'التوقيت العالمي', 'World Time', 'حلقةٌ بأسماء المدن حول الميناء، وأخرى من أربعٍ وعشرين ساعة، تتيحان قراءة الوقت في أنحاء العالم في نظرةٍ واحدة.', 'City names around the dial, beside a ring of twenty-four hours. One glance shows the time across the world.'],
+  ['flyback', 'FB', 'كرونوغراف فلاي باك', 'Flyback Chronograph', 'ضغطةٌ واحدة تعيد العقرب إلى الصفر وتُطلقه من جديد في اللحظة نفسها، من دون إيقافه أولاً.', 'One press is enough: the hand flies back to zero and starts again at once, without being stopped.'],
+  ['moon-phase', 'MP', 'مؤشر أطوار القمر', 'Moon-phase Indication', 'قرصٌ يدور خلف نافذةٍ على الميناء، فيكتمل عليه القمر ويغيب مع قمر السماء.', 'A small moon on the dial that waxes and wanes with the one in the sky, on a disc turning behind a window.']
 ];
 const records = [
-  ['المرجع', 'Reference', 'رقم الطراز عند صانعه. به تعرف أيّ نسخةٍ هذه بالضبط.', 'The maker’s own number for the model. It tells you exactly which version this is.'],
-  ['مادة العلبة', 'Case material', 'مِمَّ صُنع جسم الساعة. ومنه وزنها وملمسها على اليد.', 'What the body of the watch is made of. It decides how heavy it is, and how it feels.'],
-  ['أبعاد العلبة', 'Case dimensions', 'عرض الساعة بالمليمتر. به تعرف كيف ستبدو على المعصم.', 'The width of the watch in millimetres. It tells you how it will look on the wrist.'],
-  ['العيار / الحركة', 'Calibre / movement', 'اسم المحرّك الذي في داخلها، أو رقمه.', 'The name or number of the engine inside.'],
-  ['احتياطي الطاقة', 'Power reserve', 'كم تبقى تعمل بعد ملئها كاملةً، إن تركتها جانباً.', 'How long it keeps running, once fully wound, if you set it down.'],
-  ['التعقيدات', 'Complications', 'كلّ ما تفعله الساعة فوق عرض الوقت.', 'Everything the watch does beyond showing the time.']
+  ['المرجع', 'Reference', 'رقم الطراز لدى الدار. به تُعرف النسخة على وجه الدقّة.', 'The maker’s own number for the model. It tells you exactly which version this is.'],
+  ['مادة العلبة', 'Case material', 'المعدن أو المادة التي شُكّلت منها العلبة، ومنها وزن الساعة وملمسها على المعصم.', 'What the body of the watch is made of. It decides how heavy it is, and how it feels.'],
+  ['أبعاد العلبة', 'Case dimensions', 'عرض العلبة بالمليمتر، ومنه حضور الساعة على المعصم.', 'The width of the watch in millimetres. It tells you how it will look on the wrist.'],
+  ['العيار / الحركة', 'Calibre / movement', 'اسم الحركة التي تنبض داخل العلبة، أو رقمها.', 'The name or number of the engine inside.'],
+  ['احتياطي الطاقة', 'Power reserve', 'المدّة التي تواصل فيها الساعة عملها بعد تعبئتها كاملةً، وهي بعيدة عن المعصم.', 'How long it keeps running, once fully wound, if you set it down.'],
+  ['التعقيدات', 'Complications', 'كلّ وظيفةٍ في الساعة تتجاوز عرض الوقت.', 'Everything the watch does beyond showing the time.']
 ];
 // ————— the anatomy stage: a still illustration, not any one maison's watch, that
 // turns to its caseback for the six parts you can only see there. Pure line art —
@@ -682,11 +691,11 @@ const timeMachineSVG = `<svg class="tm-watch" id="timeMachine" viewBox="0 0 440 
 // ————— inside the watch: the page's own scroll turns, opens and closes the 3D study watch —————
 // Shown only where the 3D watch can run and motion is welcome; app.js reveals it and drives it.
 const journey = [
-['الوجه الأول للوقت.', 'The first face of time.', 'ميناءٌ بلون البحر ليلاً، نُقش مركزه حلقةً داخل حلقة. كلّما دارت الساعة، سار الضوء عليه.', 'A dial the colour of the sea at night, its centre engraved ring within ring. As the watch turns, the light travels across it.'],
+['الوجه الأول للوقت.', 'The first face of time.', 'ميناءٌ بلون البحر ليلاً، يزدان مركزه بحلقاتٍ منقوشة متداخلة. كلّما دارت الساعة، سرى الضوء عليها.', 'A dial the colour of the sea at night, its centre engraved ring within ring. As the watch turns, the light travels across it.'],
 ['قطعةٌ واحدة.', 'A single object.', 'تسعة عشر جزءاً، تراها العين شيئاً واحداً.', 'Nineteen parts, and the eye sees only one.'],
 ['ثم ينفتح.', 'Then it opens.', 'الزجاج، فالإطار، فالعقارب، فالميناء. وخلفها الحركة كاملة.', 'Crystal, bezel, hands and dial. Behind them, the whole movement.'],
-['قلبٌ يدور حول نفسه.', 'A heart that turns upon itself.', 'يُتمّ قفص التوربيون دورةً كاملةً كلّ دقيقة، حاملاً عجلة الاتزان ونظام الإفلات.', 'The tourbillon cage completes one turn every minute, carrying the balance and the escapement with it.'],
-['الوجه الذي لا يراه إلا صاحبه.', 'The side only its keeper sees.', 'جسورٌ بخطوط جنيف، وياقوتٌ أحمر، وعجلاتٌ مذهّبة، ودوّارٌ من ذهب.', 'Bridges striped in the Geneva manner, red jewels, gilded wheels and a rotor of gold.'],
+['قلبٌ يدور حول نفسه.', 'A heart that turns upon itself.', 'يُتمّ قفص التوربيون دورةً كاملةً كلّ دقيقة، حاملاً عجلة التوازن ونظام الإفلات.', 'The tourbillon cage completes one turn every minute, carrying the balance and the escapement with it.'],
+['الوجه الذي لا يراه إلا صاحبه.', 'The side only its keeper sees.', 'جسورٌ مزيّنة بخطوط جنيف، وجواهر من الياقوت الأحمر، وتروسٌ مذهّبة، ودوّارٌ من الذهب.', 'Bridges striped in the Geneva manner, red jewels, gilded wheels and a rotor of gold.'],
 ['وكلُّ جزءٍ منها بين يديك.', 'Now take it in your hands.', 'تابِع، واختر أجزاءها واحداً واحداً.', 'Continue, and choose its parts one by one.'],
 ];
 const journeySection = `<section class="journey on-night" id="journey" aria-label="داخل الساعة" data-label-ar="داخل الساعة" data-label-en="Inside the watch" hidden>
@@ -704,12 +713,12 @@ const PART_HINT = ['المس أيّ اسمٍ على الساعة.<em>تقترب 
   'Touch any name on the watch.<em>It comes closer and tells you what it does. Drag to turn the watch; pinch to zoom.</em>'];
 const watchmaking = shell({
   page: 'watchmaking', route: '/watchmaking/',
-  titleAr: 'أسرار الساعة | الشيخ عمّار بن حميد النعيمي', titleEn: 'Watchmaking | Sheikh Ammar bin Humaid Al Nuaimi',
-  descAr: 'أسرار الساعة — دليلٌ بلغتين إلى أجزائها وتعقيداتها، وإلى قراءة سجلّها التقني.',
+  titleAr: 'الساعات الراقية | الشيخ عمّار بن حميد النعيمي', titleEn: 'Watchmaking | Sheikh Ammar bin Humaid Al Nuaimi',
+  descAr: 'الساعات الراقية — دليلٌ بلغتين إلى أجزائها وتعقيداتها، وإلى قراءة سجلّها التقني.',
   main: `<section class="craft-hero on-night" aria-labelledby="craftTitle">
 <canvas class="dust" id="tmDust" aria-hidden="true"></canvas>
 <div class="craft-words">
-${b('p', 'أسرار الساعة', 'The Art of Watchmaking', 'class="label"')}
+${b('p', 'الساعات الراقية', 'The Art of Watchmaking', 'class="label"')}
 ${b('h1', 'تحت الزجاج، قلبٌ ينبض.', 'Where time becomes craft.', 'class="display" id="craftTitle"')}
 <p class="craft-manifesto" data-ar="واحدةٌ من قِلّة." data-en="One of not many">واحدةٌ من قِلّة.</p>
 ${b('p', 'كيف تعمل الساعة، بكلماتٍ سهلة. أدِرها، وافتحها، والمس أيّ جزءٍ منها لتعرف اسمه وما يفعله.', 'How a watch works, in plain words. Turn it, open it, and touch any part to learn its name and what it does.', 'class="body-2"')}
@@ -727,7 +736,7 @@ ${timeMachineSVG}
 <div class="era-cards" id="eraCards" aria-live="polite"></div>
 </section>
 ${journeySection}
-<nav class="chapters" aria-label="فصول أسرار الساعة" data-label-ar="فصول أسرار الساعة" data-label-en="Watchmaking chapters">
+<nav class="chapters" aria-label="فصول الساعات الراقية" data-label-ar="فصول الساعات الراقية" data-label-en="Watchmaking chapters">
 <a href="#anatomy">${b('span', '٠١', '01', 'aria-hidden="true"')}${b('b', 'أجزاء الساعة', 'The parts')}</a>
 <a href="#complications">${b('span', '٠٢', '02', 'aria-hidden="true"')}${b('b', 'التعقيدات', 'Complications')}</a>
 <a href="#technical-record">${b('span', '٠٣', '03', 'aria-hidden="true"')}${b('b', 'السجل التقني', 'The technical record')}</a>
@@ -736,7 +745,7 @@ ${journeySection}
 <div class="inner center">
 ${b('p', '٠١ · أجزاء الساعة', '01 · The parts of a watch', 'class="label"')}
 ${b('h2', 'الساعة، جزءاً جزءاً.', 'A watch, part by part.', 'class="title" id="anatomyTitle"')}
-${b('p', 'هذه ساعةٌ من أعقد ما يُصنع: توربيون، ومُكرِّر دقائق، وأطوار قمر، وكرونوغراف. وأسماء أجزائها مكتوبةٌ عليها.', 'This is as complicated as a watch becomes: a tourbillon, a minute repeater, a moon phase and a chronograph. The names of its parts are written on it.', 'class="body-2" style="margin-inline:auto"')}
+${b('p', 'تجمع هذه الساعة أربعة تعقيدات في علبةٍ واحدة: التوربيون، ومُكرِّر الدقائق، وأطوار القمر، والكرونوغراف. وأسماء أجزائها مكتوبةٌ عليها.', 'This is as complicated as a watch becomes: a tourbillon, a minute repeater, a moon phase and a chronograph. The names of its parts are written on it.', 'class="body-2" style="margin-inline:auto"')}
 </div>
 <div class="anatomy-layout">
 <div class="stage-col">
@@ -769,7 +778,7 @@ ${anatomy.map(([ar, en, pAr, pEn, part], i) => `<article><button type="button" c
 <div class="inner center">
 ${b('p', '٠٢ · التعقيدات والآليات', '02 · Complications & mechanisms', 'class="label"')}
 ${b('h2', 'حين تعرف الساعة أكثر من الوقت.', 'When a watch knows more than the time.', 'class="title" id="complicationsTitle"')}
-${b('p', 'عند كبار الدور، «التعقيد» هو كلّ ما تفعله الساعة فوق عرض الوقت: تقيس سباقاً، أو تعرف أيام الشهر، أو تُسمعك الساعة في الظلام. ومعها هنا التوربيون، وهو آليةٌ تخدم الدقّة.', 'In Haute Horlogerie, a “complication” is anything a watch does beyond showing the time: it times a race, knows the length of the month, or tells you the hour in the dark. The tourbillon is here too, as a mechanism that serves precision.', 'class="body-2" style="margin-inline:auto"')}
+${b('p', 'في عالم الساعات الراقية، «التعقيد» هو كلّ وظيفةٍ تتجاوز عرض الوقت: قياس زمن سباق، أو حفظ أيام الشهر، أو دقّ الساعة في الظلام. ومعها هنا التوربيون، وهو آليةٌ تخدم الدقّة.', 'In Haute Horlogerie, a “complication” is anything a watch does beyond showing the time: it times a race, knows the length of the month, or tells you the hour in the dark. The tourbillon is here too, as a mechanism that serves precision.', 'class="body-2" style="margin-inline:auto"')}
 </div>
 <nav class="complication-index" aria-label="اختر تعقيداً" data-label-ar="اختر تعقيداً" data-label-en="Choose a complication">
 ${complications.map(([id, , ar, en]) => b('a', ar, en, `href="#complication-${id}"`)).join('')}
@@ -784,8 +793,8 @@ ${b('p', 'في بعض الساعات الحديثة يدور شيءٌ كالمر
 </aside>
 <aside class="note" id="submariner">
 ${b('p', 'اسم الطراز ومعناه', 'Understanding model names', 'class="label"')}
-${b('h3', 'سابمارينر — ساعة الغوص من رولكس', 'Submariner — the Rolex diving watch')}
-${b('p', 'سابمارينر اسم ساعةٍ من رولكس صُنعت للغوّاصين، وليس اسم تعقيد. يدير الغوّاص إطارها قبل النزول، فيعرف كم مضى عليه تحت الماء.', 'Submariner is the name of a Rolex made for divers, not a complication. The diver turns its bezel before going down, and reads how long the dive has lasted.')}
+${b('h3', 'صبمارينر — ساعة الغوص من رولكس', 'Submariner — the Rolex diving watch')}
+${b('p', 'صبمارينر اسم ساعةٍ من رولكس أُعدّت للغوّاصين، وليس اسم تعقيد. يدير الغوّاص إطارها قبل النزول، فيعرف كم مضى عليه تحت الماء.', 'Submariner is the name of a Rolex made for divers, not a complication. The diver turns its bezel before going down, and reads how long the dive has lasted.')}
 </aside>
 </section>
 <section class="section" id="technical-record" aria-labelledby="recordTitle">

@@ -1,5 +1,6 @@
 // The pictures of In Your Hands, rendered from the same 3D models a visitor turns:
 //   node scripts/build-vitrine-media.mjs thumbs          the six rail thumbnails
+//   node scripts/build-vitrine-media.mjs living         the two still pictures behind the title of the collection page
 //   node scripts/build-vitrine-media.mjs shot <n> <dir>  the frames of one film shot (0–6; run several at once)
 //   node scripts/build-vitrine-media.mjs film <dir>      joins the shots into film.mp4 and film-poster.jpg
 // Needs the museum running (npm start), Playwright with Chromium, and ffmpeg for the film.
@@ -35,6 +36,10 @@ const [, , job, arg, dir, every = 1] = process.argv; // every: draw one frame in
 if (job === 'thumbs') await studio({ width: 240, height: 336 }, '0xf6f3ee', async page => {
   for (const key of await page.evaluate(() => P.map(p => p.key))) { const url = await page.evaluate(async k => { const p = P.find(x => x.key === k); await v.show(p, { intro: false }); return v.thumbnail(p, 240, 336); }, key); writeFileSync(path.join(out, key + '.webp'), Buffer.from(url.split(',')[1], 'base64')); }
 });
+else if (job === 'living') for (const [name, w, h, zoom, up] of [['living', 1000, 500, .64, 0], ['living-phone', 500, 1000, .86, 17]]) await studio({ width: w, height: h }, '0x0f0f0e', async page => { // drawn at twice this size; keep the pose in step with dist/living.js
+  const url = await page.evaluate(async ([zoom, up]) => { const p = P.find(x => x.key === 'royal-oak-tourbillon'); await v.show(p, { intro: false }); v.renderer.setPixelRatio(2); v.renderer.setSize(innerWidth, innerHeight, false); v.model.time(ajman(Date.UTC(2026, 11, 22, 6, 9, 30))); v.model.run(3); v.aim(0, up); v.pose(-.3, .4, 0, zoom, [0, -1, 0]); return v.renderer.domElement.toDataURL('image/webp', .9); }, [zoom, up]);
+  writeFileSync(path.join(out, name + '.webp'), Buffer.from(url.split(',')[1], 'base64'));
+});
 else if (job === 'shot') await studio({ width: W, height: H }, '0x0d0e11', async page => {
   const S = SHOTS[+arg], n = Math.round(S.s * FPS), folder = path.join(dir, String(arg)); mkdirSync(folder, { recursive: true });
   await page.evaluate(k => v.show(P.find(p => p.key === k), { intro: false }), S.key);
@@ -48,4 +53,4 @@ else if (job === 'film') {
   const inputs = [], filters = SHOTS.map((S, i) => { const n = readdirSync(path.join(arg, String(i))).length, d = n / FPS; inputs.push('-framerate', String(FPS), '-i', path.join(arg, String(i), '%04d.jpg')); return `[${i}:v]scale=1600:900,fade=t=in:st=0:d=0.45,fade=t=out:st=${(d - .45).toFixed(2)}:d=0.45,setsar=1[s${i}]`; });
   execFileSync('ffmpeg', ['-y', '-v', 'error', ...inputs, '-filter_complex', `${filters.join(';')};${SHOTS.map((_, i) => `[s${i}]`).join('')}concat=n=${SHOTS.length}:v=1,format=yuv420p[v]`, '-map', '[v]', '-c:v', 'libx264', '-preset', 'slow', '-crf', '27', '-maxrate', '1500k', '-bufsize', '3000k', '-movflags', '+faststart', path.join(out, 'film.mp4')]);
   execFileSync('ffmpeg', ['-y', '-v', 'error', '-i', path.join(arg, '0', '0075.jpg'), '-q:v', '6', path.join(out, 'film-poster.jpg')]);
-} else { console.error('thumbs | shot <n> <dir> | film <dir>'); process.exit(1); }
+} else { console.error('thumbs | living | shot <n> <dir> | film <dir>'); process.exit(1); }

@@ -31,7 +31,10 @@ try {
    await page.goto(base+route,{waitUntil:route==='/vitrine/'?'load':'networkidle'});
    if(route==='/vitrine/')await page.locator('#vRail button').nth(5).waitFor({timeout:60000});
    await page.evaluate(()=>document.fonts.ready);
-   if(route==='/'){await page.locator('#dialMarks [data-dial]').first().waitFor({state:'attached'});assert.equal(await page.locator('#voices button').count(),5,'his five repeaters stand beside the chime')}
+   if(route==='/')assert.equal(await page.locator('main > section').count(),3,'the first page is his: portrait, life, timepieces');
+   if(route==='/collection/'){await page.locator('#dialMarks [data-dial]').first().waitFor({state:'attached'});assert.equal(await page.locator('#voices button').count(),5,'his five repeaters stand beside the chime');
+    if(motion==='reduce')assert.equal(await page.locator('#livingWatch canvas').count(),0,'a visitor who asked for calm gets the still picture');
+    else await page.locator('.living.runs').waitFor({state:'attached',timeout:90000})}
    if(route==='/collection/') await page.locator('#grid[aria-busy="false"]').waitFor({state:'attached'});
    if(route==='/exhibition/') await page.locator('#tourName:not(:empty)').waitFor();
    assert.equal(await page.locator('html').getAttribute('lang'),lang);
@@ -56,7 +59,7 @@ try {
     const portrait=document.querySelector('.hero-media img,.portrait-hero figure img');
     if(portrait&&visible(portrait)){const p=portrait.getBoundingClientRect();for(const e of document.querySelectorAll('.hero-copy h1,.hero-copy p,.portrait-hero .words h1')){if(!visible(e))continue;const r=e.getBoundingClientRect();if(Math.min(r.right,p.right)-Math.max(r.left,p.left)>2&&Math.min(r.bottom,p.bottom)-Math.max(r.top,p.top)>2)bad.push(`text over His Highness: ${e.textContent.slice(0,40)}`)}}
     // Contrast: every visible run of text on a solid ground must reach WCAG AAA (7:1).
-    const rgb=c=>(c.match(/[\d.]+/g)||[]).map(Number);
+    const rgb=c=>{const n=(c.match(/[\d.]+/g)||[]).map(Number);return /^color\(srgb/.test(c)?n.map((v,i)=>i<3?v*255:v):n}; // a mixed colour is reported from 0 to 1
     const lum=([r,g,b])=>[r,g,b].map(v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4}).reduce((a,v,i)=>a+v*[.2126,.7152,.0722][i],0);
     const ground=e=>{for(let n=e;n;n=n.parentElement){const s=getComputedStyle(n);if(s.backgroundImage!=='none'&&!n.matches('body'))return null;const c=rgb(s.backgroundColor);if(c.length>=3&&(c[3]===undefined||c[3]>.9))return c;if(n.matches('.hero-media,.royal,.screen,.zoom,figure,.masthead.over'))return null}return rgb('rgb(246,243,238)')};
     const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);

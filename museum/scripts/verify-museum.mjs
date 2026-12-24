@@ -28,8 +28,10 @@ for (const [route, doc] of Object.entries(html)) {
   for (const v of videos) if (!/\bmuted\b/.test(v) || /\bcontrols\b/.test(v) || /src="(?!\/assets\/vitrine\/)/.test(v)) fail(`${route}: the vitrine film must be muted, without controls, from /assets/vitrine/`);
   // The makers' own photographs may stand on a page only in «في الضوء», and only in a scene
   // that also carries his photograph with that same piece (checked below).
+  // The one other exception is the owner's own request (24 Dec 2026): the still picture of the
+  // museum's model behind the title of the collection page, where the working watch runs.
   for (const [, src] of doc.matchAll(/<img[^>]+src="([^"]+)"/g))
-    if (!/^\/assets\/studio\/light-\d-/.test(src) && !/^\/(images\/sheikh|images\/sheikh-examining-watches|assets\/royal)\b/.test(src)) fail(`${route}: image ${src} is not a photograph of His Highness`);
+    if (!(route === 'dist/collection/index.html' && src === '/assets/vitrine/living.webp') && !/^\/assets\/studio\/light-\d-/.test(src) && !/^\/(images\/sheikh|images\/sheikh-examining-watches|assets\/royal)\b/.test(src)) fail(`${route}: image ${src} is not a photograph of His Highness`);
   if (doc.includes('watchmaking-event.webp')) fail(`${route}: watchmaking-event.webp is truncated and must not be published until re-supplied`);
 }
 
@@ -140,18 +142,22 @@ const gz = file => gzipSync(readFileSync(path.join(root, file)), { level: 9 }).l
 const scriptKB = ['dist/vendor/gsap.min.js', 'dist/vendor/lenis.min.js', 'dist/royal.js', 'dist/app.js'].reduce((s, f) => s + gz(f), 0) / 1024;
 if (scriptKB > 84) fail(`scripts weigh ${scriptKB.toFixed(1)} KB gzip, over the 84 KB budget`);
 
-// The hour (22 Dec 2026): home only, small, no sound file, and no sound before a press.
-const hour = read('dist/hour.js'), homeDoc = html['dist/index.html'];
-for (const [route, doc] of Object.entries(html)) if (doc.includes('/hour.js') !== (route === 'dist/index.html')) fail(`${route}: hour.js belongs to the home page only`);
+// The hour (22 Dec 2026; on the collection page since 24 Dec): there only, small, no sound file, and no sound before a press.
+const hour = read('dist/hour.js'), homeDoc = html['dist/index.html'], roomDoc = html['dist/collection/index.html'];
+for (const [route, doc] of Object.entries(html)) if (['/hour.js', '/living.js'].some(f => doc.includes(f) !== (route === 'dist/collection/index.html'))) fail(`${route}: hour.js and living.js belong to the collection page only`);
 if (gz('dist/hour.js') / 1024 > 7) fail(`hour.js weighs ${(gz('dist/hour.js') / 1024).toFixed(1)} KB gzip, over its 7 KB budget`);
-if (/<audio|new Audio\(|\.(?:mp3|ogg|wav|m4a)\b/i.test(hour + homeDoc)) fail('hour.js: the gongs are synthesised; no sound file and no audio element');
+if (/<audio|new Audio\(|\.(?:mp3|ogg|wav|m4a)\b/i.test(hour + roomDoc)) fail('hour.js: the gongs are synthesised; no sound file and no audio element');
 if ((hour.match(/\bwake\(\)/g) || []).length !== 2 || !/function strike\(\) \{[\s\S]{0,200}wake\(\)/.test(hour) || (hour.match(/[^.]\bstrike\(\)/g) || []).length !== 2 || !/button\.addEventListener\('click', \(\) => ringing \? stop\(\) : strike\(\)\)/.test(hour)) fail('hour.js: sound may start only from the visitor\'s own press');
-const homeSections = (homeDoc.split('<main')[1].match(/<section\b/g) || []).length;
-if (homeSections > 7) fail(`home: ${homeSections} sections; the page holds seven, so move something out before adding`);
-// The home page is his (owner, 23 Dec 2026): his portrait alone, then his life, then the timepieces.
+// The first page is his alone (owner, 24 Dec 2026): his portrait, his life, and three of his timepieces as the way on.
 {
-  const at = ['class="hero hero-his"', 'id="life"', 'id="light"', 'id="today"', 'id="dialRoom"', 'id="hour"', 'id="rest"'].map(k => homeDoc.indexOf(k));
-  if (at.some((x, i) => x < 0 || (i && x < at[i - 1]))) fail('home: the order is his portrait, his life, then his timepieces');
+  const inOrder = (doc, keys) => { const at = keys.map(k => doc.indexOf(k)); return at.every((x, i) => x >= 0 && (!i || x > at[i - 1])) ? at : null; };
+  const at = inOrder(homeDoc, ['class="hero hero-his"', 'id="life"', 'id="light"']);
+  if (!at || (homeDoc.split('<main')[1].match(/<section\b/g) || []).length !== 3) fail('home: three sections only: his portrait, his life, his timepieces');
+  // The collection opens on the working watch, and its rooms follow in order.
+  if (!inOrder(roomDoc, ['class="living', 'class="reel', 'id="today"', 'id="dialRoom"', 'id="hour"', 'id="collection"', 'id="rest"'])) fail('collection: the working watch opens the page, then its rooms in order');
+  const living = read('dist/living.js');
+  if (gz('dist/living.js') / 1024 > 3) fail('living.js is over its 3 KB budget');
+  if (!/if \(calm \|\| net\.saveData[^\n]*!gl2\(\)\) return;/.test(living) || !/await import\('\/vitrine3d\.js'\)/.test(living)) fail('living.js: the 3D watch loads only where motion, data and WebGL2 allow');
   const hero = homeDoc.slice(at[0], at[1]);
   if ((hero.match(/<img/g) || []).length !== 1 || !hero.includes('/images/sheikh/official/studio-') || /data-watch|assets\/royal/.test(hero)) fail('home: the hero is his official portrait and nothing else');
   if (/data-watch|assets\/(royal|studio)/.test(homeDoc.slice(at[1], at[2]))) fail('home: no watch stands inside his life');
@@ -363,9 +369,5 @@ if (statSync(path.join(root, 'dist/images/sheikh/sheikh-portrait-1.webp')).size 
 console.log(`Museum verification passed: ${routes.length} routes, ${data.watches.length} records, each shown with His Highness (${data.watches.filter(w => w.royalPairing === 'photograph').length} photographs, ${data.watches.filter(w => w.royalPairing === 'portrait').length} portrait pairings).`);
 console.log(`Motion: three curves; paper shader floor ${paperFloor.toFixed(2)}:1 for bronze; scripts ${scriptKB.toFixed(1)} KB gzip; 3D watch ${w3dKB.toFixed(1)} KB gzip, on demand.`);
 console.log(`Provenance: ${pending['owner-confirmed']} confirmed by the owner, ${pending['pending-owner']} awaiting the owner, ${pending['cited-no-url']} citations without links, ${pending['url-cited']} links not re-checked; ${data.watches.filter(w => w.identityReview).length} identity reviews.`);
-// The collection preloads the reel's first photograph (its largest paint); keep the two in step.
-{
-  const first = (app.match(/const REEL_FRAMES = \[\s*\{ slug: '([^']+)'/) || [])[1];
-  if (!first || !html['dist/collection/index.html'].includes(`rel="preload" as="image" type="image/avif" imagesrcset="/assets/royal/v/${first}-400.avif`))
-    fail(`collection: the image preload must name the reel's first frame (${first})`);
-}
+// The collection's largest paint is the still picture of the working watch: it must be asked for first.
+if (!/<img[^>]*living\.webp[^>]*fetchpriority="high"/.test(html['dist/collection/index.html'])) fail('collection: the still picture of the working watch must load first');

@@ -32,6 +32,9 @@ for (const [bad, preferred] of [
   const tired = /حكاي|حكايت|صناعة|صنعة|الصنعة|الحِ?رفة|المهارة الحرفية/, keeper = read('dist/admin/admin.js') + read('dist/vitrine/index.html') + read('dist/hour.js');
   const found = (all + keeper + JSON.stringify(data)).match(new RegExp(`.{0,30}(?:${tired.source}).{0,20}`));
   if (found) fail(`language gate: the owner retired this wording: «${found[0]}»`);
+  // One word for each part, as the maisons' own Arabic pages have it (24 Dec 2026).
+  const parts = all + keeper + JSON.stringify(data) + read('dist/lessons.js') + read('dist/vitrine.js'), mixed = parts.match(/عجلة الاتزان|عجلة الميزان|الانفلات|سابمارينر|حركة هيكلية|الكريستال السافيري/);
+  if (mixed) fail(`language gate: «${mixed[0]}» — the house says عجلة التوازن, الإفلات, صبمارينر, حركة مفرّغة, زجاج الياقوت`);
 }
 if (!pages.includes('سمو الشيخ عمّار<em>بن حميد النعيمي</em>')) fail('language gate: the home page opens on his name');
 if (!pages.includes('الوقتُ يمضي، والأثرُ يبقى.')) fail('language gate: the hero line must read «الوقتُ يمضي، والأثرُ يبقى.»');

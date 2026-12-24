@@ -53,14 +53,16 @@ export const satin = (k = 'steel') => once('s' + k, () => {
 });
 export const matte = (hex, r = .6, m = 0) => once(`m${hex}-${r}-${m}`, () => mat({ color: hex, roughness: r, metalness: m, envMapIntensity: m ? 1 : .5 }));
 export const gloss = (hex, r = .12) => once(`g${hex}-${r}`, () => mat({ color: hex, roughness: r, clearcoat: 1, clearcoatRoughness: .05, envMapIntensity: .5 }));
-export const lume = (hex = 0xf3f0e4) => once('l' + hex, () => mat({ color: hex, roughness: .5, emissive: hex, emissiveIntensity: .12, envMapIntensity: .6, userData: { lume: true } }));
+// luminous compound is a fine powder set in lacquer: close to, it has a grain
+const powder = () => { const S = 128, c = canvas(S), g = c.getContext('2d'); g.fillStyle = '#999'; g.fillRect(0, 0, S, S); for (let i = 0; i < 2600; i++) { const v = 90 + rnd() * 165 | 0; g.fillStyle = `rgba(${v},${v},${v},.6)`; g.beginPath(); g.arc(rnd() * S, rnd() * S, .7 + rnd() * 1.5, 0, TAU); g.fill(); } return toTex(c, { srgb: false, repeat: [1 / 1.3, 1 / 1.3] }); };
+export const lume = (hex = 0xf3f0e4) => once('l' + hex, () => mat({ color: hex, roughness: .62, bumpMap: powder(), bumpScale: 1.1, emissive: hex, emissiveIntensity: .12, envMapIntensity: .34, userData: { lume: true } }));
 export const blued = () => once('blued', () => mat({ color: 0x2a3f9a, metalness: 1, roughness: .16 }));
 export const ruby = () => once('ruby', () => mat({ color: 0xc91a4e, roughness: .04, clearcoat: 1, emissive: 0x52001c, emissiveIntensity: .8 }));
 export const lens = () => once('lens', () => new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0, transparent: true, opacity: .13, clearcoat: 1, clearcoatRoughness: 0, envMapIntensity: 1.1, depthWrite: false }));
 export const glass = () => once('glass', () => new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0, transparent: true, opacity: .045, clearcoat: 1, clearcoatRoughness: 0, envMapIntensity: .8, depthWrite: false }));
 
 // what a sapphire gives back: the room itself, faintly, laid over the dial. Black glass, added to the picture.
-export const sheen = () => once('sheen', () => new THREE.MeshPhysicalMaterial({ color: 0x000000, roughness: .015, ior: 1.77, specularIntensity: .32, specularColor: 0xdae6ff, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, userData: { sheen: true } }));
+export const sheen = () => once('sheen', () => new THREE.MeshPhysicalMaterial({ color: 0x000000, roughness: .015, ior: 1.77, specularIntensity: .15, specularColor: 0xcfd6ff, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, userData: { sheen: true } }));
 
 // ————— geometry helpers
 export const mesh = (g, m) => new THREE.Mesh(g, m);
@@ -146,7 +148,7 @@ export function curve(t) { return x => { const a = abs(x); if (a <= t[0][0]) ret
 export const range = (a, b, n) => Array.from({ length: n + 1 }, (_, i) => a + (b - a) * i / n);
 
 // ————— bracelet links. x across, y along, z outward; bottoms and end walls are shaded like a real joint
-const linkShade = (d, l) => (x, y, z, nz) => (nz > .4 ? 1 : .34 + .4 * clamp(z / d + .5, 0, 1)) * (abs(y) > l * .49 && nz < .4 ? .5 : 1);
+const linkShade = (d, l) => (x, y, z, nz) => (nz > .4 ? 1 : nz < -.4 ? .86 : .34 + .4 * clamp(z / d + .5, 0, 1)) * (abs(y) > l * .49 && nz < .4 ? .5 : 1);
 export function cbox(w, l, d, c, face, edge, side = edge, dir = 'y', w2 = w) { // flat top, polished chamfers; w at the lower end, w2 at the upper
   const g = group(), W = w / 2, U = w2 / 2, L = l / 2, D = d / 2, r = (i, z) => [[-W + i, -L + i, z], [W - i, -L + i, z], [U - i, L - i, z], [-U + i, L - i, z]];
   const quad = (p, m) => { const q = new THREE.BufferGeometry(); q.setAttribute('position', new THREE.Float32BufferAttribute(p.flat(), 3)); q.setIndex([0, 1, 2, 0, 2, 3]); q.computeVertexNormals(); g.add(mesh(shade(grain(q, dir), linkShade(d, l)), m)); };
@@ -162,6 +164,7 @@ export function barrel(w, l, d, crown, c, face, side = face, dir = 'y', seg = 10
   add(flip(strips([row(-w / 2 + c, 0), row(w / 2 - c, 0)])), face);
   add(flip(strips([row(-w / 2, c * .8), row(-w / 2 + c, 0)])), side); add(flip(strips([row(w / 2 - c, 0), row(w / 2, c * .8)])), side);
   for (const s of [-1, 1]) { const q = strips([row(s * w / 2, c * .8), arc(c * .8).map(([y]) => [s * w / 2, y, -D])]); add(s > 0 ? flip(q) : q, side); }
+  add(flip(strips([[[-w / 2, -L, -D], [w / 2, -L, -D]], [[-w / 2, L, -D], [w / 2, L, -D]]])), side);
   for (const s of [-1, 1]) { const y = s * L, z = D - crown, q = strips([[[-w / 2, y, -D], [w / 2, y, -D]], [[-w / 2, y, z], [w / 2, y, z]]]); add(s > 0 ? flip(q) : q, side); }
   return g;
 }
@@ -173,7 +176,7 @@ export function wristLoop({ y, z, ry = 27, rz = 21.5 }) {
   for (let i = 1; i <= N; i++) { const q = P(p0 + (TAU - 2 * p0) * i / N); tab.push(tab[i - 1] + q.distanceTo(prev)); prev = q; }
   const fAt = s => { let lo = 0, hi = N; while (hi - lo > 1) { const mid = (lo + hi) >> 1; tab[mid] < s ? lo = mid : hi = mid; } return p0 + (TAU - 2 * p0) * (lo + (s - tab[lo]) / (tab[hi] - tab[lo] || 1)) / N; };
   const X = new THREE.Vector3(1, 0, 0);
-  return { L: tab[N], frame(s) { const f = fAt(s), T = new THREE.Vector3(0, ry * cos(f), -rz * sin(f)).normalize(); return { pos: P(f), T, X, N: new THREE.Vector3().crossVectors(X, T) }; } };
+  return { L: tab[N], R: ry * ry / rz, frame(s) { const f = fAt(s), T = new THREE.Vector3(0, ry * cos(f), -rz * sin(f)).normalize(); return { pos: P(f), T, X, N: new THREE.Vector3().crossVectors(X, T) }; } };
 }
 export function along(loop, s, o) { const { pos, T, N, X } = loop.frame(s); o.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(X, T, N)); o.position.copy(pos); return o; }
 // make(i, n, k): k runs 0 at the case to 1 at the clasp
@@ -182,7 +185,23 @@ export function chain(loop, pitch, make, { start = 0, clasp = 0 } = {}) {
   for (let i = 0; i < n; i++) { const k = (i + .5) / n; g.add(along(loop, start + (i + .5) * p, make(i, n, k, p, 1)), along(loop, loop.L - start - (i + .5) * p, make(i, n, k, p, -1))); }
   return g;
 }
-export function clasp(loop, w, l, face, edge, d = 2.6) { const sag = l * l / 8 / 21.4, g = group(barrel(w, l, d, sag, .35, face, edge, 'y', 24)); for (const y of [-l * .3, l * .3]) g.add(at3(cbox(w - .5, .16, .1, .02, matte(0x0b0c0d, .9), matte(0x0b0c0d, .9)), 0, y, d / 2 - sag * .36 - .02)); return along(loop, loop.L / 2, g); }
+// the head of a pin or a screw in the flank of a link, at x = side × w
+export function pin(w, y = 0, z = 0, r = .42, slot = true) { return group(...[-1, 1].map(s => { const g = group(cyl(r + .1, .02, matte(0x0b0c0d, .9), 16), at3(cyl(r, .07, polish(), 16), 0, 0, .02)); if (slot) g.add(at3(mesh(new THREE.BoxGeometry(r * 1.7, r * .26, .04), matte(0x08090a, .8)), 0, 0, .05, .5 + y)); g.position.set(s * w, y, z); g.rotation.y = s * PI / 2; return g; })); }
+// A folding clasp: a cover in three parts cut to the curve of the wrist, engraved; two push-pieces on its flanks;
+// inside, two hinged blades of polished steel over a pearled plate.
+export function clasp(loop, w, l, face, edge, d = 2.6) {
+  const g = group(), R = loop.R, W = w / 2, hi = d / 2 + .1, dip = y => -y * y / 2 / R, F = matte(0x0b0c0d, .9);
+  const slab = (a, b, x, lo, up, c, f, e, u) => { const ys = [a, a + c, a + c + .01, ...range(a + c + .3, b - c - .3, 10), b - c - .01, b - c, b]; return loft(ys, y => { const z = dip(y), t = up - (y === a || y === b ? c : 0); return [[-x, lo + z], [x, lo + z], [x, t - c + z], [x - c, t + z], [-x + c, t + z], [-x, t - c + z], [-x, lo + z]]; }, [[0, 1, u], [1, 2, f], [2, 3, e], [3, 4, f], [4, 5, e], [5, 6, f]], { caps: e }); };
+  const L = l / 2, m = l * .21, P = polish();
+  g.add(slab(-L, -m - .07, W, hi - 1.15, hi, .24, face, edge, face), slab(m + .07, L, W, hi - 1.15, hi, .24, face, edge, face), slab(-m, m, W, hi - 1.15, hi + .06, .26, face, edge, face), slab(-L + .3, L - .3, W - .35, hi - 1.3, hi - .3, .02, F, F, pearled()));
+  for (const [a, b, x] of [[-L + .9, 1.2, w * .3], [-1.2, L - .9, w * .17]]) g.add(slab(a, b, x, hi - 2.15, hi - 1.55, .14, P, P, face));
+  for (const y of [-L + 1, L - 1]) { const h = cyl(.62, w * .62, P, 20); h.rotation.y = PI / 2; h.position.set(0, y, hi - 1.75 + dip(y)); g.add(h); }
+  for (const s of [-1, 1]) { const b = plate(rounded(.7, m * 1.1), 0, .5, [face, P], { bevel: .12, segs: 2 }); b.rotation.y = s * PI / 2; b.position.set(s * (W + .02), 0, hi - .56); g.add(b); }
+  const pw = min(w * .5, 7.4), ph = pw * .42, band = sheet(range(-ph / 2, ph / 2, 8).map(y => [[-pw / 2, y, hi + .072 + dip(y)], [pw / 2, y, hi + .072 + dip(y)]])); if (band.attributes.normal.getZ(0) < 0) flip(band);
+  band.setAttribute('uv', new THREE.Float32BufferAttribute(range(0, 1, 8).flatMap(v => [1, 1 - v, 0, 1 - v]), 2));
+  g.add(mesh(band, once('cut', () => { const c = canvas(512, 215), q = c.getContext('2d'); for (const [y, k] of [[3, 'rgba(255,255,255,.75)'], [0, '#26282c']]) word(q, 'عجمان', 256, 96 + y, `700 170px ${NASKH}`, k); return mat({ map: toTex(c), transparent: true, metalness: .7, roughness: .45, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 }); })));
+  return along(loop, loop.L / 2, g);
+}
 
 // a strap swept along the loop: padded, with a real section
 export function strap(loop, w0, w1, t, m, { from = 0, to = loop.L, steps = 200, pad = .8, thin = .72, len = 40 } = {}) {

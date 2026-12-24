@@ -100,7 +100,7 @@ MUSEUM_URL=http://127.0.0.1:3000 npm run test:rendered   # 192 real-browser chec
   own buttons, the tourbillon cage turns once a minute, the GMT hand and bezel read other cities, the date jumps at midnight, and
   every watch opens into its layers. The hands show Ajman's real time. The movements are illustrative and the page says so; the dials
   carry «عجمان», never a maker's name. The six thumbnails, the film and its poster are rendered from the same models:
-  after changing a model run `scripts/build-vitrine-media.mjs` (its head explains the three jobs).
+  after changing a model run `scripts/build-vitrine-media.mjs` (its head explains the jobs).
 - **The loupe and the lights** (`/vitrine/`, 23 Dec 2026): two round buttons above the zoom. The loupe redraws the watch under the glass
   (`magnify()`), moves by finger, mouse or arrow keys, and Escape puts it away. Lights out darkens the room and leaves only the
   luminous material (`userData.lume`, colour in `PIECES[].glow`). Only Chromalight's blue comes from its maker; every other glow
@@ -117,13 +117,19 @@ MUSEUM_URL=http://127.0.0.1:3000 npm run test:rendered   # 192 real-browser chec
   the page without it. One WebGL context is moved between stages, never duplicated.
 - **`.paper` keeps `opacity:.999`.** At exactly 1 the compositor paints a frozen black band behind
   the sticky bar. The gate checks it. The grain's strength lives in `grain.png`, not in CSS.
-- **The home page is his** (owner, 23 Dec 2026): his official portrait alone, then his life (`#life`), and only then the timepieces:
-  `#light` (three scenes, headed «ساعات سموّه»), `#today`, `#dialRoom`, `#hour`, `#rest`. Seven sections; the gate checks the order, refuses an
-  eighth, and refuses a watch inside the hero or his life. Every date on it is one the His Highness page carries with its source.
+- **The first page is his** (owner, 23 and 24 Dec 2026): his official portrait alone, his life (`#life`), and three of his timepieces (`#light`,
+  headed «ساعات سموّه») as the way on. Three sections; the gate refuses a fourth, and refuses a watch inside the hero or his life.
+- **The collection opens on a working watch** (`#living`, owner, 24 Dec 2026): the Royal Oak tourbillon of `/vitrine/` runs behind the title on
+  Ajman's time, and scrolling carries the visitor into its tourbillon. `dist/living.js` (≤ 3 KB) loads the 3D engine after the page, only with
+  WebGL2, motion and data allowed; everyone else keeps the still picture (`build-vitrine-media.mjs living`), which also returns if the graphics
+  are lost. It is the one picture there without him, by his order. Then the reel, `#today`, `#dialRoom`, `#hour`, the films, the grid and `#rest`.
+- **The home page's facts.** Every date on it is one the His Highness page carries with its source.
   No official photograph is used on both pages: the studio, Arabian and stallion pictures are on the home page, the rest on his.
 - **Retired Arabic** (owner, 23 Dec 2026): no «حكاية», «صناعة», «صنعة» or «حرفة» anywhere a visitor reads. The Watchmaking page is
-  «أسرار الساعة». `verify-language.mjs` refuses the old words, in the ledger too.
-- **The hour** (`dist/hour.js`, home page only, ≤ 7 KB gzip) strikes Ajman's real time as a minute repeater does: hours low,
+  «الساعات الراقية». `verify-language.mjs` refuses the old words, in the ledger too.
+- **The maisons' Arabic** (owner, 24 Dec 2026): describe as their own Arabic pages do: إبداعات الدار، التعقيدات الساعاتية، يزدان، تحتضن العلبة، عيار ذاتي/يدوي
+  التعبئة، احتياطي الطاقة، لمسات أخيرة يدوية، إصدار محدود. One word per part: عجلة التوازن، الإفلات، العروات، تاج التعبئة، زجاج الياقوت. The gate refuses the others.
+- **The hour** (`dist/hour.js`, collection page only, ≤ 7 KB gzip) strikes Ajman's real time as a minute repeater does: hours low,
   quarters in two notes, then the minutes after the quarter. The gongs are synthesised; no sound file, and nothing sounds
   before a visitor presses. Every strike also lights its place on the dial, so it can be read in silence.
 - **The light is the sun over Ajman.** `setLight()` in `app.js` works out the sun's true height and bearing on every page and sets

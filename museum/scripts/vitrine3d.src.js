@@ -34,10 +34,10 @@ function studio(renderer) {
     g.setAttribute('color', new THREE.Float32BufferAttribute(c, 3)); const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.DoubleSide })); m.position.set(x, y, z); m.lookAt(0, 0, 0); s.add(m);
   };
   box(60, 30, 0, 44, 16, 5.2, .18); box(12, 64, -42, 4, 16, 7, .2, [1, .985, .96]); box(12, 64, 42, 2, 10, 6, .2, [.96, .98, 1]);
-  box(80, 12, 0, -30, 34, 1.7); box(70, 40, 0, -48, 6, 1.15, .5); box(50, 16, 0, 18, -42, 4.5); box(12, 12, 24, 26, 36, 15, .5);
-  box(34, 46, -20, 14, 50, 2.1, .3); box(30, 40, 24, -4, 50, 1.25, .3); box(18, 18, 2, 34, 44, 3.2, .3);
+  box(80, 12, 0, -30, 34, 1.7); box(70, 40, 0, -48, 6, 1.15, .5); box(50, 16, 0, 18, -42, 4.5); box(10, 10, 24, 26, 36, 7.5, .3);
+  box(34, 46, -20, 14, 50, 2.1, .3); box(30, 40, 24, -4, 50, 1.25, .3); box(18, 18, 2, 34, 44, 2.4, .2);
   const flag = (w, h, x, y, z) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: 0x020202, side: THREE.DoubleSide })); m.position.set(x, y, z); m.lookAt(0, 0, 0); s.add(m); };
-  flag(12, 60, -31, 0, 27); flag(12, 60, 33, 0, 22); flag(60, 7, 0, 30, 33); flag(50, 9, 0, -21, 42);
+  flag(8, 60, -31, 0, 27); flag(8, 60, 33, 0, 22); flag(60, 7, 0, 30, 33); flag(50, 9, 0, -21, 42);
   const pm = new THREE.PMREMGenerator(renderer), env = pm.fromScene(s, .008).texture; pm.dispose(); s.traverse(o => { o.geometry && o.geometry.dispose(); o.material && o.material.dispose(); });
   return env;
 }
@@ -134,6 +134,7 @@ export function mount(stage, { background = 0xf4f2ee, onReady, onSelect, onFrame
     if (night !== nightGoal) { night += Math.sign(nightGoal - night) * Math.min(Math.abs(nightGoal - night), dt * 1.05); dusk(); moving = true; }
     if (light.distanceToSquared(lightGoal) > 1e-6) { light.lerp(lightGoal, 1 - Math.exp(-dt * 6)); moving = true; }
     if (lean.distanceToSquared(leanGoal) > 1e-7) { lean.lerp(leanGoal, 1 - Math.exp(-dt * 9)); moving = true; }
+    if (swing) { const p = swing(clock); q.setFromEuler(leanE.set(p[0], p[1], p[2])); zoom = zoomGoal = p[3]; focus.set(...p[4]); focusGoal.copy(focus); shift.y = p[5] || 0; moving = true; }
     if (dragging) moving = true;
     const manual = window.__vitrineManualClock, breathing = alive() && !manual; let changed = false, shading = false;
     if (current && current.shade) { // some twenty frames' work, and lighter still under a visitor's hand
@@ -145,7 +146,7 @@ export function mount(stage, { background = 0xf4f2ee, onReady, onSelect, onFrame
       if (avg > 21) { live = Math.max(1, live * .88); avg = 14; good = 0; } else if (avg < 17.5 && ++good > 90 && live < top) { live = Math.min(top, live + .25); good = 0; }
       setRatio(live);
     } else if (ratio < Math.min(top, cap) - .01) { setRatio(top); changed = true; }
-    if (moving || changed) draw();
+    if ((moving || changed) && !(quiet && shading)) draw(); // behind a still picture, prepare first and draw after
     if (moving || breathing || shading) raf = requestAnimationFrame(frame); else if (!reduced && !manual && current) wait();
   }
   let timer = 0; // between two beats of a still watch the phone sleeps
@@ -212,6 +213,8 @@ export function mount(stage, { background = 0xf4f2ee, onReady, onSelect, onFrame
     const f = THREE.MathUtils.degToRad(camera.fov) / 2, fh = Math.atan(Math.tan(f) * Math.min(1, camera.aspect)); holder.quaternion.setFromEuler(new THREE.Euler(-.05, -.2, 0)); camera.position.set(0, 0, b.radius / Math.sin(fh) * .9); camera.lookAt(0, 0, 0); renderer.render(scene, camera);
     const c = canvas(tw * 2, th * 2); c.getContext('2d').drawImage(renderer.domElement, 0, 0); holder.remove(b.group); scene.background = bg; cast.visible = true; current = was; return c.toDataURL('image/webp', .92);
   }
+  // a watch left running behind words: fn(seconds) says where it stands, [x, y, z, zoom, at, shift up]
+  let swing = null, quiet = false;
   function restoreView() { holder.remove(...holder.children); if (current) holder.add(current.group); ratio = 0; resize(); }
 
   const ro = new ResizeObserver(resize); ro.observe(stage);
@@ -235,6 +238,8 @@ export function mount(stage, { background = 0xf4f2ee, onReady, onSelect, onFrame
     realTime() { fast = null; step = -1; setTime(); draw(); dirty(); },
     tickAt(t, ms) { if (current) { if (ms != null && current.time) current.time(ajman(ms), ms); current.run && current.run(t); } draw(); },
     pose(x, y, z = 0, zm = 1, at, o = 0) { homing = null; vel.set(0, 0); q.setFromEuler(new THREE.Euler(x, y, z)); zoom = zoomGoal = zm; open = openGoal = o; focus.set(...(at || [0, 0, 0])); focusGoal.copy(focus); draw(); },
+    set quiet(on) { quiet = on; dirty(); },
+    swing(fn) { swing = fn; homing = null; dirty(); },
     aim(x, y) { shift.set(x, y, 0); draw(); },
     dispose() { disposed = true; cancelAnimationFrame(raf); clearTimeout(timer); ro.disconnect(); io.disconnect(); for (const b of cache.values()) b.group.traverse(o => o.geometry && o.geometry.dispose()); dropMaterials(); scene.environment.dispose(); for (const b of cache.values()) b.shade && b.shade.dispose(); renderer.dispose(); canvasEl.remove(); halo.remove(); }
   };
