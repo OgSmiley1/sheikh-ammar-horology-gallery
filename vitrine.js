@@ -13,7 +13,7 @@ const THUMBS = { 'royal-oak-tourbillon': '/sheikh-ammar-horology-gallery/assets/
 const SPECS = {
   'royal-oak-tourbillon': {
     size: ['41 مم', '41 mm'], material: ['تيتانيوم', 'Titanium'],
-    dial: ['ميناء بلون السلمون مزيّن بنقش غيوشيه على هيئة شبكة متدرّجة. أرقام عربية مشرقية مثبتة. عقربا ساعات ودقائق مصقولان. فتحة عند موضع الساعة 6 تكشف التوربيون.', 'Salmon dial with a graduated grid guilloché. Applied Eastern Arabic numerals. Polished hour and minute hands. An aperture at 6 o’clock reveals the tourbillon.'],
+    dial: ['ميناء بلون السلمون يزدان بنقش غيوشيه على هيئة شبكة متدرّجة. أرقام عربية مشرقية مثبّتة. عقربا ساعات ودقائق مصقولان. فتحة عند موضع الساعة 6 تكشف عن التوربيون.', 'Salmon dial with a graduated grid guilloché. Applied Eastern Arabic numerals. Polished hour and minute hands. An aperture at 6 o’clock reveals the tourbillon.'],
     functions: ['ساعات، دقائق، توربيون', 'Hours, minutes, tourbillon'],
     bracelet: ['سوار مدمج من التيتانيوم', 'Integrated titanium bracelet'] },
   nautilus: {
@@ -31,7 +31,7 @@ const SPECS = {
     dial: ['ميناء أسود لامع. إطار دوّار بحلقة خزفية حمراء وزرقاء مدرّجة على 24 ساعة. عقرب توقيت ثانٍ باللون الأحمر. فتحة للتاريخ عند موضع الساعة 3.', 'Glossy black dial. Rotatable bezel with a red-and-blue 24-hour ceramic insert. Red second-time-zone hand. Date aperture at 3 o’clock.'],
     functions: ['ساعات، دقائق، ثوانٍ، تاريخ، توقيت ثانٍ', 'Hours, minutes, seconds, date, second time zone'], bracelet: ['سوار «جوبيلي»', 'Jubilee bracelet'] },
   'rm-67-02': {
-    dial: ['علبة على شكل برميل. حركة هيكلية مفرّغة ظاهرة عبر الكريستال السافيري.', 'Tonneau case. Skeletonised movement visible through the sapphire crystal.'],
+    dial: ['علبة على شكل برميل. حركة مفرّغة تنكشف تحت زجاج الياقوت.', 'Tonneau case. Skeletonised movement visible through the sapphire crystal.'],
     functions: ['ساعات، دقائق', 'Hours, minutes'], bracelet: ['حزام نسيجي مرن', 'Elastic textile strap'] }
 };
 // what the dark shows. Only Rolex's own description of Chromalight names its colour; the others are marked approximate.

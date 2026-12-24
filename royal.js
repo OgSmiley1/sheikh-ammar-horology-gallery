@@ -205,7 +205,7 @@ void main(){
         .fromTo($$('.hero-copy .label, .hero-copy .role, .hero-copy .standfirst, .hero-ways'), { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 1.1, stagger: .12 }, .55)
         .add(() => { heroTitle.classList.remove('splitting'); gsap.set(words, { clearProps: 'all' }); });
     };
-    if ($('#veil') && !$('#veil').hidden && root.dataset.veil !== 'lifted') {
+    if (heroTitle && $('#veil') && !$('#veil').hidden && root.dataset.veil !== 'lifted') {
       // the hero waits under the veil, already in its opening pose
       if (heroTitle) { gsap.set(splitWords(heroTitle), { yPercent: 105, opacity: 0 }); heroTitle.classList.add('splitting'); }
       if (ring) gsap.set(ring, { strokeDashoffset: 1 });

@@ -141,7 +141,7 @@ function syncMenuLabel() {
   if (btn) btn.setAttribute('aria-label', t(btn.getAttribute('aria-expanded') === 'true' ? 'close' : 'open'));
 }
 function initMasthead() {
-  const head = $('#masthead'), hero = $('.hero');
+  const head = $('#masthead'), hero = $('.hero, .living');
   if (!head || !hero || !('IntersectionObserver' in window)) { head?.classList.remove('over'); return; }
   new IntersectionObserver(([e]) => head.classList.toggle('over', e.isIntersecting), { rootMargin: '-72px 0px 0px 0px' }).observe(hero);
 }
@@ -461,10 +461,10 @@ function initDetail() {
 const FRAMES = [
   { img: '/sheikh-ammar-horology-gallery/images/sheikh/sheikh-portrait-1.webp', ar: 'من عجمان، كانت البداية.', en: 'It begins in Ajman.' },
   { slug: 'rolex-daytona-6263-quraysh-hawk', ar: 'صقر قريش على ميناء دايتونا — أثرٌ من التاريخ على المعصم.', en: 'The Hawk of Quraysh on a Daytona dial — history, worn on the wrist.' },
-  { slug: 'fp-journe-tourbillon-souverain', ar: 'توربيونٌ يدور على مرأى العين، إلى جانب ميناءٍ من اليشم.', en: 'A tourbillon turning in plain sight beside a jade dial.' },
+  { slug: 'fp-journe-tourbillon-souverain', ar: 'توربيونٌ يدور أمام العين، إلى جانب ميناءٍ من اليشم الأخضر.', en: 'A tourbillon turning in plain sight beside a jade dial.' },
   { slug: 'patek-philippe-perpetual-calendar-5270p-green', ar: 'تقويمٌ دائم وكرونوغراف، في أخضرٍ عميق.', en: 'A perpetual calendar and chronograph, in deep green.' },
   { slug: 'audemars-piguet-royal-oak-flying-tourbillon-salmon-26530ti', ar: 'رويال أوك بتوربيون طائر، على ميناءٍ بلون السلمون.', en: 'A Royal Oak flying tourbillon on a salmon dial.' },
-  { slug: 'rolex-6100-chinese-dragon-cloisonne', ar: 'تنّينٌ من المينا المقصوصة (كلوازونيه) — من أندر ما صنعت رولكس.', en: 'A dragon in cloisonné enamel — among the rarest Rolex ever made.' },
+  { slug: 'rolex-6100-chinese-dragon-cloisonne', ar: 'تنّينٌ من المينا المقصوصة (كلوازونيه) — من أندر إبداعات رولكس.', en: 'A dragon in cloisonné enamel — among the rarest Rolex ever made.' },
   { img: '/sheikh-ammar-horology-gallery/images/sheikh-examining-watches.webp', ar: 'الوقتُ يمضي، والأثرُ يبقى.', en: 'Time passes. What we leave in it remains.' }
 ];
 const screen = { i: 0, playing: false, timer: null };
@@ -538,10 +538,10 @@ function initScreen() {
 const REEL_FRAMES = [
   { slug: 'rolex-daytona-6263-quraysh-hawk', ar: 'قطعةٌ يتحدّث عنها هواة الساعات حيث اجتمعوا — صقر قريش، نادرًا ما يُرى خارج صالات المزادات.', en: 'A piece collectors speak of wherever they gather — the Hawk of Quraysh, rarely seen outside an auction room.' },
   { slug: 'fp-journe-chronometre-a-resonance-platinum-grey', ar: 'من الساعات التي يعرفها الهواة بالاسم قبل أن يروها — والآن، على معصم سموّه.', en: 'A watch connoisseurs know by name before they ever see one — and here, on His Highness’s wrist.' },
-  { slug: 'richard-mille-rm-68-01-tourbillon-cyril-kongo', ar: 'عملٌ فنيٌّ بقدر ما هو آلة: كلّ لونٍ فيه وُضع باليد.', en: 'As much artwork as mechanism: every colour in it was laid by hand.' },
+  { slug: 'richard-mille-rm-68-01-tourbillon-cyril-kongo', ar: 'عملٌ فنيّ بقدر ما هو تحفةٌ ساعاتية: كلّ لونٍ فيه وُضع يدوياً.', en: 'As much artwork as mechanism: every colour in it was laid by hand.' },
   { slug: 'audemars-piguet-royal-oak-flying-tourbillon-salmon-26530ti', ar: 'توربيونٌ طائر يتابعه الهواة بإعجاب — واحدةٌ من قِلّة حول العالم.', en: 'A flying tourbillon collectors follow with real admiration — one of very few in the world.' },
   { slug: 'fp-journe-chronographe-fb', ar: 'إضافةٌ حديثة إلى المجموعة، توثّق ذائقةً لا تتوقف عن الاكتشاف.', en: 'A recent addition to the collection — proof that this eye for craft never stops looking.' },
-  { slug: 'rolex-6100-chinese-dragon-cloisonne', ar: 'من أندر ما صنعت رولكس على الإطلاق — قطعةٌ يحلم بها كثيرون، وامتلكها القليل.', en: 'Among the rarest pieces Rolex ever made — a piece many dream of, and very few have owned.' }
+  { slug: 'rolex-6100-chinese-dragon-cloisonne', ar: 'من أندر إبداعات رولكس على الإطلاق — قطعةٌ يحلم بها كثيرون، وامتلكها القليل.', en: 'Among the rarest pieces Rolex ever made — a piece many dream of, and very few have owned.' }
 ];
 const reel = { i: 0, timer: null };
 function showReelFrame(i) {
@@ -584,10 +584,10 @@ const WATCH_PARTS = {
   dial: { fr: 'Cadran', ar: 'مينا «غران فو» تُصهر في الفرن، وكلوازونيه تُرسم بأسلاك الذهب، وحجرٌ ونيزكٌ يُشقّان رقائق دقيقة.', en: 'Grand feu enamel fired in the kiln, cloisonné drawn in gold wire, stone and meteorite sliced to wafers.', in: has(/enamel|cloisonn|jade|meteorite|vantablack|coral|horse/i) },
   hands: { fr: 'Aiguilles', ar: 'تُصقل العقارب يدوياً، أو تُزرَّق بالحرارة حتى تبلغ لون الفولاذ الأزرق العميق.', en: 'Hands are polished by hand, or heat-blued until the steel turns a deep blue.', in: has(/jumping|inerte|finger|FFC/i) },
   strap: { fr: 'Bracelet', ar: 'يُختار الجلد قطعةً قطعة، وتُرتَّب حراشفه من المربّعة في الوسط إلى الدقيقة عند الحافّة.', en: 'The skin is chosen piece by piece, its scales running from square at the centre to fine at the edge.', in: has(/strap/i) },
-  lugs: { fr: 'Cornes', ar: 'تُنحت كلّ قرنٍ على حدة، ثم تُصقل حتى تنساب مع خطّ العلبة.', en: 'Each lug is sculpted on its own, then polished until it flows into the line of the case.', in: has(/calatrava|souverain/i) },
+  lugs: { fr: 'Cornes', ar: 'تُنحت كلّ عروةٍ على حدة، ثم تُصقل حتى تنساب مع خطّ العلبة.', en: 'Each lug is sculpted on its own, then polished until it flows into the line of the case.', in: has(/calatrava|souverain/i) },
   crown: { fr: 'Couronne', ar: 'يُخرَط التاج بأخاديد دقيقة تسهّل الإمساك به، ويُرصَّع أحياناً بحجرٍ كريم كالذي تراه هنا.', en: 'The crown is fluted for grip, and sometimes set with a stone, as it is here.', in: has(/hand-wound|manual/i) },
   pushers: { fr: 'Poussoirs', ar: 'تُضبط الأزرار بدقّة حتى تعطي نقرةً واحدة واضحة تحت الإصبع.', en: 'Pushers are adjusted until each gives one clean, decisive click under the finger.', in: has(/monopusher|split-seconds|rattrapante/i) },
-  moon: { fr: 'Phases de lune', ar: 'سماءٌ زرقاء مرصّعة بالنجوم، وقمران من ذهب على قرصٍ واحد يتناوبان الظهور.', en: 'A blue sky scattered with stars, and two gold moons on one disc that take turns to appear.', in: essay('moon-phase') },
+  moon: { fr: 'Phases de lune', ar: 'سماءٌ زرقاء تتلألأ نجومها، وقمران من الذهب على قرصٍ واحد يتناوبان الظهور.', en: 'A blue sky scattered with stars, and two gold moons on one disc that take turns to appear.', in: essay('moon-phase') },
   counters: { fr: 'Compteur de chronographe', ar: 'يُخرَط الميناء الصغير حلقاتٍ دقيقة متتالية، فيفترق ضوؤه عن ضوء الميناء الكبير.', en: 'The small dial is turned in fine rings, so that it catches the light differently from the large one.', in: essay('chronograph') },
   calibre: { fr: 'Calibre et rouage', ar: 'تُزيَّن الصفيحة بنقش «بيرلاج» الدائري، وتُشطف حواف العجلات يدوياً (أنغلاج) وتُلمَّع.', en: 'The mainplate is decorated with perlage; wheel edges are bevelled by hand (anglage) and polished.', in: w => essay('minute-repeater')(w) || essay('perpetual-calendar')(w) || essay('rattrapante')(w) },
   escapement: { fr: 'Échappement à ancre suisse', ar: 'شوكةٌ فولاذية مصقولة يدوياً، بحجرين من الياقوت الأحمر الصناعي يقلّلان الاحتكاك.', en: 'A hand-polished steel lever, with two synthetic ruby pallets to reduce friction.', in: has(/résonance|resonance|lederer|central impulse|CIC/i) },
@@ -725,8 +725,8 @@ function renderHotspotNumbers() {
 const CROWNS = [
   { slug: 'rolex-6100-chinese-dragon-cloisonne', ar: 'ندرة البقاء', en: 'The rarity of survival' },
   { slug: 'rolex-daytona-6263-quraysh-hawk', ar: 'ندرة الرمز', en: 'The rarity of an emblem' },
-  { slug: 'audemars-piguet-royal-oak-flying-tourbillon-salmon-26530ti', ar: 'ندرة الآلية', en: 'The rarity of a mechanism' },
-  { slug: 'fp-journe-tourbillon-souverain-red-dial', ar: 'ندرة اليد', en: 'The rarity of a hand' },
+  { slug: 'audemars-piguet-royal-oak-flying-tourbillon-salmon-26530ti', ar: 'ندرة التعقيد', en: 'The rarity of a mechanism' },
+  { slug: 'fp-journe-tourbillon-souverain-red-dial', ar: 'ندرة اللمسة اليدوية', en: 'The rarity of a hand' },
   { slug: 'richard-mille-rm-68-01-tourbillon-cyril-kongo', ar: 'ندرة الفن', en: 'The rarity of art' },
   { slug: 'patek-philippe-nautilus-5711-1300a-olive-green', ar: 'ندرة الخاتمة', en: 'The rarity of an ending' }
 ];
