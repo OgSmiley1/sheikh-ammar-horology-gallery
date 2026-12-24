@@ -78,7 +78,7 @@ export async function build(stage, { items, portrait, crop = [.5, .5], reduced =
 
   { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'), r = g.createRadialGradient(64, 64, 20, 64, 64, 64); r.addColorStop(0, '#fffaf0'); r.addColorStop(1, '#ffeccb'); g.fillStyle = r; g.fillRect(0, 0, 128, 128); const o = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c), toneMapped: false })); o.material.map.colorSpace = THREE.SRGBColorSpace; o.rotation.x = PI / 2; o.position.y = OCULUS; real.add(o); } // daylight
   // ——— the watch under the dome: it reflects this very room, and keeps Ajman's time
-  const Z = .061, HANG = 4.8, hang = new THREE.Group(), key = new THREE.DirectionalLight(0xfff6ea, 1.7); key.position.set(2, 12, 7); scene.add(key); { const front = new THREE.DirectionalLight(0xeef3ff, 2.6); front.position.set(-3.2, 3.4, 9); scene.add(front); } hang.position.y = HANG; hang.rotation.order = 'YXZ'; hang.rotation.x = .5; hang.scale.setScalar(Z); scene.add(hang); let watch = null;
+  const Z = .061, HANG = 5.3, hang = new THREE.Group(), key = new THREE.DirectionalLight(0xfff6ea, 1.7); key.position.set(2, 12, 7); scene.add(key); { const front = new THREE.DirectionalLight(0xeef3ff, 2.6); front.position.set(-3.2, 3.4, 9); scene.add(front); } hang.position.y = HANG; hang.rotation.order = 'YXZ'; hang.rotation.x = .5; hang.scale.setScalar(Z); scene.add(hang); let watch = null;
   function hangWatch() {
     // the room is photographed from where the watch hangs, with its lamps at their true strength, and becomes what the steel reflects
     const s = new THREE.Scene(), glow = (g, k, x, y, z, rx = 0) => { const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: new THREE.Color(k, k * .975, k * .94), side: THREE.DoubleSide, toneMapped: false })); m.position.set(x, y, z); m.rotation.x = rx; s.add(m); return m; };
@@ -100,7 +100,7 @@ export async function build(stage, { items, portrait, crop = [.5, .5], reduced =
   const pos = new THREE.Vector3(0, EYE, DOORZ + 5), view = { yaw: 0, pitch: .07 }, look = { yaw: 0, pitch: 0 }, vel = { f: 0, yaw: 0, pitch: 0 }; let w = 1, h = 1, tall = false, moving = null, here = null, at = -1, playing = false, wait = 0, clock = 0, veil = 0;
   const tanV = () => Math.tan(camera.fov * PI / 360);
   function stand(s) {                    // where to stand for a stop: x, z, yaw, pitch, eye height
-    if (s.kind === 'watch') { const d = clamp(1.5 / (tanV() * min(1, camera.aspect)), 4.7, 6.2); return { x: 0, z: d, yaw: 0, pitch: atan2(HANG - EYE, d) + (tall ? .04 : .05), y: EYE }; }
+    if (s.kind === 'watch') { const d = clamp(1.3 / (tanV() * min(1, camera.aspect)), 4.7, 6.2); return { x: 0, z: d, yaw: 0, pitch: max(atan2(HANG - EYE, d) + .04, atan2(PORT[2] + PORT[1] + .16 - EYE, d - start) + camera.fov * PI / 360), y: EYE }; } // his portrait stays out of the frame here, so that no words cross it
     if (s.kind === 'portrait') { const d = clamp(1.36 / (tanV() * min(.86, camera.aspect)), 2.6, 5.2); return { x: 0, z: start + d, yaw: 0, pitch: atan2(PORT[2] - (tall ? .34 : .42) - EYE, d), y: EYE }; }
     const d = clamp(max(1.07 / (tanV() * camera.aspect), 1.36 / tanV()), 2.2, 5.4), [x, z] = world(s.wing, s.s * (PICX - d), s.z); return { x, z, yaw: s.wing.a - s.s * PI / 2, pitch: atan2(PICY - (tall ? .42 : .30) - EYE, d), y: EYE };
   }
@@ -156,7 +156,7 @@ export async function build(stage, { items, portrait, crop = [.5, .5], reduced =
 
   // ——— every frame
   const cap = PHONE ? 2.4e6 : 5.2e6; let ratio = 1, slow = 0, raf = 0, last = 0, dead = false, lastPics = 0;
-  function resize() { const r = stage.getBoundingClientRect(); if (!r.width) return; w = r.width; h = r.height; tall = w < h; camera.aspect = w / h; camera.fov = tall ? 62 : 50; camera.updateProjectionMatrix(); ratio = min(devicePixelRatio || 1, PHONE ? 2.2 : 2, Math.sqrt(cap / (w * h))); renderer.setPixelRatio(ratio); renderer.setSize(w, h, false); if (here && !moving) { const t = stand(here); pos.set(t.x, t.y, t.z); view.yaw = t.yaw; view.pitch = t.pitch; } wake(); }
+  function resize() { const r = stage.getBoundingClientRect(); if (!r.width) return; w = r.width; h = r.height; tall = w < h; camera.aspect = w / h; camera.fov = tall ? 62 : 50; camera.updateProjectionMatrix(); ratio = min(devicePixelRatio || 1, PHONE ? 2.2 : 2, Math.sqrt(cap / (w * h))); renderer.setPixelRatio(ratio); renderer.setSize(w, h, false); if (here && !moving) { const t = stand(here); pos.set(t.x, t.y, t.z); view.yaw = t.yaw; view.pitch = t.pitch; } if (raf) draw(); wake(); }
   function see() { // only the rooms that can be seen are drawn
     const p = place(pos), y = view.yaw + look.yaw; for (const g of wings) { const open = abs(turnTo(0, g.a - y)) < 1.25 + (tall ? 0 : .25); const on = p.room ? p.room === g : inside || ajar > 0 ? open : false; g.g[0].visible = g.g[1].visible = on; }
     hang.visible = beam.visible = !p.room || cos(y - p.room.a) < .3; real.children[0].visible = true;
@@ -176,7 +176,9 @@ export async function build(stage, { items, portrait, crop = [.5, .5], reduced =
     }
     if (watch) { if (!reduced) { watch.run && watch.run(clock); hang.rotation.y = .5 * sin(clock * .16); hang.position.y = HANG + .03 * sin(clock * .5); } const t = Date.now(); watch.time && watch.time(ajman(t), t); if (watch.shade && watch.shade.next(4)) watch.shade = null; }
     dust.t.value = clock; if (now - lastPics > 250) { lastPics = now; pictures(); } for (const s of stops) if (s.on != null && s.on < 1) { s.on = min(1, s.on + dt * 1.6); s.m.color.copy(dim).lerp(lit, smooth(s.on)); }
-    draw(); if (gap > 42 && gap < 400) slow++; else slow = max(0, slow - .5); if (slow > 24 && ratio > 1) { ratio = max(1, ratio * .82); renderer.setPixelRatio(ratio); renderer.setSize(w, h, false); slow = 0; }
+    // a slower device gets fewer pixels, never a missed step; the size changes before the drawing, for changing it wipes the picture
+    if (gap > 42 && gap < 400) slow++; else slow = max(0, slow - .5); if (slow > 24 && ratio > 1) { ratio = max(1, ratio * .82); renderer.setPixelRatio(ratio); renderer.setSize(w, h, false); slow = 0; }
+    draw();
     wake();
   }
   function wake() { if (!raf && !dead && !document.hidden) { if (!last) last = performance.now(); raf = requestAnimationFrame(frame); } }
