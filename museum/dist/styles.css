@@ -843,6 +843,10 @@ picture{display:contents}
 .v-caption > *{pointer-events:auto}
 .v-caption .label{margin:0 0 .5rem}
 .v-maison{margin:0;font:500 .78rem/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--bronze)}
+/* close to, nothing is written over the watch: the words and the row of watches leave, and come back with the wider view */
+.v-rail,.v-maison,.v-title,.v-ref,.v-worn,.v-record{transition:opacity .3s var(--ease-entry),visibility .3s}
+.v-stage.is-near ~ .v-rail,.v-stage.is-near ~ .v-caption :is(.v-maison,.v-title,.v-ref,.v-worn,.v-record){opacity:0;visibility:hidden}
+.v-stage.is-near ~ .v-caption .v-how{background:rgba(246,243,238,.94);color:#17181a;border-color:transparent}
 .v-title{margin:.15rem 0 .35rem;font:400 clamp(1.7rem,3.2vw,2.8rem)/1.08 var(--serif);color:var(--ink)}
 .v-ref{margin:0 0 1rem;font:400 .85rem/1.5 var(--sans);color:var(--ink-2)}
 .v-worn{display:flex;align-items:center;gap:.75rem;margin:0 0 .9rem}

@@ -95,7 +95,7 @@ export function mount(stage, { background = 0xf4f2ee, onReady, onSelect, onFrame
     ctx.drawImage(canvasEl, 0, canvasEl.height - D, D, D, 0, 0, ctx.canvas.width, ctx.canvas.height); renderer.setScissorTest(false); renderer.setViewport(0, 0, w, h); aside();
   }
 
-  let dist = 120, zoom = 1, zoomGoal = 1, open = 0, openGoal = 0;
+  let dist = 120, zoom = 1, zoomGoal = 1, open = 0, openGoal = 0, near = false;
   const ZMIN = .13, ZMAX = 1.7;
   function fit() { const f = THREE.MathUtils.degToRad(camera.fov) / 2, fh = Math.atan(Math.tan(f) * Math.min(1, camera.aspect)); dist = radius / Math.sin(fh) * 1.02; }
   const HOME = new THREE.Quaternion().setFromEuler(new THREE.Euler(-.1, -.34, 0)), q = HOME.clone(), vel = new THREE.Vector2(), tmpQ = new THREE.Quaternion(), X = new THREE.Vector3(1, 0, 0), Y = new THREE.Vector3(0, 1, 0);
@@ -127,6 +127,7 @@ export function mount(stage, { background = 0xf4f2ee, onReady, onSelect, onFrame
     const gap = now - last, dt = Math.min(.1, gap / 1000); last = now; raf = 0; if (disposed || !seen) return; let moving = false;
     if (!dragging && vel.lengthSq() > 1e-6) { turn(vel.x * dt, vel.y * dt); vel.multiplyScalar(Math.exp(-dt * 3.2)); moving = vel.lengthSq() > 1e-5; if (!moving) vel.set(0, 0); }
     if (Math.abs(zoomGoal - zoom) > 1e-4) { zoom += (zoomGoal - zoom) * (1 - Math.exp(-dt * 5)); moving = true; } else zoom = zoomGoal;
+    if (near !== zoom < .74) stage.classList.toggle('is-near', near = zoom < .74); // close to, the page's words step aside for the watch
     if (focus.distanceToSquared(focusGoal) > 1e-5) { focus.lerp(focusGoal, 1 - Math.exp(-dt * 5)); moving = true; } else focus.copy(focusGoal);
     if (Math.abs(openGoal - open) > 1e-3) { open += Math.sign(openGoal - open) * Math.min(Math.abs(openGoal - open), dt * .62); moving = true; } else open = openGoal;
     if (homing) { homing.t = Math.min(1, homing.t + dt / homing.d); q.slerpQuaternions(homing.from, homing.to, 1 - (1 - homing.t) ** 3); if (homing.t < 1) moving = true; else homing = null; }

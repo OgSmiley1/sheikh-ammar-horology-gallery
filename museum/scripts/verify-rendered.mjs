@@ -136,6 +136,9 @@ try {
    if(route==='/vitrine/'&&[390,1440].includes(width)){
     // the lessons: every step of the open watch fits its panel, then the chronograph is worked as a visitor would
     await page.locator('#vStage.is-ready').waitFor({timeout:60000});
+    // close to, no words are written over the watch; the wider view brings them back
+    const words=v=>page.waitForFunction(v=>['.v-title','.v-ref','.v-rail','.v-record'].every(q=>getComputedStyle(document.querySelector(q)).visibility===v),v,{timeout:20000});
+    await page.evaluate(()=>window.__vitrine.zoomBy(.3));await words('hidden');await page.evaluate(()=>window.__vitrine.home());await words('visible');
     const pick=k=>page.locator(`#vRail button:has(img[src*="/${k}.webp"])`).evaluate(e=>e.click());
     await pick('paul-newman');await page.waitForFunction(()=>window.__vitrine?.model.do);
     await page.locator('#vHow').evaluate(e=>e.click());
