@@ -166,7 +166,7 @@ export async function build(stage, { items, portrait, crop = [.5, .5], reduced =
   }
   function frame(now) {
     raf = 0; if (dead) return; const gap = now - last, dt = min(.05, gap / 1000); last = now; clock += dt;
-    if (entering) walkIn(dt); else if (moving) {
+    if (entering) walkIn(min(.25, gap / 1000)); /* on a slow device the doors skip frames, never time */ else if (moving) {
       const m = moving; m.t = min(1, m.t + dt / m.d); const k = m.near ? smooth(m.t) : m.t * m.t * m.t * (m.t * (m.t * 6 - 15) + 10), [x, z] = m.c.at(k); const [ax, az] = m.c.at(min(1, k + .06)); pos.x = x; pos.z = z; pos.y = EYE + (m.near ? 0 : sin(m.t * m.c.len * 4.1) * .006 * sin(m.t * PI));
       if (m.near) { view.yaw = mix(m.y0, turnTo(m.y0, m.to.yaw), k); } else { if (hypot(ax - x, az - z) > .02) m.dir = atan2(-(ax - x), -(az - z)); const a = turnTo(m.y0, m.dir ?? m.y0), one = mix(m.y0, a, step(0, .3, m.t)); view.yaw = mix(one, turnTo(one, m.to.yaw), step(.5, .97, m.t)); } view.pitch = mix(m.p0, m.to.pitch, m.near ? k : step(.45, 1, m.t)) * 1; if (m.t === 1) arrive(m.s);
     } else {
