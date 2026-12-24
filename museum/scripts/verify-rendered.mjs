@@ -163,6 +163,7 @@ try {
     const place=()=>page.locator('#vLens').evaluate(e=>e.style.transform),was=await place();await page.locator('#vLens').focus();await page.keyboard.press('ArrowDown');assert.notEqual(await place(),was,'the loupe moves by keyboard');
     await page.keyboard.press('Escape');assert.ok(await page.locator('#vLens').isHidden(),'Escape puts the loupe away');
     await page.locator('#vNight').evaluate(e=>e.click());await page.waitForFunction(()=>window.__vitrine.night===1,null,{timeout:30000});
+    await page.waitForFunction(()=>{const v=getComputedStyle(document.querySelector('#vitrine')).backgroundColor.match(/\d+/g);return Math.max(...v.map(Number))<40},null,{timeout:10000}); // the room itself has gone dark, not only the watch
     const faint=await page.locator('#vitrine').evaluate(e=>{const L=s=>{const v=s.match(/[\d.]+/g).slice(0,3).map(x=>{x/=255;return x<=.03928?x/12.92:((x+.055)/1.055)**2.4});return .2126*v[0]+.7152*v[1]+.0722*v[2]},bg=L(getComputedStyle(e).backgroundColor);return['#vMaison','#vTitle','#vRef','#vGlow','.v-worn figcaption','#vRecord'].filter(q=>{const a=L(getComputedStyle(document.querySelector(q)).color);return (Math.max(a,bg)+.05)/(Math.min(a,bg)+.05)<7})});
     assert.deepEqual(faint,[],'every word holds AAA with the lights out');assert.ok((await page.locator('#vGlow').innerText()).length>10,'the dark is explained');
     await page.locator('#vNight').evaluate(e=>e.click());await page.waitForFunction(()=>window.__vitrine.night===0,null,{timeout:30000});
