@@ -74,7 +74,7 @@ const local = (w, k) => w[k + (state.ar ? 'Ar' : 'En')] || w[k] || '';
 const indic = v => String(v).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
 // Arabic-Indic numerals for Arabic text, but a calibre or reference code (CH 29-535 PS Q,
 // 240 Q, RMAC4) stays exactly as the maison writes it, isolated left-to-right.
-const indicText = v => String(v).replace(/[A-Z0-9][A-Z0-9./ -]*[A-Z0-9]|[0-9]/g, m => /[A-Z]/.test(m) ? `\u2066${m}\u2069` : indic(m.replace(/(\d)\.(\d)/g, '$1٫$2')));
+const indicText = v => String(v).replace(/[A-Z0-9][A-Z0-9./ -]*[A-Z0-9]|[0-9]/g, (m, i, s) => /[A-Z]/.test(m) || (/^\d{3,4}([.-]\d)?$/.test(m) && /عيار( رولكس)? $/.test(s.slice(0, i))) ? `\u2066${m}\u2069` : indic(m.replace(/(\d)\.(\d)/g, '$1٫$2')));
 
 const maisonAr = {
   'Patek Philippe': 'باتيك فيليب', 'Audemars Piguet': 'أوديمار بيغيه', 'Rolex': 'رولكس',
@@ -578,7 +578,7 @@ const STAGE_BACK_PARTS = new Set(['calibre', 'escapement', 'balance', 'barrel', 
 const has = re => w => re.test([w.nameEn, w.materialEn, w.movementEn, w.complicationsEn, w.descriptionEn, w.storyEn].join(' '));
 const essay = id => w => (w.complicationEssayEn || []).some(e => e.id === id);
 const WATCH_PARTS = {
-  case: { fr: 'Boîte', ar: 'تُخرَط العلبة من كتلةٍ واحدة، ثم تتناوب عليها أسطحٌ مصقولة كالمرآة وأخرى مُسفَّعة بالفرشاة.', en: 'Turned from a single block, then alternated between mirror-polished and brushed surfaces.', in: has(/ceramic|carbon|bmg|metallic glass|sapphire crystal/i) },
+  case: { fr: 'Boîte', ar: 'تُخرَط العلبة من كتلةٍ واحدة، ثم تتناوب عليها أسطحٌ مصقولة كالمرآة وأخرى مخطّطة بالفرشاة.', en: 'Turned from a single block, then alternated between mirror-polished and brushed surfaces.', in: has(/ceramic|carbon|bmg|metallic glass|sapphire crystal/i) },
   bezel: { fr: 'Lunette', ar: 'تُنقش تدريجات الإطار أو تُصبّ في السيراميك، ثم تُملأ وتُلمَّع حتى تُقرأ بلا ظلّ.', en: 'Graduations are engraved or moulded in ceramic, then filled and polished until they read without shadow.', in: has(/gmt|tachymet|pepsi/i) },
   crystal: { fr: 'Glace saphir', ar: 'يُنمّى زجاج الياقوت (السافير) بلّوراً، ثم يُقطع ويُصقل ويُعالج بطبقةٍ مضادّة للانعكاس.', en: 'Sapphire is grown as a crystal, then cut, polished and given an anti-reflective coating.', in: has(/sapphire crystal|transparent/i) },
   dial: { fr: 'Cadran', ar: 'مينا «غران فو» تُصهر في الفرن، وكلوازونيه تُرسم بأسلاك الذهب، وحجرٌ ونيزكٌ يُشقّان رقائق دقيقة.', en: 'Grand feu enamel fired in the kiln, cloisonné drawn in gold wire, stone and meteorite sliced to wafers.', in: has(/enamel|cloisonn|jade|meteorite|vantablack|coral|horse/i) },
@@ -592,8 +592,8 @@ const WATCH_PARTS = {
   calibre: { fr: 'Calibre et rouage', ar: 'تُزيَّن الصفيحة بنقش «بيرلاج» الدائري، وتُشطف حواف العجلات يدوياً (أنغلاج) وتُلمَّع.', en: 'The mainplate is decorated with perlage; wheel edges are bevelled by hand (anglage) and polished.', in: w => essay('minute-repeater')(w) || essay('perpetual-calendar')(w) || essay('rattrapante')(w) },
   escapement: { fr: 'Échappement à ancre suisse', ar: 'شوكةٌ فولاذية مصقولة يدوياً، بحجرين من الياقوت الأحمر الصناعي يقلّلان الاحتكاك.', en: 'A hand-polished steel lever, with two synthetic ruby pallets to reduce friction.', in: has(/résonance|resonance|lederer|central impulse|CIC/i) },
   balance: { fr: 'Balancier-spiral', ar: 'موازنةٌ يدوية دقيقة بالبراغي، ونابضٌ شعري مقاومٌ للمغناطيسية.', en: 'Fine hand-poising with timing screws, and an anti-magnetic hairspring.', in: has(/résonance|resonance|lederer|CIC/i) },
-  barrel: { fr: 'Barillet', ar: 'نقشٌ حلزوني دائري (سنيلنغ) على غطاء البرميل، ومعالجةٌ دقيقة لأسنانه.', en: 'A spiral snailing on the barrel cover, and finely finished teeth.', in: essay('constant-force') },
-  rotor: { fr: 'Masse oscillante', ar: 'تُصاغ غالباً من الذهب الثقيل، وتُزيَّن بنقش «غيوشيه» أو خطوط «كوت دو جنيف».', en: 'Usually cast in heavy gold, and decorated with guilloché or Côtes de Genève.', in: has(/self-winding|automatic/i) },
+  barrel: { fr: 'Barillet', ar: 'نقشٌ حلزوني دائري (سنيلنغ) على غطاء برميل النابض، ومعالجةٌ دقيقة لأسنانه.', en: 'A spiral snailing on the barrel cover, and finely finished teeth.', in: essay('constant-force') },
+  rotor: { fr: 'Masse oscillante', ar: 'يُصاغ غالباً من الذهب أو البلاتين لثقلهما، ويُزيَّن بنقش «غيوشيه» أو خطوط «كوت دو جنيف».', en: 'Often made in gold or platinum, for their weight, and decorated with guilloché or Côtes de Genève.', in: has(/self-winding|automatic/i) },
   bridges: { fr: 'Ponts et rubis', ar: 'خطوط «كوت دو جنيف» على الجسور، وحوافٌ مشطوفة يدوياً (أنغلاج)، وتلميعٌ مرآوي.', en: 'Côtes de Genève on the bridges, hand-bevelled edges (anglage), and mirror polishing.', in: has(/skeleton|openwork|openworked|ruthenium/i) },
   tourbillon: { fr: 'Cage de tourbillon', ar: 'قفصٌ فائق الخفّة لا يتجاوز وزنه أجزاءً من الغرام، تُشطف أذرعه وتُلمَّع يدوياً.', en: 'An ultra-light cage weighing a fraction of a gram, its arms bevelled and polished by hand.', in: essay('tourbillon') },
   repeater: { fr: 'Timbres et marteaux de répétition minutes', ar: 'يُضبط الصوت بالأذن في جنيف، وتُصمَّم العلبة صندوقَ رنينٍ صغيراً.', en: 'The sound is tuned by ear in Geneva, the case designed as a small sound-box.', in: essay('minute-repeater') }
