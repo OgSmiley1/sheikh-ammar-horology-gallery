@@ -46,14 +46,14 @@ const crystal = (r, z) => pane(r + .05, z, .02);
 export function buildRoyalOak() {
   const { L, P } = shell(1, 19.25, 'whiteGold'), W = polish('whiteGold'), dial = group(), R = 14.55;
   // Petite Tapisserie: small raised squares with engine-turned ground between them
-  const Q = .8, g = guilloche(R, [190, 142, 96], (x, y) => {
+  const Q = .8, g = guilloche(R, [228, 182, 132], (x, y) => {
     const r = hypot(x, y), lit = 1.13 - .0016 * r * r, e = smooth(clamp((13.4 - r) / .1, 0, 1)); if (!e) return [.5, .95 * lit]; const u = abs(((x / Q % 1) + 1) % 1 - .5) * 2, v = abs(((y / Q % 1) + 1) % 1 - .5) * 2, m = max(u, v), z = smooth(clamp((.75 - m) / .15, 0, 1));
     const [a, b] = tilt(Math.floor(x / Q), Math.floor(y / Q)), k = (((x / Q % 1) + 1) % 1 - .5) * a + (((y / Q % 1) + 1) % 1 - .5) * b; // no two squares stand quite level: each catches the lamp in its own moment
     return [lerp(.5, z * (.74 + k) + .06 * (1 - z) * (sin((x + y) * 34) + 1), e), lerp(.95, lerp(.66 + .09 * sin((x - y) * 34), 1.08 + .05 * sin(y * 46), z), e) * lit];
   }, c => { ticks(c, 60, 13.55, 14.2, .13, '#2a1a0c'); word(c, 'SWISS MADE', 0, 14.33, `500 .5px ${SANS}`, 'rgba(60,34,14,.85)'); }, 2.6);
   dial.add(disc(R, dialMat({ ...g, roughness: .3, metalness: .86, envMapIntensity: 1.12 }), .55));
   dial.add(lathe([[15.05, 1.7], [14.5, .57]], P));
-  dial.add(at3(numeral('عجمان', 2.7, W), 0, 6.45, .6)); // the name is a piece of metal, set on the dial by hand
+  dial.add(at3(numeral('عجمان', 2.7, gloss(0x241a12, .22)), 0, 6.45, .6)); // the name is a piece of metal, set on the dial by hand
   const mark = (w, l) => applied(rounded(w, l), .42, W, rounded(w * .5, l - .5), lume(), .13);
   dial.add(at3(around(12, 10.85, i => i === 0 ? group(at3(mark(.68, 4.7), -.52, 0), at3(mark(.68, 4.7), .52, 0)) : mark(.7, 4.6), [3]), 0, 0, .55));
   const dw = dateWheel(2.35, 1.95, 600, '#241708', '#f0c78f'); dw.position.set(11.2, 0, .5 + .08); dial.add(dw, plate(bar(3, 2.6), .52, .24, [W, W], { bevel: .1, holes: [bar(2.35, 1.95)] }).translateX(11.2));
