@@ -150,6 +150,7 @@ MUSEUM_URL=http://127.0.0.1:3000 npm run test:rendered   # 192 real-browser chec
   Without WebGL2 the three stops (`STOPS`) remain the exhibition.
 - **The dome's muqarnas** (25 Dec 2026): `muqarnas()` in `rooms.py` carves five rows of pointed cells over pierced windows, painted for a sixteenth of the round and
   worn mirrored (`twin`), each cell with its own flat chart so nothing smears. Do not go back to a displaced surface, and keep the cove lamp dim: at 200 W it burnt the first row white.
+  Corners hidden behind the next cell bake pure black: `mend()` in `hall.py` fills them, and `hall.py mend dome 3072 <png>` does it alone, without a new bake.
 - **The sky in the dome** (25 Dec 2026) is his: the stars over Ajman at first light on 31 March 1969, the day he was born, 866 of them and Mars and Jupiter, each at its
   true bearing and height (`scripts/hall/sky.py` → `assets/hall/sky.bin`, Hipparcos data from d3-celestial, BSD). The Horse was rising in the east; it is drawn star to
   star at the tour's second stop. The hour of his birth is not published: say "first light" and "the day he was born", never "the moment". Never add a star by hand.

@@ -173,6 +173,23 @@ def scene(kind, size):
         T = Part('twin'); T.p = half; X, uv, q, mi, own, names = solid(T, size); obj('twin', X, q, uv, [material(n, DRAW.get(n)) for n in names], mi, own)
     ROOMS[kind]['light'](main, mats); return part, main
 
+def mend(part, size, png):             # corners tucked behind the next cell never saw the light: they take the tone of the plaster beside them, a little deeper, as a joint does
+    im = bpy.data.images.load(png); im.colorspace_settings.name = 'Non-Color'; px = np.empty(size * size * 4, np.float32); im.pixels.foreach_get(px); px = px.reshape(size, size, 4); g = part.gap // 2
+    rects = pack(part.p, size, part.gap)
+    for i, p in enumerate(part.p):
+        x, y, w, t, _ = rects[i]
+        if not p.get('twin') or p['mat'] != 'stone': continue
+        a, b, c, d = max(int(x * size) - g, 0), max(int(y * size) - g, 0), int((x + w) * size) + g + 1, int((y + t) * size) + g + 1; C = px[b:d, a:c, :3]; bad = C.mean(-1) < .13
+        for _ in range(3): q = np.pad(bad, 1); bad = bad | q[:-2, 1:-1] | q[2:, 1:-1] | q[1:-1, :-2] | q[1:-1, 2:]
+        F, k = C * ~bad[..., None], (~bad).astype(np.float32)
+        while k.min() == 0 and k.max() > 0:
+            Q, r = np.pad(F, ((1, 1), (1, 1), (0, 0))), np.pad(k, 1); n = r[:-2, 1:-1] + r[2:, 1:-1] + r[1:-1, :-2] + r[1:-1, 2:]; v = (Q[:-2, 1:-1] + Q[2:, 1:-1] + Q[1:-1, :-2] + Q[1:-1, 2:]) / np.maximum(n, 1)[..., None]; new = (k == 0) & (n > 0); F[new] = v[new]; k[new] = 1
+        for _ in range(12): Q = np.pad(F, ((1, 1), (1, 1), (0, 0)), 'edge'); v = (Q[:-2, 1:-1] + Q[2:, 1:-1] + Q[1:-1, :-2] + Q[1:-1, 2:]) / 4; F[bad] = v[bad]
+        soft = bad.astype(np.float32)
+        for _ in range(3): Q = np.pad(soft, 1, 'edge'); soft = (Q[:-2, 1:-1] + Q[2:, 1:-1] + Q[1:-1, :-2] + Q[1:-1, 2:] + soft) / 5
+        C[bad] = F[bad]; C *= (1 - .10 * soft)[..., None]
+    im.pixels.foreach_set(px.ravel()); im.filepath_raw = png; im.file_format = 'PNG'; im.save()
+
 if __name__ == '__main__':
     mode, kind = sys.argv[1:3]
     if mode == 'preview':
@@ -191,7 +208,8 @@ if __name__ == '__main__':
         m = bpy.data.materials.new('flat'); m.use_nodes = True; N, K = m.node_tree.nodes, m.node_tree.links; N.clear(); t, e, o = N.new('ShaderNodeTexImage'), N.new('ShaderNodeEmission'), N.new('ShaderNodeOutputMaterial'); t.image = im; t.interpolation = 'Closest'; K.new(t.outputs[0], e.inputs[0]); K.new(e.outputs[0], o.inputs[0])
         me = bpy.data.meshes.new('flat'); me.from_pydata([(0, 0, 0), (1, 0, 0), (1, 1, 0), (0, 1, 0)], [], [(0, 1, 2, 3)]); l = me.uv_layers.new(name='uv'); l.data.foreach_set('uv', [0, 0, 1, 0, 1, 1, 0, 1]); me.materials.append(m); bpy.context.collection.objects.link(bpy.data.objects.new('flat', me))
         c = bpy.data.cameras.new('c'); c.type = 'ORTHO'; c.ortho_scale = 1; sc.camera = bpy.data.objects.new('c', c); sc.camera.location = (.5, .5, 1); bpy.context.collection.objects.link(sc.camera); sc.cycles.samples = 1; sc.cycles.pixel_filter_type = 'BOX'; sc.cycles.filter_width = .01; sc.cycles.use_denoising = True; sc.cycles.denoiser = 'OPENIMAGEDENOISE'; sc.cycles.denoising_input_passes = 'RGB'
-        sc.render.resolution_x = sc.render.resolution_y = size; sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Medium High Contrast'; sc.view_settings.exposure = float(os.environ.get('EV', .35)); sc.render.image_settings.file_format = 'PNG'; sc.render.filepath = os.path.join(out, kind + '.png'); bpy.ops.render.render(write_still=True)
+        sc.render.resolution_x = sc.render.resolution_y = size; sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Medium High Contrast'; sc.view_settings.exposure = float(os.environ.get('EV', .35)); sc.render.image_settings.file_format = 'PNG'; sc.render.filepath = os.path.join(out, kind + '.png'); bpy.ops.render.render(write_still=True); mend(part, size, sc.render.filepath)
+    if mode == 'mend': mend(ROOMS[kind]['make'](), int(sys.argv[3]), sys.argv[4])
     if mode in ('bake', 'mesh'):
         # the light mesh: positions and texture coordinates in 16 bits, one block per moving piece
         rects = pack(part.p, size, part.gap); blocks = {}

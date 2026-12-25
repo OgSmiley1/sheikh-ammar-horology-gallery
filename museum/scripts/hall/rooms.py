@@ -211,11 +211,16 @@ def muqarnas(P):
     p, L, n = along([(RING - .03, ZQ[4]), (RING - .055, ZQ[4] + .012), (RING - .055, ZQ[4] + .036), (RING - .03, ZQ[4] + .05), (RING + .01, ZS)]); P.add(lambda u, v: (p(v)[0] * np.sin(u * pi / 8), p(v)[0] * np.cos(u * pi / 8), p(v)[1]), (60, 24), (10, n - 1), 'brass', (2.6, L), lambda m: np.array((0, 0, 9.0)) - m, FINE); P.p[-1]['twin'] = True
     # under each of the first hoods a window: pierced plaster with the morning behind it
     w, z0 = S8 / CELLS, ZM - .02; O = Arch(.172, z0, 8.76, .10); DRAW['glow:qamariyya'] = image('qamariyya', qamariyya(O))
+    def corners(u, v):                 # the light wall must own its two upper corners, or a black chink opens above every window
+        k = 2 * (O.spring - O.base) / O.length; at = np.linspace(0, 1, 17)
+        for q in (k, k + .5 * (1 - k)):
+            for t in (q / 2, 1 - q / 2): at[np.argmin(np.abs(np.linspace(0, 1, 17) - t))] = t
+        return at[np.rint(u * 16).astype(int)], v
     for h in range(1, CELLS, 2):
         c = S8 * h / CELLS; place = lambda a, z, d, c=c: (c + a, A + d, z)
         def wall(u, v, place=place): y0, z0_ = O.at(u, .0); y1, z1 = outline_rect(O, w, ZQ[0], u); y, z = y0 + (y1 - y0) * v, z0_ + (z1 - z0_) * v; g = np.hypot(y - y0, z - z0_); return place(y, z, -.014 * ss(.0, .006, g) * (1 - ss(.026, .034, g)) + 0 * u)
         flat = lambda u, v, place=place: place(*[p + (q - p) * v for p, q in zip(O.at(u, 0), outline_rect(O, w, ZQ[0], u))], 0 * u)
-        P.add(wall, (120, 40), (16, 1), 'stone', (O.length * 1.2, .20), (0, -1, 0), FINE); P.p[-1].update(plain=flat, twin=True)
+        P.add(wall, (120, 40), (16, 1), 'stone', (O.length * 1.2, .20), (0, -1, 0), FINE); P.p[-1].update(plain=flat, warp=corners, twin=True)
         P.add(lambda u, v, place=place: place(*O.at(u, -.03 * v), .13 * v), (80, 16), (16, 1), 'stone', (O.length, .135), lambda m, c=c: np.array((c, A, 8.6)) - m, 1.2); P.p[-1]['twin'] = True
         def pane(u, v, place=place): z = z0 + v * (O.top - .03 - z0); r = O.R - .03; x = np.where(z < O.spring, O.w - .03, -O.c + np.sqrt(np.maximum(r * r - np.maximum(z - O.spring, 0) ** 2, O.c ** 2))); return place(x * (2 * u - 1), z, .13 + 0 * u)
         P.add(pane, (10, 40), (1, 12), 'glow:qamariyya', (2 * O.w - .06, O.top - .03 - z0), (0, -1, 0), 2.4); P.p[-1].update(own=lambda u, v, pane=pane, c=c: ((pane(u, v)[0] - c) / (2 * O.w) + .5, v), twin=True); P.p[-1]['chart'] = P.p[-1]['own']
