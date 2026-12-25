@@ -50,6 +50,7 @@ class Arch:
 
 # ————— patches
 class Part:
+    gap, lap = 5, 1.0                  # texels between two patches; how far a slice reaches over its neighbour, so that no crack shows
     def __init__(s, name): s.name, s.p = name, []
     def add(s, f, hi, lo, mat, size, ref=None, k=1.0, move=None): s.p.append(dict(f=f, hi=hi, lo=lo, mat=mat, size=size, ref=ref, k=k, move=move)); return s
 def loft(a, b): return lambda u, v: tuple(p + (q - p) * v for p, q in zip(a(u), b(u)))
@@ -58,8 +59,8 @@ def along(pts):                       # a moulding's profile as a function of it
     P = np.array(pts, float); L = np.r_[0, np.cumsum(np.hypot(*np.diff(P, axis=0).T))]; t = L / L[-1]
     return (lambda v: (np.interp(v, t, P[:, 0]), np.interp(v, t, P[:, 1]))), L[-1], len(pts)
 
-def pack(patches, size):              # a skyline: each strip goes to the lowest place it fits, the density found by halving
-    pad = 5 / size
+def pack(patches, size, gap=5):       # a skyline: each strip goes to the lowest place it fits, the density found by halving
+    pad = gap / size
     def tryk(k):
         items = sorted(range(len(patches)), key=lambda i: (-min(patches[i]['size']) * patches[i]['k'], -max(patches[i]['size']) * patches[i]['k'])); sky = [(0.0, 1.0, pad)]; out = {}   # (x, width, height)
         for i in items:
@@ -87,11 +88,14 @@ def pack(patches, size):              # a skyline: each strip goes to the lowest
 
 def grid(p, res, rect, light=False):  # the light mesh may lay its lines along the edges ('warp') and leave fine relief to the painting ('plain')
     nu, nv = res; u, v = np.meshgrid(np.linspace(0, 1, nu + 1), np.linspace(0, 1, nv + 1), indexing='ij'); f = p['f']
-    if light: u, v = p['warp'](u, v) if 'warp' in p else (u, v); f = p.get('plain', f)
-    X = np.stack([np.broadcast_to(np.asarray(c, float), u.shape) for c in f(u, v)], -1).reshape(-1, 3)
+    i = np.arange(nu)[:, None] * (nv + 1) + np.arange(nv)[None]; q = np.stack([i, i + nv + 1, i + nv + 2, i + 1], -1).reshape(-1, 4)
+    if light and 'mesh' in p: X, u, v, q = p['mesh']()                    # drawn by hand, already in its chart
+    else:
+        if light: u, v = p['warp'](u, v) if 'warp' in p else (u, v); f = p.get('plain', f)
+        X = np.stack([np.broadcast_to(np.asarray(c, float), u.shape) for c in f(u, v)], -1).reshape(-1, 3)
+        if 'chart' in p: u, v = p['chart'](u, v)                          # the true shape laid flat, so that no texel is stretched
     if p['move']: X = np.stack(p['move'](*X.T), -1)
     x, y, w, t, turn = rect; s, r = (v, u) if turn else (u, v); uv = np.stack([x + s * w, y + r * t], -1).reshape(-1, 2)
-    i = np.arange(nu)[:, None] * (nv + 1) + np.arange(nv)[None]; q = np.stack([i, i + nv + 1, i + nv + 2, i + 1], -1).reshape(-1, 4)
     a, b, c = X[q[:, 0]], X[q[:, 1]], X[q[:, 2]]; d = X[q[:, 3]]; n = np.cross(c - a, d - b); mid = X[q].mean(1); ref = p['ref']
     to = (ref(mid) if callable(ref) else np.array(ref)) if ref is not None else np.stack([0 * mid[:, 0], mid[:, 1], 0 * mid[:, 2] + 2.2], -1) - mid
     if (n * to).sum() < 0: q = q[:, ::-1]
@@ -124,7 +128,7 @@ def material(name, img=None):
     elif name == 'picture': b.inputs[0].default_value = (.10, .095, .09, 1)
     elif name.startswith('img:'):                                      # colours drawn by numpy, one texel to a point of the patch
         t = N.new('ShaderNodeTexImage'); t.image = img; uvn = N.new('ShaderNodeUVMap'); uvn.uv_map = 'own'; L.new(uvn.outputs[0], t.inputs[0]); L.new(t.outputs[0], b.inputs[0]); rough = .3
-        mul = N.new('ShaderNodeMix'); mul.data_type = 'RGBA'; mul.blend_type = 'MULTIPLY'; mul.inputs[0].default_value = .8; L.new(t.outputs[0], mul.inputs[6]); L.new(ramp(noise(1.1, 12, .74, (1, 1.5, 1)), (.28, (.62, .62, .62)), (.5, (.95, .95, .95)), (.56, (1.7, 1.65, 1.5)), (.6, (.95, .95, .95)), (.8, (1.25, 1.25, 1.25))), mul.inputs[7]); L.new(mul.outputs[2], b.inputs[0])
+        mul = N.new('ShaderNodeMix'); mul.data_type = 'RGBA'; mul.blend_type = 'MULTIPLY'; mul.inputs[0].default_value = .8; L.new(t.outputs[0], mul.inputs[6]); L.new(ramp(noise(1.1, 12, .74, (1, 1.5, 1)), (.28, (.62, .62, .62)), (.5, (.95, .95, .95)), (.56, (1.7, 1.65, 1.5)), (.6, (.95, .95, .95)), (.8, (1.25, 1.25, 1.25))), mul.inputs[7]); L.new(mul.outputs[2], b.inputs[0]); rough = .85 if name == 'img:heaven' else rough
     elif name.startswith('ink:'):                                       # gold letters on the dark band
         t = N.new('ShaderNodeTexImage'); t.image = img; uvn = N.new('ShaderNodeUVMap'); uvn.uv_map = 'own'; L.new(uvn.outputs[0], t.inputs[0]); mx = N.new('ShaderNodeMix'); mx.data_type = 'RGBA'; L.new(t.outputs[0], mx.inputs[0]); mx.inputs[6].default_value = (.022, .034, .029, 1); mx.inputs[7].default_value = (.70, .48, .22, 1); L.new(mx.outputs[2], b.inputs[0]); bump(t.outputs[0], .012); rough = .4
     elif name.startswith('glow:'):                                      # daylight behind a lattice: the drawing says where
@@ -153,7 +157,7 @@ def spot(at, to, power, deg, blend=.6, col=WARM, r=.05):
 exec(open(os.path.join(HERE, 'rooms.py')).read())
 
 def solid(part, size, res='hi'):      # one object of all a part's patches
-    rects = pack(part.p, size); Xs, uvs, qs, mi, own, names, n = [], [], [], [], [], [], 0
+    rects = pack(part.p, size, part.gap); Xs, uvs, qs, mi, own, names, n = [], [], [], [], [], [], 0
     for i, p in enumerate(part.p):
         X, uv, q = grid(p, p[res], rects[i]); U = np.meshgrid(np.linspace(0, 1, p[res][0] + 1), np.linspace(0, 1, p[res][1] + 1), indexing='ij'); o = np.stack(p['own'](*U) if 'own' in p else U, -1).reshape(-1, 2)
         if p['mat'] not in names: names.append(p['mat'])
@@ -161,10 +165,13 @@ def solid(part, size, res='hi'):      # one object of all a part's patches
     return np.concatenate(Xs), np.concatenate(uvs), np.concatenate(qs), np.concatenate(mi), np.concatenate(own), names
 
 def scene(kind, size):
-    bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene; sc.render.engine = 'CYCLES'; sc.cycles.device = 'CPU'; sc.world = bpy.data.worlds.new('w'); sc.world.use_nodes = True; sc.world.node_tree.nodes['Background'].inputs[1].default_value = 0
+    bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene; sc.render.engine = 'CYCLES'; sc.cycles.device = 'CPU'; sc.render.threads_mode, sc.render.threads = ('FIXED', int(os.environ['THREADS'])) if 'THREADS' in os.environ else ('AUTO', 0); sc.world = bpy.data.worlds.new('w'); sc.world.use_nodes = True; sc.world.node_tree.nodes['Background'].inputs[1].default_value = 0
     sc.cycles.max_bounces = 7; sc.cycles.diffuse_bounces = 5; sc.cycles.glossy_bounces = 3; sc.cycles.caustics_reflective = False; sc.cycles.caustics_refractive = False; sc.cycles.sample_clamp_indirect = 6
     DRAW.clear(); part = ROOMS[kind]['make'](); X, uv, q, mi, own, names = solid(part, size); mats = [material(n, DRAW.get(n)) for n in names]
-    main = obj(kind, X, q, uv, mats, mi, own); ROOMS[kind]['light'](main, mats); return part, main
+    main = obj(kind, X, q, uv, mats, mi, own); half = [dict(p, move=lambda x, y, z: (-x, y, z)) for p in part.p if p.get('twin')]
+    if half:                           # what is painted once and worn on both sides still has to stand in the light
+        T = Part('twin'); T.p = half; X, uv, q, mi, own, names = solid(T, size); obj('twin', X, q, uv, [material(n, DRAW.get(n)) for n in names], mi, own)
+    ROOMS[kind]['light'](main, mats); return part, main
 
 if __name__ == '__main__':
     mode, kind = sys.argv[1:3]
@@ -187,10 +194,11 @@ if __name__ == '__main__':
         sc.render.resolution_x = sc.render.resolution_y = size; sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Medium High Contrast'; sc.view_settings.exposure = float(os.environ.get('EV', .35)); sc.render.image_settings.file_format = 'PNG'; sc.render.filepath = os.path.join(out, kind + '.png'); bpy.ops.render.render(write_still=True)
     if mode in ('bake', 'mesh'):
         # the light mesh: positions and texture coordinates in 16 bits, one block per moving piece
-        rects = pack(part.p, size); blocks = {}
+        rects = pack(part.p, size, part.gap); blocks = {}
         for i, p in enumerate(part.p):
             if p['mat'] == 'picture': continue
-            X, uv, q = grid(p, p['lo'], rects[i], True); blocks.setdefault('floor' if p.get('floor') else {None: 'body', 1: 'right', -1: 'left'}[p.get('leaf')], []).append((X, uv, q))
+            X, uv, q = grid(p, p['lo'], rects[i], True); X = X * [part.lap, 1, 1]; L = blocks.setdefault('floor' if p.get('floor') else {None: 'body', 1: 'right', -1: 'left'}[p.get('leaf')], []); L.append((X, uv, q))
+            if p.get('twin'): L.append((X * [-1, 1, 1], uv, q[:, ::-1]))
         head, body = {}, b''
         for name, L in blocks.items():
             n = 0; idx = []

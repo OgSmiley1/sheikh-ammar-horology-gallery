@@ -67,26 +67,28 @@ WATCH_BOX = {
     'fp-journe-ffc-francis-ford-coppola-calibre-13003': (0.41, 0.08, 0.61, 0.97),
 }
 
+# 'cut': the watch beside him stands whole on black, never on a blurred copy of the photograph.
+# The seven outlines are kept with their transparency in source-media/cut/<slug>.webp.
 PHOTOGRAPHS = {
     # owner-supplied 7 Dec 2026 (celebwatchspotter-style post): His Highness wearing the
     # piece | the maker's clean studio render. Person box stops short of the pasted price
     # badge and the oversized marketing watch graphic at the left of the source frame.
-    'xhevdet-rexhepi-minute-inerte': ('museum/source-media/xhevdet-rexhepi-minute-inerte-sheikh-ammar.jpg', ('split', (420, 0, 1080, 1348), (0.4, 0.25), 'museum/source-media/xhevdet-rexhepi-minute-inerte-studio.jpg', 'contain')),
-    'rolex-daytona-diw-motley-carbon': ('museum/dist/assets/watches/rolex-daytona-diw-motley-carbon.webp', 'cover-top'),
+    'xhevdet-rexhepi-minute-inerte': ('museum/source-media/xhevdet-rexhepi-minute-inerte-sheikh-ammar.jpg', ('split', [((462, 100, 1080, 764), 430), ((420, 1092, 688, 1336), 364)], (0.4, 0.25), None, 'cut')),
+    'rolex-daytona-diw-motley-carbon': ('museum/dist/assets/watches/rolex-daytona-diw-motley-carbon.webp', ('split', [((232, 0, 660, 368), 344), ((100, 535, 350, 815), 450)], (0.5, 0.0), None, 'cut')),
     # Third-party composites lay the maker's render over His Highness. Re-cut each as a
     # diptych so the render never covers him and the watch is shown whole beside him.
     # owner-supplied 2 Oct 2026: His Highness wearing each piece, the maker's image of the
     # same piece beside him. Boxes stop short of every publisher mark, label and price.
     'fp-journe-tourbillon-souverain': ('museum/source-media/fp-journe-tourbillon-souverain-jade-sheikh-ammar.jpg', ('split', (0, 0, 700, 1220), (0.0, 0.3), (760, 150, 1440, 1220), 'contain')),
-    'patek-philippe-calatrava': ('museum/source-media/patek-5278-horse-sheikh-ammar.jpg', ('split', (420, 140, 1080, 1250), (0.1, 0.3), ('museum/source-media/patek-5278-horse-sheikh-ammar-2.jpg', (80, 250, 660, 1330)), 'contain')),
-    'patek-philippe-grand-complications-110th-second-monopusher-chronograph': ('museum/source-media/patek-5470p-sheikh-ammar.jpg', ('split', (495, 60, 1080, 1270), (0.0, 0.3), (0, 330, 500, 1170), 'contain')),
-    'patek-philippe-grand-complications-minute-repeater': ('museum/source-media/patek-5178g-sheikh-ammar.jpg', ('split', (450, 0, 1080, 1290), (0.0, 0.3), (70, 520, 460, 1225), 'contain')),
+    'patek-philippe-calatrava': ('museum/source-media/patek-5278-horse-sheikh-ammar.jpg', ('split', (420, 140, 1080, 1250), (0.1, 0.3), None, 'cut')),
+    'patek-philippe-grand-complications-110th-second-monopusher-chronograph': ('museum/source-media/patek-5470p-sheikh-ammar.jpg', ('split', (495, 60, 1080, 1270), (0.0, 0.3), 'museum/dist/assets/studio/patek-philippe-grand-complications-110th-second-monopusher-chronograph-front-1600.webp', 'cut')),
+    'patek-philippe-grand-complications-minute-repeater': ('museum/source-media/patek-5178g-sheikh-ammar.jpg', ('split', (450, 0, 1080, 1290), (0.0, 0.3), None, 'cut')),
     # both boxes stop short of the publisher mark in the lower right
     # His face and the watch on his wrist cannot share one box without the publisher's pasted
     # render, so the panel stacks two cuts of the same photograph: face above, wrist below.
-    'artisans-de-geneve-andrea-pirlo-rolex-submariner': ('museum/dist/assets/watches/andrea-pirlo-submariner.jpg', ('split', [((230, 20, 640, 560), 430), ((640, 560, 1000, 960), 364)], (0.5, 0.3), (90, 600, 400, 1140), 'contain')),
+    'artisans-de-geneve-andrea-pirlo-rolex-submariner': ('museum/dist/assets/watches/andrea-pirlo-submariner.jpg', ('split', [((230, 20, 640, 560), 430), ((640, 560, 1000, 960), 364)], (0.5, 0.3), None, 'cut')),
     # one photograph, re-cut as a diptych: His Highness (right of frame) | the dragon dial (left)
-    'rolex-6100-chinese-dragon-cloisonne': ('museum/dist/assets/watches/rolex-6100-sheikh-original.jpg', ('split', (480, 0, 1262, 835), (0.62, 0.3), (40, 0, 480, 835))),
+    'rolex-6100-chinese-dragon-cloisonne': ('museum/dist/assets/watches/rolex-6100-sheikh-original.jpg', ('split', (480, 0, 1262, 835), (0.62, 0.3), None, 'cut')),
     # owner-supplied clean original, 26 Sept 2026: no publisher mark, no pasted render
     # the piece is too small on his wrist to read, so its plate stands beside him
     'lederer-cic-39-inverto-titanium': ('museum/source-media/lederer-cic-39-sheikh-ammar-clean.jpg', ('split', (0, 250, 820, 1890), (0.5, 0.3), 'museum/dist/assets/plates/lederer-cic-39-inverto-titanium.webp', 'contain')),
@@ -116,6 +118,19 @@ WORN = {
     'rolex-daytona-6241-champagne-paul-newman': (10, 40, 511, 1042),
     'patek-philippe-perpetual-calendar-split-seconds-5004a': [((30, 40, 510, 556), 430), ((105, 946, 415, 1228), 364)],
 }
+
+
+def cut_panel(src):
+    w = Image.open(src)
+    if 'A' in w.getbands():
+        w = w.convert('RGBA'); w = w.crop(w.getchannel('A').getbbox())
+        flat = Image.new('RGB', w.size); flat.paste(w.convert('RGB'), (0, 0), w.getchannel('A')); w = flat
+    else:                                # a maker's cut-out on the site's near-black
+        w = w.convert('RGB'); mask = w.convert('L').point(lambda v: 255 if v > 26 else 0).filter(ImageFilter.MedianFilter(9))
+        w = w.crop(mask.getbbox()); w = w.point(lambda v: max(0, round((v - 15) * 255 / 240)))
+    k = min((HALF - 48) / w.width, (SIZE - 130) / w.height)
+    w = w.resize((round(w.width * k), round(w.height * k)), Image.LANCZOS)
+    out = Image.new('RGB', (HALF, SIZE)); out.paste(w, ((HALF - w.width) // 2, (SIZE - w.height) // 2)); return out
 
 
 def worn(slug, boxes, watch):
@@ -303,7 +318,9 @@ def main():
                 else:
                     out.paste(cover(im.crop(person_box), HALF, SIZE, focus), (0, 0))
                 fit_panel = contain_on_blur if fit == ['contain'] else cover
-                if isinstance(watch_box, tuple) and isinstance(watch_box[0], str):
+                if fit == ['cut']:
+                    panel = cut_panel(ROOT / (watch_box or f'museum/source-media/cut/{slug}.webp'))
+                elif isinstance(watch_box, tuple) and isinstance(watch_box[0], str):
                     other, box = watch_box
                     panel = fit_panel(Image.open(ROOT / other).convert('RGB').crop(box), HALF, SIZE)
                 elif isinstance(watch_box, str):

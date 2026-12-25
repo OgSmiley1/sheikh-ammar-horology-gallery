@@ -157,8 +157,76 @@ def heaven(nx=1500, ny=2400):          # the dome is painted as the night: gold 
     th, s = np.meshgrid((np.linspace(0, 1, nx) * 2 - 1) * pi / 8, np.linspace(0, 1, ny)); r, z, rib = dome_r(th, .30 + s * .70)
     m = ss(.35, .7, rib)[..., None]; return (np.array((.016, .034, .030)) * (1 - m) + np.array((.80, .54, .24)) * m).astype(np.float32)
 
+# ————— the muqarnas. Al-Kashi's cells, built the way a plasterer builds them: on a lattice of points
+# drawn in plan, each cell stands on two walls that meet in a crease and lets both lean forward until
+# they close in one point; the walls of the next tier rise from the arches below. Painted for a sixteenth
+# of the round and worn mirrored, so nothing is stretched and no joint is seen.
+CELLS, RING = 10, 6.55                 # cells to a side of the octagon; radius at which the dome springs
+ZQ = (9.06, 9.38, 9.70, 10.01, 10.29)  # where the first hoods spring, then the head of each tier
+GQ = (0, .27, .53, .77, 1)             # how far each row of points has come forward, from the wall to the ring
+LEAN, JAMB = math.radians(76), .26     # a hood rises straight for a quarter of its height, then leans in an arc of less than 90°, so its arch is pointed
+def knot(i, h):                        # row i, half-step h (0 on the axis of a side, CELLS in the corner)
+    if h > CELLS: x, y = knot(i, 2 * CELLS - h); c = math.sqrt(.5); return np.array((y - x, y + x)) * c      # past the corner: the next side
+    a = h / CELLS * pi / 8; g = GQ[i] + (0 if i != 2 else -.06 if h % 4 == 0 else .06); return np.array((S8 * h / CELLS * (1 - g) + RING * math.sin(a) * g, A * (1 - g) + RING * math.cos(a) * g))
+def hood(t): a = np.maximum(t - .2, 0) / .8 * LEAN; return (1 - np.cos(a)) / (1 - math.cos(LEAN)), np.minimum(t / .2, 1) * JAMB + (1 - JAMB) * np.sin(a) / math.sin(LEAN)   # forward, up
+
+def wing(P, i, h):                     # half a cell: from its crease to its edge, with the piece of wall under it down to the arches of the tier below
+    c, e = (h, h + 1) if h % 2 == (i + 1) % 2 else (h + 1, h); far = 2 * c - e
+    p, s, s2 = knot(max(i - 1, 0), c), knot(i, e), knot(i, far); L = float(np.hypot(*(s - p))); low, top = i > 0, i < 4
+    H0 = ZQ[i] - ZQ[i - 1] if low else 0.0; H = ZQ[i + 1] - ZQ[i] if top else 0.0; q = knot(i + 1, c) if top else p
+    def side(d): n = np.array((-d[1], d[0])) / np.hypot(*d); return n if n @ p > 0 else -n
+    n1, n2 = side(s - p), side(s2 - p); b = n1 + n2; b = b / (b @ n1)      # set back square to the wall, and along the bisector at the crease
+    T = np.linspace(0, 1, 200); fa, fz = hood(T); D = float(np.hypot(*(q - (p + s) / 2))); M = np.r_[0, np.cumsum(np.hypot(np.diff(fa) * D, np.diff(fz) * H))]; full = H0 + M[-1]; ka, kz = hood(np.linspace(0, 1, 50)); bend = T >= .2; vb = H0 / full
+    def split(u, v):                   # → height along the skin, forward, up
+        z0 = -H0 + H0 * np.interp(u, fa[bend], fz[bend]) if low else 0 * u; w = v < vb if top else v < 2; m = np.where(w, z0 * (1 - v / max(vb, 1e-9)), (v - vb) / max(1 - vb, 1e-9) * M[-1]); t = np.interp(m, M, T) if top else 0 * m; a, z = hood(t); return m, np.where(w, 0, a), np.where(w, m, z * H)
+    def f(u, v):
+        m, a, z = split(u, v); X = p[:, None, None] + (s - p)[:, None, None] * u; X = X + (q[:, None, None] - X) * a
+        rim = np.full(u.shape, 9.0)
+        if low: rim = np.minimum(rim, np.min(np.hypot(u[..., None] * L * (1 - a[..., None]) - ka * L, m[..., None] + H0 - kz * H0), -1))
+        if top: rim = np.where(m > 0, np.minimum(rim, (1 - u) * L * (1 - a)), rim)
+        line = (1 - ss(.012, .017, np.abs(m + .016))) if low else 0; deep = np.where(m > 0, .034 * ss(.0, .007, rim), .012 * ss(.018, .025, rim) * (1 - line)) - .012 * line; w = b[:, None, None] * (1 - u) + n1[:, None, None] * u; lean = np.hypot(np.gradient(a, axis=1) * D, np.gradient(z, axis=1)) + 1e-9
+        up = np.gradient(a, axis=1) * D / lean; out = np.gradient(z, axis=1) / lean if top else 1.0; X = X + w * deep * np.where(m > 0, out, 1); return X[0], X[1], ZQ[i] + z + deep * np.where(m > 0, up, 0)
+    def light():                       # as few points as its lines need; the edge has the same points on both sides
+        K = 8; X, U, V, Q = [], [], [], []; tk = np.r_[0, np.linspace(.2, 1, K + 1)]; ta, tz = hood(tk); add = lambda xy, z, u, m: (X.append((*xy, z)), U.append(u), V.append((m + H0) / full))
+        if low:
+            add(p, ZQ[i], 0, 0)
+            for a, z in zip(ta[1:], tz[1:]): add(p + (s - p) * a, ZQ[i - 1] + H0 * z, a, -H0 + H0 * z)
+            Q += [(0, k + 1, k + 2, k + 2) for k in range(K)]
+        if top:
+            o = len(X)
+            for a, z, m in zip(ta, tz, np.interp(tk, T, M)): add(p + (q - p) * a, ZQ[i] + H * z, 0, m); add(s + (q - s) * a, ZQ[i] + H * z, 1, m)
+            Q += [(o + 2 * k, o + 2 * k + 1, o + 2 * k + 3, o + 2 * k + 2) for k in range(K + 1)]
+        return np.array(X), np.array(U, float), np.array(V), np.array(Q)
+    P.add(f, (44, 96), (1, 1), 'stone', (L, full), lambda m: np.array((0, 0, 5.0)) - m, FINE); P.p[-1].update(chart=lambda u, v: (u, (split(u, v)[0] + H0) / full), mesh=light, twin=True)
+FINE = 1.6                             # texels, against the walls
+
+def muqarnas(P):
+    for i in range(5):
+        for h in range(CELLS): wing(P, i, h)
+    def star(u, v):                    # the small ceiling between the last points and the ring
+        a = u * pi / 8; h = np.minimum((u * CELLS).astype(int), CELLS - 1); k = np.array([knot(4 - j % 2, j) for j in range(CELLS + 1)]); p, q = k[h], k[h + 1]; d = np.stack([np.sin(a), np.cos(a)], -1); e = q - p
+        r = (p[..., 0] * e[..., 1] - p[..., 1] * e[..., 0]) / (d[..., 0] * e[..., 1] - d[..., 1] * e[..., 0]); r = r + (RING - .03 - r) * v; return r * d[..., 0], r * d[..., 1], ZQ[4] + 0 * r
+    P.add(star, (CELLS * 12, 8), (CELLS, 1), 'stone', (2.6, .42), (0, 0, -1), FINE); P.p[-1]['twin'] = True
+    # a gilt fillet, from which the dome springs
+    p, L, n = along([(RING - .03, ZQ[4]), (RING - .055, ZQ[4] + .012), (RING - .055, ZQ[4] + .036), (RING - .03, ZQ[4] + .05), (RING + .01, ZS)]); P.add(lambda u, v: (p(v)[0] * np.sin(u * pi / 8), p(v)[0] * np.cos(u * pi / 8), p(v)[1]), (60, 24), (10, n - 1), 'brass', (2.6, L), lambda m: np.array((0, 0, 9.0)) - m, FINE); P.p[-1]['twin'] = True
+    # under each of the first hoods a window: pierced plaster with the morning behind it
+    w, z0 = S8 / CELLS, ZM - .02; O = Arch(.172, z0, 8.76, .10); DRAW['glow:qamariyya'] = image('qamariyya', qamariyya(O))
+    for h in range(1, CELLS, 2):
+        c = S8 * h / CELLS; place = lambda a, z, d, c=c: (c + a, A + d, z)
+        def wall(u, v, place=place): y0, z0_ = O.at(u, .0); y1, z1 = outline_rect(O, w, ZQ[0], u); y, z = y0 + (y1 - y0) * v, z0_ + (z1 - z0_) * v; g = np.hypot(y - y0, z - z0_); return place(y, z, -.014 * ss(.0, .006, g) * (1 - ss(.026, .034, g)) + 0 * u)
+        flat = lambda u, v, place=place: place(*[p + (q - p) * v for p, q in zip(O.at(u, 0), outline_rect(O, w, ZQ[0], u))], 0 * u)
+        P.add(wall, (120, 40), (16, 1), 'stone', (O.length * 1.2, .20), (0, -1, 0), FINE); P.p[-1].update(plain=flat, twin=True)
+        P.add(lambda u, v, place=place: place(*O.at(u, -.03 * v), .13 * v), (80, 16), (16, 1), 'stone', (O.length, .135), lambda m, c=c: np.array((c, A, 8.6)) - m, 1.2); P.p[-1]['twin'] = True
+        def pane(u, v, place=place): z = z0 + v * (O.top - .03 - z0); r = O.R - .03; x = np.where(z < O.spring, O.w - .03, -O.c + np.sqrt(np.maximum(r * r - np.maximum(z - O.spring, 0) ** 2, O.c ** 2))); return place(x * (2 * u - 1), z, .13 + 0 * u)
+        P.add(pane, (10, 40), (1, 12), 'glow:qamariyya', (2 * O.w - .06, O.top - .03 - z0), (0, -1, 0), 2.4); P.p[-1].update(own=lambda u, v, pane=pane, c=c: ((pane(u, v)[0] - c) / (2 * O.w) + .5, v), twin=True); P.p[-1]['chart'] = P.p[-1]['own']
+
+def qamariyya(O, nx=300):              # eight-fold stars, the light paler above and golden towards the sill
+    w, h = 2 * O.w, O.top - .03 - O.base; ny = int(nx * h / w); y, x = np.meshgrid((np.arange(ny) + .5) / ny * h, ((np.arange(nx) + .5) / nx - .5) * w, indexing='ij'); cell = .17
+    d = girih(x / cell * 2, y / cell * 2); o = ss(.10, .15, d); k = (y / h)[..., None]; col = np.array((1, .66, .34)) * (1 - k) + np.array((1, .90, .74)) * k; return o[..., None] * col * GLOW
+GLOW, HEAVEN = 1.6, 1.0
+
 def make_dome():
-    P = Part('dome'); IN = (0, -1, 0); R = lambda a, z, d: (a, A + d, z); C = (0, 0, 3)
+    P = Part('dome'); P.gap, P.lap = 12, 1.0002; IN = (0, -1, 0); R = lambda a, z, d: (a, A + d, z); C = (0, 0, 3)
     DRAW['img:star'] = image('star', disc_floor()); P.add(lambda u, v: ((u * 2 - 1) * v * S8, v * A, 0 * u), (30, 30), (2, 8), 'img:star', (2 * S8, A), (0, 0, 1), 1.0); P.p[-1]['floor'] = 1
     P.p[-1]['own'] = lambda u, v: ((( u * 2 - 1) * v + 1) / 2, v)
     opening(P, R, IN, GATE, .5, S8, ZD, ('stone', 'stone'), (.14, .46), cx=(0, A, 2.2))
@@ -179,16 +247,10 @@ def make_dome():
     P.add(lambda u, v: (wide(u, 0), A + 0 * u, ZD + .20 + v * (ZM - ZD - .30)), (60, 12), (1, 1), 'ink:line', (2 * S8, ZM - ZD - .30), IN, 1.0)
     prof = [(0, ZM - .10), (-.10, ZM - .08), (-.16, ZM - .03), (-.16, ZM + .02), (-.13, ZM + .03), (-.13, ZM - .02), (.1, ZM - .02)]
     run(P, lambda u, a, z: (wide(u, a), A + a, z), prof, 2 * S8, 'stone', lambda m: np.array((0, A - 1.5, ZM - .6)) - m, 80)
-    def shell(u, v): th = (u * 2 - 1) * pi / 8; r, z, _ = dome_r(th, v); return r * np.sin(th), r * np.cos(th), z
-    inward = lambda m: np.array((0, 0, 9.5)) - m
-    P.add(lambda u, v: shell(u, v * .30), (520, 520), (60, 20), 'stone', (2 * S8, 2.6), inward, .8)
-    def tiers(u, v):                   # five rows to a tier, laid along the edge of its little arches
-        row = np.rint(v * 20).astype(int); k = np.minimum(row // 5, 3); j = row - 5 * k; c = (u * np.array((3, 4, 5, 6))[k]) % 1 * 2 - 1; a = .10 + .74 * (1 - np.abs(c) ** 1.7) ** .8
-        return u, (k + np.select([j == 0, j == 1, j == 2, j == 3, j == 4], [0 * a, .45 * a, a - .045, a + .005, a + .05], 1.0)) / 4
-    P.p[-1]['warp'] = tiers
-    def upper(u, v): s = .30 + v * .70; th = (u * 2 - 1) * pi / 8; r, z, _ = dome_r(th, s); return r * np.sin(th), r * np.cos(th), z
-    DRAW['img:heaven'] = image('heaven', heaven()); P.add(upper, (520, 760), (20, 26), 'img:heaven', (4.6, 7.6), inward, .72)
-    def calm(u, v): s = .30 + v * .70; th = (u * 2 - 1) * pi / 8; r, z, rib = dome_r(th, s); r = r + .085 * rib; return r * np.sin(th), r * np.cos(th), z
+    muqarnas(P); inward = lambda m: np.array((0, 0, 9.5)) - m
+    def upper(u, v): s = .30 + v * .70; th = u * pi / 8; r, z, _ = dome_r(th, s); return r * np.sin(th), r * np.cos(th), z
+    DRAW['img:heaven'] = image('heaven', heaven()); P.add(upper, (260, 760), (10, 26), 'img:heaven', (2.3, 7.6), inward, HEAVEN); P.p[-1].update(own=lambda u, v: ((u + 1) / 2, v), twin=True)
+    def calm(u, v): s = .30 + v * .70; th = u * pi / 8; r, z, rib = dome_r(th, s); r = r + .085 * rib; return r * np.sin(th), r * np.cos(th), z
     P.p[-1]['plain'] = calm
     P.add(lambda u, v: ((.95 - .12 * v) * np.sin((u * 2 - 1) * pi / 8), (.95 - .12 * v) * np.cos((u * 2 - 1) * pi / 8), ZT + v * .3), (20, 8), (4, 1), 'brass', (.75, .3), lambda m: np.array((0, 0, 1)) * m - m)
     # the dais
@@ -199,11 +261,13 @@ def make_dome():
 
 def light_dome(main, mats):
     from mathutils import Matrix
-    for k in range(1, 8): o = bpy.data.objects.new(f'w{k}', main.data); o.matrix_world = Matrix.Rotation(tau * k / 8, 4, 'Z'); bpy.context.collection.objects.link(o)
+    for k in range(1, 8):
+        for d in (main.data, bpy.data.objects['twin'].data): o = bpy.data.objects.new(f'w{k}', d); o.matrix_world = Matrix.Rotation(tau * k / 8, 4, 'Z'); bpy.context.collection.objects.link(o)
     for k in range(8):
         a = tau * k / 8; M = Matrix.Rotation(a, 4, 'Z')
-        c = bpy.data.lights.new('cove', 'AREA'); c.shape = 'RECTANGLE'; c.size, c.size_y, c.energy, c.color = 2 * S8 - .4, .05, 200, WARM; o = bpy.data.objects.new('cove', c); o.matrix_world = M @ Matrix.Translation((0, A - .06, ZM + .03)) @ Matrix.Rotation(pi - .35, 4, 'X'); bpy.context.collection.objects.link(o)
-        for at, to, p, d in (((0, 3.2, 8.1), (0, A, 7.3), 150, 60), ((0, -5.6, 7.7), (0, 3.4, 13.2), 420, 95), ((0, 4.6, 7.4), (S8 - .2, A, 3.4), 210, 50), ((0, 4.6, 7.4), (-S8 + .2, A, 3.4), 210, 50)): spot(M @ __import__('mathutils').Vector(at), M @ __import__('mathutils').Vector(to), p, d, 1)
+        c = bpy.data.lights.new('cove', 'AREA'); c.shape = 'RECTANGLE'; c.size, c.size_y, c.energy, c.color = 2 * S8 - .4, .05, 30, WARM; o = bpy.data.objects.new('cove', c); o.matrix_world = M @ Matrix.Translation((0, A - .12, ZM + .03)) @ Matrix.Rotation(pi - .35, 4, 'X'); bpy.context.collection.objects.link(o)
+        for at, to, p, d in (((0, 3.2, 8.1), (0, A, 7.3), 150, 60), ((0, -5.6, 7.7), (0, 2.6, 13.9), 480, 72), ((0, 4.6, 7.4), (S8 - .2, A, 3.4), 210, 50), ((0, 4.6, 7.4), (-S8 + .2, A, 3.4), 210, 50), ((2.6, 5.9, 8.2), (-.6, 7.2, 9.9), 60, 95), ((-2.6, 5.9, 8.2), (.6, 7.2, 9.9), 60, 95)): spot(M @ __import__('mathutils').Vector(at), M @ __import__('mathutils').Vector(to), p, d, 1)
+        for j in (-1, 0, 1): V = __import__('mathutils').Vector; t = pi / 12 * j; spot(M @ V((0, 0, 14.6)), M @ V((7.2 * math.sin(t), 7.2 * math.cos(t), 9.45)), 620, 15, .7, DAY, .22)      # daylight on the muqarnas, from where the oculus is
         X = quad((-2.6, A + .5, 0), (5.2, 0, 0), (0, 0, 6.3)); q = emit(f'wing{k}', X, (1, 1), (1, .80, .58), .16, (0, -1, 0)); q.matrix_world = M
     emit('sky', lambda u, v: (.84 * v * np.sin(u * tau), .84 * v * np.cos(u * tau), ZT + .3 + 0 * u), (48, 1), DAY, 34, (0, 0, -1))
     s = spot((0, 0, ZT + .1), (0, 0, 0), 1500, 40, .5, DAY, .5)
@@ -270,7 +334,7 @@ def light_door(main, mats):
 LOOKB = ((-.6, -2 * B + 1.2, 1.7), (.5, B, 2.3), 74, 960, 640)
 ROOMS = {
  'bay': dict(make=make_bay, light=light_bay, look=[LOOKB, ((-1.2, B / 2, 1.75), (W, B / 2, 2.1), 66, 900, 700)]),
- 'dome': dict(make=make_dome, light=light_dome, look=[((0, -7.2, 1.7), (0, 2, 4.2), 88, 760, 800), ((0, -3, 1.7), (0, 2, 12), 95, 800, 700)]),
+ 'dome': dict(make=make_dome, light=light_dome, look=[((0, -7.2, 1.7), (0, 2, 4.2), 88, 760, 800), ((0, -3, 1.7), (0, 2, 12), 95, 800, 700), ((2.95, .15, 1.66), (3.89, 4.43, 12.3), 73.5, 960, 600), ((0, -4.7, 1.66), (0, -.7, 5.03), 73.5, 960, 600), ((1.5, 0, 4.6), (1.5, 7, 9.35), 38, 960, 640)]),
  'end': dict(make=make_end, light=light_end, look=[((0, -4.6, 1.7), (0, 0, 2.9), 70, 700, 760)]),
  'portrait': dict(make=lambda: make_end(True), light=light_end, look=[((0, -4.6, 1.7), (0, 0, 2.9), 70, 700, 760)]),
  'door': dict(make=make_door, light=light_door, look=[((0, -5.2, 1.7), (0, 0, 2.3), 62, 760, 820)]),

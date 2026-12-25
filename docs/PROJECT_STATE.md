@@ -2,6 +2,14 @@
 
 Updated: 25 December 2026
 
+## 25 December 2026 — what was not needed is gone
+The owner: "if it's not necessary, remove it. If it's necessary, leave it. And finish."
+- **Removed**: the verse on the home page that used his name without a title; the numbers before section titles on Watchmaking.
+- **Eight photographs re-cut** (`build_royal_media.py`, mode `cut`): each watch stands whole on black instead of on a blurred copy of the photograph. Another man's
+  face, a tissue box and bottles are out of the frame. The outlines live in `museum/source-media/cut/`. His face is only cropped and enlarged, never retouched.
+- **The dome's plasterwork** is carved again as true muqarnas, five rows of pointed cells over pierced windows. The old one smeared, and its first row was burnt white.
+- **Not tested**: a physical phone or iPad.
+
 ## 25 December 2026 — the horse, and the sky of his birth
 The owner: go above and beyond; study what amazes a visitor and what His Highness likes, and make it his; work hardest on the 3D watches.
 - **What he likes, from his official biography only**: horses first (first place in equestrianism and in shooting at the Police College), falconry, and watches as
