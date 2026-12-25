@@ -527,7 +527,7 @@ const highness = shell({
 <figure><picture><source type="image/avif" srcset="/images/sheikh/v/sheikh-portrait-1-420.avif 420w, /images/sheikh/v/sheikh-portrait-1-840.avif 840w" sizes="(max-width: 979px) 100vw, 50vw"><img src="/images/sheikh/sheikh-portrait-1.webp" srcset="/images/sheikh/v/sheikh-portrait-1-420.webp 420w, /images/sheikh/sheikh-portrait-1.webp 840w" sizes="(max-width: 979px) 100vw, 50vw" alt="صاحب السمو الشيخ عمّار بن حميد النعيمي" data-alt-ar="صاحب السمو الشيخ عمّار بن حميد النعيمي" data-alt-en="His Highness Sheikh Ammar bin Humaid Al Nuaimi" width="840" height="1280" fetchpriority="high"></picture></figure>
 <div class="words">
 ${b('p', 'صاحب السمو', 'His Highness', 'class="label"')}
-${b('h1', 'سمو الشيخ عمّار<br>بن حميد النعيمي', 'His Highness Sheikh Ammar<br>bin Humaid Al Nuaimi', 'class="display" id="bioTitle"')}
+${b('h1', 'سمو الشيخ عمّار<br>بن حميد النعيمي', 'His Highness Sheikh Ammar<br>bin Humaid Al\u00a0Nuaimi', 'class="display" id="bioTitle"')}
 ${b('p', 'ولي عهد عجمان · رئيس المجلس التنفيذي', 'Crown Prince of Ajman · Chairman of the Executive Council', 'class="role"')}
 ${b('p', 'وُلد في عجمان في ٣١ مارس ١٩٦٩. تلقّى تعليمه في مدارس الإمارة، والتحق بالدفعة الأولى من كلية الشرطة، ثم واصل التدريب المتخصص في المملكة المتحدة.', 'Born in Ajman on 31 March 1969. Educated in the emirate, he joined the first cohort of the Police College and later undertook specialist training in the United Kingdom.', 'class="body-2"')}
 </div>

@@ -1414,3 +1414,10 @@ body:is([data-page=home],[data-page=collection]) .colophon :is(p,.sub){color:var
 .lexicon li>p:not([class]){max-width:44ch;margin:0 auto;color:var(--ink-2)}
 .lex-watch{display:inline-grid;justify-items:center;gap:.6rem;margin-top:1.4rem;padding:0;border:0;background:none;color:var(--ink-2);font:inherit;font-size:.9rem;cursor:pointer}
 .lex-watch img{width:132px;height:132px;object-fit:cover;outline:1px solid var(--hair);outline-offset:5px}
+
+/* 25 Dec 2026: his name keeps its dots, vowel marks clear the line above, Arabic stays Arabic */
+.hero h1 em{padding-bottom:.3em;margin-bottom:-.3em}
+:root[lang=ar] .v-title{line-height:1.35;margin-top:.55rem}
+:root[lang=ar] .proc-cap{direction:rtl}
+:root[lang=ar] :is(.sheet-copy .ref,.specs dd[dir=ltr],.v-specs-list dd[dir=ltr]){text-align:right}
+:root[lang=en] .verse-line{max-width:40ch}
