@@ -171,6 +171,14 @@ try {
     const faint=await page.locator('#vitrine').evaluate(e=>{const L=s=>{const v=s.match(/[\d.]+/g).slice(0,3).map(x=>{x/=255;return x<=.03928?x/12.92:((x+.055)/1.055)**2.4});return .2126*v[0]+.7152*v[1]+.0722*v[2]},bg=L(getComputedStyle(e).backgroundColor);return['#vMaison','#vTitle','#vRef','#vGlow','.v-worn figcaption','#vRecord'].filter(q=>{const a=L(getComputedStyle(document.querySelector(q)).color);return (Math.max(a,bg)+.05)/(Math.min(a,bg)+.05)<7})});
     assert.deepEqual(faint,[],'every word holds AAA with the lights out');assert.ok((await page.locator('#vGlow').innerText()).length>10,'the dark is explained');
     await page.locator('#vNight').evaluate(e=>e.click());await page.waitForFunction(()=>window.__vitrine.night===0,null,{timeout:30000});
+    // the minute repeater: silent until its slide is pushed, then it strikes and says what it struck; a second press hushes it
+    await pick('horse');await page.waitForFunction(()=>window.__vitrine?.model.anchors?.hammers,null,{timeout:60000});
+    await page.locator('#vHow').evaluate(e=>e.click());await page.locator('#vLesson [data-go="1"]').evaluate(e=>e.click());
+    {const strike=page.locator('#vLesson [data-act="0"]'),on=()=>page.evaluate(()=>window.__vitrine.model.do('read').on);
+     assert.equal(await on(),false,'the repeater is silent until it is asked');await strike.evaluate(e=>e.click());assert.equal(await on(),true,'the slide starts the strike');
+     await page.waitForFunction(()=>/ساع|hour/.test(document.querySelector('.v-read')?.textContent||''),null,{timeout:30000});
+     await strike.evaluate(e=>e.click());assert.equal(await on(),false,'a second press hushes it')}
+    await page.keyboard.press('Escape');
    }
    if(route==='/exhibition/'){
     assert.match(await page.locator('#tourRef').textContent(),/6263/);
@@ -180,7 +188,8 @@ try {
      assert.equal(await page.evaluate(()=>window.__hall.list.filter(s=>s.kind==='piece').length),54,'every piece hangs in the hall');
      await page.evaluate(()=>window.__hall.play(false));
      assert.deepEqual(await page.evaluate(()=>window.__hall.list.map((_,i,l)=>[i,window.__hall.strays(i,(i+1)%l.length)]).filter(x=>x[1]<.3)),[],'the tour never walks through a wall or the dais');
-     for(const stop of [0,1,2,29,55]){
+     assert.deepEqual(await page.evaluate(()=>window.__hall.list.slice(0,3).map(s=>s.kind)),['watch','sky','portrait'],'the tour goes from the watch to the sky of his birth, and down to him');
+     for(const stop of [0,1,2,3,30,56]){
       await page.evaluate(i=>window.__hall.go(i,true),stop);await page.waitForFunction(i=>window.__hall.at===i&&!window.__hall.moving,stop,{timeout:30000});await page.waitForTimeout(700);
       const seen=await page.evaluate(()=>{const q=s=>document.querySelector(s),b=q('.hall-words').getBoundingClientRect(),k=q('.hall-keys').getBoundingClientRect(),d=q('.hall-top').getBoundingClientRect();return {name:q('#hallName').textContent,top:Math.min(b.top,innerWidth<768?b.top:k.top),bottom:Math.max(b.bottom,k.bottom),bar:d.bottom,h:innerHeight,w:innerWidth,picture:window.__hall.picture}});
       assert.ok(seen.name.trim(),'the hall names where the guest stands');assert.ok(seen.bottom<=seen.h,'the hall controls fit the screen');

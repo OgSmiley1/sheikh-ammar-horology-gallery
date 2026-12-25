@@ -27,9 +27,9 @@ export async function build(stage, { items, portrait, crop = [.5, .5], reduced =
 
   // ——— what has to arrive before the doors can open
   // (literal paths, so the verifier sees them)
-  let got = 0; const need = 11, tick = p => p.then(v => { onLoad && onLoad(++got / need); return v; });
+  let got = 0; const need = 12, tick = p => p.then(v => { onLoad && onLoad(++got / need); return v; });
   const LIGHT = [PHONE ? '/assets/hall/bay-2k.webp' : '/assets/hall/bay-3k.webp', PHONE ? '/assets/hall/dome-2k.webp' : '/assets/hall/dome-3k.webp', '/assets/hall/end.webp', '/assets/hall/portrait.webp', '/assets/hall/door.webp', portrait];
-  const [bay, dome, end, port, door, tBay, tDome, tEnd, tPort, tDoor, tHim] = await Promise.all([...['bay', 'dome', 'end', 'portrait', 'door'].map(k => tick(meshes(`/assets/hall/${k}.bin`))), ...LIGHT.map(u => tick(picture(u)))]);
+  const [heaven, bay, dome, end, port, door, tBay, tDome, tEnd, tPort, tDoor, tHim] = await Promise.all([tick(fetch('/assets/hall/sky.bin').then(r => r.arrayBuffer())), ...['bay', 'dome', 'end', 'portrait', 'door'].map(k => tick(meshes(`/assets/hall/${k}.bin`))), ...LIGHT.map(u => tick(picture(u)))]);
 
   // ——— stone: the painted light, with a grain of its own close to
   const grain = (() => { const S = 256, c = document.createElement('canvas'); c.width = c.height = S; const g = c.getContext('2d'), I = g.createImageData(S, S); let s = 7; const r = () => (s = s * 16807 % 2147483647) / 2147483647; for (let i = 0; i < S * S; i++) { const v = 128 + (r() + r() + r() - 1.5) * 70; I.data.set([v, v, v, 255], i * 4); } g.putImageData(I, 0, 0); g.globalAlpha = .55; g.filter = 'blur(1.2px)'; g.drawImage(c, 0, 0); const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4; return t; })();
@@ -72,6 +72,25 @@ export async function build(stage, { items, portrait, crop = [.5, .5], reduced =
   let ajar = 0; const swing = k => { ajar = k; for (const [h, s] of leaves) h.rotation.y = s * -1.72 * k; };
   const DOORZ = A + GAP + .36; let inside = false; const facing = out => gate.forEach(g => { g.position.z = out ? DOORZ : DOORZ - .36; g.rotation.y = out ? 0 : PI; }); facing(true);
 
+  // ——— the sky over Ajman at first light on the day he was born (scripts/hall/sky.py): each star at its own bearing and height,
+  // gilded on the shell of the dome (heights a little opened out near the horizon, as on an astrolabe's plate). East is to the guest's right; the Horse, rising there, is drawn from star to star when they look up at it.
+  const HORSE = .72, sky = (() => {
+    const D = new DataView(heaven), n = D.getUint16(0, true), m = D.getUint16(2, true), C = 1.05, R = 7.6, top = Math.acos(2 / R), P = [], Q = [], K = [], I = [], a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3();
+    const at = (az, alt, off, v) => { const g = alt ** .78 * top, r = R * cos(g) - C - off, t = az - 1.326 + HORSE; return v.set(r * sin(t), 10.35 + 4.85 * sin(g) / .9648 - off * .3, -r * cos(t)); };
+    const quad = (o, u, w, q, k) => { const i = P.length / 3; for (let j = 0; j < 4; j++) { const x = j % 2 * 2 - 1, y = (j >> 1) * 2 - 1; P.push(o.x + u.x * x + w.x * y, o.y + u.y * x + w.y * y, o.z + u.z * x + w.z * y); Q.push(q ? (x + 1) / 2 : x, y); K.push(...k); } I.push(i, i + 1, i + 2, i + 2, i + 1, i + 3); };
+    for (let i = 0; i < n; i++) { const o = 4 + i * 6, az = D.getUint16(o, true) / 65535 * TAU, alt = D.getUint16(o + 2, true) / 65535, z = D.getUint8(o + 4) / 255, size = .034 + .21 * z ** 1.7, off = z > .3 ? .13 : .05;
+      at(az, alt, off, a); at(az + .01, alt, off, b).sub(a).normalize().multiplyScalar(size); at(az, alt + .01, off, c).sub(a).normalize().multiplyScalar(size); quad(a.clone(), b, c, 0, [z, D.getUint8(o + 5) / 255, (i * .618) % 1]); }
+    for (let i = 0; i < m; i++) { const o = 4 + n * 6 + i * 8, [a0, h0, a1, h1] = [0, 2, 4, 6].map(j => D.getUint16(o + j, true) / 65535); for (let j = 0; j < 8; j++) { const e = k => at(mix(a0, a1, .06 + .88 * k / 8) * TAU, mix(h0, h1, .06 + .88 * k / 8), .13, new THREE.Vector3()); const p = e(j), q = e(j + 1), d = q.clone().sub(p).multiplyScalar(.5), w = c.copy(p).cross(d).normalize().multiplyScalar(.034).clone(); quad(p.add(q).multiplyScalar(.5), d, w, 1, [-1, (i + j / 8) / m, 0]); } }
+    const g = new THREE.BufferGeometry(); for (const [k, v, s] of [['position', P, 3], ['uv', Q, 2], ['k', K, 3]]) g.setAttribute(k, new THREE.BufferAttribute(new Float32Array(v), s)); g.setIndex(I);
+    const u = { t: { value: 0 }, drawn: { value: reduced ? 1.2 : 0 } }, M = new THREE.MeshBasicMaterial({ transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false, side: THREE.DoubleSide }); M.defines = { USE_UV: '' };
+    M.onBeforeCompile = s => { Object.assign(s.uniforms, u); s.vertexShader = 'attribute vec3 k; varying vec3 vk; varying vec2 q;\n' + s.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\n vk = k; q = uv;');
+      s.fragmentShader = 'uniform float t, drawn; varying vec3 vk; varying vec2 q;\n' + s.fragmentShader.replace('#include <map_fragment>', `
+        float f; vec3 ink = mix(vec3(.93, .96, 1.), vec3(1., .72, .38), vk.y); vec2 p = abs(q);
+        if (vk.x < 0.) { f = (1. - p.y * p.y) * .85 * smoothstep(0., .08, drawn - vk.y); ink = vec3(1., .78, .46); }
+        else { float r = length(q), e = min(max(p.x, p.y), (p.x + p.y) * .7071), big = smoothstep(.3, .5, vk.x), w = fwidth(r) + .02, edge = mix(.62, .4, big); f = 1. - smoothstep(edge - w, edge + w, mix(r, e, big)); f += big * .4 * exp(-r * r * 5.) * (1. - r * r); f *= mix(.5, 1., smoothstep(0., .4, vk.x)) * (.82 + .18 * sin(t * (1. + vk.z) + vk.z * 40.)); }
+        diffuseColor = vec4(ink, clamp(f, 0., 1.));`); };
+    const o = put(g, M); o.renderOrder = 2; return u;
+  })();
   // ——— the light that falls from the dome, and the dust in it
   const beam = (() => { const c = document.createElement('canvas'); c.width = 128; c.height = 128; const g = c.getContext('2d'), I = g.createImageData(128, 128); for (let i = 0; i < 16384; i++) { const u = (i % 128) / 127.5 * 2 - 1, v = (i >> 7) / 127, e = max(0, 1 - u * u); I.data.set([255, 240, 214, 255 * e * e * (.16 + .84 * (1 - v) ** 1.6) * smooth(clamp((1 - v) / .18, 0, 1))], i * 4); } g.putImageData(I, 0, 0); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; const m = new THREE.MeshBasicMaterial({ map: t, transparent: true, opacity: .2, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, toneMapped: false }), G = new THREE.PlaneGeometry(4.6, 14.9, 1, 1), p = G.attributes.position; p.setX(0, -.95); p.setX(1, .95); const o = new THREE.Mesh(G, m); o.position.y = 7.8; o.renderOrder = 4; scene.add(o); return o; })();
   const dust = (() => { const n = 170, P = new Float32Array(n * 12), U = new Float32Array(n * 8), I = []; for (let i = 0; i < n; i++) { const a = Math.random() * TAU, r = Math.sqrt(Math.random()) * 2.3, y = Math.random() * 7 + .5; for (let j = 0; j < 4; j++) { P.set([r * cos(a), y, r * sin(a)], (i * 4 + j) * 3); U.set([j % 2 * 2 - 1, (j >> 1) * 2 - 1], (i * 4 + j) * 2); } const o = i * 4; I.push(o, o + 1, o + 2, o + 2, o + 1, o + 3); } const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(P, 3)); g.setAttribute('uv', new THREE.BufferAttribute(U, 2)); g.setIndex(I); const u = { t: { value: 0 } }, m = new THREE.MeshBasicMaterial({ color: 0xffe9c4, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false }); m.defines = { USE_UV: '' }; m.onBeforeCompile = s => { s.uniforms.t = u.t; s.vertexShader = 'uniform float t; varying vec2 q; varying float tw;\n' + s.vertexShader.replace('#include <project_vertex>', 'float k = position.x * 7. + position.z * 11.; vec3 d = position; d.y = .4 + mod(position.y + t * .05, 7.5); d.x += sin(t * .13 + k) * .3; d.z += cos(t * .11 + k) * .3; vec4 mvPosition = modelViewMatrix * vec4(d, 1.); mvPosition.xy += uv * .011; gl_Position = projectionMatrix * mvPosition; q = uv; tw = .35 + .65 * abs(sin(t * .7 + k));'); s.fragmentShader = 'varying vec2 q; varying float tw;\n' + s.fragmentShader.replace('#include <map_fragment>', 'diffuseColor.a *= smoothstep(1., .1, length(q)) * .6 * tw;'); }; const o = new THREE.Mesh(g, m); o.frustumCulled = false; o.renderOrder = 5; scene.add(o); return u; })();
@@ -101,6 +120,7 @@ export async function build(stage, { items, portrait, crop = [.5, .5], reduced =
   const tanV = () => Math.tan(camera.fov * PI / 360);
   function stand(s) {                    // where to stand for a stop: x, z, yaw, pitch, eye height
     if (s.kind === 'watch') { const d = clamp(1.3 / (tanV() * min(1, camera.aspect)), 4.7, 6.2); return { x: 0, z: d, yaw: 0, pitch: max(atan2(HANG - EYE, d) + .04, atan2(PORT[2] + PORT[1] + .16 - EYE, d - start) + camera.fov * PI / 360), y: EYE }; } // his portrait stays out of the frame here, so that no words cross it
+    if (s.kind === 'sky') { const t = HORSE + .8, r = tall ? 2.2 : 2.95, x = r * sin(t), z = -r * cos(t), hx = 5.9 * sin(HORSE), hz = -5.9 * cos(HORSE); return { x, z, yaw: atan2(x - hx, z - hz), pitch: atan2((tall ? 11.4 : 12.3) - EYE, hypot(hx - x, hz - z)), y: EYE }; }
     if (s.kind === 'portrait') { const d = clamp(1.36 / (tanV() * min(.86, camera.aspect)), 2.6, 5.2); return { x: 0, z: start + d, yaw: 0, pitch: atan2(PORT[2] - (tall ? .34 : .42) - EYE, d), y: EYE }; }
     const d = clamp(max(1.07 / (tanV() * camera.aspect), 1.36 / tanV()), 2.2, 5.4), [x, z] = world(s.wing, s.s * (PICX - d), s.z); return { x, z, yaw: s.wing.a - s.s * PI / 2, pitch: atan2(PICY - (tall ? .42 : .30) - EYE, d), y: EYE };
   }
@@ -109,12 +129,12 @@ export async function build(stage, { items, portrait, crop = [.5, .5], reduced =
     const a = place(from), b = s.wing || null, P = [[from.x, from.z]];
     if (a.room && a.room === b) { if (abs(a.z - s.z) > B * 1.6) { P.push(world(b, a.x * .25, mix(a.z, s.z, .25)), world(b, s.s * -.35, mix(a.z, s.z, .8))); } P.push([to.x, to.z]); return P; }
     if (a.room) { if (a.z < start - B) P.push(world(a.room, 0, a.z + 2.2)); P.push(world(a.room, 0, start)); }
-    const ang = p => atan2(-p[0], -p[1]), last = P[P.length - 1], a0 = ang(last), goal = b ? b.a : s.kind === 'portrait' ? 0 : PI, a1 = turnTo(a0, goal), n = Math.ceil(abs(a1 - a0) / .5); // round the dais, never through it
+    const ang = p => atan2(-p[0], -p[1]), last = P[P.length - 1], a0 = ang(last), goal = b ? b.a : s.kind === 'portrait' ? 0 : s.kind === 'sky' ? -HORSE - .8 : PI, a1 = turnTo(a0, goal), n = Math.ceil(abs(a1 - a0) / .5); // round the dais, never through it
     if (hypot(...last) > 1) for (let i = a.room ? 0 : 1; i < n; i++) { const q = mix(a0, a1, i / n), r = 5.1; P.push([-r * sin(q), -r * cos(q)]); }
     if (b) { P.push(world(b, 0, start + .4)); if (abs(s.z - start) > B) P.push(world(b, s.s * -.3, s.z + 2.4)); } P.push([to.x, to.z]); return P;
   }
   function curve(P) { if (P.length < 3) return { at: t => [mix(P[0][0], P[1][0], t), mix(P[0][1], P[1][1], t)], len: hypot(P[1][0] - P[0][0], P[1][1] - P[0][1]) }; const Q = [P[0], ...P, P[P.length - 1]], pts = []; for (let i = 1; i < Q.length - 2; i++) for (let k = 0; k < 14; k++) { const t = k / 14, t2 = t * t, t3 = t2 * t; pts.push([0, 1].map(j => .5 * (2 * Q[i][j] + (Q[i + 1][j] - Q[i - 1][j]) * t + (2 * Q[i - 1][j] - 5 * Q[i][j] + 4 * Q[i + 1][j] - Q[i + 2][j]) * t2 + (3 * Q[i][j] - Q[i - 1][j] - 3 * Q[i + 1][j] + Q[i + 2][j]) * t3))); } pts.push(P[P.length - 1]); const L = [0]; for (let i = 1; i < pts.length; i++) L.push(L[i - 1] + hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1])); const len = L[L.length - 1]; return { len, at: t => { const d = t * len; let i = 1; while (i < L.length - 1 && L[i] < d) i++; const k = clamp((d - L[i - 1]) / (L[i] - L[i - 1] || 1), 0, 1); return [mix(pts[i - 1][0], pts[i][0], k), mix(pts[i - 1][1], pts[i][1], k)]; } }; }
-  const list = [{ kind: 'watch' }, { kind: 'portrait' }, ...stops];
+  const list = [{ kind: 'watch' }, { kind: 'sky' }, { kind: 'portrait' }, ...stops];
   function go(i, quick = false) {
     if (entering) { entering = null; inside = true; facing(false); swing(0); if (pos.z > A - .6) pos.z = A - .6; }
     if (!inside) { inside = true; facing(false); swing(0); }
@@ -122,7 +142,7 @@ export async function build(stage, { items, portrait, crop = [.5, .5], reduced =
     if (reduced || quick) { moving = null; pos.set(to.x, to.y, to.z); view.yaw = to.yaw; view.pitch = to.pitch; arrive(s); veil = 1; return; }
     const c = curve(route(pos, to, s)), near = c.len < B * 1.7 && abs(turnTo(view.yaw, to.yaw) - view.yaw) < .5; moving = { s, to, c, near, t: 0, d: near ? clamp(1.1 + c.len * .32, 1.2, 3) : clamp(1.4 + c.len / 3.6, 2.4, 9), y0: view.yaw, p0: view.pitch }; wake();
   }
-  function arrive(s) { moving = null; here = s; wait = s.kind === 'piece' ? 5.2 : 4.6; onStop && onStop(s, list.indexOf(s), true); wake(); }
+  function arrive(s) { moving = null; here = s; wait = s.kind === 'piece' ? 5.2 : s.kind === 'sky' ? 9 : 4.6; onStop && onStop(s, list.indexOf(s), true); wake(); }
 
   // ——— the way in
   let entering = null;
@@ -175,7 +195,7 @@ export async function build(stage, { items, portrait, crop = [.5, .5], reduced =
       if (playing && here && !pts.size) { wait -= dt; if (wait < 0) { go(at + 1); } }
     }
     if (watch) { if (!reduced) { watch.run && watch.run(clock); hang.rotation.y = .5 * sin(clock * .16); hang.position.y = HANG + .03 * sin(clock * .5); } const t = Date.now(); watch.time && watch.time(ajman(t), t); if (watch.shade && watch.shade.next(4)) watch.shade = null; }
-    dust.t.value = clock; if (now - lastPics > 250) { lastPics = now; pictures(); } for (const s of stops) if (s.on != null && s.on < 1) { s.on = min(1, s.on + dt * 1.6); s.m.color.copy(dim).lerp(lit, smooth(s.on)); }
+    dust.t.value = clock; if (!reduced) { sky.t.value = clock; if (here && here.kind === 'sky') sky.drawn.value = min(1.2, sky.drawn.value + dt / 4); } if (now - lastPics > 250) { lastPics = now; pictures(); } for (const s of stops) if (s.on != null && s.on < 1) { s.on = min(1, s.on + dt * 1.6); s.m.color.copy(dim).lerp(lit, smooth(s.on)); }
     // a slower device gets fewer pixels, never a missed step; the size changes before the drawing, for changing it wipes the picture
     if (gap > 42 && gap < 400) slow++; else slow = max(0, slow - .5); if (slow > 24 && ratio > 1) { ratio = max(1, ratio * .82); renderer.setPixelRatio(ratio); renderer.setSize(w, h, false); slow = 0; }
     draw();

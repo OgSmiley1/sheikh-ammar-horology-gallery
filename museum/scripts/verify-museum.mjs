@@ -333,7 +333,7 @@ for (const [id, key] of vitrineIds) {
 // 244 KB became 260 on 25 Dec 2026, for the long exposure and the seventh watch; the horse's relief is fetched only with that watch.
 if (gz('dist/vitrine3d.js') / 1024 > 260) fail(`vitrine3d.js weighs ${(gz('dist/vitrine3d.js') / 1024).toFixed(0)} KB gzip, over its 260 KB budget`);
 { const dir = path.join(root, 'dist/assets/models'), sum = readdirSync(dir).reduce((s, f) => s + statSync(path.join(dir, f)).size, 0); if (sum > 430e3) fail(`the reliefs weigh ${(sum / 1e3).toFixed(0)} KB, over 430 KB`); }
-for (const f of ['dist/lessons.js', 'dist/vitrine.js']) if (gz(f) / 1024 > 9) fail(`${f} is over its 9 KB gzip budget`);
+for (const [f, kb] of [['dist/lessons.js', 10], ['dist/vitrine.js', 9]]) if (gz(f) / 1024 > kb) fail(`${f} is over its ${kb} KB gzip budget`); // seven lessons, both languages
 if (statSync(path.join(root, 'dist/assets/vitrine/film.mp4')).size > 5.5e6) fail('vitrine: the film is over 5.5 MB');
 if (!read('dist/vitrine.js').includes('wornClaim === true')) fail('vitrine.js: must filter to worn pieces');
 // The detail sheet may open the same study model on request: one on-demand import, with WebGL,
@@ -357,6 +357,10 @@ for (const [route, id] of [['dist/watchmaking/index.html', 'watchStage'], ['dist
   if (gz('dist/hall3d.js') / 1024 > 12) fail('hall3d.js is over its 12 KB gzip budget');
   const files = readdirSync(dir), weigh = f => statSync(path.join(dir, f)).size;
   for (const [tag, limit] of [['-3k', 5.2e6], ['-2k', 3.2e6]]) { const sum = files.filter(f => !/-[23]k\.webp$/.test(f) || f.includes(tag)).reduce((s, f) => s + weigh(f), 0); if (sum > limit) fail(`the hall weighs ${(sum / 1e6).toFixed(1)} MB (${tag}), over ${limit / 1e6} MB`); }
+  // the sky under the dome is measured, never decorated: scripts/hall/sky.py turns the star catalogue to Ajman at first light on 31 March 1969
+  const sky = readFileSync(path.join(dir, 'sky.bin')), stars = sky.readUInt16LE(0), lines = sky.readUInt16LE(2);
+  if (stars < 800 || lines !== 12 || sky.length !== 4 + stars * 6 + lines * 8) fail('sky.bin is not the sky that scripts/hall/sky.py writes');
+  if (!/فجر ٣١ مارس ١٩٦٩/.test(hall) || !/1969\/3\/31/.test(read('scripts/hall/sky.py'))) fail('the sky in the dome and the date written under it must be the same morning');
   for (const id of ['hallRoom', 'hallStage']) if (!new RegExp(`id="${id}"[^>]*data-lenis-prevent`).test(page)) fail(`#${id} must carry data-lenis-prevent`);
 }
 if (!/id="sheet3dWrap"[^>]*data-lenis-prevent/.test(app)) fail('app.js: #sheet3dWrap must carry data-lenis-prevent');

@@ -1374,7 +1374,7 @@ body:is([data-page=home],[data-page=collection]) .colophon :is(p,.sub){color:var
 .hall-words p{margin:0}
 .hall-words .maison{font:400 .95rem/1.5 var(--sans);color:var(--gold)}
 .hall-words .name{font:400 clamp(1.35rem,2.4vw,2.1rem)/1.3 var(--serif);margin:.1rem 0 .15rem}
-.hall-words .ref{font:300 .98rem/1.5 var(--sans);color:var(--moon-2)}
+.hall-words .ref{text-wrap:balance;font:300 .98rem/1.5 var(--sans);color:var(--moon-2)}
 .hall-words .link{min-height:44px;padding:.6rem 0;color:var(--moon)}
 .hall-keys{display:flex;align-items:center;gap:.6rem;flex:none}
 .hall-n{min-width:4.2rem;text-align:center;font:300 1rem/1 var(--sans);color:var(--moon-2);font-variant-numeric:tabular-nums}

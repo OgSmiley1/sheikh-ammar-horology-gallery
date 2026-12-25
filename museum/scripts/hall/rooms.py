@@ -153,13 +153,9 @@ def dome_r(th, t):                     # radius and height of the shell above th
     w = th % (pi / 8); rib = strap(d, .055, .03) * ss(0, .02, s) * ss(0, .03, 1 - s); field = strap(np.abs((s * 22) % 1 - .5), .06, .05) * .0
     return np.where(t < zone, r, rr - .085 * rib), np.where(t < zone, z, h), rib
 
-def heaven(nx=1500, ny=2400):          # the dome is painted as a night sky: gold ribs, and a gold star in every field between them
-    th, s = np.meshgrid((np.linspace(0, 1, nx) * 2 - 1) * pi / 8, np.linspace(0, 1, ny)); r, z, rib = dome_r(th, .30 + s * .70); L = 8.4
-    p, q = (th + s * pi / 2) / (pi / 8), (th - s * pi / 2) / (pi / 8); a, b = p % 1 - .5, q % 1 - .5; x, y = (a + b) / 2 * pi / 8 * r, (a - b) / 2 / 4 * L
-    size = np.clip(r / 6.5, .12, 1); eight = lambda x, y: np.minimum(np.maximum(np.abs(x), np.abs(y)), (np.abs(x) + np.abs(y)) / math.sqrt(2)); star = lambda x, y, k: 1 - ss(k * .86, k, eight(x, y) / size)
-    R8 = np.hypot(x, y) / size; m = np.maximum(star(x, y, .15) * (1 - star(x, y, .105)), star(x, y, .07)); m = np.maximum(m, (1 - ss(.007, .012, np.abs(R8 - .235))))
-    for k in range(8): m = np.maximum(m, 1 - ss(.016, .024, np.hypot(x / size - .31 * math.cos(k * pi / 4), y / size - .31 * math.sin(k * pi / 4))))
-    m = np.maximum(m * (rib < .02), ss(.35, .7, rib))[..., None]; return (np.array((.016, .034, .030)) * (1 - m) + np.array((.80, .54, .24)) * m).astype(np.float32)
+def heaven(nx=1500, ny=2400):          # the dome is painted as the night: gold ribs over a green nearly black. Its stars are the real ones, set by sky.py
+    th, s = np.meshgrid((np.linspace(0, 1, nx) * 2 - 1) * pi / 8, np.linspace(0, 1, ny)); r, z, rib = dome_r(th, .30 + s * .70)
+    m = ss(.35, .7, rib)[..., None]; return (np.array((.016, .034, .030)) * (1 - m) + np.array((.80, .54, .24)) * m).astype(np.float32)
 
 def make_dome():
     P = Part('dome'); IN = (0, -1, 0); R = lambda a, z, d: (a, A + d, z); C = (0, 0, 3)

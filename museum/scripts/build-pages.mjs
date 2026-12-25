@@ -417,7 +417,7 @@ const hallSection = `<section class="gate on-night" id="hall" aria-labelledby="h
 <div class="gate-words">
 ${b('p', 'المعرض', 'The Exhibition', 'class="label"')}
 ${b('h1', 'بابٌ يُفتح لكم.', 'A door opens for you.', 'class="title" id="hallTitle"')}
-${b('p', 'قبّةٌ وأربعة أروقة تحتضن ساعات سموّه، لكلٍّ منها قوسُها وضوؤها. تمضي الجولة وحدها، ولكم أن تتوقّفوا أينما شئتم.', 'A dome and four galleries hold his timepieces, each in its own arch and its own light. The tour leads by itself; stop wherever you wish.', 'class="body-2"')}
+${b('p', 'قبّةٌ تحمل سماء عجمان كما كانت فجرَ يوم مولده، وأربعة أروقة تحتضن ساعات سموّه، لكلٍّ منها قوسُها وضوؤها. تمضي الجولة وحدها، ولكم أن تتوقّفوا أينما شئتم.', 'A dome that carries the sky over Ajman as it stood at dawn on the day he was born, and four galleries of his timepieces, each in its own arch and its own light. The tour leads by itself; stop wherever you wish.', 'class="body-2"')}
 <button type="button" class="button gate-enter" id="hallEnter">${b('span', 'تفضّلوا', 'Welcome, come in')}</button>
 </div>
 <div class="hall-room" id="hallRoom" role="dialog" aria-modal="true" aria-labelledby="hallTitle" data-lenis-prevent hidden>
@@ -548,7 +548,7 @@ ${b('p', 'السيرة والإرث', 'Life and heritage', 'class="label"')}
 ${b('h2', 'مكانٌ، وسيرة، وشغفٌ يدوم.', 'A place. A life. A lasting interest.', 'class="title" id="royalChaptersTitle"')}
 </div>
 <div class="records">
-<article><span class="index" aria-hidden="true">01</span>${b('h3', 'التعلّم والخدمة', 'Learning and service')}${b('p', 'من مدارس عجمان إلى الدفعة الأولى من كلية الشرطة، ثم التدريب المتخصص في المملكة المتحدة؛ محطاتٌ تسبق مسيرة سموّه في الخدمة العامة.', 'Schools in Ajman, the inaugural Police College cohort, then specialist training in the United Kingdom: an education preceding a life of public service.')}</article>
+<article><span class="index" aria-hidden="true">01</span>${b('h3', 'التعلّم والخدمة', 'Learning and service')}${b('p', 'من مدارس عجمان إلى الدفعة الأولى من كلية الشرطة، وفيها نال المركز الأول في الرماية وفي الفروسية، ثم التدريب المتخصص في المملكة المتحدة؛ محطاتٌ تسبق مسيرة سموّه في الخدمة العامة.', 'Schools in Ajman, the inaugural Police College cohort, where he came first in both shooting and equestrianism, then specialist training in the United Kingdom: an education preceding a life of public service.')}</article>
 <article><span class="index" aria-hidden="true">02</span>${b('h3', 'إرثٌ حيّ', 'A living heritage')}${b('p', 'تُوثّق السيرة الرسمية اهتمام سموّه بالفروسية والصقارة؛ حضورٌ للتراث الإماراتي في الممارسة، إلى جانب اهتمامه بالرياضة المعاصرة.', 'The official biography records his interest in horsemanship and falconry: Emirati heritage in practice, alongside contemporary sport.')}</article>
 <article><span class="index" aria-hidden="true">03</span>${b('h3', 'عينٌ تعرف الإتقان', 'An eye for craft')}${b('p', 'وتسجّل السيرة ذاتها اهتمامه بالساعات وبدقّة إتقانها. ومن هنا تمضي الزيارة إلى الموانئ والعيارات، وإلى اللمسات الأخيرة التي تمنح كلّ ساعةٍ هويّتها. ذائقةٌ يعرفها أهل الخبرة ويقدّرونها.', 'The same biography records an interest in horology and craftsmanship. From here the visit continues through dials, movements and the details that give each timepiece its identity. A discernment that connoisseurs of the craft recognise.')}</article>
 </div>
