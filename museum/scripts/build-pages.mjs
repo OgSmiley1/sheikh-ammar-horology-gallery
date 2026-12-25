@@ -177,7 +177,7 @@ const LIGHT = [
   ['richard-mille-rm-26-02-tourbillon-evil-eye', 'Richard Mille', 'عينٌ من نار', 'An eye of fire', 'ألسنةُ لهبٍ من الذهب الأحمر منقوشةٌ يدوياً، تحتضن عيناً من المينا.', 'Flames carved by hand in red gold, around an eye of grand feu enamel.'],
   ['patek-philippe-calatrava-5326g-001', 'Patek Philippe', 'ملمسُ الكاميرات القديمة', 'The grain of an old camera', 'ميناءٌ رماديّ فحميّ بارز الملمس، مستوحى من علب الكاميرات القديمة.', 'A charcoal dial that recalls the texture of old camera cases.'],
   ['patek-philippe-perpetual-calendar-5271p-blue-sapphire', 'Patek Philippe', 'طوقٌ من الياقوت الأزرق', 'A ring of blue sapphires', 'إطارٌ من البلاتين مرصّع بالياقوت الأزرق بقَطع الباغيت، وميناءٌ يحاكي لونه.', 'Baguette-cut blue sapphires set in platinum, around a dial of their own colour.'],
-  ['patek-philippe-grand-complications-110th-second-monopusher-chronograph', 'Patek Philippe', 'قلبٌ يعدّ أعشار الثانية', 'A heart that counts tenths', 'عيارٌ ينبض بخمس ذبذباتٍ في الثانية، فيتيح قراءة عُشر الثانية على الميناء.', 'Five oscillations every second, so a tenth of a second can be read on the dial.']
+  ['patek-philippe-grand-complications-110th-second-monopusher-chronograph', 'Patek Philippe', 'قلبٌ يعدّ أعشار الثانية', 'A heart that counts tenths', 'عيارٌ ينبض بتردد ٥ هرتز، أي عشر ذبذباتٍ في الثانية، فيتيح قراءة عُشر الثانية على الميناء.', 'Five oscillations every second, so a tenth of a second can be read on the dial.']
 ];
 const lightPic = (n, ar, en) => {
   const s = `/assets/studio/light-${n}`, tall = '(max-aspect-ratio:1/1)';
@@ -282,7 +282,7 @@ const STORY = [
     'تُستهلّ الزيارة برمزٍ يعرفه أهل الخليج قبل أن يعرفوا الساعات: صقر قريش، يزدان به ميناء دايتونا بين عدّاداته. يحافظ التصميم الكلاسيكي على توازنه المألوف، ويكتسب الميناء هويةً لا تشبه سواها.',
     'The story begins with an emblem the Gulf knew long before it knew watches: the Quraysh hawk, settled among the counters of a classical Daytona. The familiar composition keeps its balance, yet its presence changes — the dial becomes an insignia, not only an instrument.'],
   ['rolex-6100-chinese-dragon-cloisonne', 'رولكس · 6100', 'Rolex · 6100', 'التنين', 'The dragon',
-    'ثم إلى الفنون الزخرفية: أسلاكٌ دقيقة من الذهب ترسم هيئة التنين، ثم تمنحه المينا المقصوصة (كلوازونيه) ألوانه بتقنية «غراند فو». لقاءٌ نادر بين فنّ المينا وعالم الساعات، تحتضنه علبةٌ قطرها ٣٤ مم.',
+    'ثم إلى الفنون الزخرفية: أسلاكٌ دقيقة من الذهب ترسم هيئة التنين، ثم تمنحه المينا المقصوصة (كلوازونيه) ألوانه بتقنية «غران فو». لقاءٌ نادر بين فنّ المينا وعالم الساعات، تحتضنه علبةٌ قطرها ٣٤ مم.',
     'Then the eye turns to decorative art: gold wire draws the dragon first, and grand-feu enamel gives it colour. In a 34 mm case, cloisonné meets mechanics — a meeting rarely repeated.'],
   ['patek-philippe-calatrava', 'باتيك فيليب · 5278/500G-001', 'Patek Philippe · 5278/500G-001', 'الحصان', 'The horse',
     'تذكر السيرة الرسمية الفروسية بين اهتمامات سموّه، ومن هنا مكانة الحصان في المجموعة: يتصدّر الميناء، وتحته مُكرِّر دقائق يدقّ الوقت عند الطلب. إبداعٌ يُرى ويُسمع معاً.',
@@ -527,7 +527,7 @@ const highness = shell({
 <figure><picture><source type="image/avif" srcset="/images/sheikh/v/sheikh-portrait-1-420.avif 420w, /images/sheikh/v/sheikh-portrait-1-840.avif 840w" sizes="(max-width: 979px) 100vw, 50vw"><img src="/images/sheikh/sheikh-portrait-1.webp" srcset="/images/sheikh/v/sheikh-portrait-1-420.webp 420w, /images/sheikh/sheikh-portrait-1.webp 840w" sizes="(max-width: 979px) 100vw, 50vw" alt="صاحب السمو الشيخ عمّار بن حميد النعيمي" data-alt-ar="صاحب السمو الشيخ عمّار بن حميد النعيمي" data-alt-en="His Highness Sheikh Ammar bin Humaid Al Nuaimi" width="840" height="1280" fetchpriority="high"></picture></figure>
 <div class="words">
 ${b('p', 'صاحب السمو', 'His Highness', 'class="label"')}
-${b('h1', 'سمو الشيخ عمّار<br>بن حميد النعيمي', 'His Highness Sheikh Ammar<br>bin Humaid Al Nuaimi', 'class="display" id="bioTitle"')}
+${b('h1', 'سمو الشيخ عمّار<br>بن حميد النعيمي', 'His Highness Sheikh Ammar<br>bin Humaid Al\u00a0Nuaimi', 'class="display" id="bioTitle"')}
 ${b('p', 'ولي عهد عجمان · رئيس المجلس التنفيذي', 'Crown Prince of Ajman · Chairman of the Executive Council', 'class="role"')}
 ${b('p', 'وُلد في عجمان في ٣١ مارس ١٩٦٩. تلقّى تعليمه في مدارس الإمارة، والتحق بالدفعة الأولى من كلية الشرطة، ثم واصل التدريب المتخصص في المملكة المتحدة.', 'Born in Ajman on 31 March 1969. Educated in the emirate, he joined the first cohort of the Police College and later undertook specialist training in the United Kingdom.', 'class="body-2"')}
 </div>
@@ -568,9 +568,32 @@ ${timeline.map(([year, tAr, tEn, pAr, pEn, src]) => `<li><time datetime="${year}
 // ————— Watchmaking —————
 // From the outside in, in plain words: what it is, then what it does for the wearer. Each of
 // these is a real object on the 3D watch, and its name is written on it there.
+// Watch words that reached Europe through Arabic. Each was checked in dictionaries
+// (Merriam-Webster, CNRTL, Larousse, the Académie française); the last card's two stars
+// stood above Ajman at first light on 31 March 1969, the day His Highness was born.
+const lexicon = [
+  ['قالب', 'qālib', 'كاليبر', 'Calibre', 'القالب ما يُصبّ فيه المعدن. أصلها يوناني، ومن العربية بلغت الفرنسية، ثم صارت اسماً لحركة الساعة.', 'Qālib is the mould into which metal is poured. Greek in origin, the word passed through Arabic into French, and came to name a movement.', 'fp-journe-chronographe-fb'],
+  ['قيراط', 'qīrāṭ', 'قيراط', 'Carat', 'وزنٌ صغير على قدر حبّة الخرّوب، أخذته العربية عن اليونانية وأعطته أوروبا، وبه يُعرف اليوم عيار الذهب ووزن الأحجار.', 'A small weight, the seed of the carob. Arabic took the word from Greek and gave it to Europe, where it measures gold and gemstones.', 'rolex-day-date-18239-coral-red'],
+  ['صفر', 'ṣifr', 'أرقام الميناء', 'Cipher', 'الصفر في العربية هو الخالي. حملت أوروبا الكلمة مع الأرقام، فصارت في الفرنسية اسماً لكل رقمٍ على الميناء.', 'Ṣifr means empty, and so zero. Europe took the word with the numerals; in French it became <i>chiffre</i>, any figure on a dial.', 'audemars-piguet-royal-oak-flying-tourbillon-salmon-26530ti'],
+  ['لازورد', 'lāzaward', 'اللازوردي', 'Azure', 'حجرٌ أزرق جاء اسمه من الفارسية إلى العربية، ثم إلى اللاتينية والفرنسية، فبقي اللون في اللغة بعد أن غاب الحجر.', 'The blue stone, lapis lazuli. Its name came from Persian into Arabic, then Latin and French, where the colour outlived the stone.', 'patek-philippe-perpetual-calendar-5271p-blue-sapphire'],
+  ['سمت الرأس', 'samt ar-raʾs', 'السمت', 'Zenith', 'النقطة التي تعلو الرأس في السماء. أخذ النسّاخ اللاتين من العبارة كلمة «سمت»، وأخطؤوا في رسمها، فكانت «زينيث».', 'The point of the sky directly overhead. Latin scribes kept one word of the Arabic phrase, <i>samt</i>, and misread it into zenith.'],
+  ['السموت', 'as-sumūt', 'الاتجاه', 'Azimuth', 'جمع سَمْت، وهو الطريق والجهة. وبه يُقاس موضع الشمس والنجوم على دائرة الأفق.', 'The plural of <i>samt</i>, a way or direction. It gives the bearing of the sun or a star, measured round the horizon.'],
+  ['الطائر والواقع', 'aṭ-ṭāʾir · al-wāqiʿ', 'النسران', 'Altair and Vega', 'النسر الطائر والنسر الواقع: نجمان سمّاهما العرب، وبقي من كل اسمٍ نصفه الثاني. وكلاهما كان فوق عجمان عند أول ضوءٍ يوم مولد سموّه.', 'The flying eagle and the falling eagle: two stars the Arabs named, of which Europe kept the second half of each. Both stood above Ajman at first light on the day His Highness was born.']
+];
+const lexiconSection = `<section class="section" id="lexicon" aria-labelledby="lexTitle">
+<div class="inner center">
+${b('p', '٠٤ · معجم الساعات', '04 · A watch lexicon', 'class="label"')}
+${b('h2', 'كلماتٌ مرّت بالعربية.', 'Words that came through Arabic.', 'class="title" id="lexTitle"')}
+${b('p', 'بعض ما يُقال اليوم عن الساعات والسماء وصل إلى أوروبا على لسانٍ عربي.', 'Some of the words used today for watches and for the sky reached Europe on an Arabic tongue.', 'class="body-2" style="margin-inline:auto"')}
+</div>
+<ul class="lexicon">
+${lexicon.map(([word, rom, ar, en, pAr, pEn, slug]) => `<li><p class="lex-word" lang="ar" dir="rtl">${word}</p><p class="lex-rom" lang="ar-Latn" dir="ltr">${rom}</p>${b('h3', ar, en)}${b('p', pAr, pEn)}${slug ? `<button type="button" class="lex-watch" data-watch="${slug}"><img src="/assets/royal/v/${slug}-400.webp" alt="صاحب السمو الشيخ عمّار بن حميد النعيمي مرتديًا إحدى ساعاته" data-alt-ar="صاحب السمو الشيخ عمّار بن حميد النعيمي مرتديًا إحدى ساعاته" data-alt-en="His Highness wearing one of his timepieces" width="400" height="400" loading="lazy">${b('span', 'من ساعات سموّه', 'Among his watches')}</button>` : ''}</li>`).join('\n')}
+</ul>
+</section>`;
+
 const anatomy = [
-  ['السوار', 'Strap', 'يُحيط بالمعصم ويُكمل شخصية الساعة. وهو هنا من جلد التمساح الأزرق، بخياطةٍ على حافّتيه.', 'It holds the watch to the wrist. Here it is blue alligator leather, stitched along both edges.', 'strap'],
-  ['العروات', 'Lugs', 'الأذرع الأربع الممتدّة من العلبة، وبينها يُثبَّت السوار. ومن انحنائها يأتي استقرار الساعة على المعصم.', 'The four horns that reach out from the case and grip the strap. Their curve is what lets a watch sit close to the wrist.', 'lugs'],
+  ['الحزام', 'Strap', 'يُحيط بالمعصم ويُكمل شخصية الساعة. وهو هنا من جلد التمساح الأزرق، بخياطةٍ على حافّتيه.', 'It holds the watch to the wrist. Here it is blue alligator leather, stitched along both edges.', 'strap'],
+  ['العروات', 'Lugs', 'الأذرع الأربع الممتدّة من العلبة، وبينها يُثبَّت الحزام أو السوار. ومن انحنائها يأتي استقرار الساعة على المعصم.', 'The four horns that reach out from the case and grip the strap. Their curve is what lets a watch sit close to the wrist.', 'lugs'],
   ['العلبة', 'Case', 'تحتضن الحركة وتحميها من الماء والغبار والصدمات. تأتي من الفولاذ أو الذهب أو التيتانيوم أو السيراميك، بل من الياقوت أيضاً.', 'The body of the watch. It guards the movement from water, dust and knocks, and may be steel, gold, titanium, ceramic, even sapphire.', 'case'],
   ['الإطار', 'Bezel', 'الحلقة التي تحيط بالزجاج. قد تكون دوّارة، وقد تحمل مقياساً يتيح قراءة السرعة أو توقيتٍ ثانٍ.', 'The ring around the glass. It may turn, or carry a scale for reading speed or a second time zone.', 'bezel'],
   ['زجاج الياقوت', 'Sapphire crystal', 'الزجاج الشفاف فوق الميناء، من زجاج الياقوت (السافير). لا يكاد يخدشه شيءٌ أقلّ صلابةً من الألماس.', 'The clear glass over the dial, made of sapphire. Very little short of a diamond will scratch it.', 'crystal'],
@@ -581,11 +604,11 @@ const anatomy = [
   ['أطوار القمر', 'Moon phase', 'نافذةٌ تتبع القمر كما هو في السماء: هلالاً، فبدراً، ثم يغيب. وهذا هو قمر الليلة.', 'A window that shows the moon as it stands in the sky, from crescent to full and back again. This is tonight’s moon.', 'moon'],
   ['عدّاد الدقائق', 'Minute counter', 'ميناءٌ فرعيّ يسجّل الدقائق المنقضية أثناء القياس، حتى ثلاثين دقيقة.', 'A small dial that counts the minutes while you time something, up to thirty.', 'counters'],
   ['العيار', 'Calibre', 'الحركة بأكملها، ومنها تستمدّ الساعة حياتها. وما تراه هنا هو تروسها التي تنقل الطاقة من النابض إلى العقارب.', 'The whole movement: the engine of the watch. What you see here are the wheels that carry power from the spring to the hands.', 'calibre'],
-  ['برميل النابض', 'Mainspring', 'خزّان الطاقة. في داخله نابضٌ ملفوف ينبسط على مهل، فيمدّ الحركة بالطاقة أياماً.', 'The power store. Inside is a coiled spring that unwinds slowly and drives the watch for days.', 'barrel'],
+  ['برميل النابض', 'Mainspring barrel', 'خزّان الطاقة. في داخله نابضٌ ملفوف ينبسط على مهل، فيمدّ الحركة بالطاقة أياماً.', 'The power store. Inside is a coiled spring that unwinds slowly and drives the watch for days.', 'barrel'],
   ['نظام الإفلات', 'Escapement', 'يُطلق طاقة النابض دفعةً بعد دفعة، لا مرّةً واحدة. ومنه يأتي صوت «التكتكة».', 'It lets the spring’s power out in small, even steps instead of all at once. This is where the tick comes from.', 'escapement'],
-  ['عجلة التوازن', 'Balance wheel', 'قلب الساعة النابض. تتأرجح ذهاباً وإياباً ثماني مرّاتٍ في الثانية، ومعها نابضٌ أدقّ من الشعرة، فتنتظم بها دقّة الساعة.', 'The heart of the watch. It swings back and forth, eight beats a second, with a spring finer than a hair, and so keeps the time.', 'balance'],
+  ['عجلة التوازن', 'Balance wheel', 'قلب الساعة النابض. تتأرجح ثماني مرّاتٍ في الثانية، ومعها نابضٌ أدقّ من الشعرة، فتنتظم بها دقّة الساعة.', 'The heart of the watch. It swings back and forth, eight beats a second, with a spring finer than a hair, and so keeps the time.', 'balance'],
   ['التوربيون', 'Tourbillon', 'قفصٌ صغير يدور حول محوره مرّةً كلّ دقيقة حاملاً عجلة التوازن، ليعوّض أثر الجاذبية.', 'A cage that turns the whole heart once a minute, so that gravity never pulls it to one side for long.', 'tourbillon'],
-  ['الجسور والجواهر', 'Bridges & jewels', 'الجسور تُثبّت التروس في مواضعها. والنقاط الحمراء جواهر من الياقوت، تدور عليها المحاور بأقلّ احتكاك.', 'The bridges hold the wheels in place. The red points are ruby jewels: the axles turn in them without wearing.', 'bridges'],
+  ['الجسور والجواهر', 'Bridges & jewels', 'الجسور تُثبّت التروس في مواضعها. والنقاط الحمراء جواهر من الياقوت، تدور عليها المحاور بأقلّ احتكاك.', 'The bridges hold the wheels in place. The red points are ruby jewels: the pivots turn in them without wearing.', 'bridges'],
   ['الدوّار', 'Rotor', 'ثِقلٌ من الذهب يدور مع حركة المعصم، فيعبّئ النابض تلقائياً.', 'A gold weight that swings whenever your hand moves, and winds the watch by itself.', 'rotor'],
   ['مُكرِّر الدقائق', 'Minute repeater', 'مطرقتان دقيقتان تطرقان جرسين من الفولاذ، فيصير الوقت نغماً: الساعات، فالأرباع، فالدقائق.', 'Two tiny hammers strike two steel wires, and you hear the time: first the hours, then the quarters, then the minutes.', 'repeater']
 ];
@@ -773,6 +796,7 @@ ${journeySection}
 <a href="#anatomy">${b('span', '٠١', '01', 'aria-hidden="true"')}${b('b', 'أجزاء الساعة', 'The parts')}</a>
 <a href="#complications">${b('span', '٠٢', '02', 'aria-hidden="true"')}${b('b', 'التعقيدات', 'Complications')}</a>
 <a href="#technical-record">${b('span', '٠٣', '03', 'aria-hidden="true"')}${b('b', 'السجل التقني', 'The technical record')}</a>
+<a href="#lexicon">${b('span', '٠٤', '04', 'aria-hidden="true"')}${b('b', 'معجم الساعات', 'The lexicon')}</a>
 </nav>
 <section class="section" id="anatomy" aria-labelledby="anatomyTitle">
 <div class="inner center">
@@ -839,6 +863,7 @@ ${b('h2', 'ماذا تعني هذه الكلمات؟', 'What do these words mean
 ${records.map(([ar, en, dAr, dEn]) => `<div>${b('dt', ar, en)}${b('dd', dAr, dEn)}</div>`).join('\n')}
 </dl>
 </section>
+${lexiconSection}
 <section class="section white" id="featured" aria-labelledby="featuredTitle">
 <div class="inner center">
 ${b('p', 'مختاراتٌ من المجموعة', 'Selected from the collection', 'class="label"')}

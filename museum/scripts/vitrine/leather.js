@@ -31,13 +31,14 @@ export function leatherStrap(loop, { w0, w1, t, lug, z0, lead = 7.5, rgb = [15, 
   const near = loop.frame(lead), p0 = new THREE.Vector3(0, lug, z0), m0 = new THREE.Vector3(0, .97, -.24).multiplyScalar(lead), m1 = near.T.clone().multiplyScalar(lead);
   const half = d => { if (d >= lead) return loop.frame(d); const u = d / lead, u2 = u * u, u3 = u2 * u, P1 = near.pos, f = (a, b, c, e) => p0.clone().multiplyScalar(a).addScaledVector(m0, b).addScaledVector(P1, c).addScaledVector(m1, e); const T = f(6 * u2 - 6 * u, 3 * u2 - 4 * u + 1, 6 * u - 6 * u2, 3 * u2 - 2 * u).normalize(); return { pos: f(2 * u3 - 3 * u2 + 1, u3 - 2 * u2 + u, 3 * u2 - 2 * u3, u3 - u2), T, X, N: new THREE.Vector3().crossVectors(X, T) }; };
   const frame = s => { if (s <= mid) return half(s); const f = half(L - s); return { pos: f.pos.clone().setY(-f.pos.y), T: f.T.clone().setZ(-f.T.z), X, N: f.N.clone().setY(-f.N.y) }; };
+  const calfskin = skin === 'calf', pads = d => 1.05 * (1 - smooth(clamp(d / 34, 0, 1))) * (calfskin ? smooth(clamp((d - 2.5) / 1.5, 0, 1)) - .1 * Math.exp(-(((d - 2.5) / .45) ** 2)) : smooth(clamp(d / 5 + .35, 0, 1)));
   const width = d => lerp(w0, w1, smooth(clamp(d / mid * 1.2, 0, 1))), thick = d => t * lerp(1, .56, smooth(clamp(d / mid * 1.7, 0, 1)));
   // one piece: from the case (d = 0) to d1; `lift` raises it over the other, `tip` rounds its end
   const piece = (far, d1, lift, tip) => {
     const steps = 110, K = 20, rows = [], uv = [], at = d => frame(far ? L - d : d), sec = [];
     for (let j = 0; j <= K; j++) sec.push([lerp(-1, 1, j / K), 1]);                       // the padded face
     const h2 = x => 1 - .16 * max(0, abs(x) - .86) / .14;
-    for (let i = 0; i <= steps; i++) { const d = d1 * i / steps, { pos, N, T } = at(d), end = tip ? Math.sqrt(max(0, 1 - max(0, (d - d1 + 8.5) / 8.5) ** 2.6)) : 1, w = width(d) / 2 * max(end, .02), th = thick(d), pad = 1.05 * (1 - smooth(clamp(d / 34, 0, 1))) * smooth(clamp(d / 5 + .35, 0, 1)), up = lift(d);
+    for (let i = 0; i <= steps; i++) { const d = d1 * i / steps, { pos, N, T } = at(d), end = tip ? Math.sqrt(max(0, 1 - max(0, (d - d1 + 8.5) / 8.5) ** 2.6)) : 1, w = width(d) / 2 * max(end, .02), th = thick(d), pad = pads(d), up = lift(d);
       const row = (x, h) => { const c = d < lead ? (Math.sqrt(lug * lug - (x * w) ** 2) - lug) * (1 - d / lead) ** 1.4 * (far ? -1 : 1) : 0; return [x * w, pos.y + N.y * (h + up) + (d < lead ? c : 0), pos.z + N.z * (h + up)]; };
       rows.push({ face: sec.map(([x]) => { uv.push((x * w / (w1 / 2 + 2.2) + 1) / 2, (far ? 1.37 : 0) + d / 40); return row(x, th / 2 * h2(x) + pad * (1 - abs(x) ** 2.4)); }), r: [row(1, th / 2 * .84), row(1.012, th * .2), row(1.012, -th * .3), row(.985, -th / 2)], l: [row(-.985, -th / 2), row(-1.012, -th * .3), row(-1.012, th * .2), row(-1, th / 2 * .84)], b: Array.from({ length: 9 }, (_, j) => row(lerp(.985, -.985, j / 8), -th / 2)) }); }
     const make = (k, m) => { const q = sheet(rows.map(r => r[k])); // turn each skin outwards
@@ -45,9 +46,10 @@ export function leatherStrap(loop, { w0, w1, t, lug, z0, lead = 7.5, rgb = [15, 
     make('face', top); make('r', edge); make('l', edge); make('b', under);
     for (const i of [0, steps]) { const r = rows[i], n = r.face.length, lo = r.face.map((_, j) => { const a = r.b[0], b = r.b[8], u = 1 - j / (n - 1), f = r.face[j]; return [f[0], i ? lerp(b[1], a[1], u) : f[1] + (a[1] - r.face[0][1]), lerp(b[2], a[2], u)]; }), q = sheet([r.face, lo]), dir = (i ? 1 : -1) * (far ? -1 : 1); if (q.attributes.normal.getY(n >> 1) * at(i ? d1 : 0).T.y * dir * (far ? 1 : 1) < 0) flip(q); g.add(mesh(q, edge)); }
     // saddle stitch, a hand's width of thread at a time; a cross stitch closes it near the case
-    const st = new THREE.CapsuleGeometry(.17, 1.25, 2, 7), seat = (d, x, turn = 0) => { const { pos, T, N } = at(d), w = width(d) / 2, th = thick(d), pad = 1.05 * (1 - smooth(clamp(d / 34, 0, 1))) * smooth(clamp(d / 5 + .35, 0, 1)), u = x / w, o = mesh(st, sew); o.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(X, T, N)); o.rotateZ(turn); o.scale.z = .8; o.position.copy(pos).addScaledVector(N, lift(d) + th / 2 * h2(u) + pad * (1 - abs(u) ** 2.4) - .05).setX(x); if (d < lead) o.position.y += (Math.sqrt(lug * lug - x * x) - lug) * (1 - d / lead) ** 1.4 * (far ? -1 : 1); g.add(o); };
-    const stop = tip ? d1 - 9 : d1 - 2; for (let d = 5.4; d < stop; d += 2.05) for (const x of [-1, 1]) seat(d, x * (width(d) / 2 - 1.75), x * .06);
-    if (tip) for (let k = 0; k < 9; k++) { const a = (k + .5) / 9 * PI, w = width(d1) / 2 - 1.75; seat(d1 - 8.6 + sin(a) * 6.6, cos(a) * w * .98, far ? -a : a); }
+    const cord = calfskin ? .33 : .17, inset = calfskin ? 2.35 : 1.75, pitch = calfskin ? 1.62 : 2.05, st = new THREE.CapsuleGeometry(cord, calfskin ? 1.35 : 1.25, calfskin ? 4 : 2, calfskin ? 10 : 7), seat = (d, x, turn = 0) => { const { pos, T, N } = at(d), w = width(d) / 2, th = thick(d), pad = pads(d), u = x / w, o = mesh(st, sew); o.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(X, T, N)); o.rotateZ(turn); o.scale.z = .8; o.position.copy(pos).addScaledVector(N, lift(d) + th / 2 * h2(u) + pad * (1 - abs(u) ** 2.4) - (calfskin ? -.04 : .05)).setX(x); if (d < lead) o.position.y += (Math.sqrt(lug * lug - x * x) - lug) * (1 - d / lead) ** 1.4 * (far ? -1 : 1); g.add(o); };
+    const stop = tip ? d1 - 9 : d1 - 2; for (let d = calfskin ? 4.7 : 5.4; d < stop; d += pitch) for (const x of [-1, 1]) seat(d, x * (width(d) / 2 - inset), calfskin ? -.3 : x * .06);
+    if (calfskin) for (const x of [-1, 1]) seat(3.75, x * (width(4) / 2 - 1.5), x * -.95);
+    if (tip) for (let k = 0; k < 9; k++) { const a = (k + .5) / 9 * PI, w = width(d1) / 2 - inset; seat(d1 - 8.6 + sin(a) * 6.6, cos(a) * w * .98, far ? -a : a); }
     else if (skin === 'hide') for (let x = -w0 / 2 + 3.4; x < w0 / 2 - 3; x += 2.05) seat(5.2, x + .4, PI / 2);
     return at;
   };

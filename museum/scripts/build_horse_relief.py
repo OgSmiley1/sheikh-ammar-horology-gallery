@@ -1,9 +1,8 @@
 """The white-gold horse of the Patek Philippe 5278/500G-001, sculpted as a relief for In Your Hands.
 
-Its outline, its harness, its head and the places of its larger scrolls were traced by eye from the photograph in the
-ledger. The openwork between them is composed the way an engraver composes it: every scroll grows out of the one before,
-turning the other way, and curls in on itself to end in a bead; what is left between them is sawn out. Strands are domed
-and chased, the neck and chest are round, the head stands proud of them, the saddle cloth is woven, the mane is combed.
+Its outline, its harness, its head, its vines, its leaves and the openings sawn between them were all traced by eye from
+the photograph in the ledger (VINES, LEAVES, CUTS). Each vine is an engraved ribbon with bright rims and a hollow centre,
+passing under the next; the neck and chest are round, the head stands proud of them, the saddle cloth is woven, the mane is combed.
 Nothing of the photograph is read or shipped.
 
     python scripts/build_horse_relief.py        (needs numpy, scipy, opencv-python-headless, pillow)
@@ -57,74 +56,123 @@ inner = [(783, 671), (795, 661), (806, 648), (817, 637), (829, 629), (842, 621),
 mane = fill([*spline(MANE, False, 8), *spline(inner, False, 8)[::-1]], False) & solid
 work = solid & ~HEAD & ~cloth & ~seat & ~band & ~mane
 
-# ——— the scrolls. Each is a centre line with a width that tapers; `layer` keeps the highest, so one strand passes over another
-rel, cover = np.zeros((S, S)), np.zeros((S, S), bool)
+# ——— the vines. Each is a centre line with a width that tapers; `layer` keeps the highest, so one strand passes over another
+rel, cover, under = np.zeros((S, S)), np.zeros((S, S), bool), np.ones((S, S))
 def strand(pts, w0, w1, lift=0., ball=0., smooth=True):
     global rel, cover
     q = spline(pts, False, 10) if smooth else np.asarray(pts, float); L = np.r_[0, np.cumsum(np.hypot(*np.diff(q, axis=0).T))]; n = int(L[-1] * K / 1.5) + 2; t = np.linspace(0, L[-1], n); q = np.c_[np.interp(t, L, q[:, 0]), np.interp(t, L, q[:, 1])]
-    wid = np.interp(t / L[-1], [0, .12, .55, 1], [w0 * .8, w0, (w0 + w1) / 2, w1]) / 2; r = max(w0, w1) / 2 + ball + 2
-    x0, y0 = (np.floor((q.min(0) - r - [X0, Y0]) * K)).astype(int).clip(0, S - 1); x1, y1 = (np.ceil((q.max(0) + r - [X0, Y0]) * K)).astype(int).clip(1, S); 
+    e = t / L[-1]; wid = np.interp(e, [0, .1, .55, 1], [w0 * .55, w0, (w0 + w1) / 2, w1 if ball else w1 * .5]) * 1.32 / 2; fade = np.minimum(np.clip(e / .1, .25, 1), 1 if ball else np.clip((1 - e) / .14, .1, 1)); r = max(w0, w1) + ball + 3
+    x0, y0 = (np.floor((q.min(0) - r - [X0, Y0]) * K)).astype(int).clip(0, S - 1); x1, y1 = (np.ceil((q.max(0) + r - [X0, Y0]) * K)).astype(int).clip(1, S)
     if x1 <= x0 or y1 <= y0: return
     m = np.ones((y1 - y0, x1 - x0), np.uint8); who = np.zeros(m.shape, np.int32); g = np.round((q - [X0, Y0]) * K).astype(int) - [x0, y0]; ok = (g[:, 0] >= 0) & (g[:, 1] >= 0) & (g[:, 0] < m.shape[1]) & (g[:, 1] < m.shape[0]); m[g[ok, 1], g[ok, 0]] = 0; who[g[ok, 1], g[ok, 0]] = np.nonzero(ok)[0]
-    d, (iy, ix) = edt(m, return_indices=True); d /= K; i = who[iy, ix]; w = blur(wid[i], .5 * K); c = d / w
-    top = np.where(c < 1, np.clip(1 - np.clip(c, 0, 1) ** 2, 0, 1) ** .55 * (.62 + .1 * w), 0)
-    top -= np.where(c < 1, np.clip(w / 2.4, 0, 1) * (.17 * np.exp(-((c - .46) / .11) ** 2) + .1 * np.exp(-((c - .74) / .07) ** 2)), 0)               # two chased lines on either side of the spine
-    tan = np.gradient(q, axis=0)[i]; gx_, gy_ = x0 / K + X0 + np.arange(m.shape[1])[None] / K - q[i][..., 0], y0 / K + Y0 + np.arange(m.shape[0])[:, None] / K - q[i][..., 1]; s1, side = t[i], np.sign(tan[..., 0] * gy_ - tan[..., 1] * gx_) if w0 > 3 else 0
-    top -= np.where((c < .92) & (c > .5) & (side > 0), .055 * (.5 + .5 * np.cos((s1 + c * 1.6) * 2 * np.pi / 1.25)), 0)                              # and short cuts across its outer flank
-    if ball: e = np.hypot(*(np.mgrid[y0:y1, x0:x1] / K + np.array([Y0, X0])[:, None, None] - q[-1][::-1][:, None, None])) / ball; top = np.maximum(top, np.where(e < 1, .16 + .92 * np.sqrt(np.clip(1 - e ** 2, 0, 1)), 0)); c = np.where(e < 1, 0, c)
-    part = rel[y0:y1, x0:x1]; hit = c < 1; new = top + lift
-    # where a strand passes beneath, it dips into the shade of the one above
-    keep = hit & (new > part); part[keep] = new[keep]; cover[y0:y1, x0:x1] |= hit
-def curl(c, R, a0, turn, w0, w1, lead=(), ball=2.2, lift=0., squash=1., tilt=0.):       # a volute round `c`, entered at angle a0 (degrees, y down), `turn` turns, + clockwise
-    n = max(10, int(abs(turn) * 26)); t = np.linspace(0, 1, n); a = np.radians(a0) + turn * 2 * np.pi * t; r = R * (1 - .8 * t ** .85); x, y = r * np.cos(a), r * np.sin(a) * squash; k = np.radians(tilt)
-    strand([*lead, *np.c_[c[0] + x * np.cos(k) - y * np.sin(k), c[1] + x * np.sin(k) + y * np.cos(k)]], w0, w1, lift, ball)
+    d, (iy, ix) = edt(m, return_indices=True); d /= K; i = who[iy, ix]; w = blur(wid[i], .8 * K); c = d / w; f = blur(fade[i], .8 * K)
+    # a ribbon, not a wire: a bright rim on either side, a hollow between them, and in the hollow the engraver's fine lines
+    top = np.where(c < 1, pillow((1 - c) * w, 1.25) * (.36 + .12 * np.exp(-((c - .74) / .2) ** 2)) - .1 * (1 - np.clip(c / .7, 0, 1) ** 2) * np.clip(w / 3, 0, 1), 0)
+    n_ = np.clip(np.round(w * .7), 1, 4); top -= np.where(c < .62, .045 * (.5 + .5 * np.cos(c / .62 * np.pi * 2 * n_)), 0); top = np.where(c < 1, (top + lift) * f, 0)
+    if ball: b = np.hypot(*(np.mgrid[y0:y1, x0:x1] / K + np.array([Y0, X0])[:, None, None] - q[-1][::-1][:, None, None])) / ball; bead = np.where(b < 1, lift + .2 + .42 * np.sqrt(np.clip(1 - b ** 2, 0, 1)), 0); top = np.where(b < 1.18, bead, top); c = np.where(b < 1, 0, c)
+    part, hit = rel[y0:y1, x0:x1], c < 1; keep = hit & (top > part); under[y0:y1, x0:x1] = np.where(hit, 1, under[y0:y1, x0:x1] * (1 - .75 * np.exp(-((c - 1.12) * w / .7) ** 2) * f)); part[keep] = top[keep]; cover[y0:y1, x0:x1] |= hit
 def leaf(a, b, w, bend=0., lift=.02):                                                    # an acanthus leaf from a to b, with its veins
     global rel, cover
     a, b = np.array(a, float), np.array(b, float); L = np.hypot(*(b - a)); u = (b - a) / L; n = np.array([-u[1], u[0]]); r = w + abs(bend) + 1
     x0, y0 = ((np.minimum(a, b) - r - [X0, Y0]) * K).astype(int).clip(0, S - 2); x1, y1 = ((np.maximum(a, b) + r - [X0, Y0]) * K).astype(int).clip(1, S); X, Y = px[y0:y1, x0:x1] - a[0], py[y0:y1, x0:x1] - a[1]
-    t = (X * u[0] + Y * u[1]) / L; v = X * n[0] + Y * n[1] - 4 * t * (1 - t) * bend; ok = (t > 0) & (t < 1); tt = np.clip(t, 0, 1); half = w * np.sin(np.pi * tt ** .72) ** .8 * (1 + .1 * np.cos(tt * L * 2.4)) + 1e-6; c = np.abs(v) / half; hit = ok & (c < 1)
-    top = np.clip(1 - c ** 2, 0, 1) ** .55 * (.45 + .12 * half) - .16 * np.exp(-(v / .42) ** 2) * (half > .9) - .09 * (.5 + .5 * np.cos((t * L - np.abs(v) * .9) * 2.4 + np.pi)) * np.clip(c * 1.6, 0, 1)
+    t = (X * u[0] + Y * u[1]) / L; v = X * n[0] + Y * n[1] - 4 * t * (1 - t) * bend; ok = (t > 0) & (t < 1); tt = np.clip(t, 0, 1); half = w * np.sin(np.pi * tt ** .72) ** .8 + 1e-6; c = np.abs(v) / half; hit = ok & (c < 1)
+    vein = np.exp(-(v / .55) ** 2); fan = (t * L - np.abs(v) * 2.2) * 2 * np.pi / 4.2; top = pillow((1 - c) * half, 1.5) * (.36 + .045 * half) + .09 * vein * np.clip(half / 2, 0, 1) - .03 * (.5 + .5 * np.cos(fan)) * np.clip(c * 2, 0, 1) * np.clip((half - 1.4) / 1.6, 0, 1) - .05 * np.exp(-((c - .55) / .16) ** 2) * np.clip((half - 1.6) / 1.5, 0, 1)
     rel[y0:y1, x0:x1] = np.where(hit, np.maximum(rel[y0:y1, x0:x1], top + lift), rel[y0:y1, x0:x1]); cover[y0:y1, x0:x1] |= hit
 
-# the frame: a cord along every edge of the openwork
-re = edt(work) / K; cord = np.where(work & (re < 3.4), np.clip(1 - ((re - 1.5) / 1.9) ** 2, 0, 1) ** .55 * .62, 0); cover |= work & (re < 3.4)
-# the places of the scrolls: those traced from the watch first, then the largest that still fits, down to the smallest a saw would cut
-Q = 2; low = lambda a: a[K // Q // 2::K // Q, K // Q // 2::K // Q]; free = edt(low(work)) / Q - 2.6; gy, gx = np.mgrid[0:free.shape[0], 0:free.shape[1]]; gx, gy = (gx + .5) / Q + X0, (gy + .5) / Q + Y0; discs = []
-def place(x, y, r, near=0): # move to the roomiest point near by, take what room there is, note which scroll it touches
-    global free
-    f = np.where(np.hypot(gx - x, gy - y) <= near, np.minimum(free, r) - np.hypot(gx - x, gy - y) * .05, -9) if near else np.where((gx == x) & (gy == y), free, -9); j = np.unravel_index(f.argmax(), f.shape); x, y = gx[j], gy[j]; r = min(free[j], r)
-    if r < 5.4: return False
-    k = min(range(len(discs)), key=lambda i: abs(np.hypot(x - discs[i][0], y - discs[i][1]) - discs[i][2] - r)) if discs else None; discs.append((x, y, r + .55, k)); free = np.minimum(free, np.hypot(gx - x, gy - y) - r); return True
-for x, y, r in [(794, 751, 18), (850, 666, 17), (932, 612, 15), (831, 745, 14), (893, 611, 13), (885, 765, 13), (816, 681, 11), (873, 800, 12.5), (880, 708, 11), (801, 838, 11), (849, 846, 11.5), (925, 650, 11.5), (787, 806, 11), (838, 811, 11), (884, 655, 10), (958, 603, 9.5), (776, 722, 9)]: place(x, y, r, 7)
-while True:
-    j = np.unravel_index(free.argmax(), free.shape)
-    if not place(gx[j], gy[j], 13): break
-turn, ring = {}, lambda x, y, r, an: np.c_[x + r * np.cos(an), y + r * np.sin(an)]
-for i, (x, y, r, k) in enumerate(discs):
-    way = turn[i] = -turn[k] if k is not None else 1; w = np.clip(.39 * r, 2.7, 7); a0 = np.arctan2(discs[k][1] - y, discs[k][0] - x) if k is not None else -2.2; t = np.linspace(0, 1.5, 100); out, end = r - w / 2, max(.3 * r, 1.7)
-    rad = np.where(t < .45, out, out - (out - end) * np.clip((t - .45) / 1.05, 0, 1) ** .9); path = ring(x, y, rad, a0 + way * 2 * np.pi * t)
-    if k is not None and np.hypot(x - discs[k][0], y - discs[k][1]) < r + discs[k][2] + 2.5: X, Y, R, _ = discs[k]; path = np.r_[ring(X, Y, R - w * .4, a0 + np.pi + turn[k] * 2 * np.pi * np.linspace(-min(.2, 5 / R), -.02, 14)), path]    # it leaves the scroll before it along the same curve
-    strand(path, w, w * .5, .05 * (i % 3), max(1.3, .21 * r), False)
-# leaves spring from the scrolls into the room between them: each takes the longest way across its gap and stops short of the far side
-room = edt(low(work & ~cover & (re > 3.4))) / Q
-for x, y, r, _ in discs: room = np.where(np.hypot(gx - x, gy - y) < r - 1, 0, room)
-for _ in range(400):
-    j = np.unravel_index(room.argmax(), room.shape); r = room[j]; c = np.array([gx[j], gy[j]])
-    if r < 2.7: break
-    def run(v): # how far one can go before meeting metal
-        for d in np.arange(.5, 26, .5):
-            i, l = int((c[1] + v[1] * d - Y0) * Q), int((c[0] + v[0] * d - X0) * Q)
-            if not (0 <= i < room.shape[0] and 0 <= l < room.shape[1]) or room[i, l] <= 0: return d
-        return 26.
-    dirs = [np.array([np.cos(q), np.sin(q)]) for q in np.linspace(0, 2 * np.pi, 48, endpoint=False)]; runs = [run(v) for v in dirs]; far = max(range(48), key=lambda i: runs[i] + .35 * runs[(i + 24) % 48]); back = min(range(far + 15, far + 34), key=lambda i: runs[i % 48]) % 48
-    A, T = c + dirs[back] * (runs[back] + 1), c + dirs[far] * runs[far] * .8; M = np.linalg.norm(T - A); n_ = np.array([-(T - A)[1], (T - A)[0]]) / M; leaf(A, T, min(.5 * r + .4, 3.2), -np.dot((A + T) / 2 - c, n_) * .8, .04)
-    room = np.minimum(room, np.maximum(0, np.hypot(gx - c[0], gy - c[1]) - r * 1.5)); room = np.where(low(cover), 0, room)
-# the three long leaves that rise from the breast band
-for A, B, w, bend, up in (((902, 729), (889, 688), 4.6, -3, .22), ((904, 729), (922, 682), 4.6, 3, .22), ((903, 729), (905, 679), 3.8, 0, .3)): leaf(A, B, w, bend, up)
-# what is left is sawn out, with a lip left standing round every opening
-gap = work & ~cover & (re > 3.4); holes = blur((edt(gap) / K > .75).astype(np.float32), .8 * K) > .5; n, lab, st, _ = cv2.connectedComponentsWithStats(holes.astype(np.uint8)); holes = np.isin(lab, [i for i in range(1, n) if st[i][4] > 9 * K * K])
-metal = blur((solid & ~holes).astype(np.float32), .3 * K) > .5; first = edt(metal | ~solid) / K; web = .42 * pillow(first, 2.4) + .1 * pillow(first, 7) - .1 * np.exp(-((first - 1.9) / .4) ** 2) - .04 * (.5 + .5 * np.cos((first - 3) * 2 * np.pi / 1.5)) * ease((first - 2.4) / 1)
-rel = np.maximum(np.maximum(rel, cord), web); rel = np.where(work & metal, blur(rel, .2 * K), 0)
+# ——— the vines, traced from the watch: centre lines that taper to a bead, each growing out of the stem before it
+VINES = [  # points, width at the root, width at the tip, bead, lift
+  # the chest: one great stem leaves the breast band, sweeps under the bud and climbs the left side
+  ([(872, 738), (866, 750), (859, 763), (849, 775), (835, 785), (818, 789), (802, 787), (789, 779), (777, 768), (768, 754), (762, 739), (761, 724), (764, 712), (771, 707), (778, 711), (781, 719)], 9.5, 5, 0, .1),
+  ([(784, 726), (783, 717), (787, 711), (794, 710), (799, 716), (800, 724), (796, 731), (789, 734)], 5, 4, 0, .16),
+  ([(786, 780), (777, 768), (773, 755), (776, 743), (785, 735), (796, 734), (805, 741), (807, 751), (802, 758), (796, 757)], 9, 6.5, 4.4, .14),
+  ([(862, 748), (850, 754), (838, 757), (826, 756), (816, 749), (813, 739), (818, 730), (827, 727), (835, 731), (841, 738), (847, 737)], 7, 4.5, 4.4, .16),
+  ([(867, 742), (858, 746), (849, 747), (842, 744)], 5, 3, 0, .1),
+  ([(870, 741), (866, 753), (862, 767), (861, 781), (865, 791), (873, 795), (879, 789), (878, 780), (875, 773)], 5.5, 6.5, 0, .18),
+  ([(893, 794), (894, 778), (892, 763), (887, 753), (880, 751), (875, 757), (875, 765), (881, 768), (885, 763)], 6, 4.5, 5, .2),
+  ([(872, 817), (882, 806), (889, 793), (897, 782), (905, 779), (909, 786), (907, 799), (901, 809), (893, 813), (891, 804)], 6, 5, 0, .12),
+  ([(852, 772), (851, 786), (853, 801), (859, 811), (869, 815), (879, 812)], 6.5, 6, 0, .1),
+  ([(757, 782), (768, 782), (783, 784)], 5, 7, 0, .02),
+  ([(817, 789), (817, 802), (816, 818), (816, 834), (815, 850), (818, 864)], 6, 10, 0, .1),
+  ([(776, 790), (770, 798), (769, 809), (775, 818), (785, 828), (796, 829), (801, 821), (797, 812), (792, 808)], 7.5, 6, 0, .08),
+  ([(813, 820), (805, 822), (799, 829), (797, 836)], 6, 5, 4, .16),
+  ([(777, 796), (776, 804), (779, 809)], 3.5, 2.6, 2.4, .2),
+  ([(819, 813), (825, 821), (835, 826), (843, 822), (845, 814), (839, 810), (834, 813)], 6.5, 4.5, 3.6, .15),
+  ([(846, 812), (850, 819), (858, 822), (866, 818)], 5, 5, 0, .05),
+  ([(842, 846), (843, 836), (851, 831), (858, 836), (859, 846), (854, 853), (847, 851), (847, 844)], 5.5, 3.8, 3.6, .16),
+  ([(884, 808), (876, 822), (869, 836), (865, 850), (860, 864), (852, 874)], 6, 7, 0, .08),
+  ([(868, 842), (872, 830), (881, 822), (891, 820), (893, 827), (886, 831), (880, 838), (876, 848), (870, 854)], 5, 4.5, 0, .14),
+  ([(822, 846), (830, 852), (840, 850)], 4, 4, 0, .12), ([(821, 855), (831, 861), (843, 858)], 4, 4, 0, .1), ([(824, 865), (835, 870), (847, 867)], 4, 4, 0, .08),
+  ([(786, 846), (797, 851), (810, 847)], 4.5, 5, 0, .1), ([(768, 828), (779, 838), (789, 848)], 6, 6, 0, .06), ([(757, 818), (768, 826), (781, 830)], 5, 5, 0, .08),
+  ([(898, 757), (901, 766), (898, 776)], 4, 3, 0, .12),
+  # the neck: vines that climb from the band to the mane
+  ([(764, 673), (775, 671), (787, 667), (799, 667), (804, 673), (800, 681), (789, 685), (778, 684), (773, 679)], 5.5, 4.5, 0, .12),
+  ([(804, 668), (813, 666), (821, 671), (823, 680), (818, 688), (811, 687)], 5.5, 4.8, 4, .16),
+  ([(828, 700), (827, 686), (827, 672), (831, 658), (838, 647), (836, 636), (833, 624)], 7.5, 5, 0, .08),
+  ([(802, 664), (813, 660), (823, 655), (828, 647), (824, 640), (816, 640), (811, 648)], 5.5, 4.2, 0, .14),
+  ([(877, 654), (877, 668), (870, 680), (857, 686), (843, 684), (834, 674), (834, 661), (842, 652), (855, 650), (866, 654)], 9, 6, 0, .12),
+  ([(840, 674), (849, 677), (857, 673), (857, 665)], 5, 3.4, 3.4, .22),
+  ([(838, 640), (849, 649), (862, 652), (876, 650)], 6, 6, 0, .06),
+  ([(899, 732), (898, 717), (890, 702), (879, 694), (868, 696), (862, 704), (864, 714), (872, 717), (876, 710)], 6.5, 6, 5, .16),
+  ([(846, 684), (849, 696), (859, 702)], 5, 5, 0, .06),
+  ([(878, 690), (884, 680), (886, 668), (884, 654), (876, 642), (864, 632), (850, 624), (840, 616)], 7, 5, 0, .08),
+  ([(884, 654), (893, 646), (897, 634), (893, 625)], 5, 3.4, 3.4, .16),
+  ([(906, 604), (896, 611), (882, 614), (869, 612), (864, 605), (872, 599), (885, 599), (894, 603)], 5.8, 4.2, 0, .14),
+  ([(862, 634), (863, 624), (868, 617), (878, 615)], 5, 4, 0, .1),
+  ([(890, 596), (898, 590), (908, 590), (914, 595)], 5, 4, 3.2, .12),
+  ([(912, 656), (909, 643), (912, 628), (914, 614), (915, 603), (922, 594), (935, 587), (950, 583), (961, 587), (965, 597), (959, 608), (950, 611), (945, 605)], 8, 5, 4.4, .12),
+  ([(929, 648), (922, 636), (917, 624), (919, 609), (926, 599), (936, 590)], 5, 3.4, 0, .18),
+  ([(928, 628), (938, 626), (948, 620), (958, 616), (966, 606)], 6, 4, 0, .1),
+  ([(925, 662), (936, 650), (950, 642), (964, 636), (972, 626)], 7, 5, 0, .08), ([(940, 648), (945, 638), (941, 631)], 4.5, 3.2, 3, .16),
+  ([(900, 733), (904, 714), (911, 698), (921, 684), (933, 674), (947, 667), (958, 670)], 5, 4.5, 0, .2),
+]
+LEAVES = [  # from, to, half-width, bend, lift
+  ((792, 771), (860, 751), 6.4, -3, .24), ((824, 787), (846, 766), 4, 2, .12), ((815, 850), (797, 862), 4, 3, .1), ((818, 850), (812, 872), 4, 0, .12),
+  ((893, 640), (886, 620), 3.4, -1.5, .2), ((900, 644), (898, 622), 3.4, 1, .22), ((906, 642), (909, 618), 3.2, 1.5, .2), ((914, 606), (902, 616), 2.8, 1, .16),
+  ((902, 729), (889, 684), 4.8, -3, .22), ((904, 729), (924, 676), 4.8, 3, .22), ((903, 729), (905, 674), 4, 0, .3),
+  ((838, 634), (846, 618), 3, 1.5, .16), ((884, 838), (872, 862), 3, 2, .1), ((858, 700), (846, 709), 2.6, 1, .08),
+]
+# the openings, traced one by one: what the saw took out
+CUTS = [
+  [(757, 701), (762, 699.5), (766.5, 701.5), (766, 705), (761, 709), (758, 710)], [(773, 713), (778, 717), (780, 723), (778.5, 730), (774, 736), (771.5, 741), (770, 746.5), (768, 743), (767.5, 737), (766, 731), (765.5, 725), (767.5, 718.5)],
+  [(780, 705), (784, 704), (786.5, 706), (784, 708), (781, 707)], [(786.5, 718), (790, 715.5), (794, 717), (796, 722), (794.5, 727), (790, 729.5), (786, 728), (784.8, 723)],
+  [(804, 711.5), (812, 713.5), (820, 717.5), (828, 721), (836, 725), (841.5, 729), (838.5, 732), (833, 728.5), (827, 723.5), (820, 724.5), (814, 728), (810.5, 733), (808, 736.5), (803, 731), (802.5, 726), (804, 720)],
+  [(793, 741), (797, 744), (798.5, 749), (797, 753), (793, 757), (797, 761), (793, 766), (789.5, 770), (786.5, 765), (783.5, 758.5), (782, 752.5), (784, 746.5), (788, 742.5)],
+  [(811, 752), (816, 754), (822, 760), (814, 761), (803, 761.5), (807, 757.5)], [(826, 734.5), (831, 739.5), (836, 745), (840, 751), (834, 753), (827, 750), (822, 745), (820, 740), (822, 736)],
+  [(856, 735), (862, 737), (866, 739.5), (860, 741), (853, 743.5), (849.5, 742), (852.5, 739)], [(800, 778), (808, 776), (818, 773.5), (828, 771), (824, 777), (822, 780.5), (824, 783.5), (814, 784.5), (806, 782)],
+  [(853, 761), (850, 767), (845, 773), (838, 779), (831, 782), (834, 775), (840, 769), (846, 764)], [(757.5, 751), (759, 757), (764, 765), (770.5, 774.5), (769, 777), (758, 777)],
+  [(757.5, 787), (762, 788), (768.5, 790), (768.5, 795), (764.5, 799), (763, 806), (765, 814), (761, 816), (758, 815)], [(789, 795), (800, 796), (811.5, 798), (812.5, 803), (811, 807.5), (807, 805.5), (801.5, 804), (795.5, 806), (791, 810.5), (785, 812), (780.5, 810), (779.5, 805.5), (781, 799.5)],
+  [(805, 808), (809, 811), (808, 815), (804, 816), (801, 813), (801.5, 809.5)], [(789.5, 815), (792.5, 820), (790.5, 823), (786, 825), (782, 821), (786, 819)],
+  [(811, 825), (812, 830), (809.5, 837), (804.5, 842.5), (797, 845.5), (791, 845), (789.5, 840.5), (793, 841), (799, 840.5), (803, 836.5), (803.5, 830.5), (805, 827)],
+  [(846, 787.5), (846.5, 795), (845, 803), (840, 807.5), (834, 808), (829.5, 811), (829, 816.5), (825, 811.5), (823, 805.5), (824, 799), (830, 797), (838, 793.5)], [(822, 824), (828, 828), (834, 831), (841.5, 831), (841, 837), (837, 842), (832, 843.5), (826, 839), (822.5, 832)],
+  [(858, 792), (862, 797), (867, 800), (873, 801), (880, 800), (880, 805), (876, 809.5), (869, 811), (863, 808.5), (859, 803), (857, 797)], [(870, 757), (871, 765), (872.5, 772), (872.5, 779), (873, 786), (870.5, 789), (868, 785), (866, 777), (865.5, 769), (867.5, 762)],
+  [(888, 768), (890.5, 772), (891, 780), (889.5, 786), (887, 780), (882.5, 774), (885, 771)], [(874, 749), (877, 745.5), (882, 744.5), (888, 747), (891, 750.5), (886, 749), (880, 747.8)],
+  [(903, 788), (904.5, 793), (902.5, 801), (899, 805), (896.3, 801.5), (896.8, 796), (899, 790.5)], [(886, 809.5), (888.5, 808), (890, 812.5), (885.5, 813.5)], [(848, 820), (853, 821), (852, 824), (848, 822.5)], [(861, 823), (867, 825), (867, 829), (863.5, 833), (861, 829)],
+  [(873.5, 833), (878, 826.5), (884, 824), (888.5, 823.8), (885, 826.5), (879.5, 829.5), (875, 836)], [(898, 751.5), (901, 751.8), (900, 754.5), (898, 754.5)],
+  [(832, 627), (830, 635.5), (824.5, 635.5), (823.5, 633), (826.5, 629.5)], [(838.5, 633), (845, 639), (852, 644.5), (858, 647), (853, 647.5), (847, 645), (841.5, 641.5), (839, 637.5)], [(809, 646), (809, 651), (806, 656.5), (800, 660), (798, 660), (801, 655), (805, 650)],
+  [(820, 642.5), (820.3, 647.5), (816.5, 651.5), (814, 651.5), (815, 647), (818, 643.2)], [(835, 648.5), (836.8, 650), (833, 655), (830, 662), (827, 666.5), (822, 663), (826.5, 659), (830.5, 652.5)],
+  [(845, 659.5), (850, 657.5), (857, 655.8), (864, 656.5), (869.5, 659), (870.5, 664), (869.5, 669), (866.5, 672.5), (863, 674), (861.3, 669.5), (861, 664.5), (857.5, 661), (853.5, 661.5), (853.8, 666), (851.5, 670.5), (847.5, 672), (843, 670), (841.3, 665)],
+  [(806.5, 671.5), (812, 670.5), (817, 674), (818, 679), (815, 681.5), (810, 680), (807, 676.5)], [(803, 681.5), (806.5, 683.5), (808, 690.5), (803, 690), (796, 688), (799.5, 685)], [(778.5, 677), (783, 672.8), (789.5, 671.5), (792.5, 675), (790, 678.8), (784, 680.5), (780, 680)],
+  [(768, 676), (770.8, 678), (770.5, 683), (764.5, 682)], [(832, 682), (838, 684.5), (843, 688.5), (844, 693), (841.5, 697.5), (836, 695.5), (831, 691), (830.3, 686)], [(847.5, 688.5), (852, 690), (857.5, 691), (855.5, 693.3), (851, 692)],
+  [(838.5, 701), (845, 700.7), (852, 704.3), (859, 709), (857.5, 711), (849, 707), (842.5, 704)], [(882.5, 681.5), (887, 684.5), (891, 689.5), (893.5, 693.5), (889, 691.5), (884, 690), (880.5, 687)],
+  [(871.5, 704), (877, 701), (883, 702.5), (888, 708), (892, 715), (894, 722), (893, 727.5), (886, 725.5), (880, 723), (877.5, 720.5), (881.5, 717), (883, 712), (881, 707), (877, 704.5)],
+  [(881, 597), (888, 595.8), (890, 598), (886.5, 600.5), (881.5, 600)], [(874.5, 608), (878, 605), (885, 603.5), (893.5, 604), (890, 607), (884, 608.5), (878.5, 611)], [(853.5, 611), (859, 608.3), (860.8, 611), (858.5, 614.5), (854.5, 613.5)], [(868.5, 622), (872, 620.2), (876.8, 621), (875.8, 626.5), (873, 629.5), (869.5, 626)],
+  [(887, 624.5), (889.8, 630), (888, 634.5), (885.3, 636), (884.3, 632)], [(906, 610), (905, 616), (900, 621.5), (897, 621.5), (895.3, 617), (901, 612.5)], [(903.5, 597), (908, 595), (912.5, 595.5), (909.5, 597.3), (904.5, 598.3)], [(909.5, 634), (916, 635), (911.5, 639.5), (909.5, 640)],
+  [(938, 601), (939, 605), (934.5, 609), (937, 614), (934, 619.5), (930, 620.5), (926.3, 615), (929, 607), (933, 602)], [(945, 586.5), (943, 591), (938.5, 596.5), (937.3, 594.5), (940, 590)], [(957, 592.5), (951.5, 596), (948, 602), (947, 607), (945.8, 603), (948.5, 597), (952.5, 593)],
+  # where the hands lie in the photograph the pattern goes on in the same spirit
+  [(853, 632), (861, 638), (868, 644), (872, 649), (864, 648.5), (857, 645), (853.5, 639)], [(842, 622), (849, 628), (856, 634), (848, 634.5), (843.5, 629)], [(890, 654), (896, 650), (902, 651), (905, 658), (900, 666), (893, 668), (890, 661)],
+  [(916, 645), (922, 650), (926, 654), (921, 660), (916, 663), (913.5, 655)], [(930, 634), (937, 636), (940, 642), (935, 646), (930, 643)], [(948, 627), (956, 622), (964, 617), (966, 624), (960, 631), (951, 636), (947, 633)], [(936, 656), (944, 650), (952, 647), (951, 652), (944, 657.5), (938, 661)],
+]
+holes = np.zeros((S, S), bool)
+for q in CUTS: holes |= fill(q)
+holes &= edt(solid) / K > 1.7
+metal = solid & ~holes; near = edt(~holes) / K                                                     # how far each point lies from the saw
+for q, w0, w1, ball, lift in VINES: strand(q, w0, w1, lift, ball)
+for a, b, w, bend, lift in LEAVES:
+    if w: leaf(a, b, w, bend, lift)
+# every opening keeps a lip, and a cut runs beside it: the engraver follows the saw all the way round
+re = edt(work) / K; edge_ = np.minimum(near, re + .4); round_ = pillow(edge_, 1.7); lip = .36 * round_ + .1 * np.exp(-((edge_ - 1.5) / .7) ** 2)
+ground = lip - sum(a * np.exp(-((edge_ - r) / .34) ** 2) for r, a in ((2.7, .1), (3.9, .075), (5.1, .055), (6.3, .04))) - .07 * ease((edge_ - 2) / 4)
+rel = np.where(cover, np.maximum(rel * (.3 + .7 * round_), ground * .8), ground * (.35 + .65 * blur(under, .3 * K))); rel = np.where(work & metal, blur(rel, .22 * K), 0)
 
 # ——— the modelling, in millimetres
 body, dist = edt(solid) / K, edt(metal) / K
@@ -141,7 +189,7 @@ jowl = np.clip(1 - np.hypot((px - 984) / 19, (py - 655) / 34), 0, 1); h += HEAD 
 h -= g([(986, 634), (988, 650), (992, 664), (997, 676), (1003, 688)], .8, .075); h += g([(989.5, 648), (994, 663), (999, 675), (1005, 687)], 1.6, .035)                                       # the line of the cheek
 h -= g([(1010, 612), (1013.5, 626), (1013, 646), (1011.5, 668), (1012, 688)], .7, .06); h += g([(1017.5, 610), (1019, 626), (1018, 650), (1016.5, 688)], 2.6, .07)                             # the bone of the nose
 h -= g([(974, 706), (978.5, 714), (979, 724), (975.5, 732)], .7, .06) + g([(984, 737), (985, 730), (990, 727.5), (997, 731)], .8, .09); h += g([(981.5, 706), (984, 716), (983, 726)], 1.6, .035)  # lip and mouth
-flow = np.where(hd < 9, .5 + .5 * np.cos(hd * 2 * np.pi / 1.3), .5) * np.clip(1 - hd / 9, 0, 1) * ease((hd - 1) / 1.5); h -= HEAD * .02 * flow                                                # fine cuts that follow the edge
+flow = np.where(hd < 9, .5 + .5 * np.cos(hd * 2 * np.pi / 1.3), .5) * np.clip(1 - hd / 9, 0, 1) * ease((hd - 1) / 1.5); h -= HEAD * .009 * flow                                                # fine cuts that follow the edge
 ex, ey = (px - 999.5) * .94 + (py - 644) * .34, (py - 644) * .94 - (px - 999.5) * .34; almond = np.abs(ey) / np.clip(3.6 * (1 - (ex / 6.6) ** 2), .15, None); inside = (np.abs(ex) < 6.6) & (almond < 1)
 h += HEAD * np.where(inside, .1 * np.sqrt(np.clip(1 - (np.hypot(ex, ey) / 3.9) ** 2, 0, 1)) - .035, 0); lid = np.abs(np.hypot(ex / 1.55, ey) - 4.5); h += HEAD * (.085 * np.exp(-(lid / .95) ** 2) - .05 * np.exp(-((np.hypot(ex / 1.5, ey) - 6.4) / .5) ** 2) * (ey < 1) - .06 * np.exp(-(((ex) / 1.1) ** 2 + (ey / 1.1) ** 2)))
 nr, na = np.hypot(px - 1001, (py - 718) * 1.05), np.arctan2(py - 718, px - 1001); h += HEAD * (-.15 * np.exp(-(nr / 2.4) ** 2) + .075 * np.exp(-((nr - 4.4 - .28 * na) / 1.05) ** 2) - .045 * np.exp(-((nr - 6.9 - .28 * na) / .5) ** 2) * (nr < 9))
@@ -153,7 +201,7 @@ lock = s / 2.6 + d * .17 + .25 * np.sin(s / 9) + .16 * np.sin(d * .35 + s * .2);
 # the breast band: six cords laid side by side
 a, b = (blur(edt(~line(p, .4).__gt__(.5)) / K, .6 * K) for p in BAND); t = a / (a + b + 1e-6); h += np.where(band, .1 + .05 * np.abs(np.sin(t * 6 * np.pi)) ** .7 - .02, 0)
 # the saddle cloth: two woven ribbons, over and under, and a plaited border
-u, v, W = (px + py) / 2 ** .5, (px - py) / 2 ** .5, 9.2; i, j = np.floor(u / W), np.floor(v / W); fu, fv = u / W - i - .5, v / W - j - .5; over = ((i + j) % 2) == 0
+u, v, W = (px + py) / 2 ** .5, (px - py) / 2 ** .5, 11.6; i, j = np.floor(u / W), np.floor(v / W); fu, fv = u / W - i - .5, v / W - j - .5; over = ((i + j) % 2) == 0
 c1, c2 = np.where(over, fv, fu), np.where(over, fu, fv); weave = .1 * np.sqrt(np.clip(1 - (2.02 * c1) ** 2, 0, 1)) * (.55 + .45 * np.cos(np.pi * c2 * .92)) + .012 * np.cos(c1 * 9 * np.pi); inside = cloth & (px < 741)
 plait = (py + np.abs(px - 749) * .95) / 6.4 % 1 - .5; rope = .09 * np.sqrt(np.clip(1 - (2 * plait) ** 2, 0, 1)) * (1 - .35 * np.exp(-((px - 749) / .8) ** 2)); rim = cloth & (px >= 742)
 h = np.where(cloth, .3 * volume + .12, h); h += np.where(inside, weave, 0) + np.where(rim, rope, 0); h += cloth * (.1 * np.exp(-((px - 741.5) / .9) ** 2) + .1 * np.exp(-((px - 756.6) / 1.1) ** 2))

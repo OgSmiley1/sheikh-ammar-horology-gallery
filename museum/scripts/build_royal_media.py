@@ -54,7 +54,7 @@ PERSON_CROP = {
     # (the box starts where the child's face ends, so the watch on his wrist stays in frame)
     'patek-philippe-world-time-5230g-013-manama': (96, 0, 400 - SEAM_CLEAR, 800),
     # a second man stands at the left edge
-    'richard-mille-rm-67-02-alexis-pinturault': (120, 0, 400 - SEAM_CLEAR, 800),
+    'richard-mille-rm-67-02-alexis-pinturault': (120, 20, 400 - SEAM_CLEAR, 544),
 }
 
 # Maker images whose background removal left edge streaks: frame the watch by hand
