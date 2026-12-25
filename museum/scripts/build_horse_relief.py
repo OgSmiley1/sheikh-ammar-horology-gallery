@@ -1,9 +1,8 @@
 """The white-gold horse of the Patek Philippe 5278/500G-001, sculpted as a relief for In Your Hands.
 
-Its outline, its harness, its head and the places of its larger scrolls were traced by eye from the photograph in the
-ledger. The openwork between them is composed the way an engraver composes it: every scroll grows out of the one before,
-turning the other way, and curls in on itself to end in a bead; what is left between them is sawn out. Strands are domed
-and chased, the neck and chest are round, the head stands proud of them, the saddle cloth is woven, the mane is combed.
+Its outline, its harness, its head, its vines, its leaves and the openings sawn between them were all traced by eye from
+the photograph in the ledger (VINES, LEAVES, CUTS). Each vine is an engraved ribbon with bright rims and a hollow centre,
+passing under the next; the neck and chest are round, the head stands proud of them, the saddle cloth is woven, the mane is combed.
 Nothing of the photograph is read or shipped.
 
     python scripts/build_horse_relief.py        (needs numpy, scipy, opencv-python-headless, pillow)
@@ -57,7 +56,7 @@ inner = [(783, 671), (795, 661), (806, 648), (817, 637), (829, 629), (842, 621),
 mane = fill([*spline(MANE, False, 8), *spline(inner, False, 8)[::-1]], False) & solid
 work = solid & ~HEAD & ~cloth & ~seat & ~band & ~mane
 
-# ——— the scrolls. Each is a centre line with a width that tapers; `layer` keeps the highest, so one strand passes over another
+# ——— the vines. Each is a centre line with a width that tapers; `layer` keeps the highest, so one strand passes over another
 rel, cover, under = np.zeros((S, S)), np.zeros((S, S), bool), np.ones((S, S))
 def strand(pts, w0, w1, lift=0., ball=0., smooth=True):
     global rel, cover
@@ -105,7 +104,7 @@ VINES = [  # points, width at the root, width at the tip, bead, lift
   ([(822, 846), (830, 852), (840, 850)], 4, 4, 0, .12), ([(821, 855), (831, 861), (843, 858)], 4, 4, 0, .1), ([(824, 865), (835, 870), (847, 867)], 4, 4, 0, .08),
   ([(786, 846), (797, 851), (810, 847)], 4.5, 5, 0, .1), ([(768, 828), (779, 838), (789, 848)], 6, 6, 0, .06), ([(757, 818), (768, 826), (781, 830)], 5, 5, 0, .08),
   ([(898, 757), (901, 766), (898, 776)], 4, 3, 0, .12),
-  # the neck: scrolls that climb from the band to the mane
+  # the neck: vines that climb from the band to the mane
   ([(764, 673), (775, 671), (787, 667), (799, 667), (804, 673), (800, 681), (789, 685), (778, 684), (773, 679)], 5.5, 4.5, 0, .12),
   ([(804, 668), (813, 666), (821, 671), (823, 680), (818, 688), (811, 687)], 5.5, 4.8, 4, .16),
   ([(828, 700), (827, 686), (827, 672), (831, 658), (838, 647), (836, 636), (833, 624)], 7.5, 5, 0, .08),
@@ -128,9 +127,9 @@ VINES = [  # points, width at the root, width at the tip, bead, lift
 ]
 LEAVES = [  # from, to, half-width, bend, lift
   ((792, 771), (860, 751), 6.4, -3, .24), ((824, 787), (846, 766), 4, 2, .12), ((815, 850), (797, 862), 4, 3, .1), ((818, 850), (812, 872), 4, 0, .12),
-  ((762, 668), (763.5, 643), 0, 0, 0), ((893, 640), (886, 620), 3.4, -1.5, .2), ((900, 644), (898, 622), 3.4, 1, .22), ((906, 642), (909, 618), 3.2, 1.5, .2), ((914, 606), (902, 616), 2.8, 1, .16),
+  ((893, 640), (886, 620), 3.4, -1.5, .2), ((900, 644), (898, 622), 3.4, 1, .22), ((906, 642), (909, 618), 3.2, 1.5, .2), ((914, 606), (902, 616), 2.8, 1, .16),
   ((902, 729), (889, 684), 4.8, -3, .22), ((904, 729), (924, 676), 4.8, 3, .22), ((903, 729), (905, 674), 4, 0, .3),
-  ((838, 634), (846, 618), 3, 1.5, .16), ((768, 700), (756, 690), 0, 0, 0), ((884, 838), (872, 862), 3, 2, .1), ((858, 700), (846, 709), 2.6, 1, .08),
+  ((838, 634), (846, 618), 3, 1.5, .16), ((884, 838), (872, 862), 3, 2, .1), ((858, 700), (846, 709), 2.6, 1, .08),
 ]
 # the openings, traced one by one: what the saw took out
 CUTS = [

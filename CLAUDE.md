@@ -131,6 +131,9 @@ MUSEUM_URL=http://127.0.0.1:3000 npm run test:rendered   # 192 real-browser chec
   Ajman's time, and scrolling carries the visitor into its tourbillon. `dist/living.js` (≤ 3 KB) loads the 3D engine after the page, only with
   WebGL2, motion and data allowed; everyone else keeps the still picture (`build-vitrine-media.mjs living`), which also returns if the graphics
   are lost. It is the one picture there without him, by his order. Then the reel, `#today`, `#dialRoom`, `#hour`, the films, the grid and `#rest`.
+- **The lexicon** (`#lexicon`, The Craft, 25 Dec 2026): watch words that reached Europe through Arabic, in `lexicon` in `build-pages.mjs`. Add a
+  word only when two dictionaries agree on the Arabic step, and mark a disputed one or leave it out. The two eagle stars stood above
+  Ajman at first light on the day he was born. A watch shown beside a word is shown in its photograph of him.
 - **The home page's facts.** Every date on it is one the His Highness page carries with its source.
   No official photograph is used on both pages: the studio, Arabian and stallion pictures are on the home page, the rest on his.
 - **Retired Arabic** (owner, 23 Dec 2026): no «حكاية», «صناعة», «صنعة» or «حرفة» anywhere a visitor reads. The Watchmaking page is
