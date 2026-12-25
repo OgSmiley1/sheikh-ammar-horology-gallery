@@ -177,7 +177,10 @@ try {
     {const strike=page.locator('#vLesson [data-act="0"]'),on=()=>page.evaluate(()=>window.__vitrine.model.do('read').on);
      assert.equal(await on(),false,'the repeater is silent until it is asked');await strike.evaluate(e=>e.click());assert.equal(await on(),true,'the slide starts the strike');
      await page.waitForFunction(()=>/ساع|hour/.test(document.querySelector('.v-read')?.textContent||''),null,{timeout:30000});
-     await strike.evaluate(e=>e.click());assert.equal(await on(),false,'a second press hushes it')}
+     // read and press in one breath: on a slow machine the strike may have ended by itself, and then a press rightly starts it again
+     const press=()=>strike.evaluate(e=>{const on=()=>window.__vitrine.model.do('read').on,was=on();e.click();return [was,on()]});
+     let [was,is]=await press();if(!was){assert.equal(is,true,'after the last blow a press strikes again');[was,is]=await press()}
+     assert.deepEqual([was,is],[true,false],'a press while it strikes hushes it')}
     await page.keyboard.press('Escape');
    }
    if(route==='/exhibition/'){
