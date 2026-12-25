@@ -10,9 +10,9 @@ let hall = null, now = null, arrived = false, count = 0;
 
 function say() {
   if (!hall) return; const s = now, piece = s && s.kind === 'piece'; box.classList.toggle('has-words', !!s && arrived);
-  $('hallMaison').textContent = !s ? '' : piece ? maison(s.w) : s.kind === 'watch' ? maison(bySlug('audemars-piguet-royal-oak-flying-tourbillon-salmon-26530ti') || {}) : two('ولي عهد عجمان', 'Crown Prince of Ajman');
-  $('hallName').textContent = !s ? '' : piece ? local(s.w, 'name') : s.kind === 'watch' ? two('رويال أوك بالتوربيون الطائر', 'Royal Oak Flying Tourbillon') : two('سموّ الشيخ عمّار بن حميد النعيمي', 'H.H. Sheikh Ammar bin Humaid Al Nuaimi');
-  $('hallRef').textContent = !s ? '' : piece ? [reference(s.w), s.w.yearReleased && num(s.w.yearReleased)].filter(Boolean).join(' · ') : s.kind === 'watch' ? two('تعمل الآن بتوقيت عجمان', 'Running now, on Ajman time') : two('الوقتُ يمضي، والأثرُ يبقى.', 'Time passes. What we leave in it remains.');
+  $('hallMaison').textContent = !s ? '' : piece ? maison(s.w) : s.kind === 'watch' ? maison(bySlug('audemars-piguet-royal-oak-flying-tourbillon-salmon-26530ti') || {}) : s.kind === 'sky' ? two('سماء عجمان', 'The sky over Ajman') : two('ولي عهد عجمان', 'Crown Prince of Ajman');
+  $('hallName').textContent = !s ? '' : piece ? local(s.w, 'name') : s.kind === 'watch' ? two('رويال أوك بالتوربيون الطائر', 'Royal Oak Flying Tourbillon') : s.kind === 'sky' ? two('فجر ٣١ مارس ١٩٦٩', 'First light, 31 March 1969') : two('سموّ الشيخ عمّار بن حميد النعيمي', 'H.H. Sheikh Ammar bin Humaid Al Nuaimi');
+  $('hallRef').textContent = !s ? '' : piece ? [reference(s.w), s.w.yearReleased && num(s.w.yearReleased)].filter(Boolean).join(' · ') : s.kind === 'watch' ? two('تعمل الآن بتوقيت عجمان', 'Running now, on Ajman time') : s.kind === 'sky' ? two('نجوم الفجر يوم مولد سموّه، وكوكبة الفرس تطلع من الشرق.', 'The stars as they stood at dawn on the day His Highness was born, the Horse rising in the east.') : two('الوقتُ يمضي، والأثرُ يبقى.', 'Time passes. What we leave in it remains.');
   $('hallMore').hidden = !piece && !(s && s.kind === 'watch'); $('hallMoreText').textContent = piece ? two('اكتشف القطعة', 'Discover the piece') : two('خذها بين يديك', 'Take it in your hands');
   $('hallCount').textContent = piece ? `${num(s.n)} / ${num(count)}` : '';
   const p = $('hallPlay'), on = hall.playing; p.setAttribute('aria-pressed', String(on)); p.setAttribute('aria-label', on ? two('إيقاف الجولة', 'Pause the tour') : two('متابعة الجولة', 'Continue the tour')); p.firstElementChild.textContent = on ? '❚❚' : '▶';
@@ -20,8 +20,8 @@ function say() {
 }
 function houses() {
   const seen = new Map(); hall.list.forEach((s, i) => { if (s.kind === 'piece') { const h = seen.get(s.w.brand); h ? h.n++ : seen.set(s.w.brand, { i, n: 1, w: s.w }); } });
-  $('hallHouses').innerHTML = `<li><button type="button" data-to="0">${two('القبّة', 'The dome')}</button></li><li><button type="button" data-to="1">${two('صورة سموّه', 'His portrait')}</button></li>` + [...seen].map(([b, h]) => `<li><button type="button" data-to="${h.i}"></button></li>`).join('');
-  [...seen].forEach(([b, h], k) => { const x = $('hallHouses').children[k + 2].firstElementChild; x.dataset.brand = b; x.innerHTML = '<span></span><i></i>'; x.children[0].textContent = maison(h.w); x.children[1].textContent = num(h.n); });
+  $('hallHouses').innerHTML = `<li><button type="button" data-to="0">${two('القبّة', 'The dome')}</button></li><li><button type="button" data-to="1">${two('سماء يوم مولده', 'The sky of his birth')}</button></li><li><button type="button" data-to="2">${two('صورة سموّه', 'His portrait')}</button></li>` + [...seen].map(([b, h]) => `<li><button type="button" data-to="${h.i}"></button></li>`).join('');
+  [...seen].forEach(([b, h], k) => { const x = $('hallHouses').children[k + 3].firstElementChild; x.dataset.brand = b; x.innerHTML = '<span></span><i></i>'; x.children[0].textContent = maison(h.w); x.children[1].textContent = num(h.n); });
 }
 function more() {
   if (!now) return; hall.play(false); say();

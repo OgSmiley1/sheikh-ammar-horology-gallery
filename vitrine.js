@@ -2,15 +2,19 @@
 // Only pieces with a photograph of His Highness wearing them (wornClaim) are shown;
 // each caption carries that photograph, per the owner's directive of 24 Sept 2026.
 import { mount, PIECES } from '/sheikh-ammar-horology-gallery/vitrine3d.js';
-import { LESSONS } from '/sheikh-ammar-horology-gallery/lessons.js';
+import { LESSONS, repeat, hush } from '/sheikh-ammar-horology-gallery/lessons.js';
 
 const $ = id => document.getElementById(id);
 const MAISON_AR = { 'Patek Philippe': 'باتيك فيليب', 'Audemars Piguet': 'أوديمار بيغيه', 'Rolex': 'رولكس', 'Richard Mille': 'ريتشارد ميل', 'F.P. Journe': 'إف. بي. جورن' };
 // rail thumbnails, pre-rendered from the same models (literal paths, so the verifier sees them)
-const THUMBS = { 'royal-oak-tourbillon': '/sheikh-ammar-horology-gallery/assets/vitrine/royal-oak-tourbillon.webp', nautilus: '/sheikh-ammar-horology-gallery/assets/vitrine/nautilus.webp', 'royal-oak': '/sheikh-ammar-horology-gallery/assets/vitrine/royal-oak.webp', 'paul-newman': '/sheikh-ammar-horology-gallery/assets/vitrine/paul-newman.webp', pepsi: '/sheikh-ammar-horology-gallery/assets/vitrine/pepsi.webp', 'rm-67-02': '/sheikh-ammar-horology-gallery/assets/vitrine/rm-67-02.webp' };
+const THUMBS = { horse: '/sheikh-ammar-horology-gallery/assets/vitrine/horse.webp', 'royal-oak-tourbillon': '/sheikh-ammar-horology-gallery/assets/vitrine/royal-oak-tourbillon.webp', nautilus: '/sheikh-ammar-horology-gallery/assets/vitrine/nautilus.webp', 'royal-oak': '/sheikh-ammar-horology-gallery/assets/vitrine/royal-oak.webp', 'paul-newman': '/sheikh-ammar-horology-gallery/assets/vitrine/paul-newman.webp', pepsi: '/sheikh-ammar-horology-gallery/assets/vitrine/pepsi.webp', 'rm-67-02': '/sheikh-ammar-horology-gallery/assets/vitrine/rm-67-02.webp' };
 // The specification sheet, in the register of the maisons' own catalogues. Only what the
 // photographs and the ledger establish is stated; nothing is inferred.
 const SPECS = {
+  horse: {
+    dial: ['ميناء بنّي كستنائي محبّب، يتدرّج إلى الداكن عند أطرافه، يعلوه حصان من الذهب الأبيض مشغول باليد. علامات ساعات مثبتة وعقربان من الذهب الأبيض.', 'Grained chestnut dial, darker towards its edge, with a hand-worked horse in white gold. Applied white-gold hour markers and hands.'],
+    functions: ['ساعات، دقائق، مكرّر دقائق', 'Hours, minutes, minute repeater'],
+    bracelet: ['حزام جلدي بنّي بخياطة فاتحة', 'Brown leather strap with pale stitching'] },
   'royal-oak-tourbillon': {
     size: ['41 مم', '41 mm'], material: ['تيتانيوم', 'Titanium'],
     dial: ['ميناء بلون السلمون يزدان بنقش غيوشيه على هيئة شبكة متدرّجة. أرقام عربية مشرقية مثبّتة. عقربا ساعات ودقائق مصقولان. فتحة عند موضع الساعة 6 تكشف عن التوربيون.', 'Salmon dial with a graduated grid guilloché. Applied Eastern Arabic numerals. Polished hour and minute hands. An aperture at 6 o’clock reveals the tourbillon.'],
@@ -37,6 +41,7 @@ const SPECS = {
 // what the dark shows. Only Rolex's own description of Chromalight names its colour; the others are marked approximate.
 const APPROX = ['العلامات والعقارب تختزن الضوء ثم تردّه. لون التوهّج هنا تقريبي.', 'The hands and markers store the light, then give it back. The glow colour here is approximate.'];
 const GLOW = {
+  horse: ['لا مادة مضيئة على هذه الساعة. في الظلام تُسمَع ولا تُرى.', 'There is no luminous material on this watch. In the dark it is heard, not seen.'],
   pepsi: ['مادة «كروملايت»: بيضاء في النهار، زرقاء في الظلام.', 'Chromalight: white by day, blue in the dark.'],
   'paul-newman': ['إضاءة ساعات الستينيات خفتت مع الزمن حتى كادت تنطفئ.', 'The glow of a 1960s watch has faded with the years, almost to nothing.'],
   'royal-oak-tourbillon': ['العقارب تختزن الضوء ثم تردّه. لون التوهّج هنا تقريبي.', 'The hands store the light, then give it back. The glow colour here is approximate.']
@@ -68,7 +73,7 @@ async function start() {
   let index = Math.max(0, pieces.findIndex(p => p.w.slug === decodeURIComponent(location.hash.slice(1))));
   let step = -1, readout = '', shown = []; // the lesson, when one is open
   const room = $('vitrine'), panel = $('vLesson'), labels = $('vLabels');
-  let viewer = null; viewer = mount(stage, { background: 0xf6f3ee, reduced, onFrame: () => follow(), onAct: n => { if (n === 'home') viewer.home(); else { viewer.act(n, 1); navigator.vibrate?.(9); sync(); } } });
+  let viewer = null; viewer = mount(stage, { background: 0xf6f3ee, reduced, onFrame: () => follow(), onAct: n => { if (n === 'home') viewer.home(); else if (n === 'strike') { repeat(tools); sync(); } else { viewer.act(n, 1); navigator.vibrate?.(9); sync(); } } });
   window.__vitrine = viewer; // for the rendered tests
 
   rail.innerHTML = pieces.map((p, i) => `<button type="button" data-i="${i}"><img src="${THUMBS[p.key]}" alt="" width="120" height="168" decoding="async"></button>`).join('');
@@ -166,9 +171,10 @@ async function start() {
   panel.addEventListener('click', e => { const g = e.target.closest('[data-go]'), a = e.target.closest('[data-act]'); if (g) +g.dataset.go ? teach(step + +g.dataset.go) : quit(true); if (a) { lesson()[step].acts[+a.dataset.act].run(tools); sync(); } });
   room.addEventListener('keydown', e => { if (e.key === 'Escape' && step >= 0) quit(true); });
   tools.sync = sync;
+  addEventListener('pagehide', () => hush(tools)); document.addEventListener('visibilitychange', () => { if (document.hidden) hush(tools); });
 
   async function select(i, user) {
-    quit(); index = i; stage.classList.add('is-changing');
+    quit(); hush(tools); index = i; stage.classList.add('is-changing');
     await new Promise(r => setTimeout(r, reduced || !user ? 0 : 180));
     await viewer.show(pieces[i], { intro: !reduced });
     stage.classList.remove('is-changing'); caption();
