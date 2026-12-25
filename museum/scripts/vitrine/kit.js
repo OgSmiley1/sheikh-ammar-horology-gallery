@@ -37,6 +37,22 @@ export function normalsFrom(c, strength = 2, opts = {}) {
 // brushing that runs out from the centre: the light gathers into two opposite beams and turns with the watch
 export function sunray(k = .8) { const S = 256, c = canvas(S), g = c.getContext('2d'), I = g.createImageData(S, S); for (let j = 0; j < S; j++) for (let i = 0; i < S; i++) { const a = atan2(S / 2 - j - .5, i + .5 - S / 2), n = (j * S + i) * 4; I.data[n] = cos(a) * 127 + 128; I.data[n + 1] = sin(a) * 127 + 128; I.data[n + 2] = I.data[n + 3] = 255; } g.putImageData(I, 0, 0); return { anisotropy: k, anisotropyMap: toTex(c, { srgb: false }) }; }
 
+// ————— what stands over a dial gives the dial back. A polished hand, a marker, the wall round the glass: every ray that leaves
+// them towards the dial meets it here, at the place it really would, and brings home its colour instead of the empty room's.
+export const mirror = {
+  toWatch: { value: new THREE.Matrix4() }, face: { value: null }, at: { value: new THREE.Vector4(0, 15, 0, 0) }, // height, radius, −, on
+  show(f) { this.face.value = f ? f.map : null; this.at.value.set(f ? f.z : 0, f ? f.r : 1, 0, f ? 1 : 0); }
+};
+const CHUNK = THREE.ShaderChunk.envmap_physical_pars_fragment.replace('reflectVec = normalize( mix( reflectVec, normal, pow4( roughness ) ) );', '$& vec3 vRay = reflectVec;')
+  .replace(/(envMapRotation \* reflectVec, roughness \);\s*)return envMapColor\.rgb \* envMapIntensity;/, `$1vec3 give = envMapColor.rgb;
+    if (faceAt.w > 0.) { vec3 P = (toWatch * vec4(-vViewPosition, 1.)).xyz, Q = normalize(mat3(toWatch) * vRay); float d = P.z - faceAt.x;
+      if (Q.z < -.01 && d > -.02) { float t = d / -Q.z; vec2 h = P.xy + Q.xy * t; float on = (1. - smoothstep(faceAt.y * .985, faceAt.y * 1.005, length(h))) * smoothstep(.01, .06, -Q.z);
+        vec3 up = transpose(mat3(toWatch)) * vec3(0., 0., 1.); up = transformDirectionByInverseViewMatrix(up, viewMatrix);
+        give = mix(give, textureLod(faceMap, h / (2. * faceAt.y) + .5, clamp(log2(1. + (roughness + .02) * t * 60. / max(-Q.z, .06)), 0., 8.)).rgb * (textureCubeUV(envMap, envMapRotation * up, 1.).rgb * 1.05 + .18), on); } }
+    return give * envMapIntensity;`);
+const overDial = s => { Object.assign(s.uniforms, { toWatch: mirror.toWatch, faceMap: mirror.face, faceAt: mirror.at }); s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nuniform mat4 toWatch;uniform sampler2D faceMap;uniform vec4 faceAt;').replace('#include <envmap_physical_pars_fragment>', CHUNK); };
+const metal = o => { const m = mat(o); m.onBeforeCompile = overDial; return m; };
+
 // ————— finishes. Every material is made once, so parts that share one can be merged into one draw.
 const lib = new Map(), once = (k, f) => { if (!lib.has(k)) lib.set(k, f()); return lib.get(k); };
 const mat = o => new THREE.MeshPhysicalMaterial({ vertexColors: true, ...o });
@@ -48,11 +64,13 @@ const grainCanvas = () => once('grain', () => {
   for (let i = 0; i < 6400; i++) { const v = 184 + rnd() * 71 | 0, L = S * (.25 + rnd()), x = rnd() * S, y = rnd() * S; g.fillStyle = `rgba(${v},${v},${v},${.14 + rnd() * .38})`; g.fillRect(x, y, L, .7 + rnd() * 1.5); g.fillRect(x - S, y, L, 1); }
   return c;
 });
+// a white metal with a finish of its own: an engraving, a relief
+export const whiteMetal = (k, o) => once('w' + k, () => metal({ color: HUE.whiteGold, metalness: 1, roughness: .2, ...o() }));
 const HUE = { steel: 0xd3d5d8, whiteGold: 0xdcdcda, titanium: 0xbfc0c1, gold: 0xe9c583, rose: 0xe0ad8c, rhodium: 0xc4c6ca, ruthenium: 0x6e7176, black: 0x26282c };
-export const polish = (k = 'steel') => once('p' + k, () => mat({ color: HUE[k], metalness: 1, roughness: .07, envMapIntensity: 1.06 }));
+export const polish = (k = 'steel') => once('p' + k, () => metal({ color: HUE[k], metalness: 1, roughness: .07, envMapIntensity: 1.06 }));
 export const satin = (k = 'steel') => once('s' + k, () => {
   const rep = [1 / 26, 1 / 11];
-  return mat({ color: HUE[k], metalness: 1, roughness: .46, map: toTex(grainCanvas(), { repeat: rep }), roughnessMap: toTex(grainCanvas(), { srgb: false, repeat: rep }), bumpMap: toTex(grainCanvas(), { srgb: false, repeat: rep }), bumpScale: .28, anisotropy: .78, anisotropyRotation: PI / 2, envMapIntensity: 1.02 });
+  return metal({ color: HUE[k], metalness: 1, roughness: .46, map: toTex(grainCanvas(), { repeat: rep }), roughnessMap: toTex(grainCanvas(), { srgb: false, repeat: rep }), bumpMap: toTex(grainCanvas(), { srgb: false, repeat: rep }), bumpScale: .28, anisotropy: .78, anisotropyRotation: PI / 2, envMapIntensity: 1.02 });
 });
 export const matte = (hex, r = .6, m = 0) => once(`m${hex}-${r}-${m}`, () => mat({ color: hex, roughness: r, metalness: m, envMapIntensity: m ? 1 : .5 }));
 export const gloss = (hex, r = .12) => once(`g${hex}-${r}`, () => mat({ color: hex, roughness: r, clearcoat: 1, clearcoatRoughness: .05, envMapIntensity: .5 }));
@@ -65,7 +83,7 @@ export const lens = () => once('lens', () => new THREE.MeshPhysicalMaterial({ co
 export const glass = () => once('glass', () => new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0, transparent: true, opacity: .045, clearcoat: 1, clearcoatRoughness: 0, envMapIntensity: .8, depthWrite: false }));
 
 // what a sapphire gives back: the room itself, faintly, laid over the dial. Black glass, added to the picture.
-export const sheen = () => once('sheen', () => new THREE.MeshPhysicalMaterial({ color: 0x000000, roughness: .015, ior: 1.77, specularIntensity: .105, specularColor: 0xd6dcff, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, userData: { own: true } }));
+export const sheen = () => once('sheen', () => new THREE.MeshPhysicalMaterial({ color: 0x000000, roughness: .015, ior: 1.77, specularIntensity: .105, specularColor: 0xe9ebf3, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, userData: { own: true } }));
 // the polished chamfer of a sapphire: where the glass ends, it catches a thread of light
 export const rim = () => once('rim', () => new THREE.MeshPhysicalMaterial({ color: 0xf4f8ff, roughness: .12, metalness: .2, transparent: true, opacity: .2, clearcoat: 1, envMapIntensity: 1.3, depthWrite: false, side: THREE.DoubleSide, userData: { own: true } }));
 export const pane = (r, z, h, c = .42) => group(dome([[r - c, z], [0, z + h]], glass(), 96), dome([[r, z - .9], [r, z - c]], glass(), 96), dome([[r, z - c], [r - c, z]], rim(), 128));
@@ -232,7 +250,7 @@ export const sign = (g, y, size, col) => word(g, 'عجمان', 0, y, `400 ${size
 export function disc(R, mats, z = 0, holes = []) { // flat dial with uv over ±R
   const g = holes.length ? new THREE.ShapeGeometry(shapeOf(circlePts(R, 180), holes), 24) : new THREE.CircleGeometry(R, 160), p = g.attributes.position, uv = g.attributes.uv;
   for (let i = 0; i < p.count; i++) uv.setXY(i, p.getX(i) / (2 * R) + .5, p.getY(i) / (2 * R) + .5);
-  const m = mesh(g, mats); m.position.z = z; return m;
+  const m = mesh(g, mats); m.position.z = z; m.userData.faceR = R; return m;
 }
 export const dialMat = o => mat({ roughness: .35, metalness: .3, clearcoat: .35, clearcoatRoughness: .2, ...o });
 export function annulus(r0, r1, R, m, z) { const g = new THREE.RingGeometry(r0, r1, 192, 1), p = g.attributes.position, uv = g.attributes.uv; for (let i = 0; i < p.count; i++) uv.setXY(i, p.getX(i) / (2 * R) + .5, p.getY(i) / (2 * R) + .5); const o = mesh(g, m); o.position.z = z; return o; }

@@ -1,6 +1,18 @@
 # Sheikh Ammar Horology Museum — Current Project State
 
-Updated: 24 December 2026
+Updated: 25 December 2026
+
+## 25 December 2026 — the horse, and the sky of his birth
+The owner: go above and beyond; study what amazes a visitor and what His Highness likes, and make it his; work hardest on the 3D watches.
+- **What he likes, from his official biography only**: horses first (first place in equestrianism and in shooting at the Police College), falconry, and watches as
+  "a quiet emblem of intention". Poetry and reading were looked for and are not confirmed, so the site does not say them.
+- **A seventh watch in In Your Hands, and the first one shown**: the white-gold minute repeater with the horse (ledger 90008). The horse is a true relief, openworked
+  over a chestnut dial. Push the slide and it strikes Ajman's time; from the back, two hammers work two gongs. Five lesson steps, in both languages.
+- **All seven watches** settle into a long exposure when they rest: finer edges, a real lens, soft shadows. The six were set beside his photographs again and corrected:
+  34 baguettes shoulder to shoulder on the Nautilus, the true colours of the RM 67-02, thicker frames on the Pepsi's markers and hands, applied numerals on the Royal Oak.
+- **The dome of the hall** carries the real sky over Ajman at first light on 31 March 1969. The Horse was rising in the east, and is drawn in gold as the guest looks up.
+- **Film, poster and thumbnails** rendered again; the horse opens and closes the film.
+- **Not tested**: a physical phone or iPad, and the sound on real speakers.
 
 ## 24 December 2026 — the hall
 The owner: "Imagine you were the one who gonna present this to the sheikh. Will you give it to him like this?" The answer was no: it was a page

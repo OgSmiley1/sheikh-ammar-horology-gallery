@@ -95,12 +95,12 @@ MUSEUM_URL=http://127.0.0.1:3000 npm run test:rendered   # 192 real-browser chec
   3D anatomy watch, bundled by `scripts/build-watch3d.mjs` from `scripts/watch3d.src.js`;
   `dist/vitrine3d.js` is built by `scripts/build-vitrine3d.mjs` from `scripts/vitrine3d.src.js` (the room) and `scripts/vitrine/`
   (`kit.js` the toolkit; `leather.js` the strap; `diamond.js` the baguettes, traced through a real step cut; `occlusion.js` the
-  contact shade worked out once per layer; one file per maker for the six watches).
+  contact shade worked out once per layer; `exposure.js` the long exposure; one file per maker for the seven watches).
 - **In Your Hands teaches** (`/vitrine/`, owner's request, 22 Dec 2026): «كيف تعمل؟» opens a lesson of four or five steps on each
   watch, written once in both languages in `dist/lessons.js`. The mechanisms work: the chronograph starts, stops and returns to zero from its
   own buttons, the tourbillon cage turns once a minute, the GMT hand and bezel read other cities, the date jumps at midnight, and
   every watch opens into its layers. The hands show Ajman's real time. The movements are illustrative and the page says so; the dials
-  carry «عجمان», never a maker's name. The six thumbnails, the film and its poster are rendered from the same models:
+  carry «عجمان», never a maker's name. The seven thumbnails, the film and its poster are rendered from the same models:
   after changing a model run `scripts/build-vitrine-media.mjs` (its head explains the jobs).
   Figures and names that are cut or applied in metal are outlines in `scripts/glyphs.json` (Amiri and Jost, 1000 units), set with `numeral()`; do not go back to painting them.
 - **The loupe and the lights** (`/vitrine/`, 23 Dec 2026): two round buttons above the zoom. The loupe redraws the watch under the glass
@@ -110,6 +110,12 @@ MUSEUM_URL=http://127.0.0.1:3000 npm run test:rendered   # 192 real-browser chec
 - **Glass, shadow and living light** (`/vitrine/`, 23 Dec 2026): each crystal carries a second skin (`sheen()` in `kit.js`) that adds the room's
   reflection over the dial; a soft shadow lies behind the watch; and the studio turns with the mouse or a tilted phone (`viewer.tilt`). An iPhone
   asks its owner first, so there the tilt button must be pressed. The readings never leave the device.
+- **The horse minute repeater** (`/vitrine/`, 25 Dec 2026): his white-gold 5278 with the horse opens the room. Its relief is measured from the watch's own
+  picture and re-cut by `scripts/build_horse_relief.py` into `dist/assets/models/` (slopes and heights), then built as metal in `scripts/vitrine/horse.js`.
+  Its slide strikes Ajman's time on two gongs. The sound lives in one place, `dist/gongs.js` (≤ 3 KB, collection and vitrine pages only), shared with the hour;
+  nothing sounds before a press. For looks at the back the strap dissolves (`bare`). "Grand feu" and "flinqué" enamel are unconfirmed: do not claim them.
+- **The long exposure** (`scripts/vitrine/exposure.js`): when the watch rests, many frames are added into one, each a step within the pixel, a point of the lens and
+  a point of the lamp, so edges, depth of field and shadows settle as in a studio photograph. Moving parts are kept out of it (layer 5). `viewer.settle(n)` does it at once, for stills and film.
 - **The parts of a watch** (`#anatomy`, The Craft): 19 parts, all real objects on the 3D watch, each named on it by
   the label layer in `watch3d.src.js` (`ANCHORS`). The names and explanations come from `anatomy` in
   `build-pages.mjs`. On a phone the watch, the rail of names and the explanation share one screen; keep it so.
@@ -139,6 +145,9 @@ MUSEUM_URL=http://127.0.0.1:3000 npm run test:rendered   # 192 real-browser chec
   then stored with `node scripts/build-hall3d.mjs rooms <out>`. The still of the closed doors is rendered from the hall itself.
   New pieces hang themselves: the hall reads the ledger. **Nothing may hang between the doors and his portrait, and no caption may cross a picture** (browser check).
   Without WebGL2 the three stops (`STOPS`) remain the exhibition.
+- **The sky in the dome** (25 Dec 2026) is his: the stars over Ajman at first light on 31 March 1969, the day he was born, 866 of them and Mars and Jupiter, each at its
+  true bearing and height (`scripts/hall/sky.py` → `assets/hall/sky.bin`, Hipparcos data from d3-celestial, BSD). The Horse was rising in the east; it is drawn star to
+  star at the tour's second stop. The hour of his birth is not published: say "first light" and "the day he was born", never "the moment". Never add a star by hand.
 - **The collection on a phone** shows one piece across the page, then four in pairs (24 Dec 2026): under half the former length. Keep the rhythm.
 - **The hour** (`dist/hour.js`, collection page only, ≤ 7 KB gzip) strikes Ajman's real time as a minute repeater does: hours low,
   quarters in two notes, then the minutes after the quarter. The gongs are synthesised; no sound file, and nothing sounds
@@ -185,7 +194,7 @@ MUSEUM_URL=http://127.0.0.1:3000 npm run test:rendered   # 192 real-browser chec
 - **Arabic-first**, RTL, both registers present on every page.
 - **WCAG AAA contrast**, including against the marbled-paper shader's darkest vein.
 - **Three easing curves only**, the same in CSS and GSAP.
-- **Weight budgets** — page scripts ≤ 84 KB gzip; the 3D watch ≤ 164 KB, loaded on demand; the six watches of /vitrine/ ≤ 244 KB; the ambient film ≤ 5.5 MB.
+- **Weight budgets** — page scripts ≤ 84 KB gzip; the 3D watch ≤ 164 KB, loaded on demand; the seven watches of /vitrine/ ≤ 260 KB; the horse's relief ≤ 430 KB, fetched only with that watch; the ambient film ≤ 5.5 MB.
 - **The lessons** — every watch in the room has one, bilingual, ending opened; the browser checks work the chronograph as a visitor would.
 - **The film rule** — one film, on the Collection page only, nothing from the video host
   loading until a visitor presses play.

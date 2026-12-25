@@ -148,7 +148,16 @@ const hour = read('dist/hour.js'), homeDoc = html['dist/index.html'], roomDoc = 
 for (const [route, doc] of Object.entries(html)) if (['/hour.js', '/living.js'].some(f => doc.includes(f) !== (route === 'dist/collection/index.html'))) fail(`${route}: hour.js and living.js belong to the collection page only`);
 if (gz('dist/hour.js') / 1024 > 7) fail(`hour.js weighs ${(gz('dist/hour.js') / 1024).toFixed(1)} KB gzip, over its 7 KB budget`);
 if (/<audio|new Audio\(|\.(?:mp3|ogg|wav|m4a)\b/i.test(hour + roomDoc)) fail('hour.js: the gongs are synthesised; no sound file and no audio element');
-if ((hour.match(/\bwake\(\)/g) || []).length !== 2 || !/function strike\(\) \{[\s\S]{0,200}wake\(\)/.test(hour) || (hour.match(/[^.]\bstrike\(\)/g) || []).length !== 2 || !/button\.addEventListener\('click', \(\) => ringing \? stop\(\) : strike\(\)\)/.test(hour)) fail('hour.js: sound may start only from the visitor\'s own press');
+if ((hour.match(/[^.\w]ring\(/g) || []).length !== 2 || !/function strike\(\) \{[\s\S]{0,160}quiet = ring\(list\)/.test(hour) || !/awake\(\) && !ringing\) \{ bowed = true; ring\(/.test(hour) || (hour.match(/[^.]\bstrike\(\)/g) || []).length !== 2 || !/button\.addEventListener\('click', \(\) => ringing \? stop\(\) : strike\(\)\)/.test(hour)) fail('hour.js: sound may start only from the visitor\'s own press');
+// The gongs themselves (25 Dec 2026) are shared with the minute repeater of /vitrine/. They are silent until called, and the
+// repeater is called from one place: the button of its lesson or the slide on the watch, both pressed by a visitor.
+{
+  const gongs = read('dist/gongs.js'), lessons = read('dist/lessons.js'), vit = read('dist/vitrine.js');
+  for (const [route, doc] of Object.entries(html)) if (doc.includes('/gongs.js') !== ['dist/collection/index.html', 'dist/vitrine/index.html'].includes(route)) fail(`${route}: gongs.js belongs to the collection page and the vitrine only`);
+  if (gz('dist/gongs.js') / 1024 > 3) fail('gongs.js is over its 3 KB gzip budget');
+  if (/<audio|new Audio\(|\.(?:mp3|ogg|wav|m4a)\b|addEventListener|setTimeout/i.test(gongs)) fail('gongs.js: synthesised sound only, and it may not start itself');
+  if ((lessons.match(/museumGongs\.ring\(/g) || []).length !== 1 || /museumGongs/.test(vit)) fail('the vitrine: the gongs are struck in one place, on a press');
+}
 // The first page is his alone (owner, 24 Dec 2026): his portrait, his life, and three of his timepieces as the way on.
 {
   const inOrder = (doc, keys) => { const at = keys.map(k => doc.indexOf(k)); return at.every((x, i) => x >= 0 && (!i || x > at[i - 1])) ? at : null; };
@@ -320,9 +329,11 @@ for (const [id, key] of vitrineIds) {
   if (!w || w.wornClaim !== true || !w.royalImage) fail(`vitrine: piece ${id} is not a photographed-wearing record`);
   if (!existsSync(path.join(root, 'dist/assets/vitrine', key + '.webp'))) fail(`vitrine: thumbnail for ${key} missing`);
 }
-// The room's own weight: the engine and six watches load only on /vitrine/ or when a visitor asks for 3D.
-if (gz('dist/vitrine3d.js') / 1024 > 244) fail(`vitrine3d.js weighs ${(gz('dist/vitrine3d.js') / 1024).toFixed(0)} KB gzip, over its 244 KB budget`);
-for (const f of ['dist/lessons.js', 'dist/vitrine.js']) if (gz(f) / 1024 > 9) fail(`${f} is over its 9 KB gzip budget`);
+// The room's own weight: the engine and seven watches load only on /vitrine/ or when a visitor asks for 3D.
+// 244 KB became 260 on 25 Dec 2026, for the long exposure and the seventh watch; the horse's relief is fetched only with that watch.
+if (gz('dist/vitrine3d.js') / 1024 > 260) fail(`vitrine3d.js weighs ${(gz('dist/vitrine3d.js') / 1024).toFixed(0)} KB gzip, over its 260 KB budget`);
+{ const dir = path.join(root, 'dist/assets/models'), sum = readdirSync(dir).reduce((s, f) => s + statSync(path.join(dir, f)).size, 0); if (sum > 430e3) fail(`the reliefs weigh ${(sum / 1e3).toFixed(0)} KB, over 430 KB`); }
+for (const [f, kb] of [['dist/lessons.js', 10], ['dist/vitrine.js', 9]]) if (gz(f) / 1024 > kb) fail(`${f} is over its ${kb} KB gzip budget`); // seven lessons, both languages
 if (statSync(path.join(root, 'dist/assets/vitrine/film.mp4')).size > 5.5e6) fail('vitrine: the film is over 5.5 MB');
 if (!read('dist/vitrine.js').includes('wornClaim === true')) fail('vitrine.js: must filter to worn pieces');
 // The detail sheet may open the same study model on request: one on-demand import, with WebGL,
@@ -346,6 +357,10 @@ for (const [route, id] of [['dist/watchmaking/index.html', 'watchStage'], ['dist
   if (gz('dist/hall3d.js') / 1024 > 12) fail('hall3d.js is over its 12 KB gzip budget');
   const files = readdirSync(dir), weigh = f => statSync(path.join(dir, f)).size;
   for (const [tag, limit] of [['-3k', 5.2e6], ['-2k', 3.2e6]]) { const sum = files.filter(f => !/-[23]k\.webp$/.test(f) || f.includes(tag)).reduce((s, f) => s + weigh(f), 0); if (sum > limit) fail(`the hall weighs ${(sum / 1e6).toFixed(1)} MB (${tag}), over ${limit / 1e6} MB`); }
+  // the sky under the dome is measured, never decorated: scripts/hall/sky.py turns the star catalogue to Ajman at first light on 31 March 1969
+  const sky = readFileSync(path.join(dir, 'sky.bin')), stars = sky.readUInt16LE(0), lines = sky.readUInt16LE(2);
+  if (stars < 800 || lines !== 12 || sky.length !== 4 + stars * 6 + lines * 8) fail('sky.bin is not the sky that scripts/hall/sky.py writes');
+  if (!/فجر ٣١ مارس ١٩٦٩/.test(hall) || !/1969\/3\/31/.test(read('scripts/hall/sky.py'))) fail('the sky in the dome and the date written under it must be the same morning');
   for (const id of ['hallRoom', 'hallStage']) if (!new RegExp(`id="${id}"[^>]*data-lenis-prevent`).test(page)) fail(`#${id} must carry data-lenis-prevent`);
 }
 if (!/id="sheet3dWrap"[^>]*data-lenis-prevent/.test(app)) fail('app.js: #sheet3dWrap must carry data-lenis-prevent');
