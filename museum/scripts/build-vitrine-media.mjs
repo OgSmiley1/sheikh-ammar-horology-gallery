@@ -54,5 +54,5 @@ else if (job === 'shot') await studio({ width: W, height: H }, '0x0d0e11', async
 else if (job === 'film') {
   const inputs = [], filters = SHOTS.map((S, i) => { const n = readdirSync(path.join(arg, String(i))).length, d = n / FPS; inputs.push('-framerate', String(FPS), '-i', path.join(arg, String(i), '%04d.jpg')); return `[${i}:v]scale=1600:900,fade=t=in:st=0:d=0.45,fade=t=out:st=${(d - .45).toFixed(2)}:d=0.45,setsar=1[s${i}]`; });
   execFileSync('ffmpeg', ['-y', '-v', 'error', ...inputs, '-filter_complex', `${filters.join(';')};${SHOTS.map((_, i) => `[s${i}]`).join('')}concat=n=${SHOTS.length}:v=1,format=yuv420p[v]`, '-map', '[v]', '-c:v', 'libx264', '-preset', 'slow', '-crf', '27', '-maxrate', '1500k', '-bufsize', '3000k', '-movflags', '+faststart', path.join(out, 'film.mp4')]);
-  execFileSync('ffmpeg', ['-y', '-v', 'error', '-i', path.join(arg, '0', '0104.jpg'), '-q:v', '6', path.join(out, 'film-poster.jpg')]);
+  execFileSync('ffmpeg', ['-y', '-v', 'error', '-i', path.join(arg, '0', '0066.jpg'), '-q:v', '6', path.join(out, 'film-poster.jpg')]);
 } else { console.error('thumbs | living | shot <n> <dir> | film <dir>'); process.exit(1); }
