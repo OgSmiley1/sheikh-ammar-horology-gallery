@@ -1,72 +1,14 @@
 'use strict';
 // The hour: a repeater that strikes Ajman's real time, the sun a visitor may move, and the
-// rest at the end of the visit. Home page only; it speaks app.js's words and reads its clock.
-// No sound file and no autoplay: the gongs are synthesised, and only after a press.
+// rest at the end of the visit. Collection page only; it speaks app.js's words and reads its clock.
+// No sound file and no autoplay: the gongs are synthesised (gongs.js), and only after a press.
 (() => {
   const stage = $('#hourStage'), button = $('#strike');
   if (!stage || !button) return;
   const pad = n => String(n).padStart(2, '0'), num = n => state.ar ? indic(n) : String(n);
   const say = (ar, en) => state.ar ? ar : en;
-  // Arabic counts one, two, a few and many differently
-  const counted = (n, [one, two, few, many], [single, plural]) => say(n === 1 ? one : n === 2 ? two : `${indic(n)} ${n <= 10 ? few : many}`, `${n} ${n === 1 ? single : plural}`);
-  const hoursOf = n => counted(n, ['ساعةٌ واحدة', 'ساعتان', 'ساعات', 'ساعة'], ['hour', 'hours']);
-  const quartersOf = n => say(['', 'ربعٌ واحد', 'ربعان', 'ثلاثة أرباع'][n], ['', '1 quarter', '2 quarters', '3 quarters'][n]);
-  const minutesOf = n => counted(n, ['دقيقةٌ واحدة', 'دقيقتان', 'دقائق', 'دقيقة'], ['minute', 'minutes']);
-
-  // ————— what a repeater strikes: hours low, quarters high-low, then the minutes high —————
-  function strikes(h, m) {
-    const out = [], hours = h % 12 || 12, q = Math.floor(m / 15), rest = m % 15;
-    let at = .15;
-    for (let i = 1; i <= hours; i++, at += .74) out.push({ at, gong: 'lo', h: i });
-    if (q) at += .3;
-    for (let i = 1; i <= q; i++, at += .98) out.push({ at, gong: 'hi', q: i }, { at: at + .34, gong: 'lo' });
-    if (rest) at += .3;
-    for (let i = 1; i <= rest; i++, at += .6) out.push({ at, gong: 'hi', m: i });
-    return out;
-  }
-  window.museumStrikes = strikes;
-
-  // ————— two steel gongs —————
-  // A coiled gong rings at stretched ratios, not a harmonic series; two strings a hair apart
-  // give it the slow shimmer a real repeater has. A short room follows.
-  const PARTIALS = [[1, .5, 2.6], [1.0035, .34, 2.2], [2.757, .3, 1.1], [5.41, .13, .5], [8.94, .05, .22]];
-  const PITCH = { lo: 659.3, hi: 880 };
-  let ac = null, out = null, ringing = null;
-  function room(ctx) {
-    const master = ctx.createGain(), dry = ctx.createGain(), wet = ctx.createGain(), hall = ctx.createConvolver(), soft = ctx.createDynamicsCompressor();
-    const n = Math.floor(ctx.sampleRate * 1.7), ir = ctx.createBuffer(2, n, ctx.sampleRate);
-    for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n) ** 3.2; }
-    hall.buffer = ir; dry.gain.value = .8; wet.gain.value = .05;
-    master.connect(dry).connect(soft); master.connect(hall).connect(wet).connect(soft); soft.connect(ctx.destination);
-    return master;
-  }
-  function gong(ctx, to, which, at, level = .5) {
-    const f = PITCH[which];
-    for (const [ratio, gain, decay] of PARTIALS) {
-      const o = ctx.createOscillator(), g = ctx.createGain();
-      o.frequency.value = f * ratio;
-      g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(gain * level, at + .003); g.gain.exponentialRampToValueAtTime(.0001, at + decay);
-      o.connect(g).connect(to); o.start(at); o.stop(at + decay + .05);
-    }
-    // the hammer itself: a few milliseconds of steel on steel
-    const n = Math.floor(ctx.sampleRate * .012), b = ctx.createBuffer(1, n, ctx.sampleRate), d = b.getChannelData(0), s = ctx.createBufferSource(), hp = ctx.createBiquadFilter(), g = ctx.createGain();
-    for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n) ** 2;
-    hp.type = 'highpass'; hp.frequency.value = 3200; g.gain.value = level * .22; s.buffer = b;
-    s.connect(hp).connect(g).connect(to); s.start(at);
-  }
-  window.museumGong = { room, gong };
-  function wake() {
-    if (!ac) {
-      const C = window.AudioContext || window.webkitAudioContext;
-      if (!C) return false;
-      // on an iPhone this lets a sound the visitor asked for be heard with the ringer off
-      try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch {}
-      ac = new C();
-    }
-    ac.resume?.();
-    out = room(ac);
-    return true;
-  }
+  const { strikes, reading, ring, awake } = window.museumGongs;
+  let ringing = null;
 
   // ————— the dial —————
   const dialParts = (sel, on) => $$(`#hourStage ${sel}`).forEach(e => e.classList.toggle('lit', on));
@@ -95,7 +37,6 @@
     label.dataset.ar = on ? 'إيقاف الدقّات' : 'اسمع الوقت'; label.dataset.en = on ? 'Stop the strike' : 'Hear the time';
     label.textContent = say(label.dataset.ar, label.dataset.en);
   }
-  function reading({ h = 0, q = 0, m = 0 }) { return [h && hoursOf(h), q && quartersOf(q), m && minutesOf(m)].filter(Boolean).join(' · '); }
   function hit(s, so) {
     if (s.h) { so.h = s.h; $(`#hourStage [data-h="${s.h}"]`).classList.add('lit'); }
     if (s.q) { so.q = s.q; $(`#hourStage [data-q="${s.q}"]`).classList.add('lit'); }
@@ -108,19 +49,18 @@
   }
   function strike() {
     dialParts('.lit', false);
-    const { h, m } = ajmanNow(), list = strikes(h, m), so = {}, sound = wake(), t0 = sound ? ac.currentTime + .06 : 0;
-    if (sound) list.forEach(s => gong(ac, out, s.gong, t0 + s.at, s.gong === 'lo' ? .5 : .42));
+    const { h, m } = ajmanNow(), list = strikes(h, m), so = {}, quiet = ring(list);
     stage.classList.add('striking'); setButton(true); line.textContent = '';
     live.textContent = say('الساعة تدقّ الآن.', 'The watch is striking.');
     const timers = list.map(s => setTimeout(hit, s.at * 1000 + 60, s, so));
     timers.push(setTimeout(() => { live.textContent = reading(so); finish(); }, list.at(-1).at * 1000 + 900));
-    ringing = { timers, so, out };
+    ringing = { timers, so, quiet };
   }
   function finish() { ringing = null; stage.classList.remove('striking'); setButton(false); }
   function stop() {
     if (!ringing) return;
     ringing.timers.forEach(clearTimeout);
-    if (ringing.out && ac) { ringing.out.gain.setTargetAtTime(0, ac.currentTime, .05); }
+    if (ringing.quiet) ringing.quiet();
     live.textContent = ''; line.textContent = ''; dialParts('.lit', false);
     finish();
   }
@@ -198,7 +138,7 @@
     if (!here) return;
     restWords(); rest.classList.add('set');
     // whoever asked for the gongs hears one more, very softly, and only once
-    if (!bowed && ac && ac.state === 'running' && !ringing) { bowed = true; gong(ac, room(ac), 'lo', ac.currentTime + 1.2, .12); }
+    if (!bowed && awake() && !ringing) { bowed = true; ring([{ at: 1.14, gong: 'lo' }], .24); }
   }, { threshold: [0, .56, .9] }).observe(rest);
 
   // app.js calls this whenever the language or the ledger changes

@@ -40,16 +40,18 @@ function shell(k, F, metal) { // case, bezel, screws, crown, bracelet. k scales 
   if (k !== 1) for (const l of Object.values(L)) l.scale.setScalar(k);
   return { L, P, S };
 }
+const tilt = (i, j) => { const h = sin(i * 127.1 + j * 311.7) * 43758.5453, g = sin(i * 269.5 + j * 183.3) * 24634.6345; return [(h - Math.floor(h) - .5) * .3, (g - Math.floor(g) - .5) * .3]; };
 const crystal = (r, z) => pane(r + .05, z, .02);
 
 export function buildRoyalOak() {
   const { L, P } = shell(1, 19.25, 'whiteGold'), W = polish('whiteGold'), dial = group(), R = 14.55;
   // Petite Tapisserie: small raised squares with engine-turned ground between them
-  const Q = .8, g = guilloche(R, [196, 143, 80], (x, y) => {
+  const Q = .8, g = guilloche(R, [190, 142, 96], (x, y) => {
     const r = hypot(x, y), lit = 1.13 - .0016 * r * r, e = smooth(clamp((13.4 - r) / .1, 0, 1)); if (!e) return [.5, .95 * lit]; const u = abs(((x / Q % 1) + 1) % 1 - .5) * 2, v = abs(((y / Q % 1) + 1) % 1 - .5) * 2, m = max(u, v), z = smooth(clamp((.75 - m) / .15, 0, 1));
-    return [lerp(.5, z * .8 + .06 * (1 - z) * (sin((x + y) * 34) + 1), e), lerp(.95, lerp(.72 + .09 * sin((x - y) * 34), 1.08 + .07 * sin(y * 46), z), e) * lit];
+    const [a, b] = tilt(Math.floor(x / Q), Math.floor(y / Q)), k = (((x / Q % 1) + 1) % 1 - .5) * a + (((y / Q % 1) + 1) % 1 - .5) * b; // no two squares stand quite level: each catches the lamp in its own moment
+    return [lerp(.5, z * (.74 + k) + .06 * (1 - z) * (sin((x + y) * 34) + 1), e), lerp(.95, lerp(.66 + .09 * sin((x - y) * 34), 1.08 + .05 * sin(y * 46), z), e) * lit];
   }, c => { ticks(c, 60, 13.55, 14.2, .13, '#2a1a0c'); word(c, 'SWISS MADE', 0, 14.33, `500 .5px ${SANS}`, 'rgba(60,34,14,.85)'); }, 2.6);
-  dial.add(disc(R, dialMat({ ...g, roughness: .34, metalness: .72, envMapIntensity: 1.05 }), .55));
+  dial.add(disc(R, dialMat({ ...g, roughness: .3, metalness: .86, envMapIntensity: 1.12 }), .55));
   dial.add(lathe([[15.05, 1.7], [14.5, .57]], P));
   dial.add(at3(numeral('عجمان', 2.7, W), 0, 6.45, .6)); // the name is a piece of metal, set on the dial by hand
   const mark = (w, l) => applied(rounded(w, l), .42, W, rounded(w * .5, l - .5), lume(), .13);
@@ -63,18 +65,19 @@ export function buildRoyalOak() {
 export function buildRoyalOakTourbillon() {
   const { L, P, S } = shell(41 / 39, 19.25, 'titanium'), W = polish('whiteGold'), St = polish('steel'), G = polish('gold'), k = 41 / 39, dial = group(), tour = group(), R = 15.4, AY = -8.15, AR = 6.15;
   // the tapisserie radiates from the tourbillon: rays from the cage, and cells that grow with their distance from it
-  const N = 84, Q = Math.log(1 + TAU / N * 1.02), g = guilloche(R, [200, 139, 112], (x, y) => {
+  const N = 84, Q = Math.log(1 + TAU / N * 1.02), g = guilloche(R, [188, 138, 116], (x, y) => {
     const r = hypot(x, y - AY), e = smooth(clamp(min(15.1 - hypot(x, y), r - AR - .25) / .1, 0, 1)); if (!e) return [.5, .9];
     const u = abs(((atan2(y - AY, x) / TAU * N) % 1 + 1) % 1 - .5) * 2, v = abs(((Math.log(r / AR) / Q) % 1 + 1) % 1 - .5) * 2, m = max(u, v), z = smooth(clamp((.84 - m) / .15, 0, 1)), warm = 1 - r / 46;
-    return [lerp(.5, z * .85, e), lerp(.9, lerp(.74, 1 + .1 * warm, z) * (.92 + .14 * warm), e)];
-  }, c => { word(c, 'SWISS MADE', 0, 15.05, `500 .5px ${SANS}`, 'rgba(70,34,20,.85)'); }, 2.4);
-  const mat = dialMat({ ...g, roughness: .3, metalness: .78, envMapIntensity: 1.1, iridescence: .28, iridescenceIOR: 1.4 });
+    const fu = (((atan2(y - AY, x) / TAU * N) % 1) + 1) % 1 - .5, fv = (((Math.log(r / AR) / Q) % 1) + 1) % 1 - .5, [a, b] = tilt(Math.floor(atan2(y - AY, x) / TAU * N), Math.floor(Math.log(r / AR) / Q));
+    return [lerp(.5, z * (.76 + fu * a * 1.2 + fv * b * 1.2), e), lerp(.9, lerp(.66, 1 + .1 * warm, z) * (.92 + .14 * warm), e)];
+  }, c => { c.fillStyle = '#0a0a0c'; c.beginPath(); c.arc(0, -AY, AR, 0, TAU); c.fill(); word(c, 'SWISS MADE', 0, 15.05, `500 .5px ${SANS}`, 'rgba(70,34,20,.85)'); }, 2.4);
+  const mat = dialMat({ ...g, roughness: .27, metalness: .88, envMapIntensity: 1.15, iridescence: .28, iridescenceIOR: 1.4 });
   dial.add(disc(R, mat, .5, [circlePts(AR, 120, 0, AY)]), lathe([[15.85, 1.75], [15.35, .52]], P));
   dial.add(at3(lathe([[AR + .28, .5], [AR + .24, .72], [AR + .02, .74], [AR, .5], [AR, -.4]], W, 120), 0, AY));
   dial.add(at3(numeral('عجمان', 2.5, W), 0, 5.15, .5));
   // applied Eastern Arabic numerals; six gives its place to the tourbillon
   const D = '٠١٢٣٤٥٦٧٨٩', ar = n => String(n).replace(/\d/g, d => D[d]);
-  for (let i = 1; i <= 12; i++) { if (i === 6) continue; const low = i === 5 || i === 7, a = i / 12 * TAU + (i === 5 ? -.04 : i === 7 ? .04 : 0), r = low ? 12.9 : 12.1; dial.add(at3(numeral(ar(i), low ? 4.5 : i > 9 ? 5.2 : 5.5, satin('whiteGold')), sin(a) * r, cos(a) * r, .5)); }
+  for (let i = 1; i <= 12; i++) { if (i === 6) continue; const low = i === 5 || i === 7, a = i / 12 * TAU + (i === 5 ? -.04 : i === 7 ? .04 : 0), r = low ? 12.9 : 12.1; dial.add(at3(numeral(ar(i), low ? 4.5 : i > 9 ? 5.2 : 5.5, [satin('whiteGold'), W], { depth: .26, bt: .13, bs: .1 }), sin(a) * r, cos(a) * r, .5)); }
   const h = pivot(1.1, handOf(rounded(1.1, 8.4).map(p => V2(p.x, p.y + 3.6)), W, { inlay: rounded(.5, 6.6).map(p => V2(p.x, p.y + 4)), fill: lume() }), lathe([[1.15, 0], [1.15, .3], [.5, .36]], W, 40)), m = pivot(1.45, handOf(rounded(.95, 13.5).map(p => V2(p.x, p.y + 6.15)), W, { inlay: rounded(.42, 11.6).map(p => V2(p.x, p.y + 6.6)), fill: lume() }), lathe([[.95, 0], [.95, .3], [.6, .42], [0, .42]], W, 40));
   // ——— the flying tourbillon: held from below only, so nothing crosses in front of it
   tour.position.set(0, AY, 0);

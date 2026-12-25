@@ -16,6 +16,27 @@ const opened = (text, extra = {}) => {
     enter() { open = 1; }, acts: [button(() => open ? ['أعيدوا تركيبها', 'Close it again'] : ['افتحوها', 'Open it'], t => { open = open ? 0 : 1; t.viewer.look({ ...view, open, zoom: open ? view.zoom : 1.05, at: open ? view.at : [0, 0, 0] }); })], ...extra };
 };
 
+// the minute repeater: one press, and it strikes Ajman's time (or the hour it is given) on its two gongs
+let struck = null;
+export function hush(t) { if (!struck) return; struck.quiet && struck.quiet(); struck = null; if (t.viewer.model && t.viewer.model.do) t.viewer.act('hush'); }
+export function repeat(t, at) {
+  const on = striking(t); hush(t); if (on && !at) return;
+  const now = new Date(Date.now() + 144e5), [h, m] = at || [now.getUTCHours(), now.getUTCMinutes()], list = window.museumGongs.strikes(h, m);
+  struck = { list, at, quiet: window.museumGongs.ring(list) }; t.viewer.act('strike', list); buzz(); setTimeout(() => t.sync(), list.at(-1).at * 1000 + 900);
+}
+const striking = t => !!struck && !!t.viewer.model.do && t.viewer.model.do('read').on;
+// how far it has counted: hours, then quarters, then minutes
+const heard = t => { if (!struck) return ''; const r = t.viewer.model.do('read'), so = {}; for (const b of struck.list) if (!r.on || b.at <= r.t) Object.assign(so, b); return window.museumGongs.reading(so); };
+const horse = [
+  { title: ['حصانٌ من ذهب أبيض', 'A horse in white gold'], text: ['يبرز الحصان فوق الميناء، وبين لفائف عنقه وصدره فراغات تكشف اللون الكستنائي تحته. قرّبوا النظر إلى العُرف واللجام ونسيج السرج. وصاحب هذه الساعة فارس: نال المركز الأول في الفروسية في كلية الشرطة.', 'The horse stands proud of the dial, and between the scrolls of its neck and chest the chestnut below shows through. Look closely at the mane, the bridle and the woven saddle cloth. The watch belongs to a horseman: His Highness took first place in equestrianism at the Police College.'], view: cam([-.26, -.34, 0], .4, [-2.5, 0, 0], { phone: 1.16 }), acts: [] },
+  { title: ['ساعةٌ تُسمَع', 'A watch you can hear'], text: ['ادفعوا المزلاج على جانب العلبة، فتدقّ الساعة وقت عجمان الآن: الساعات بنغمة خفيضة، ثم الأرباع بنغمتين، ثم الدقائق بنغمة عالية.', 'Push the slide on the side of the case, and the watch strikes the time in Ajman now: the hours on a low note, the quarters on two, the minutes on a high one.'], view: cam([-.42, .72, 0], .6, [-5, 0, 0], { phone: 1.12 }), labels: [{ name: ['المزلاج', 'The slide'], at: [-20.7, 0, -2.4], dy: 58, dx: -6 }], read: heard, leave: hush,
+    acts: [button(t => striking(t) ? ['إيقاف', 'Stop'] : ['لتدقّ الساعة', 'Let it strike'], t => repeat(t), striking)] },
+  { title: ['مطرقتان وجرسان', 'Two hammers, two gongs'], text: ['الجرسان سلكان من الفولاذ يلتفّان حول الحركة قرابة دورتين، ولكلٍّ منهما مطرقته. وأطول ما تدقّه الساعة هو 12:59، اثنتان وثلاثون دقّة.', 'The gongs are two steel wires that circle the movement almost twice, each with a hammer of its own. The longest time the watch can strike is 12:59: thirty-two blows.'], view: cam([-.1, 2.86, 0], .56, [1, -4, 0], { phone: 1.12, bare: 1 }), labels: [{ name: ['المطرقتان', 'The hammers'], at: 'hammers', dy: 74, dx: 18 }, { name: ['الجرسان', 'The gongs'], at: 'gongs', dy: -64, dx: -24 }], read: heard, leave: hush,
+    acts: [button(t => striking(t) && struck.at ? ['إيقاف', 'Stop'] : ['12:59', '12:59'].map(t.digits), t => striking(t) && struck.at ? hush(t) : repeat(t, [12, 59]), t => striking(t) && !!struck.at), button(['الوقت الآن', 'The time now'], t => { hush(t); repeat(t); }, t => striking(t) && !struck.at)] },
+  { title: ['دوّارٌ غائر', 'A rotor that hides'], text: ['تتعبّأ الساعة بحركة المعصم. كتلةٌ متأرجحة صغيرة من الذهب تدور داخل الحركة نفسها لا فوقها، فتبقى العلبة رقيقة ويبقى للصوت متّسع.', 'The watch is wound by the wrist. A small oscillating weight in gold turns inside the movement, not on top of it, which keeps the case slender.'], view: cam([-.16, 3.34, 0], .36, [5.7, 6, -4], { phone: 1.14, bare: 1 }), labels: [{ name: ['الكتلة المتأرجحة', 'The oscillating weight'], at: 'rotor', dy: -92, dx: 10 }], acts: [] },
+  opened(['تحت الميناء حركةٌ تحيط بها الأجراس، وفوقه الحصان والعقربان. وحزام الساعة من جلد بنّي.', 'Below the dial, a movement ringed by its gongs; above it, the horse and the two hands.'])
+];
+
 const paulNewman = (() => {
   let kind = '';
   const time = t => { const s = Math.floor(chrono(t).t * 5) / 5, h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, x = (s % 60).toFixed(1); return t.digits(`${h ? h + ':' : ''}${pad(m)}:${x.padStart(4, '0')}`); };
@@ -91,4 +112,4 @@ const rm = [
   opened(['العلبة نفسها ثلاث قطع مقوّسة تتبع شكل المعصم، والحركة معلّقة بينها.', 'The case itself is three curved pieces that follow the wrist, with the movement held between them.'])
 ];
 
-export const LESSONS = { 'royal-oak-tourbillon': tourbillon, nautilus, 'royal-oak': royalOak, 'paul-newman': paulNewman, pepsi, 'rm-67-02': rm };
+export const LESSONS = { horse, 'royal-oak-tourbillon': tourbillon, nautilus, 'royal-oak': royalOak, 'paul-newman': paulNewman, pepsi, 'rm-67-02': rm };

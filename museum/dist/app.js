@@ -369,7 +369,7 @@ ${complicationEssays(w)}
 }
 // ————— the sheet in three dimensions: the In Your Hands engine, fetched only when asked —————
 // The six pieces that have a study model. Kept in step with scripts/vitrine3d.src.js by the museum gate.
-const MODEL_IDS = new Set([60005, 60020, 60006, 60011, 60009, 60026]);
+const MODEL_IDS = new Set([90008, 60005, 60020, 60006, 60011, 60009, 60026]);
 let sheet3d = null;
 function dispose3d() { if (sheet3d) { try { sheet3d.viewer?.dispose(); } catch {} sheet3d = null; } }
 function toggle3d(w) { if (state.view3d === w.id) hide3d(); else show3d(w); }

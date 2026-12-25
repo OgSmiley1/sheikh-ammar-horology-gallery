@@ -18,8 +18,15 @@ function hide([r, g, b]) {
   return new THREE.MeshPhysicalMaterial({ map: toTex(c, { repeat: [1, 1] }), normalMap: normalsFrom(q, 2.1, { repeat: [1, 1] }), aoMap: toTex(q, { srgb: false, repeat: [1, 1] }), aoMapIntensity: .6, roughness: .44, clearcoat: .1, clearcoatRoughness: .4, envMapIntensity: .55, vertexColors: true });
 }
 
-export function leatherStrap(loop, { w0, w1, t, lug, z0, lead = 7.5, rgb = [15, 26, 62], thread = 0x141f47, lining = 0x3a3d4d, metal = 'steel' }) {
-  const g = group(), top = hide(rgb), edge = matte(0x080d1f, .5), under = matte(lining, .82), sew = matte(thread, .7), band = matte(0x101b42, .62), P = polish(metal), S = satin(metal), X = new THREE.Vector3(1, 0, 0), L = loop.L, mid = L / 2;
+// smooth calf, waxed and burnished: lighter where a hand has rubbed it, darker towards the edges, with the finest of pores
+function calf([r, g, b]) {
+  const W = 512, H = 1024, c = canvas(W, H), q = canvas(W, H), C = c.getContext('2d'), Q = q.getContext('2d'), I = C.createImageData(W, H), J = Q.createImageData(W, H), N = 64, grid = Float32Array.from({ length: N * N }, rnd), noise = (x, y, px, py) => { const i = Math.floor(x), j = Math.floor(y), u = smooth(x - i), v = smooth(y - j), at = (a, b) => grid[((b % py + py) % py) * N + (a % px + px) % px]; return lerp(lerp(at(i, j), at(i + 1, j), u), lerp(at(i, j + 1), at(i + 1, j + 1), u), v); };
+  for (let y = 0, n = 0; y < H; y++) for (let x = 0; x < W; x++, n += 4) { const e = abs(x / W - .5) * 2, cloud = noise(x / 64, y / 64, 8, 16) * .6 + noise(x / 16, y / 32, 32, 32) * .4, pore = noise(x / 2.5, y / 2.6, 64, 64), wrinkle = noise(x / 18, y / 5, 64, 64), l = (1.16 - .5 * smooth(clamp((e - .35) / .65, 0, 1))) * (.84 + .3 * cloud) * (.95 + .08 * pore), z = .5 + (pore - .5) * .34 + (wrinkle - .5) * .3; I.data[n] = r * l; I.data[n + 1] = g * l * (.96 + .06 * cloud); I.data[n + 2] = b * l * .98; J.data[n] = J.data[n + 1] = J.data[n + 2] = z * 255; I.data[n + 3] = J.data[n + 3] = 255; }
+  C.putImageData(I, 0, 0); Q.putImageData(J, 0, 0); return new THREE.MeshPhysicalMaterial({ map: toTex(c, { repeat: [1, 1] }), normalMap: normalsFrom(q, .8, { repeat: [1, 1] }), roughness: .46, clearcoat: .28, clearcoatRoughness: .42, envMapIntensity: .62, vertexColors: true });
+}
+
+export function leatherStrap(loop, { w0, w1, t, lug, z0, lead = 7.5, rgb = [15, 26, 62], thread = 0x141f47, lining = 0x3a3d4d, metal = 'steel', skin = 'hide', edge: rimHex = 0x080d1f }) {
+  const g = group(), top = skin === 'calf' ? calf(rgb) : hide(rgb), edge = matte(rimHex, .5), under = matte(lining, .82), sew = matte(thread, .7), band = matte(skin === 'calf' ? 0x5a2813 : 0x101b42, .5), P = polish(metal), S = satin(metal), X = new THREE.Vector3(1, 0, 0), L = loop.L, mid = L / 2;
   // the first millimetres leave the case almost level, pass the spring bar, then fall with the wrist
   const near = loop.frame(lead), p0 = new THREE.Vector3(0, lug, z0), m0 = new THREE.Vector3(0, .97, -.24).multiplyScalar(lead), m1 = near.T.clone().multiplyScalar(lead);
   const half = d => { if (d >= lead) return loop.frame(d); const u = d / lead, u2 = u * u, u3 = u2 * u, P1 = near.pos, f = (a, b, c, e) => p0.clone().multiplyScalar(a).addScaledVector(m0, b).addScaledVector(P1, c).addScaledVector(m1, e); const T = f(6 * u2 - 6 * u, 3 * u2 - 4 * u + 1, 6 * u - 6 * u2, 3 * u2 - 2 * u).normalize(); return { pos: f(2 * u3 - 3 * u2 + 1, u3 - 2 * u2 + u, 3 * u2 - 2 * u3, u3 - u2), T, X, N: new THREE.Vector3().crossVectors(X, T) }; };
@@ -41,7 +48,7 @@ export function leatherStrap(loop, { w0, w1, t, lug, z0, lead = 7.5, rgb = [15, 
     const st = new THREE.CapsuleGeometry(.17, 1.25, 2, 7), seat = (d, x, turn = 0) => { const { pos, T, N } = at(d), w = width(d) / 2, th = thick(d), pad = 1.05 * (1 - smooth(clamp(d / 34, 0, 1))) * smooth(clamp(d / 5 + .35, 0, 1)), u = x / w, o = mesh(st, sew); o.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(X, T, N)); o.rotateZ(turn); o.scale.z = .8; o.position.copy(pos).addScaledVector(N, lift(d) + th / 2 * h2(u) + pad * (1 - abs(u) ** 2.4) - .05).setX(x); if (d < lead) o.position.y += (Math.sqrt(lug * lug - x * x) - lug) * (1 - d / lead) ** 1.4 * (far ? -1 : 1); g.add(o); };
     const stop = tip ? d1 - 9 : d1 - 2; for (let d = 5.4; d < stop; d += 2.05) for (const x of [-1, 1]) seat(d, x * (width(d) / 2 - 1.75), x * .06);
     if (tip) for (let k = 0; k < 9; k++) { const a = (k + .5) / 9 * PI, w = width(d1) / 2 - 1.75; seat(d1 - 8.6 + sin(a) * 6.6, cos(a) * w * .98, far ? -a : a); }
-    else for (let x = -w0 / 2 + 3.4; x < w0 / 2 - 3; x += 2.05) seat(5.2, x + .4, PI / 2);
+    else if (skin === 'hide') for (let x = -w0 / 2 + 3.4; x < w0 / 2 - 3; x += 2.05) seat(5.2, x + .4, PI / 2);
     return at;
   };
   const over = mid + 25, rise = d => 2.35 * smooth(clamp((d - mid + 17) / 9, 0, 1));

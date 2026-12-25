@@ -5,7 +5,7 @@ import { JSDOM } from 'jsdom';
 
 const data = JSON.parse(readFileSync(new URL('../dist/watches.json', import.meta.url)));
 const code = readFileSync(new URL('../dist/app.js', import.meta.url), 'utf8');
-const hourCode = readFileSync(new URL('../dist/hour.js', import.meta.url), 'utf8');
+const hourCode = ['gongs', 'hour'].map(f => readFileSync(new URL(`../dist/${f}.js`, import.meta.url), 'utf8')).join('\n;');
 const files = { home: 'index.html', collection: 'collection/index.html', biography: 'his-highness/index.html', exhibition: 'exhibition/index.html', watchmaking: 'watchmaking/index.html' };
 const paths = { home: '', collection: 'collection/', biography: 'his-highness/', exhibition: 'exhibition/', watchmaking: 'watchmaking/' };
 
@@ -83,7 +83,7 @@ test('the curated three open with the 6100 Chinese Dragon, in both languages', a
 test('the repeater strikes the hours, the quarters and the minutes after them, for every minute of the day', async () => {
   const { dom, w } = await mount('collection', 'ar');
   for (let h = 0; h < 24; h++) for (let m = 0; m < 60; m++) {
-    const s = w.museumStrikes(h, m), last = k => Math.max(0, ...s.map(x => x[k] || 0));
+    const s = w.museumGongs.strikes(h, m), last = k => Math.max(0, ...s.map(x => x[k] || 0));
     assert.equal(last('h'), h % 12 || 12); assert.equal(last('q') * 15 + last('m'), m);
     assert.equal(s.length, (h % 12 || 12) + 2 * Math.floor(m / 15) + m % 15, 'a quarter is two notes');
     assert.ok(s.every((x, i) => !i || x.at > s[i - 1].at) && s.at(-1).at < 24, 'in order, and never long');
