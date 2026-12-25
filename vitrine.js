@@ -5,15 +5,15 @@ import { mount, PIECES } from '/sheikh-ammar-horology-gallery/vitrine3d.js';
 import { LESSONS, repeat, hush } from '/sheikh-ammar-horology-gallery/lessons.js';
 
 const $ = id => document.getElementById(id);
-const MAISON_AR = { 'Patek Philippe': 'باتيك فيليب', 'Audemars Piguet': 'أوديمار بيغيه', 'Rolex': 'رولكس', 'Richard Mille': 'ريتشارد ميل', 'F.P. Journe': 'إف. بي. جورن' };
+const MAISON_AR = { 'Patek Philippe': 'باتيك فيليب', 'Audemars Piguet': 'أوديمار بيغيه', 'Rolex': 'رولكس', 'Richard Mille': 'ريتشارد ميل', 'F.P. Journe': 'إف بي جورن' };
 // rail thumbnails, pre-rendered from the same models (literal paths, so the verifier sees them)
 const THUMBS = { horse: '/sheikh-ammar-horology-gallery/assets/vitrine/horse.webp', 'royal-oak-tourbillon': '/sheikh-ammar-horology-gallery/assets/vitrine/royal-oak-tourbillon.webp', nautilus: '/sheikh-ammar-horology-gallery/assets/vitrine/nautilus.webp', 'royal-oak': '/sheikh-ammar-horology-gallery/assets/vitrine/royal-oak.webp', 'paul-newman': '/sheikh-ammar-horology-gallery/assets/vitrine/paul-newman.webp', pepsi: '/sheikh-ammar-horology-gallery/assets/vitrine/pepsi.webp', 'rm-67-02': '/sheikh-ammar-horology-gallery/assets/vitrine/rm-67-02.webp' };
 // The specification sheet, in the register of the maisons' own catalogues. Only what the
 // photographs and the ledger establish is stated; nothing is inferred.
 const SPECS = {
   horse: {
-    dial: ['ميناء بنّي كستنائي محبّب، يتدرّج إلى الداكن عند أطرافه، يعلوه حصان من الذهب الأبيض مشغول باليد. علامات ساعات مثبتة وعقربان من الذهب الأبيض.', 'Grained chestnut dial, darker towards its edge, with a hand-worked horse in white gold. Applied white-gold hour markers and hands.'],
-    functions: ['ساعات، دقائق، مكرّر دقائق', 'Hours, minutes, minute repeater'],
+    dial: ['ميناء بنّي كستنائي محبّب، يتدرّج إلى الداكن عند أطرافه، يعلوه حصان من الذهب الأبيض مشغول باليد. مؤشرات ساعات مثبّتة وعقربان من الذهب الأبيض.', 'Grained chestnut dial, darker towards its edge, with a hand-worked horse in white gold. Applied white-gold hour markers and hands.'],
+    functions: ['ساعات، دقائق، مُكرِّر دقائق', 'Hours, minutes, minute repeater'],
     bracelet: ['حزام جلدي بنّي بخياطة فاتحة', 'Brown leather strap with pale stitching'] },
   'royal-oak-tourbillon': {
     size: ['41 مم', '41 mm'], material: ['تيتانيوم', 'Titanium'],
@@ -22,17 +22,17 @@ const SPECS = {
     bracelet: ['سوار مدمج من التيتانيوم', 'Integrated titanium bracelet'] },
   nautilus: {
     size: ['40 مم', '40 mm'], material: ['فولاذ مقاوم للصدأ', 'Stainless steel'],
-    dial: ['ميناء أخضر زيتوني بتدرّج أشعة الشمس ونقش أفقي بارز. علامات ساعات مثبتة ومضيئة. إطار مرصّع بألماس بقطع الباغيت. فتحة للتاريخ عند موضع الساعة 3.', 'Olive-green sunburst dial with horizontal embossing. Applied luminous hour markers. Baguette-diamond bezel. Date aperture at 3 o’clock.'],
+    dial: ['ميناء أخضر زيتوني بتدرّج أشعة الشمس ونقش أفقي بارز. مؤشرات ساعات مثبّتة ومضيئة. إطار مرصّع بألماس بقطع الباغيت. فتحة للتاريخ عند موضع الساعة 3.', 'Olive-green sunburst dial with horizontal embossing. Applied luminous hour markers. Baguette-diamond bezel. Date aperture at 3 o’clock.'],
     functions: ['ساعات، دقائق، ثوانٍ، تاريخ', 'Hours, minutes, seconds, date'],
     bracelet: ['سوار من الفولاذ', 'Steel bracelet'] },
   'royal-oak': {
-    dial: ['ميناء بلون السلمون مزيّن بنقش «بوتيت تابيسري». علامات ساعات مثبتة. فتحة للتاريخ عند موضع الساعة 3.', 'Salmon dial with Petite Tapisserie pattern. Applied hour markers. Date aperture at 3 o’clock.'],
+    dial: ['ميناء بلون السلمون مزيّن بنقش «بوتيت تابيسري». مؤشرات ساعات مثبّتة. فتحة للتاريخ عند موضع الساعة 3.', 'Salmon dial with Petite Tapisserie pattern. Applied hour markers. Date aperture at 3 o’clock.'],
     functions: ['ساعات، دقائق، تاريخ', 'Hours, minutes, date'], bracelet: ['سوار مدمج', 'Integrated bracelet'] },
   'paul-newman': {
     dial: ['ميناء «إكزوتيك» أسود بمسار دقائق كريمي وثلاثة عدّادات. إطار من الفولاذ بمقياس سرعة.', '“Exotic” black dial with a cream minute track and three counters. Steel tachymeter bezel.'],
     functions: ['ساعات، دقائق، ثوانٍ صغيرة، كرونوغراف', 'Hours, minutes, small seconds, chronograph'], bracelet: ['حزام من جلد التمساح (أزرق داكن)', 'Alligator strap (dark blue)'] },
   pepsi: {
-    dial: ['ميناء أسود لامع. إطار دوّار بحلقة خزفية حمراء وزرقاء مدرّجة على 24 ساعة. عقرب توقيت ثانٍ باللون الأحمر. فتحة للتاريخ عند موضع الساعة 3.', 'Glossy black dial. Rotatable bezel with a red-and-blue 24-hour ceramic insert. Red second-time-zone hand. Date aperture at 3 o’clock.'],
+    dial: ['ميناء أسود لامع. إطار دوّار بحلقة من السيراميك حمراء وزرقاء مدرّجة على 24 ساعة. عقرب توقيت ثانٍ باللون الأحمر. فتحة للتاريخ عند موضع الساعة 3.', 'Glossy black dial. Rotatable bezel with a red-and-blue 24-hour ceramic insert. Red second-time-zone hand. Date aperture at 3 o’clock.'],
     functions: ['ساعات، دقائق، ثوانٍ، تاريخ، توقيت ثانٍ', 'Hours, minutes, seconds, date, second time zone'], bracelet: ['سوار «جوبيلي»', 'Jubilee bracelet'] },
   'rm-67-02': {
     dial: ['علبة على شكل برميل. حركة مفرّغة تنكشف تحت زجاج الياقوت.', 'Tonneau case. Skeletonised movement visible through the sapphire crystal.'],
@@ -124,7 +124,7 @@ async function start() {
     $('vTitle').textContent = name;
     const S = SPECS[p.key] || {}, L = ar() ? 0 : 1, size = digits(S.size?.[L] || (ar() ? w.caseSizeAr : w.caseSizeEn)), mat = S.material?.[L] || (ar() ? w.materialAr : w.materialEn);
     $('vRef').textContent = [w.referenceNumber, [size, mat].filter(Boolean).join(' - ')].filter(Boolean).join(' · ');
-    const rows = [[['الرقم المرجعي', 'Reference'], w.referenceNumber], [['القطر', 'Diameter'], size], [['المادة', 'Material'], mat], [['وصف الميناء', 'Dial'], S.dial?.[L] && digits(S.dial[L])], [['الوظائف', 'Functions'], S.functions?.[L]], [['مادة السوار', 'Bracelet'], S.bracelet?.[L]], [['سنة الإصدار', 'Year'], w.yearReleased && digits(w.yearReleased)]];
+    const rows = [[['الرقم المرجعي', 'Reference'], w.referenceNumber], [['أبعاد العلبة', 'Case dimensions'], size], [['المادة', 'Material'], mat], [['وصف الميناء', 'Dial'], S.dial?.[L] && digits(S.dial[L])], [['الوظائف', 'Functions'], S.functions?.[L]], [['مادة السوار', 'Bracelet'], S.bracelet?.[L]], [['سنة الإصدار', 'Year'], w.yearReleased && digits(w.yearReleased)]];
     $('vSpecs').innerHTML = rows.filter(r => r[1]).map(([k, v]) => `<div><dt>${k[L]}</dt><dd${k[1] === 'Reference' ? ' dir="ltr"' : ''}>${String(v).replace(/[<&]/g, c => c === '<' ? '&lt;' : '&amp;')}</dd></div>`).join('');
     const img = $('vWornImg'); img.src = w.royalImage; img.alt = ar() ? `صاحب السمو مرتديًا ساعة ${name}` : `His Highness wearing the ${name}`;
     if (w.royalSrcset?.webp) { img.srcset = w.royalSrcset.webp; img.sizes = '96px'; }
