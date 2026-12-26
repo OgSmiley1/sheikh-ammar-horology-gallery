@@ -112,9 +112,15 @@ of His Highness wearing it, or a firm identification.
 | Patek Philippe Golden Ellipse, turquoise dial on a woven bracelet | The caption says 5738G-001, but Patek Philippe's 5738G-001 is olive green on calfskin. Reference unknown. |
 | Patek Philippe 3970G; 5212A-001 | Grid pictures about 305 px wide, with other people in the frame. |
 | Patek Philippe 5373P-001; 5230G-022; 5930G-011 | Grid pictures too small to confirm. |
-| Audemars Piguet Royal Oak perpetual calendar, blue ceramic | 225 px wide. The record itself waits in `source-media/awaiting-photograph.json`. |
 | Cartier Tank à Guichets; Rémy Cools | Too small to confirm. |
 | Open-dial watch on a brown strap | Not identified. |
 | Greubel Forsey; F.P. Journe FFC | The watch on his wrist cannot be read. |
 
 Leads 02 (5016P) and 04 (Chronographe FB) above are now published, each from a photograph of him wearing it.
+
+## Published on 26 December 2026
+
+Found in public posts and two articles, each matched on his wrist: Audemars Piguet 26579CS (blue ceramic), Rolex Centregraph 3346,
+Rolex Day-Date 36 Puzzle 128235, F.P. Journe Centigraphe Souverain in platinum with a pink-gold dial (the post says rose gold; the case
+is white), and the Simon Brette Chronomètre Artisans (post `DXZeCL_k51E`, listed above as a Greubel Forsey: the watch in it is the Brette).
+The F.P. Journe FFC was checked again (post `DE4sM3ztGlt`): the watch on his wrist is about 70 px wide and cannot be read, so it still waits.

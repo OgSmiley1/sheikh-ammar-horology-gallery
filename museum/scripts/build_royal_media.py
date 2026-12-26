@@ -116,6 +116,12 @@ WORN = {
     'fp-journe-tourbillon-souverain-gold-dial': (0, 98, 537, 1172),
     'akrivia-ak-06-steel': (0, 74, 500, 1074),
     'rolex-daytona-6241-champagne-paul-newman': (10, 40, 511, 1042),
+    # found 26 Dec 2026 in public posts and an article; each source is already cut 1:2 to his half
+    'audemars-piguet-royal-oak-perpetual-calendar-blue-ceramic-26579cs': (0, 0, 540, 1080),
+    'rolex-centregraph-3346': (0, 0, 417, 834),
+    'rolex-day-date-36-puzzle-128235': (0, 0, 436, 872),
+    'fp-journe-centigraphe-souverain-platinum': (0, 0, 655, 1310),
+    'simon-brette-chronometre-artisans-titanium': (0, 0, 735, 1470),
     'patek-philippe-perpetual-calendar-split-seconds-5004a': [((30, 40, 510, 556), 430), ((105, 946, 415, 1228), 364)],
 }
 
