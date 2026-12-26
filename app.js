@@ -7,7 +7,7 @@
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const reduceMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const page = document.body.dataset.page;
-const state = { ar: true, all: [], filter: 'all', query: '', list: [], selected: null, loading: true, error: false };
+const state = { ar: true, all: [], filter: 'all', query: '', list: [], selected: null, view3d: null, loading: true, error: false };
 try { state.ar = localStorage.getItem('museum-language') !== 'en'; } catch {}
 
 const words = {
@@ -16,11 +16,15 @@ const words = {
     empty: 'لم نجد قطعة بهذه الكلمات. جرّب اسم الدار أو رقم المرجع.',
     failure: 'تعذّر فتح المجموعة. يُرجى المحاولة مرة أخرى.',
     count: (n, total) => `${n} من ${total} قطعة`,
-    zoom: 'تكبير الصورة', zoomOut: 'تصغير الصورة', zoomHint: 'اضغط على الصورة للتكبير',
+    zoom: 'تكبير الصورة', zoomOut: 'تصغير الصورة', zoomHint: 'اضغط على الصورة للتكبير، واسحبها لتحريكها',
+    views: 'صور القطعة', withHim: 'مع سموّه', makerPhoto: 'المرجع نفسه، من تصوير',
+    view3d: 'عرض ثلاثي الأبعاد', viewPhoto: 'العودة إلى الصورة', zoomIn3d: 'تكبير', zoomOut3d: 'تصغير', reset3d: 'إعادة الوضع',
+    hint3d: 'اسحب لتدوير الساعة، وباعد بين إصبعيك لتكبيرها، وانقر مرتين للعودة.',
+    note3d: 'نموذجٌ ثلاثي الأبعاد أعدّه المتحف للدراسة، وليس ملف الدار الصانعة.',
     reference: 'المرجع', material: 'مادة العلبة', movement: 'العيار / الحركة', caseSize: 'أبعاد العلبة',
     powerReserve: 'احتياطي الطاقة', complications: 'التعقيدات', yearReleased: 'عام طرح الطراز',
-    editorialRecord: 'حكاية القطعة', technicalRecord: 'السجل التقني', understandCraft: 'اكتشف العيار والتعقيدات', essayTitle: 'الصنعة في هذه القطعة',
-    pairedPhotograph: 'صاحب السمو مع القطعة.',
+    editorialRecord: 'عن هذه الساعة', technicalRecord: 'السجل التقني', understandCraft: 'اكتشف العيار والتعقيدات', essayTitle: 'تعقيداتها، بكلماتٍ واضحة',
+    pairedPhotograph: 'صاحب السمو مرتديًا هذه الساعة.',
     pairedPortrait: 'صورة رسمية لصاحب السمو، تُعرض إلى جانب القطعة.',
     royalAlt: w => `صاحب السمو الشيخ عمّار بن حميد النعيمي — ${w}`,
     open: 'افتح القائمة', close: 'أغلق القائمة', lang: 'Switch to English',
@@ -39,11 +43,15 @@ const words = {
     empty: 'No timepiece matches those words. Try a maison or a reference number.',
     failure: 'The collection could not be opened. Please try again.',
     count: (n, total) => `${n} of ${total} timepieces`,
-    zoom: 'Enlarge image', zoomOut: 'Reduce image', zoomHint: 'Select the image to enlarge',
-    reference: 'Reference', material: 'Case material', movement: 'Calibre / movement', caseSize: 'Case dimensions',
-    powerReserve: 'Power reserve', complications: 'Complications', yearReleased: 'Model introduction',
+    zoom: 'Enlarge image', zoomOut: 'Reduce image', zoomHint: 'Select the image to enlarge it, then drag to move it',
+    views: 'Views of the timepiece', withHim: 'With him', makerPhoto: 'The same reference, photographed by',
+    view3d: 'View in 3D', viewPhoto: 'Back to the photograph', zoomIn3d: 'Zoom in', zoomOut3d: 'Zoom out', reset3d: 'Reset the view',
+    hint3d: 'Drag to turn the watch, pinch to zoom, double-tap to return.',
+    note3d: 'A three-dimensional study prepared by the museum — not the maison’s own file.',
+    reference: 'Reference', material: 'Case material', movement: 'Calibre', caseSize: 'Case dimensions',
+    powerReserve: 'Power reserve', complications: 'Complications', yearReleased: 'Year of introduction',
     editorialRecord: 'The story of the timepiece', technicalRecord: 'Technical record', understandCraft: 'Explore the calibre and complications', essayTitle: 'The complications, explained',
-    pairedPhotograph: 'His Highness with the timepiece.',
+    pairedPhotograph: 'His Highness wearing this timepiece.',
     pairedPortrait: 'An official portrait of His Highness, presented beside the timepiece.',
     royalAlt: w => `His Highness Sheikh Ammar bin Humaid Al Nuaimi — ${w}`,
     open: 'Open menu', close: 'Close menu', lang: 'التبديل إلى العربية',
@@ -59,19 +67,20 @@ const words = {
   }
 };
 // Register reminders for editors: Haute Horlogerie, craftsmanship, horological heritage;
-// صناعة الساعات الراقية، المهارة الحرفية، إرث صناعة الساعات، الميناء.
+// الميناء، التعقيدات، العيار / الحركة.
 const t = k => words[state.ar ? 'ar' : 'en'][k];
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const local = (w, k) => w[k + (state.ar ? 'Ar' : 'En')] || w[k] || '';
 const indic = v => String(v).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
 // Arabic-Indic numerals for Arabic text, but a calibre or reference code (CH 29-535 PS Q,
 // 240 Q, RMAC4) stays exactly as the maison writes it, isolated left-to-right.
-const indicText = v => String(v).replace(/[A-Z0-9][A-Z0-9./ -]*[A-Z0-9]|[0-9]/g, m => /[A-Z]/.test(m) ? `\u2066${m}\u2069` : indic(m.replace(/(\d)\.(\d)/g, '$1٫$2')));
+const indicText = v => String(v).replace(/[A-Z0-9][A-Z0-9./ -]*[A-Z0-9]|[0-9]/g, (m, i, s) => /[A-Z]/.test(m) || (/^\d{3,4}([.-]\d)?$/.test(m) && /عيار( رولكس)? $/.test(s.slice(0, i))) ? `\u2066${m}\u2069` : indic(m.replace(/(\d)\.(\d)/g, '$1٫$2')));
 
 const maisonAr = {
   'Patek Philippe': 'باتيك فيليب', 'Audemars Piguet': 'أوديمار بيغيه', 'Rolex': 'رولكس',
   'Richard Mille': 'ريتشارد ميل', 'F.P. Journe': 'إف بي جورن', 'H. Moser & Cie': 'إتش موزر وشركاه',
-  'Artisans de Genève': 'أرتيزان دو جنيف', 'Lederer': 'ليديرير', 'Xhevdet Rexhepi': 'جفدت ريجبي', 'Simon Brette': 'سيمون بريت', 'Rémy Cools': 'ريمي كولز'
+  'Artisans de Genève': 'أرتيزان دو جنيف', 'Lederer': 'ليديرير', 'Xhevdet Rexhepi': 'جفدت ريجبي',
+  'Cartier': 'كارتييه', 'Akrivia': 'أكريفيا', 'Simon Brette': 'سيمون بريت'
 };
 const maison = w => state.ar ? (maisonAr[w.brand] || w.brand) : w.brand;
 const reference = w => local(w, 'reference') || w.referenceNumber || '';
@@ -81,7 +90,7 @@ const royalImage = w => w.royalImage || w.displayImage;
 function royalPic(w, attrs, sizes) {
   const set = w.royalSrcset, src = esc(royalImage(w));
   if (!set) return `<img src="${src}" ${attrs}>`;
-  return `<picture><source type="image/avif" srcset="${esc(set.avif)}" sizes="${sizes}"><img src="${src}" srcset="${esc(set.webp)}" sizes="${sizes}" ${attrs}></picture>`;
+  return `<picture>${set.avif ? `<source type="image/avif" srcset="${esc(set.avif)}" sizes="${sizes}">` : ''}<img src="${src}" srcset="${esc(set.webp)}" sizes="${sizes}" ${attrs}></picture>`;
 }
 
 // ————— language —————
@@ -132,7 +141,7 @@ function syncMenuLabel() {
   if (btn) btn.setAttribute('aria-label', t(btn.getAttribute('aria-expanded') === 'true' ? 'close' : 'open'));
 }
 function initMasthead() {
-  const head = $('#masthead'), hero = $('.hero');
+  const head = $('#masthead'), hero = $('.hero, .living');
   if (!head || !hero || !('IntersectionObserver' in window)) { head?.classList.remove('over'); return; }
   new IntersectionObserver(([e]) => head.classList.toggle('over', e.isIntersecting), { rootMargin: '-72px 0px 0px 0px' }).observe(hero);
 }
@@ -168,14 +177,33 @@ function tickClock() {
   const pad = n => String(n).padStart(2, '0');
   const label = $('#ajmanTime');
   if (label) label.textContent = `${t('ajman')} · ${state.ar ? indic(pad(h) + ':' + pad(m)) : pad(h) + ':' + pad(m)}`;
+  if (s === 0 && !window.museumSunHeld) setLight();
   // under reduced motion the time machine's hands step once a second from here
   if (reduceMotion() && !TM.travelling) tmLive();
+}
+
+// ————— the light: shadows follow the sun over Ajman —————
+// The sun's true height and bearing (the Astronomical Almanac's short formula, good to about a
+// hundredth of a degree), read as a visitor facing south would see it: morning light from the left.
+const AJMAN = [25.4052, 55.5136], RAD = Math.PI / 180;
+function sunAt(ms) {
+  const { sin, cos, asin, atan2 } = Math, d = ms / 864e5 - 10957.5, g = (357.529 + .98560028 * d) * RAD;
+  const l = (280.459 + .98564736 * d + 1.915 * sin(g) + .02 * sin(2 * g)) * RAD, e = 23.439 * RAD, lat = AJMAN[0] * RAD;
+  const dec = asin(sin(e) * sin(l)), h = ((18.697374558 + 24.06570982441908 * d) * 15 + AJMAN[1]) * RAD - atan2(cos(e) * sin(l), cos(l));
+  return { alt: asin(sin(lat) * sin(dec) + cos(lat) * cos(dec) * cos(h)) / RAD, az: (atan2(-sin(h) * cos(dec), sin(dec) * cos(lat) - cos(dec) * cos(h) * sin(lat)) / RAD + 360) % 360 };
+}
+function setLight(ms = Date.now(), on = document.documentElement) {
+  const { alt, az } = sunAt(ms), up = alt > -.833, root = document.documentElement, high = Math.sin(Math.max(0, alt) * RAD), light = up ? 'day' : 'night';
+  // after sunset a lamp stands above and a little to the left, and the shadows shorten
+  const v = up ? { sx: Math.sin(az * RAD) * (1.35 - high), sy: .3 + high * .75, warm: Math.max(0, 1 - alt / 32), day: .35 + .65 * high, az } : { sx: .3, sy: .8, warm: .35, day: 0, az: 125 };
+  for (const k in v) on.style.setProperty('--' + k, v[k].toFixed(3));
+  if (root.dataset.light !== light) root.dataset.light = light;
 }
 
 // ————— cards —————
 function royalFigure(w, { lot = false, loading = 'lazy' } = {}) {
   const n = state.all.indexOf(w) + 1;
-  return `<figure class="royal">${lot ? `<span class="lot" dir="ltr">${state.ar ? indic(String(n).padStart(2, '0')) : String(n).padStart(2, '0')}</span>` : ''}${royalPic(w, `alt="${esc(t('royalAlt')(local(w, 'name')))}" width="800" height="800" loading="${loading}" decoding="async"`, '(max-width: 700px) 50vw, (max-width: 1200px) 33vw, 380px')}</figure>`;
+  return `<figure class="royal">${lot ? `<span class="lot" dir="ltr">${state.ar ? indic(String(n).padStart(2, '0')) : String(n).padStart(2, '0')}</span>` : ''}${royalPic(w, `alt="${esc(t('royalAlt')(local(w, 'name')))}" width="800" height="800" loading="${loading}" decoding="async"`, '(max-width: 619px) 92vw, (max-width: 1039px) 46vw, 400px')}</figure>`;
 }
 function card(w, opts = {}) {
   return `<article class="piece${opts.reveal ? ' reveal' : ''}"><button type="button" class="card" data-watch="${esc(w.slug)}" aria-label="${esc(t('explore') + ' — ' + local(w, 'name'))}">${royalFigure(w, { lot: opts.lot, loading: opts.loading })}<div class="meta"><span class="maison">${esc(maison(w))}</span><h3>${esc(local(w, 'name'))}</h3><span class="ref" dir="ltr">${esc(reference(w))}</span><span class="discover">${esc(t('explore'))}</span></div></button></article>`;
@@ -189,7 +217,6 @@ document.addEventListener('click', e => {
   if (w) { state.list = slugs.map(bySlug).filter(Boolean); openDetail(w); }
 });
 const FEATURED = ['rolex-6100-chinese-dragon-cloisonne', 'patek-philippe-perpetual-calendar-5270p-green', 'patek-philippe-nautilus-perpetual-calendar-5740'];
-const HOME_SIX = ['rolex-daytona-6263-quraysh-hawk', 'fp-journe-tourbillon-souverain', 'patek-philippe-perpetual-calendar-5271p-blue-sapphire', 'audemars-piguet-royal-oak-flying-tourbillon-salmon-26522ce', 'fp-journe-chronometre-a-resonance-platinum-grey', 'richard-mille-rm-26-02-tourbillon-evil-eye'];
 
 function renderFeatured() {
   const grid = $('#featuredGrid');
@@ -210,8 +237,7 @@ function renderGrid() {
   const q = state.query.toLocaleLowerCase().trim();
   state.list = state.all.filter(w => (state.filter === 'all' || w.brand === state.filter) &&
     (!q || [w.nameAr, w.nameEn, w.referenceNumber, w.brand, maisonAr[w.brand]].join(' ').toLocaleLowerCase().includes(q)));
-  const shown = page === 'home' ? HOME_SIX.map(bySlug).filter(Boolean) : state.list;
-  if (page === 'home') state.list = shown;
+  const shown = state.list;
   grid.setAttribute('aria-busy', 'false');
   grid.innerHTML = state.error ? `<p class="empty">${esc(t('failure'))}</p>`
     : shown.length ? shown.map(w => card(w, { lot: page === 'collection' })).join('') : `<p class="empty">${esc(t('empty'))}</p>`;
@@ -226,7 +252,7 @@ function renderMaisons() {
   list.innerHTML = [...new Set(state.all.map(w => w.brand))].map(b => `<li>${esc(state.ar ? maisonAr[b] || b : b)}</li>`).join('');
 }
 function renderAll() {
-  renderFilters(); renderGrid(); renderFeatured(); renderMaisons(); buildFrames(); buildReel(); renderToday(); renderDial(); renderGuest(); renderTimeMachine(); renderCrowns(); renderHotspotNumbers(); initHeroShow();
+  renderFilters(); renderGrid(); renderFeatured(); renderMaisons(); buildFrames(); buildReel(); renderToday(); renderDial(); renderGuest(); renderTimeMachine(); renderCrowns(); renderHotspotNumbers();  buildProcession(); window.museumHour?.();
   observeReveals();
 }
 
@@ -253,14 +279,15 @@ function complicationEssays(w) {
   return `<section class="essays" aria-label="${esc(t('essayTitle'))}"><h3 class="specs-title">${esc(t('essayTitle'))}</h3>${list.map(e => `<article class="essay"><h4>${esc(e.title)}</h4><p>${esc(state.ar ? indicText(e.text) : e.text)}</p></article>`).join('')}</section>`;
 }
 function normaliseEnglish(v) {
-  return String(v).replace(/\bCaliber\b/g, 'Calibre').replace(/\bAutomatic Chronograph\b/gi, 'Self-winding chronograph')
+  return String(v).replace(/(\d)\s?mm\b/g, '$1 mm').replace(/\bCaliber\b/g, 'Calibre').replace(/\bAutomatic Chronograph\b/gi, 'Self-winding chronograph')
     .replace(/\bAutomatic\b/gi, 'Self-winding').replace(/\bManual Chronograph\b/gi, 'Manual-winding chronograph')
     .replace(/\bManual Tourbillon\b/gi, 'Manual-winding tourbillon').replace(/\bManual\b(?=\s+[A-Z0-9])/g, 'Manual-winding')
     .replace(/\bSplit Seconds\b/gi, 'Split-seconds').replace(/power-reserve/gi, 'power reserve');
 }
 const materialAr = { 'Platinum': 'بلاتين', 'White Gold': 'ذهب أبيض', '18k White Gold': 'ذهب أبيض عيار 18', 'Stainless Steel': 'فولاذ مقاوم للصدأ', 'Steel': 'فولاذ', 'Titanium': 'تيتانيوم', 'White Ceramic': 'سيراميك أبيض', 'Blue Ceramic': 'سيراميك أزرق', 'Sapphire': 'زجاج الياقوت (السافير)', 'Sapphire Crystal': 'زجاج الياقوت (السافير)', 'Yellow Gold': 'ذهب أصفر', 'Carbon': 'كربون' };
 function normaliseArabic(v) {
-  return String(v).replace(/,\s*/g, '، ').replace(/;\s*/g, ' · ').replace(/(\d(?:\.\d+)?)مم/g, '$1 مم')
+  return String(v).replace(/,\s*/g, '، ').replace(/;\s*/g, ' · ').replace(/(\d(?:\.\d+)?)\s*(مم|ساعة|ساعات)/g, (m, n, u) => indic(n).replace('.', '٫') + ' ' + u)
+    .replace(/(ذهب(?: \S+)? عيار) (\d{2})(?!\d)/g, (m, a, n) => `${a} ${indic(n)}`)
     .replace(/^ذاتية التعبئة$/, 'حركة ذاتية التعبئة').replace(/^يدوية التعبئة$/, 'حركة يدوية التعبئة')
     .replace(/مكرر الدقائق|مكرّر الدقائق/g, 'مُكرِّر الدقائق');
 }
@@ -271,14 +298,41 @@ function spec(w, k) {
   if (k === 'yearReleased') return state.ar ? indic(v) : String(v);
   return state.ar ? normaliseArabic(materialAr[v] || v) : normaliseEnglish(v);
 }
+// The folio's views: his photograph with the piece always leads; after it, the maker's own
+// photographs of the same reference (build_studio_media.py), credited, fetched when chosen.
+const viewsOf = w => [...(w.studio?.views || []), ...(w.extra || [])];
+const studioPic = (w, v, size) => `/sheikh-ammar-horology-gallery/assets/studio/${w.slug}-${v.key}-${size}`;
+function viewStrip(w) {
+  const s = viewsOf(w);
+  if (!s.length) return '';
+  const thumb = (i, src, label) => `<button type="button" class="view" data-view="${i}" aria-pressed="${i === 0}"><img src="${esc(src)}" alt="" width="56" height="56" decoding="async"><span>${esc(label)}</span></button>`;
+  return `<div class="views" id="views" role="group" aria-label="${esc(t('views'))}">${thumb(0, w.ownPhoto ? royalImage(w) : `/sheikh-ammar-horology-gallery/assets/royal/v/${w.slug}-400.webp`, t('withHim'))}${s.map((v, i) => thumb(i + 1, v.src || studioPic(w, v, 160) + '.webp', state.ar ? v.ar : v.en)).join('')}</div>`;
+}
+function showView(w, i) {
+  const v = i ? viewsOf(w)[i - 1] : null, pic = $('#zoomPic'), zoom = $('#zoom');
+  if (state.view3d) hide3d();
+  if (zoom.getAttribute('aria-pressed') === 'true') { zoom.setAttribute('aria-pressed', 'false'); zoom.setAttribute('aria-label', t('zoom')); }
+  const alt = v ? `${local(w, 'name')} — ${state.ar ? v.ar : v.en}` : t('royalAlt')(local(w, 'name'));
+  // a phone takes the 800 px file until it is worth more; everything else takes the full one
+  const sizes = '(max-width: 700px) 100vw, 1600px', f = x => [800, 1600].map(n => `${esc(studioPic(w, v, n))}.${x} ${n}w`).join(', ');
+  pic.innerHTML = v?.src ? `<img src="${esc(v.src)}" alt="${esc(alt)}" width="800" height="800">` : v
+    ? `<source type="image/avif" srcset="${f('avif')}" sizes="${sizes}"><img src="${esc(studioPic(w, v, 1600))}.webp" srcset="${f('webp')}" sizes="${sizes}" alt="${esc(alt)}" width="800" height="800">`
+    : `<img src="${esc(royalImage(w))}" alt="${esc(alt)}" width="800" height="800">`;
+  $$('#views .view').forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.view) === i)));
+  $('#viewCredit').innerHTML = v?.src ? esc(state.ar ? v.ar : v.en) : v ? `${esc(t('makerPhoto'))} <span dir="ltr" lang="en">${esc(w.studio.maker)}</span>` : esc(t('zoomHint'));
+}
 function renderDetail() {
   const w = state.selected;
   if (!w) return;
   const i = state.list.indexOf(w);
+  const keep3d = state.view3d === w.id; if (!keep3d) state.view3d = null; dispose3d();
+  const has3d = MODEL_IDS.has(w.id) && !!window.WebGL2RenderingContext;
   const specs = ['reference', 'material', 'caseSize', 'movement', 'powerReserve', 'complications', 'yearReleased']
     .map(k => [k, k === 'reference' ? reference(w) : spec(w, k)]).filter(([, v]) => v);
   $('#detailContent').innerHTML = `<div class="sheet-layout">
-<div class="sheet-visual"><div><button type="button" id="zoom" class="zoom" aria-pressed="false" aria-label="${esc(t('zoom'))}"><img src="${esc(royalImage(w))}" alt="${esc(t('royalAlt')(local(w, 'name')))}" width="800" height="800"></button><p class="zoom-hint">${esc(t('zoomHint'))}</p></div></div>
+<div class="sheet-visual${viewsOf(w).length ? ' has-views' : ''}"><div><button type="button" id="zoom" class="zoom" aria-pressed="false" aria-label="${esc(t('zoom'))}"><picture id="zoomPic"><img src="${esc(royalImage(w))}" alt="${esc(t('royalAlt')(local(w, 'name')))}" width="800" height="800"></picture></button>${viewStrip(w)}<p class="zoom-hint" id="viewCredit" aria-live="polite">${esc(t('zoomHint'))}</p>${has3d ? `<button type="button" id="view3d" class="view3d" aria-pressed="false" aria-controls="sheet3d"><span>${esc(t('view3d'))}</span></button>
+<div class="sheet-3d-wrap" id="sheet3dWrap" hidden data-lenis-prevent><div class="sheet-3d" id="sheet3d"></div><div class="sheet-3d-tools" role="group" aria-label="${esc(t('view3d'))}"><button type="button" id="s3In" aria-label="${esc(t('zoomIn3d'))}">+</button><button type="button" id="s3Out" aria-label="${esc(t('zoomOut3d'))}">−</button><button type="button" id="s3Home" aria-label="${esc(t('reset3d'))}">↺</button></div></div>
+<p class="zoom-hint sheet-3d-hint" id="sheet3dHint" hidden>${esc(t('hint3d'))}</p><p class="zoom-hint sheet-3d-hint" id="sheet3dNote" hidden>${esc(t('note3d'))}</p>` : ''}</div></div>
 <div class="sheet-copy">
 <span class="maison">${esc(maison(w))}</span>
 <h2 id="detailTitle" tabindex="-1">${esc(local(w, 'name'))}</h2>
@@ -298,7 +352,11 @@ ${complicationEssays(w)}
   $('#detailNext').disabled = i < 0 || i >= state.list.length - 1;
   const zoom = $('#zoom');
   attachLoupe(zoom);
+  attachPan(zoom);
+  if (has3d) { $('#view3d').onclick = () => toggle3d(w); if (keep3d) show3d(w); }
+  $$('#views .view').forEach(b => { b.onclick = () => showView(w, Number(b.dataset.view)); });
   zoom.onclick = e => {
+    if (zoom._dragged) { zoom._dragged = false; return; }
     const on = zoom.getAttribute('aria-pressed') !== 'true';
     if (on && e.clientX) {
       const r = zoom.getBoundingClientRect();
@@ -308,6 +366,59 @@ ${complicationEssays(w)}
     zoom.setAttribute('aria-pressed', String(on));
     zoom.setAttribute('aria-label', t(on ? 'zoomOut' : 'zoom'));
   };
+}
+// ————— the sheet in three dimensions: the In Your Hands engine, fetched only when asked —————
+// The six pieces that have a study model. Kept in step with scripts/vitrine3d.src.js by the museum gate.
+const MODEL_IDS = new Set([90008, 60005, 60020, 60006, 60011, 60009, 60026]);
+let sheet3d = null;
+function dispose3d() { if (sheet3d) { try { sheet3d.viewer?.dispose(); } catch {} sheet3d = null; } }
+function toggle3d(w) { if (state.view3d === w.id) hide3d(); else show3d(w); }
+function hide3d() {
+  state.view3d = null; dispose3d();
+  const wrap = $('#sheet3dWrap'); if (wrap) { wrap.hidden = true; $('#sheet3d').replaceChildren(); }
+  $$('.sheet-3d-hint').forEach(el => { el.hidden = true; });
+  const z = $('#zoom'); if (z) { z.hidden = false; z.parentElement.querySelector('.zoom-hint:not(.sheet-3d-hint)').hidden = false; }
+  const b = $('#view3d'); if (b) { b.setAttribute('aria-pressed', 'false'); b.firstElementChild.textContent = t('view3d'); }
+}
+async function show3d(w) {
+  const btn = $('#view3d'), wrap = $('#sheet3dWrap'), stage = $('#sheet3d'), photo = $('#zoom');
+  if (!btn || !wrap || !photo) return;
+  state.view3d = w.id; dispose3d();
+  photo.hidden = true; photo.parentElement.querySelector('.zoom-hint:not(.sheet-3d-hint)').hidden = true;
+  wrap.hidden = false; $$('.sheet-3d-hint').forEach(el => { el.hidden = false; });
+  btn.setAttribute('aria-pressed', 'true'); btn.firstElementChild.textContent = t('viewPhoto');
+  stage.replaceChildren();
+  try {
+    const m = await import('/sheikh-ammar-horology-gallery/vitrine3d.js');
+    if (state.selected !== w || state.view3d !== w.id || !stage.isConnected) return;
+    const piece = m.PIECES.find(p => p.id === w.id);
+    const viewer = m.mount(stage, { reduced: reduceMotion() });
+    sheet3d = { viewer };
+    $('#s3In').onclick = () => viewer.zoomBy(.8);
+    $('#s3Out').onclick = () => viewer.zoomBy(1.25);
+    $('#s3Home').onclick = () => viewer.home();
+    await viewer.show(piece, { intro: !reduceMotion() });
+  } catch { if (state.selected === w) hide3d(); }
+}
+// when the photograph is enlarged, a finger or the mouse slides it about
+function attachPan(zoom) {
+  const SCALE = 1.9; let drag = null;
+  zoom.addEventListener('pointerdown', e => {
+    if (zoom.getAttribute('aria-pressed') !== 'true') return;
+    const r = zoom.getBoundingClientRect();
+    drag = { id: e.pointerId, x: e.clientX, y: e.clientY, ox: parseFloat(zoom.style.getPropertyValue('--zx')) || 50, oy: parseFloat(zoom.style.getPropertyValue('--zy')) || 50, w: r.width, h: r.height, moved: 0 };
+  });
+  zoom.addEventListener('pointermove', e => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const dx = e.clientX - drag.x, dy = e.clientY - drag.y; drag.moved = Math.max(drag.moved, Math.abs(dx) + Math.abs(dy));
+    if (drag.moved < 6) return;
+    if (!zoom.classList.contains('panning')) { zoom.classList.add('panning'); try { zoom.setPointerCapture(e.pointerId); } catch {} }
+    const k = 100 / (SCALE - 1);
+    zoom.style.setProperty('--zx', Math.max(0, Math.min(100, drag.ox - dx / drag.w * k)) + '%');
+    zoom.style.setProperty('--zy', Math.max(0, Math.min(100, drag.oy - dy / drag.h * k)) + '%');
+  });
+  const end = e => { if (!drag || e.pointerId !== drag.id) return; if (drag.moved >= 6) zoom._dragged = true; drag = null; zoom.classList.remove('panning'); };
+  zoom.addEventListener('pointerup', end); zoom.addEventListener('pointercancel', end);
 }
 function openDetail(w) {
   if (!w) return;
@@ -331,6 +442,7 @@ function initDetail() {
   $('#detailPrev').onclick = () => stepDetail(-1);
   $('#detailNext').onclick = () => stepDetail(1);
   d.addEventListener('close', () => {
+    dispose3d(); state.view3d = null;
     const slug = state.selected?.slug;
     state.selected = null;
     const back = state.opener?.isConnected && state.opener !== document.body ? state.opener : $$('[data-watch]').find(el => el.dataset.watch === slug);
@@ -347,13 +459,13 @@ function initDetail() {
 // A projection of photographs of His Highness: never a third-party reel, never
 // player chrome. One trigger, then a discreet pause and a way out.
 const FRAMES = [
-  { img: '/sheikh-ammar-horology-gallery/images/sheikh/sheikh-portrait-1.webp', ar: 'من عجمان تبدأ الحكاية.', en: 'The story begins in Ajman.' },
+  { img: '/sheikh-ammar-horology-gallery/images/sheikh/sheikh-portrait-1.webp', ar: 'من عجمان، كانت البداية.', en: 'It begins in Ajman.' },
   { slug: 'rolex-daytona-6263-quraysh-hawk', ar: 'صقر قريش على ميناء دايتونا — أثرٌ من التاريخ على المعصم.', en: 'The Hawk of Quraysh on a Daytona dial — history, worn on the wrist.' },
-  { slug: 'fp-journe-tourbillon-souverain', ar: 'توربيونٌ يدور على مرأى العين، إلى جانب ميناءٍ من اليشم.', en: 'A tourbillon turning in plain sight beside a jade dial.' },
+  { slug: 'fp-journe-tourbillon-souverain', ar: 'توربيونٌ يدور أمام العين، إلى جانب ميناءٍ من اليشم الأخضر.', en: 'A tourbillon turning in plain sight beside a jade dial.' },
   { slug: 'patek-philippe-perpetual-calendar-5270p-green', ar: 'تقويمٌ دائم وكرونوغراف، في أخضرٍ عميق.', en: 'A perpetual calendar and chronograph, in deep green.' },
-  { slug: 'audemars-piguet-royal-oak-flying-tourbillon-salmon-26522ce', ar: 'رويال أوك بتوربيون طائر، على ميناءٍ بلون السلمون.', en: 'A Royal Oak flying tourbillon on a salmon dial.' },
-  { slug: 'rolex-6100-chinese-dragon-cloisonne', ar: 'تنّينٌ من المينا المقصوصة (كلوازونيه) — من أندر ما صنعت رولكس.', en: 'A dragon in cloisonné enamel — among the rarest Rolex ever made.' },
-  { img: '/sheikh-ammar-horology-gallery/images/sheikh-examining-watches.webp', ar: 'للوقت قدر. وللساعات حكاية.', en: 'Time has its measure. Every timepiece, its story.' }
+  { slug: 'audemars-piguet-royal-oak-flying-tourbillon-salmon-26530ti', ar: 'رويال أوك بتوربيون طائر، على ميناءٍ بلون السلمون.', en: 'A Royal Oak flying tourbillon on a salmon dial.' },
+  { slug: 'rolex-6100-chinese-dragon-cloisonne', ar: 'تنّينٌ من المينا المقصوصة (كلوازونيه) — من أندر إبداعات رولكس.', en: 'A dragon in cloisonné enamel — among the rarest Rolex ever made.' },
+  { img: '/sheikh-ammar-horology-gallery/images/sheikh-examining-watches.webp', ar: 'الوقتُ يمضي، والأثرُ يبقى.', en: 'Time passes. What we leave in it remains.' }
 ];
 const screen = { i: 0, playing: false, timer: null };
 function buildFrames() {
@@ -426,10 +538,10 @@ function initScreen() {
 const REEL_FRAMES = [
   { slug: 'rolex-daytona-6263-quraysh-hawk', ar: 'قطعةٌ يتحدّث عنها هواة الساعات حيث اجتمعوا — صقر قريش، نادرًا ما يُرى خارج صالات المزادات.', en: 'A piece collectors speak of wherever they gather — the Hawk of Quraysh, rarely seen outside an auction room.' },
   { slug: 'fp-journe-chronometre-a-resonance-platinum-grey', ar: 'من الساعات التي يعرفها الهواة بالاسم قبل أن يروها — والآن، على معصم سموّه.', en: 'A watch connoisseurs know by name before they ever see one — and here, on His Highness’s wrist.' },
-  { slug: 'richard-mille-rm-68-01-tourbillon-cyril-kongo', ar: 'عملٌ فنيٌّ بقدر ما هو آلة، اختاره سموّه لأن الصنعة عنده لا تقلّ عن الفن.', en: 'As much artwork as mechanism — chosen because, to His Highness, craft and art ask the same standard.' },
-  { slug: 'audemars-piguet-royal-oak-flying-tourbillon-salmon-26522ce', ar: 'توربيونٌ طائر يتابعه الهواة بإعجاب — واحدةٌ من قِلّة حول العالم.', en: 'A flying tourbillon collectors follow with real admiration — one of very few in the world.' },
-  { slug: 'fp-journe-chronographe-monopoussoir-rattrapante-titanium', ar: 'إضافةٌ حديثة إلى المجموعة، توثّق ذائقةً لا تتوقف عن الاكتشاف.', en: 'A recent addition to the collection — proof that this eye for craft never stops looking.' },
-  { slug: 'rolex-6100-chinese-dragon-cloisonne', ar: 'من أندر ما صنعت رولكس على الإطلاق — قطعةٌ يحلم بها كثيرون، وامتلكها القليل.', en: 'Among the rarest pieces Rolex ever made — a piece many dream of, and very few have owned.' }
+  { slug: 'richard-mille-rm-68-01-tourbillon-cyril-kongo', ar: 'عملٌ فنيّ بقدر ما هو تحفةٌ ساعاتية: كلّ لونٍ فيه وُضع يدوياً.', en: 'As much artwork as mechanism: every colour in it was laid by hand.' },
+  { slug: 'audemars-piguet-royal-oak-flying-tourbillon-salmon-26530ti', ar: 'توربيونٌ طائر يتابعه الهواة بإعجاب — واحدةٌ من قِلّة حول العالم.', en: 'A flying tourbillon collectors follow with real admiration — one of very few in the world.' },
+  { slug: 'fp-journe-chronographe-fb', ar: 'إضافةٌ حديثة إلى المجموعة، توثّق ذائقةً لا تتوقف عن الاكتشاف.', en: 'A recent addition to the collection — proof that this eye for craft never stops looking.' },
+  { slug: 'rolex-6100-chinese-dragon-cloisonne', ar: 'من أندر إبداعات رولكس على الإطلاق — قطعةٌ يحلم بها كثيرون، وامتلكها القليل.', en: 'Among the rarest pieces Rolex ever made — a piece many dream of, and very few have owned.' }
 ];
 const reel = { i: 0, timer: null };
 function showReelFrame(i) {
@@ -466,17 +578,22 @@ const STAGE_BACK_PARTS = new Set(['calibre', 'escapement', 'balance', 'barrel', 
 const has = re => w => re.test([w.nameEn, w.materialEn, w.movementEn, w.complicationsEn, w.descriptionEn, w.storyEn].join(' '));
 const essay = id => w => (w.complicationEssayEn || []).some(e => e.id === id);
 const WATCH_PARTS = {
-  case: { fr: 'Boîte', ar: 'تُخرَط العلبة من كتلةٍ واحدة، ثم تتناوب عليها أسطحٌ مصقولة كالمرآة وأخرى مُسفَّعة بالفرشاة.', en: 'Turned from a single block, then alternated between mirror-polished and brushed surfaces.', in: has(/ceramic|carbon|bmg|metallic glass|sapphire crystal/i) },
+  case: { fr: 'Boîte', ar: 'تُخرَط العلبة من كتلةٍ واحدة، ثم تتناوب عليها أسطحٌ مصقولة كالمرآة وأخرى مخطّطة بالفرشاة.', en: 'Turned from a single block, then alternated between mirror-polished and brushed surfaces.', in: has(/ceramic|carbon|bmg|metallic glass|sapphire crystal/i) },
   bezel: { fr: 'Lunette', ar: 'تُنقش تدريجات الإطار أو تُصبّ في السيراميك، ثم تُملأ وتُلمَّع حتى تُقرأ بلا ظلّ.', en: 'Graduations are engraved or moulded in ceramic, then filled and polished until they read without shadow.', in: has(/gmt|tachymet|pepsi/i) },
   crystal: { fr: 'Glace saphir', ar: 'يُنمّى زجاج الياقوت (السافير) بلّوراً، ثم يُقطع ويُصقل ويُعالج بطبقةٍ مضادّة للانعكاس.', en: 'Sapphire is grown as a crystal, then cut, polished and given an anti-reflective coating.', in: has(/sapphire crystal|transparent/i) },
   dial: { fr: 'Cadran', ar: 'مينا «غران فو» تُصهر في الفرن، وكلوازونيه تُرسم بأسلاك الذهب، وحجرٌ ونيزكٌ يُشقّان رقائق دقيقة.', en: 'Grand feu enamel fired in the kiln, cloisonné drawn in gold wire, stone and meteorite sliced to wafers.', in: has(/enamel|cloisonn|jade|meteorite|vantablack|coral|horse/i) },
   hands: { fr: 'Aiguilles', ar: 'تُصقل العقارب يدوياً، أو تُزرَّق بالحرارة حتى تبلغ لون الفولاذ الأزرق العميق.', en: 'Hands are polished by hand, or heat-blued until the steel turns a deep blue.', in: has(/jumping|inerte|finger|FFC/i) },
-  crown: { fr: 'Couronne et poussoirs', ar: 'يُخرَط التاج بأخاديد دقيقة تسهّل الإمساك به، وتُضبط الأزرار لتمنح نقرةً واضحةً حاسمة.', en: 'The crown is knurled for grip; pushers are tuned to give one clean, decisive click.', in: has(/monopusher|split-seconds|rattrapante/i) },
+  strap: { fr: 'Bracelet', ar: 'يُختار الجلد قطعةً قطعة، وتُرتَّب حراشفه من المربّعة في الوسط إلى الدقيقة عند الحافّة.', en: 'The skin is chosen piece by piece, its scales running from square at the centre to fine at the edge.', in: has(/strap/i) },
+  lugs: { fr: 'Cornes', ar: 'تُنحت كلّ عروةٍ على حدة، ثم تُصقل حتى تنساب مع خطّ العلبة.', en: 'Each lug is sculpted on its own, then polished until it flows into the line of the case.', in: has(/calatrava|souverain/i) },
+  crown: { fr: 'Couronne', ar: 'يُخرَط التاج بأخاديد دقيقة تسهّل الإمساك به، ويُرصَّع أحياناً بحجرٍ كريم كالذي تراه هنا.', en: 'The crown is fluted for grip, and sometimes set with a stone, as it is here.', in: has(/hand-wound|manual/i) },
+  pushers: { fr: 'Poussoirs', ar: 'تُضبط الأزرار بدقّة حتى تعطي نقرةً واحدة واضحة تحت الإصبع.', en: 'Pushers are adjusted until each gives one clean, decisive click under the finger.', in: has(/monopusher|split-seconds|rattrapante/i) },
+  moon: { fr: 'Phases de lune', ar: 'سماءٌ زرقاء تتلألأ نجومها، وقمران من الذهب على قرصٍ واحد يتناوبان الظهور.', en: 'A blue sky scattered with stars, and two gold moons on one disc that take turns to appear.', in: essay('moon-phase') },
+  counters: { fr: 'Compteur de chronographe', ar: 'يُخرَط الميناء الصغير حلقاتٍ دقيقة متتالية، فيفترق ضوؤه عن ضوء الميناء الكبير.', en: 'The small dial is turned in fine rings, so that it catches the light differently from the large one.', in: essay('chronograph') },
   calibre: { fr: 'Calibre et rouage', ar: 'تُزيَّن الصفيحة بنقش «بيرلاج» الدائري، وتُشطف حواف العجلات يدوياً (أنغلاج) وتُلمَّع.', en: 'The mainplate is decorated with perlage; wheel edges are bevelled by hand (anglage) and polished.', in: w => essay('minute-repeater')(w) || essay('perpetual-calendar')(w) || essay('rattrapante')(w) },
   escapement: { fr: 'Échappement à ancre suisse', ar: 'شوكةٌ فولاذية مصقولة يدوياً، بحجرين من الياقوت الأحمر الصناعي يقلّلان الاحتكاك.', en: 'A hand-polished steel lever, with two synthetic ruby pallets to reduce friction.', in: has(/résonance|resonance|lederer|central impulse|CIC/i) },
   balance: { fr: 'Balancier-spiral', ar: 'موازنةٌ يدوية دقيقة بالبراغي، ونابضٌ شعري مقاومٌ للمغناطيسية.', en: 'Fine hand-poising with timing screws, and an anti-magnetic hairspring.', in: has(/résonance|resonance|lederer|CIC/i) },
-  barrel: { fr: 'Barillet', ar: 'نقشٌ حلزوني دائري (سنيلنغ) على غطاء البرميل، ومعالجةٌ دقيقة لأسنانه.', en: 'A spiral snailing on the barrel cover, and finely finished teeth.', in: essay('constant-force') },
-  rotor: { fr: 'Masse oscillante', ar: 'تُصاغ غالباً من الذهب الثقيل، وتُزيَّن بنقش «غيوشيه» أو خطوط «كوت دو جنيف».', en: 'Usually cast in heavy gold, and decorated with guilloché or Côtes de Genève.', in: has(/self-winding|automatic/i) },
+  barrel: { fr: 'Barillet', ar: 'نقشٌ حلزوني دائري (سنيلنغ) على غطاء برميل النابض، ومعالجةٌ دقيقة لأسنانه.', en: 'A spiral snailing on the barrel cover, and finely finished teeth.', in: essay('constant-force') },
+  rotor: { fr: 'Masse oscillante', ar: 'يُصاغ غالباً من الذهب أو البلاتين لثقلهما، ويُزيَّن بنقش «غيوشيه» أو خطوط «كوت دو جنيف».', en: 'Often made in gold or platinum, for their weight, and decorated with guilloché or Côtes de Genève.', in: has(/self-winding|automatic/i) },
   bridges: { fr: 'Ponts et rubis', ar: 'خطوط «كوت دو جنيف» على الجسور، وحوافٌ مشطوفة يدوياً (أنغلاج)، وتلميعٌ مرآوي.', en: 'Côtes de Genève on the bridges, hand-bevelled edges (anglage), and mirror polishing.', in: has(/skeleton|openwork|openworked|ruthenium/i) },
   tourbillon: { fr: 'Cage de tourbillon', ar: 'قفصٌ فائق الخفّة لا يتجاوز وزنه أجزاءً من الغرام، تُشطف أذرعه وتُلمَّع يدوياً.', en: 'An ultra-light cage weighing a fraction of a gram, its arms bevelled and polished by hand.', in: essay('tourbillon') },
   repeater: { fr: 'Timbres et marteaux de répétition minutes', ar: 'يُضبط الصوت بالأذن في جنيف، وتُصمَّم العلبة صندوقَ رنينٍ صغيراً.', en: 'The sound is tuned by ear in Geneva, the case designed as a small sound-box.', in: essay('minute-repeater') }
@@ -487,19 +604,22 @@ function partInspector(part) {
   const pieces = state.all.filter(p.in).slice(0, 4);
   const links = lang => pieces.length ? `<span class="callout-links"><b>${lang === 'ar' ? 'في مجموعة سموّه' : 'In His Highness’s collection'}</b>${pieces.map(w => `<button type="button" class="link" data-watch="${esc(w.slug)}">${esc(lang === 'ar' ? (w.nameAr || w.nameEn) : w.nameEn)}</button>`).join('')}</span>` : '';
   return {
-    ar: `<span class="callout-fr" lang="fr" dir="ltr">${esc(p.fr)}</span><span class="callout-craft"><b>الصنعة</b> ${esc(p.ar)}</span>${links('ar')}`,
+    ar: `<span class="callout-fr" lang="fr" dir="ltr">${esc(p.fr)}</span><span class="callout-craft"><b>الإتقان</b> ${esc(p.ar)}</span>${links('ar')}`,
     en: `<span class="callout-fr" lang="fr">${esc(p.fr)}</span><span class="callout-craft"><b>Craft</b> ${esc(p.en)}</span>${links('en')}`
   };
 }
 function initAnatomyStage() {
-  const stage = $('#watchStage'), grid = $('#anatomyGrid'), inner = $('#stageInner'), caption = $('#stageCaption');
+  const stage = $('#watchStage'), grid = $('#anatomyGrid'), inner = $('#stageInner'), caption = $('#stageCaption'), cards = $$('.anatomy-card');
   if (!stage || !grid || !inner) return;
   let w3d = null;
   const choose = btn => {
     const part = btn.dataset.part, n = Number(btn.dataset.n);
     w3d?.select(part);
     $$('.anatomy-card').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
-    stage.classList.add('picked');
+    // the still drawing carries fewer parts than the 3D watch; it dims only when it has one to light
+    stage.classList.toggle('picked', !!stage.querySelector(`.part[data-part="${part}"]`));
+    // on a phone the parts are a rail beneath the watch: keep the chosen one in the middle of it
+    if (grid.scrollWidth > grid.clientWidth) grid.scrollBy({ left: btn.getBoundingClientRect().left + btn.offsetWidth / 2 - innerWidth / 2, behavior: reduceMotion() ? 'auto' : 'smooth' });
     stage.querySelectorAll('.part,.hotspot').forEach(g => g.classList.toggle('hl', g.dataset.part === part));
     inner.classList.toggle('flipped', STAGE_BACK_PARTS.has(part));
     const h3 = btn.querySelector('h3'), para = btn.querySelector('p'), label = btn.querySelector('.num');
@@ -514,6 +634,8 @@ function initAnatomyStage() {
     }
   };
   grid.addEventListener('click', e => { const btn = e.target.closest('.anatomy-card'); if (btn) choose(btn); });
+  const step = d => { const i = cards.findIndex(b => b.getAttribute('aria-pressed') === 'true'); choose(cards[i < 0 ? (d > 0 ? 0 : cards.length - 1) : (i + d + cards.length) % cards.length]); };
+  $('#partPrev').onclick = () => step(-1); $('#partNext').onclick = () => step(1);
   // the numbered hotspots on the drawing choose the same part as its card
   // a piece named in the inspector opens its folio, here, without leaving the page
   caption?.addEventListener('click', e => { const b = e.target.closest('[data-watch]'); const w = b && bySlug(b.dataset.watch); if (w) openDetail(w); });
@@ -524,6 +646,8 @@ function initAnatomyStage() {
   });
   // the 3D watch: fetched only here, only with WebGL, only as the stage nears the screen
   if (!window.WebGL2RenderingContext || !('IntersectionObserver' in window)) return;
+  const calm = reduceMotion(), film = calm ? null : $('#journey');
+  if (film) film.hidden = false;
   const io = new IntersectionObserver(entries => {
     if (!entries.some(e => e.isIntersecting)) return;
     io.disconnect();
@@ -531,82 +655,67 @@ function initAnatomyStage() {
     const idle = window.requestIdleCallback || (f => setTimeout(f, 200));
     new Promise(r => idle(r, { timeout: 2500 })).then(() => import('/sheikh-ammar-horology-gallery/watch3d.js')).then(m => {
       w3d = m.mount(stage, {
-        reduced: matchMedia('(prefers-reduced-motion: reduce)').matches,
+        reduced: calm, labels: Object.fromEntries(cards.map(b => [b.dataset.part, b.querySelector('h3').dataset])),
         onPick: part => { const btn = grid.querySelector(`.anatomy-card[data-part="${part}"]`); if (btn) choose(btn); }
       });
       const sel = grid.querySelector('.anatomy-card[aria-pressed="true"]');
       if (sel) w3d.select(sel.dataset.part);
+      const c = w3d.canvas; c.dataset.labelAr = 'الساعة ثلاثية الأبعاد: السهمان لاختيار جزء، و+ و− للتكبير'; c.dataset.labelEn = 'The watch in three dimensions: arrows choose a part, plus and minus zoom';
+      c.setAttribute('aria-label', state.ar ? c.dataset.labelAr : c.dataset.labelEn);
       initMovementControls(w3d);
-    }).catch(() => stage.classList.remove('has-3d'));
-  }, { rootMargin: '200px 0px' });
-  io.observe(stage);
+      if (film) initJourney(film, stage, w3d, () => grid.querySelector('.anatomy-card[aria-pressed="true"]')?.dataset.part);
+    }).catch(() => { stage.classList.remove('has-3d'); if (film) film.hidden = true; });
+  }, { rootMargin: '400px 0px' });
+  io.observe(stage); if (film) io.observe(film);
+}
+// one watch, two rooms: in the dark room the scroll is the projector; past it, the same
+// watch comes to rest on the bench and answers to the hand
+function initJourney(film, stage, w3d, chosen) {
+  const room = $('#journeyStage'), lines = $$('.journey-line', film), marks = [.14, .3, .56, .755, .93], head = $('.masthead');
+  let queued = false, on = null, line = -1;
+  const place = () => {
+    queued = false;
+    const r = film.getBoundingClientRect(), vh = innerHeight, here = r.bottom > vh * .3;
+    if (here !== on) {
+      on = here; w3d.moveTo(here ? room : stage);
+      if (!here) { w3d.settle(); const p = chosen(); if (p) w3d.select(p); const x = $('#mvExplode').value / 100; if (x) w3d.setExplode(x); w3d.canvas.style.opacity = ''; }
+    }
+    if (r.top < 72) head?.classList.toggle('over', r.bottom > 72);
+    if (!here) return;
+    const p = Math.max(0, Math.min(1, -r.top / Math.max(1, r.height - vh)));
+    w3d.play(p); w3d.canvas.style.opacity = Math.min(1, (r.bottom / vh - .3) / .5);
+    film.style.setProperty('--p', p.toFixed(4));
+    let i = marks.findIndex(m => p < m); if (i < 0) i = marks.length;
+    if (i !== line) { line = i; lines.forEach((el, k) => { el.classList.toggle('on', k === i); el.classList.toggle('past', k < i); }); }
+  };
+  const ask = () => { if (!queued) { queued = true; requestAnimationFrame(place); } };
+  addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); place();
 }
 // play / pause, a quarter-speed inspection, the exploded view and a way back
 function initMovementControls(w3d) {
-  const bar = $('#stageControls');
-  if (!bar) return;
-  bar.hidden = false;
-  const play = $('#mvPlay'), slow = $('#mvSlow'), range = $('#mvExplode');
+  const bar = $('#stageControls'), tools = $('#stageTools'), cap = $('#stageCaption');
+  if (!bar || !tools) return;
+  bar.hidden = tools.hidden = false;
+  const play = $('#mvPlay'), slow = $('#mvSlow'), range = $('#mvExplode'), turn = $('#mvTurn'), names = $('#mvNames');
   const label = (btn, ar, en) => { const t = btn.querySelector('span'); t.dataset.ar = ar; t.dataset.en = en; t.textContent = state.ar ? ar : en; };
-  const setPlay = on => { const v = w3d.setPlaying(on); play.setAttribute('aria-pressed', String(v)); label(play, v ? 'إيقاف الحركة' : 'تشغيل الحركة', v ? 'Pause the movement' : 'Run the movement'); };
+  const setPlay = on => { const v = w3d.setPlaying(on); play.setAttribute('aria-pressed', String(v)); label(play, v ? 'إيقاف الحركة' : 'تشغيل الحركة', v ? 'Pause' : 'Run'); };
   setPlay(!reduceMotion());
+  const hint = { ar: cap.dataset.ar, en: cap.dataset.en };
+  // no part chosen: the whole watch, its names, and how to begin
+  const clear = () => {
+    range.value = 0;
+    $$('.anatomy-card').forEach(b => b.setAttribute('aria-pressed', 'false'));
+    $('#watchStage').classList.remove('picked');
+    Object.assign(cap.dataset, hint); cap.innerHTML = state.ar ? hint.ar : hint.en;
+  };
   play.onclick = () => setPlay(play.getAttribute('aria-pressed') !== 'true');
   slow.onclick = () => { const on = slow.getAttribute('aria-pressed') !== 'true'; slow.setAttribute('aria-pressed', String(on)); w3d.setSpeed(on ? .25 : 1); if (on) setPlay(true); };
-  range.oninput = () => w3d.setExplode(range.value / 100);
-  $('#mvReset').onclick = () => {
-    range.value = 0; slow.setAttribute('aria-pressed', 'false'); w3d.setSpeed(1); w3d.reset();
-    $$('.anatomy-card').forEach(b => b.setAttribute('aria-pressed', 'false'));
-    $('#watchStage')?.classList.remove('picked'); $('#stageInner')?.classList.remove('flipped');
-    const cap = $('#stageCaption'); if (cap) { cap.innerHTML = ''; cap.dataset.ar = ''; cap.dataset.en = ''; }
-  };
-}
-// ————— the home hero slideshow —————
-function initHeroShow() {
-  const show = $('#heroShow');
-  if (!show || show.dataset.ready) return;
-  show.dataset.ready = '1';
-  const slides = $$('.royal-hero-slide', show), dots = $$('.hero-dots i', show), piece = $('#heroPiece'), pause = $('#heroPause');
-  let i = 0, timer = 0, early = 0, paused = reduceMotion(), onScreen = true;
-  const load = sl => {
-    if (!sl || sl.dataset.loaded) return;
-    sl.dataset.loaded = '1';
-    const source = sl.querySelector('source'), img = sl.querySelector('img.slide');
-    if (source?.dataset.srcset) source.srcset = source.dataset.srcset;
-    if (img?.dataset.srcset) img.srcset = img.dataset.srcset;
-    if (img?.dataset.src) img.src = img.dataset.src;
-  };
-  const caption = () => {
-    const sl = slides[i];
-    piece.hidden = !sl.dataset.slug;
-    piece.dataset.watch = sl.dataset.slug;
-    piece.dataset.ar = sl.dataset.nameAr; piece.dataset.en = sl.dataset.nameEn;
-    piece.textContent = state.ar ? sl.dataset.nameAr : sl.dataset.nameEn;
-  };
-  const go = n => {
-    slides[i].classList.remove('is-active'); slides[i].setAttribute('aria-hidden', 'true');
-    i = (n + slides.length) % slides.length;
-    load(slides[i]);
-    slides[i].classList.add('is-active'); slides[i].removeAttribute('aria-hidden');
-    dots.forEach((d, k) => d.classList.toggle('on', k === i));
-    caption();
-  };
-  const SHOW = 7500;
-  const run = () => {
-    clearTimeout(timer); clearTimeout(early);
-    if (paused || !onScreen) return;
-    early = setTimeout(() => load(slides[(i + 1) % slides.length]), SHOW - 1500); // the next slide, 1.5 s ahead
-    timer = setTimeout(() => { if (!document.hidden) go(i + 1); run(); }, SHOW);
-  };
-  const setPaused = p => {
-    paused = p; pause.setAttribute('aria-pressed', String(p)); show.classList.toggle('is-paused', p);
-    const t = pause.querySelector('span'); t.dataset.ar = p ? 'تشغيل العرض' : 'إيقاف العرض'; t.dataset.en = p ? 'Play' : 'Pause'; t.textContent = state.ar ? t.dataset.ar : t.dataset.en;
-    run();
-  };
-  pause.addEventListener('click', () => setPaused(!paused));
-  piece.addEventListener('click', () => { const w = bySlug(piece.dataset.watch); if (w) openDetail(w); });
-  if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; run(); }).observe(show);
-  caption();
-  setPaused(paused);
+  range.oninput = () => { if (cap.querySelector('.callout-n')) { const v = range.value; w3d.reset(); clear(); range.value = v; } w3d.setExplode(range.value / 100); };
+  $('#mvZoomIn').onclick = () => w3d.zoomBy(1.3);
+  $('#mvZoomOut').onclick = () => w3d.zoomBy(1 / 1.3);
+  names.onclick = () => names.setAttribute('aria-pressed', String(w3d.setNames(names.getAttribute('aria-pressed') !== 'true')));
+  turn.onclick = () => { clear(); turn.setAttribute('aria-pressed', String(w3d.turn())); };
+  $('#mvReset').onclick = () => { slow.setAttribute('aria-pressed', 'false'); w3d.setSpeed(1); w3d.reset(); w3d.resetZoom(); turn.setAttribute('aria-pressed', 'false'); clear(); };
 }
 function renderHotspotNumbers() {
   $$('.hotspot text[data-num]').forEach(el => { el.textContent = state.ar ? indic(el.dataset.num) : el.dataset.num; });
@@ -616,8 +725,8 @@ function renderHotspotNumbers() {
 const CROWNS = [
   { slug: 'rolex-6100-chinese-dragon-cloisonne', ar: 'ندرة البقاء', en: 'The rarity of survival' },
   { slug: 'rolex-daytona-6263-quraysh-hawk', ar: 'ندرة الرمز', en: 'The rarity of an emblem' },
-  { slug: 'patek-philippe-minute-repeater-tourbillon-3939hp', ar: 'ندرة الآلية', en: 'The rarity of a mechanism' },
-  { slug: 'fp-journe-ffc-francis-ford-coppola-calibre-13003', ar: 'ندرة اليد', en: 'The rarity of a hand' },
+  { slug: 'audemars-piguet-royal-oak-flying-tourbillon-salmon-26530ti', ar: 'ندرة التعقيد', en: 'The rarity of a mechanism' },
+  { slug: 'fp-journe-tourbillon-souverain-red-dial', ar: 'ندرة اللمسة اليدوية', en: 'The rarity of a hand' },
   { slug: 'richard-mille-rm-68-01-tourbillon-cyril-kongo', ar: 'ندرة الفن', en: 'The rarity of art' },
   { slug: 'patek-philippe-nautilus-5711-1300a-olive-green', ar: 'ندرة الخاتمة', en: 'The rarity of an ending' }
 ];
@@ -714,11 +823,11 @@ function initFilms() {
 // The Watchmaking hero watch beats in Ajman time until a hand touches it. Then the
 // crown comes out (the seconds hand stops, as it does when a watch is set) and turning
 // it — or the dial — carries the hands through the years the models in the collection
-// were introduced, 1954 to 2025. Every year, decade and count comes from watches.json.
-const TM = { start: 1954, end: 2025, t: 2025, v: 0, travelling: false, drag: null, raf: 0, live: 0, year: null, decade: null,
+// were introduced, 1937 to 2026. Every year, decade and count comes from watches.json.
+const TM = { start: 1930, end: 2026, t: 2026, v: 0, travelling: false, drag: null, raf: 0, live: 0, year: null, decade: null,
   pieces: [], undated: [], detents: [], sec: 0, visible: true, hinted: false };
-const TM_DECADES = [1950, 1960, 1970, 1980, 1990, 2000, 2010, 2020];
-const TM_DECADE_NAMES = { 1950: ['الخمسينيات', 'The 1950s'], 1960: ['الستينيات', 'The 1960s'], 1970: ['السبعينيات', 'The 1970s'], 1980: ['الثمانينيات', 'The 1980s'],
+const TM_DECADES = [1930, 1940, 1950, 1960, 1970, 1980, 1990, 2000, 2010, 2020];
+const TM_DECADE_NAMES = { 1930: ['الثلاثينيات', 'The 1930s'], 1940: ['الأربعينيات', 'The 1940s'], 1950: ['الخمسينيات', 'The 1950s'], 1960: ['الستينيات', 'The 1960s'], 1970: ['السبعينيات', 'The 1970s'], 1980: ['الثمانينيات', 'The 1980s'],
   1990: ['التسعينيات', 'The 1990s'], 2000: ['العقد الأول من الألفية', 'The 2000s'], 2010: ['العقد الثاني من الألفية', 'The 2010s'], 2020: ['العقد الثالث من الألفية', 'The 2020s'] };
 const TM_YEARS_PER_TURN = 5, TM_PX_PER_YEAR = 22;
 const tmDecadeOf = w => { const y = Number(w.yearReleased); if (y) return Math.floor(y / 10) * 10; const m = /^(\d{4})s$/.exec(w.yearLabelEn || ''); return m ? Number(m[1]) : null; };
@@ -734,7 +843,7 @@ function tmHands(h, m, s) {
   rot('#hourHand', h); rot('#minuteHand', m); rot('#secondHand', s);
 }
 function tmEraHand(t) {
-  const deg = -120 + Math.max(0, Math.min(7, (t - 1950) / 10)) * (240 / 7);
+  const deg = -120 + Math.max(0, Math.min(9, (t - 1930) / 10)) * (240 / 9);
   $('#eraHand')?.setAttribute('transform', `rotate(${deg.toFixed(2)} 124 200)`);
 }
 // Ajman keeps UTC+4 all year; eight beats a second, like a 28,800 vph calibre.
@@ -1065,7 +1174,7 @@ function renderToday() {
   if (!fig || state.loading) return;
   const w = pieceOfTheDay();
   if (!w) return;
-  fig.innerHTML = royalFigure(w, { loading: 'lazy' });
+  fig.innerHTML = `<figure class="royal">${royalPic(w, `alt="${esc(t('royalAlt')(local(w, 'name')))}" width="1600" height="1600" loading="lazy" decoding="async"`, '(max-width: 899px) 92vw, 56vw')}</figure>`;
   const d = datesToday();
   $('#todayDate').textContent = t('todayOf')(d.hijri, d.greg);
   $('#todayMaison').textContent = maison(w);
@@ -1133,7 +1242,6 @@ function initDial() {
 
 // ————— the loupe: a jeweller's lens over the royal image —————
 function attachLoupe(zoom) {
-  const img = zoom.querySelector('img');
   const lens = document.createElement('span');
   lens.className = 'loupe'; lens.setAttribute('aria-hidden', 'true');
   zoom.append(lens);
@@ -1143,12 +1251,108 @@ function attachLoupe(zoom) {
     const r = zoom.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, size = lens.offsetWidth || 180;
     lens.style.left = (x - size / 2) + 'px';
     lens.style.top = (y - size / 2) + 'px';
+    const img = zoom.querySelector('img');   // the view may have changed
     lens.style.backgroundImage = `url("${img.currentSrc || img.src}")`;
     lens.style.backgroundSize = `${r.width * power}px ${r.height * power}px`;
     lens.style.backgroundPosition = `${-(x * power - size / 2)}px ${-(y * power - size / 2)}px`;
     lens.classList.add('on');
   });
   zoom.addEventListener('pointerleave', () => lens.classList.remove('on'));
+}
+
+
+// ————— the procession: every royal photograph, two rows in counter-motion —————
+// Driven by requestAnimationFrame at a constant speed (the CSS motion language has no
+// linear curve, by design). The duplicate half of each track is aria-hidden and
+// unfocusable, so keyboard and screen-reader users meet each piece once. It rests while
+// hovered or focused, while off screen or in a background tab, and when paused with the
+// visible control (WCAG 2.2.2). Under reduced motion it is a still, hand-scrolled shelf.
+const proc = { paused: false, hold: false, visible: false, raf: 0, last: 0, x: [0, 0] };
+function procItem(w, dup) {
+  const label = esc(local(w, 'name'));
+  const pic = royalPic(w, `alt="${dup ? '' : esc(t('royalAlt')(local(w, 'name')))}" width="800" height="800" loading="lazy" decoding="async"`, '(max-width: 600px) 180px, (max-width: 1280px) 22vw, 280px');
+  const inner = `${pic}<span class="proc-cap"><span class="maison">${esc(maison(w))}</span><b>${label}</b></span>`;
+  const hide = dup ? ' aria-hidden="true" tabindex="-1"' : '';
+  return $('#detail')
+    ? `<button type="button" class="proc-item" data-watch="${esc(w.slug)}"${hide}>${inner}</button>`
+    : `<a class="proc-item" href="/sheikh-ammar-horology-gallery/collection/#${esc(w.slug)}"${hide}>${inner}</a>`;
+}
+function buildProcession() {
+  const a = $('#procRowA'), b = $('#procRowB');
+  if (!a || !b || state.loading || state.error) return;
+  const all = state.all.filter(w => royalImage(w));
+  const half = Math.ceil(all.length / 2);
+  const rows = [all.slice(0, half), all.slice(half).reverse()];
+  [a, b].forEach((row, i) => {
+    const items = rows[i];
+    row.innerHTML = `<div class="proc-track">${items.map(w => procItem(w, false)).join('')}${items.map(w => procItem(w, true)).join('')}</div>`;
+  });
+  setProcPaused(proc.paused);
+  startProcession();
+}
+function procStep(now) {
+  proc.raf = 0;
+  const dt = Math.min(64, now - (proc.last || now)); proc.last = now;
+  const moving = !proc.paused && !proc.hold && proc.visible && !document.hidden;
+  $$('#procession .proc-track').forEach((track, i) => {
+    const loop = track.scrollWidth / 2;
+    if (!loop) return;
+    if (moving) proc.x[i] = (proc.x[i] + dt * 0.032) % loop;   // ~32 px a second
+    const x = i === 0 ? -proc.x[i] : proc.x[i] - loop;
+    track.style.transform = `translate3d(${x.toFixed(2)}px,0,0)`;
+  });
+  if (moving) proc.raf = requestAnimationFrame(procStep);
+  else proc.last = 0;
+}
+function startProcession() {
+  if (!proc.raf && $('#procession') && !reduceMotion()) proc.raf = requestAnimationFrame(procStep);
+}
+function setProcPaused(p) {
+  proc.paused = p;
+  const btn = $('#procPause');
+  if (!btn) return;
+  btn.setAttribute('aria-pressed', String(p));
+  const span = btn.querySelector('span');
+  const ar = p ? 'استئناف الموكب' : 'إيقاف الموكب', en = p ? 'Resume the procession' : 'Pause the procession';
+  span.dataset.ar = ar; span.dataset.en = en; span.textContent = state.ar ? ar : en;
+  startProcession();
+}
+function initProcession() {
+  const sec = $('#procession'), btn = $('#procPause');
+  if (!sec || !btn) return;
+  if (reduceMotion()) { btn.hidden = true; sec.classList.add('still'); return; }
+  btn.onclick = () => setProcPaused(!proc.paused);
+  const rows = sec.querySelector('.proc-rows');
+  const hold = v => { proc.hold = v; startProcession(); };
+  rows.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') hold(true); });
+  rows.addEventListener('pointerleave', () => hold(false));
+  rows.addEventListener('focusin', e => { if (e.target.matches(':focus-visible')) hold(true); });
+  rows.addEventListener('focusout', () => hold(false));
+  document.addEventListener('visibilitychange', startProcession);
+  if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => { proc.visible = e.isIntersecting; startProcession(); }).observe(sec);
+  else proc.visible = true;
+}
+
+// ————— a gold hairline that measures how far through the page you are —————
+function initProgressLine() {
+  const bar = $('#progressLine');
+  if (!bar) return;
+  let queued = false;
+  const update = () => {
+    queued = false;
+    const max = document.documentElement.scrollHeight - innerHeight;
+    bar.style.transform = `scaleX(${max > 0 ? Math.min(1, scrollY / max) : 0})`;
+  };
+  addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
+  addEventListener('resize', update);
+  update();
+}
+
+// ————— /collection/#slug opens that piece (the Craft page's procession links here) —————
+function openFromHash() {
+  if (page !== 'collection' || !$('#detail')) return;
+  const w = bySlug(decodeURIComponent(location.hash.slice(1)));
+  if (w) openDetail(w);
 }
 
 // ————— scroll reveals —————
@@ -1160,7 +1364,59 @@ function observeReveals() {
     if (e.isIntersecting) { e.target.classList.add('seen'); revealObserver.unobserve(e.target); }
   }), { rootMargin: '0px 0px -8% 0px' });
   els.forEach(e => revealObserver.observe(e));
+  // titles draw their gold rule when they come into view
+  const titles = $$('.title:not(.drawn)');
+  if (!('IntersectionObserver' in window) || reduceMotion()) { titles.forEach(e => e.classList.add('drawn')); return; }
+  const io = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('drawn'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' });
+  titles.forEach(e => io.observe(e));
 }
+
+// ————— the keeper's edits —————
+// What the owner publishes from /admin/ is one small file, owner/edits.json, laid over the museum
+// as it was built: wording by its original text, pieces by slug, pictures by path. An empty file
+// changes nothing. Inside the admin board's preview the unpublished draft is read instead.
+const OWNER = '/sheikh-ammar-horology-gallery/owner/', ROOT = OWNER.slice(0, -6);
+const ownerSrc = s => /^blob:/.test(s) ? s : OWNER + s;
+const copyLines = () => [...FRAMES, ...STOPS, ...REEL_FRAMES, ...CROWNS, ...Object.values(WATCH_PARTS)].filter(o => o.ar);
+// the wording this script writes itself, offered to the board as it was before any edit
+window.museumCopy = copyLines().map(({ ar, en }) => ({ ar, en }));
+const plainMark = s => esc(s).replace(/&lt;(\/?em|br)&gt;/g, '<$1>');
+const editsReady = (async () => {
+  try {
+    if (window.name === 'museum-preview' && parent !== window && parent.museumDraft) return parent.museumDraft();
+    const r = await fetch('/sheikh-ammar-horology-gallery/owner/edits.json', { cache: 'no-cache' }), e = r.ok ? await r.json() : null;
+    return e?.v === 1 ? e : {};
+  } catch { return {}; }
+})();
+function editPiece(w, f) {
+  const own = f.photo ? { royalImage: ownerSrc(f.photo), royalSrcset: f.small ? { webp: `${ownerSrc(f.small)} 600w, ${ownerSrc(f.photo)} 1600w` } : null, ownPhoto: true } : {};
+  return { ...w, ...f, ...own, extra: Object.values(f.extra || {}).sort((a, b) => a.at - b.at).map(x => ({ ...x, src: ownerSrc(x.src) })) };
+}
+function mergeLedger(list, e) {
+  Object.values(e.added || {}).forEach(f => { if (f.brandAr) maisonAr[f.brand] = f.brandAr; });
+  const fresh = Object.entries(e.added || {}).map(([slug, f]) => editPiece({ id: slug, slug, royalPairing: 'photograph', wornClaim: true, displayOrder: 900 + (f.at || 0) % 1e3 }, f));
+  return [...list.map(w => e.watches?.[w.slug] ? editPiece(w, e.watches[w.slug]) : w), ...fresh].filter(w => !e.hidden?.[w.slug]);
+}
+function applyEdits(e) {
+  if (e.words) {
+    $$('[data-ar][data-en]').forEach(el => {
+      const v = e.words[`${el.dataset.ar}|${el.dataset.en}`]; if (!v) return;
+      const html = el.hasAttribute('data-html'); el.dataset.ar = html ? plainMark(v.ar) : v.ar; el.dataset.en = html ? plainMark(v.en) : v.en;
+    });
+    copyLines().forEach(o => { const v = e.words[`${o.ar}|${o.en}`]; if (v) { o.ar = v.ar; o.en = v.en; } });
+  }
+  const swap = (img, src) => { img.closest('picture')?.querySelectorAll('source').forEach(s => s.remove()); ['srcset', 'data-srcset', 'data-src'].forEach(a => img.removeAttribute(a)); img.src = ownerSrc(src); };
+  FRAMES.forEach(f => { const src = f.img && e.images?.[f.img.slice(ROOT.length)]; if (src) f.img = ownerSrc(src); });
+  $$('main img, .menu-figure img').forEach(img => {
+    const path = (img.dataset.src || img.getAttribute('src') || '').slice(ROOT.length), slug = path.match(/royal\/(?:v\/)?(.+?)(?:-\d+)?\.\w+$/)?.[1];
+    const src = e.images?.[path] || e.watches?.[slug]?.photo; if (src) swap(img, src);
+  });
+  const shots = Object.values(e.gallery || {}).sort((a, b) => a.at - b.at), life = $('.life');
+  if (life && shots.length) life.insertAdjacentHTML('beforeend', `<div class="life-grid life-owner">${shots.map(s => `<figure><div class="life-frame"><img src="${esc(ownerSrc(s.src))}" alt="${esc(s.ar)}" data-alt-ar="${esc(s.ar)}" data-alt-en="${esc(s.en)}" loading="lazy"></div><figcaption data-ar="${esc(s.ar)}" data-en="${esc(s.en)}">${esc(s.ar)}</figcaption></figure>`).join('')}</div>`);
+  if (e.words || e.gallery) applyLanguage();
+}
+// the vitrine reads the same ledger, edits included
+window.museumLedger = () => Promise.all([fetch('/sheikh-ammar-horology-gallery/watches.json').then(r => { if (!r.ok) throw Error('load'); return r.json(); }), editsReady]).then(([d, e]) => mergeLedger(d.watches, e));
 
 // ————— data —————
 async function load() {
@@ -1169,11 +1425,9 @@ async function load() {
   if (grid) { grid.setAttribute('aria-busy', 'true'); grid.innerHTML = `<p class="status">${esc(t('loading'))}</p>`; }
   if (retry) retry.hidden = true;
   try {
-    const r = await fetch('/sheikh-ammar-horology-gallery/watches.json');
-    if (!r.ok) throw Error('load');
-    const d = await r.json();
+    const pieces = await window.museumLedger();
     // Pieces photographed with His Highness lead; portrait pairings follow.
-    state.all = d.watches.slice().sort((a, b) => Number(a.royalPairing === 'portrait') - Number(b.royalPairing === 'portrait') || (a.displayOrder ?? 999) - (b.displayOrder ?? 999));
+    state.all = pieces.sort((a, b) => Number(a.royalPairing === 'portrait') - Number(b.royalPairing === 'portrait') || (a.displayOrder ?? 999) - (b.displayOrder ?? 999));
     state.list = state.all;
     state.loading = false;
   } catch {
@@ -1181,6 +1435,7 @@ async function load() {
   }
   renderAll();
   if (page === 'exhibition') showStop(exhibitionStartIndex(), false);
+  openFromHash();
 }
 
 // ————— wiring —————
@@ -1216,6 +1471,7 @@ document.addEventListener('error', e => {
   }
 }, true);
 
+setLight();
 initMasthead();
 initDetail();
 initScreen();
@@ -1223,11 +1479,14 @@ initExhibition();
 initAnatomyStage();
 initTimeMachine();
 initFilms();
+initProcession();
+initProgressLine();
 applyLanguage();
 tickClock();
 setInterval(tickClock, 1000);
 initDial();
 initVeil();
 // pages that show no timepieces never fetch the ledger
-if (!$('#grid') && !$('#featuredGrid') && !$('#frames') && !$('#eraRail') && !$('#crownPieces') && page !== 'exhibition') state.loading = false;
+if (!$('#grid') && !$('#featuredGrid') && !$('#frames') && !$('#eraRail') && !$('#crownPieces') && !$('#dialMarks') && !$('#procession') && page !== 'exhibition' && page !== 'vitrine') state.loading = false;
 else load();
+editsReady.then(applyEdits);

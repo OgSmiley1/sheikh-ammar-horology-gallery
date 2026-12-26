@@ -202,14 +202,14 @@ void main(){
       const tl = gsap.timeline({ defaults: { ease: EASE.entry } });
       if (ring) tl.fromTo(ring, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 2.6 }, 0);
       tl.fromTo(words, { yPercent: 105, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 1.3, stagger: .08 }, .15)
-        .fromTo($$('.hero-copy .label, .hero-copy .standfirst, .hero-copy .button'), { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 1.1, stagger: .12 }, .55)
+        .fromTo($$('.hero-copy .label, .hero-copy .role, .hero-copy .standfirst, .hero-ways'), { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 1.1, stagger: .12 }, .55)
         .add(() => { heroTitle.classList.remove('splitting'); gsap.set(words, { clearProps: 'all' }); });
     };
-    if ($('#veil') && !$('#veil').hidden && root.dataset.veil !== 'lifted') {
+    if (heroTitle && $('#veil') && !$('#veil').hidden && root.dataset.veil !== 'lifted') {
       // the hero waits under the veil, already in its opening pose
       if (heroTitle) { gsap.set(splitWords(heroTitle), { yPercent: 105, opacity: 0 }); heroTitle.classList.add('splitting'); }
       if (ring) gsap.set(ring, { strokeDashoffset: 1 });
-      gsap.set($$('.hero-copy .label, .hero-copy .standfirst, .hero-copy .button'), { opacity: 0, y: 18 });
+      gsap.set($$('.hero-copy .label, .hero-copy .role, .hero-copy .standfirst, .hero-ways'), { opacity: 0, y: 18 });
       document.addEventListener('museum:veil', finale, { once: true });
       setTimeout(finale, 7000); // never later than seven seconds, whatever happens
     }
@@ -239,26 +239,34 @@ void main(){
     bindCrowns();
     new MutationObserver(bindCrowns).observe($('#crownPieces') || document.createElement('i'), { childList: true });
 
-    // a jeweller's cursor on fine pointers only: a ring that follows with a little weight
-    if (fine) {
-      const ringEl = document.createElement('div'); ringEl.className = 'cursor'; ringEl.setAttribute('aria-hidden', 'true');
-      const dot = document.createElement('div'); dot.className = 'cursor-dot'; dot.setAttribute('aria-hidden', 'true');
-      document.body.append(ringEl, dot);
-      const rx = gsap.quickTo(ringEl, 'x', { duration: .45, ease: EASE.entry }), ry = gsap.quickTo(ringEl, 'y', { duration: .45, ease: EASE.entry });
-      const dx = gsap.quickTo(dot, 'x', { duration: .08, ease: EASE.hover }), dy = gsap.quickTo(dot, 'y', { duration: .08, ease: EASE.hover });
-      // hidden until the hand first moves, so it never waits in the corner at 0,0
-      let met = false;
-      addEventListener('pointermove', e => {
-        if (e.pointerType !== 'mouse') return;
-        if (!met) { met = true; gsap.set([ringEl, dot], { x: e.clientX, y: e.clientY }); ringEl.classList.add('on'); dot.classList.add('on'); root.classList.add('has-cursor'); }
-        rx(e.clientX); ry(e.clientY); dx(e.clientX); dy(e.clientY);
-        const hot = e.target.closest?.('a,button,[data-watch],[role="slider"],.hotspot,input,label');
-        ringEl.classList.toggle('hot', !!hot);
-        ringEl.classList.toggle('grab', !!e.target.closest?.('#timeMachine'));
-      }, { passive: true });
-      document.addEventListener('pointerleave', () => { ringEl.style.opacity = '0'; dot.style.opacity = '0'; });
-      document.addEventListener('pointerenter', () => { ringEl.style.opacity = ''; dot.style.opacity = ''; });
+    // in the light: the depth between two scenes, read straight from the scroll position
+    const scenes = $$('.light-scene');
+    if (scenes.length) {
+      const room = $('.light');
+      let near = false;
+      new IntersectionObserver(([e]) => { near = e.isIntersecting; }, { rootMargin: '50% 0px' }).observe(room);
+      gsap.ticker.add(() => {
+        if (!near || document.hidden) return;
+        const h = innerHeight, tops = scenes.map(s => s.getBoundingClientRect().top);
+        scenes.forEach((s, i) => {
+          const enter = Math.max(0, Math.min(1, tops[i] / h)), next = i + 1 < tops.length ? Math.max(0, Math.min(1, 1 - tops[i + 1] / h)) : 0;
+          const key = enter.toFixed(3) + next.toFixed(3);
+          if (s._k === key) return;
+          s._k = key; s.style.setProperty('--enter', enter.toFixed(3)); s.style.setProperty('--leave', next.toFixed(3));
+        });
+      });
+      // a lamp in the visitor's hand
+      if (fine) scenes.forEach(s => {
+        const glow = document.createElement('i'); glow.className = 'light-glow'; glow.setAttribute('aria-hidden', 'true');
+        s.append(glow);
+        const at = { x: 50, y: 35 }, put = () => { glow.style.setProperty('--lx', at.x + '%'); glow.style.setProperty('--ly', at.y + '%'); };
+        const x = gsap.quickTo(at, 'x', { duration: .9, ease: EASE.entry, onUpdate: put }), y = gsap.quickTo(at, 'y', { duration: .9, ease: EASE.entry });
+        s.addEventListener('pointermove', e => { const r = s.getBoundingClientRect(); x((e.clientX - r.left) / r.width * 100); y((e.clientY - r.top) / r.height * 100); });
+      });
+    }
 
+    // no custom cursor: the real pointer stays, so nothing ever sits over a portrait or a line of text
+    if (fine) {
       // magnetic controls: they lean toward the hand, and settle back when it leaves
       $$('.button, .film-play, .tm-now, .screen-trigger').forEach(el => {
         const mx = gsap.quickTo(el, 'x', { duration: .4, ease: EASE.hover }), my = gsap.quickTo(el, 'y', { duration: .4, ease: EASE.hover });
