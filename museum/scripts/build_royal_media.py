@@ -82,7 +82,7 @@ PHOTOGRAPHS = {
     'fp-journe-tourbillon-souverain': ('museum/source-media/fp-journe-tourbillon-souverain-jade-sheikh-ammar.jpg', ('split', (0, 0, 700, 1220), (0.0, 0.3), (760, 150, 1440, 1220), 'contain')),
     'patek-philippe-calatrava': ('museum/source-media/patek-5278-horse-sheikh-ammar.jpg', ('split', (420, 140, 1080, 1250), (0.1, 0.3), None, 'cut')),
     'patek-philippe-grand-complications-110th-second-monopusher-chronograph': ('museum/source-media/patek-5470p-sheikh-ammar.jpg', ('split', (495, 60, 1080, 1270), (0.0, 0.3), 'museum/dist/assets/studio/patek-philippe-grand-complications-110th-second-monopusher-chronograph-front-1600.webp', 'cut')),
-    'patek-philippe-grand-complications-minute-repeater': ('museum/source-media/patek-5178g-sheikh-ammar.jpg', ('split', (450, 0, 1080, 1290), (0.0, 0.3), None, 'cut')),
+    'patek-philippe-grand-complications-minute-repeater': ('museum/source-media/patek-5178g-sheikh-ammar.jpg', ('split', [((455, 0, 1080, 672), 430), ((345, 1105, 557, 1298), 364)], (0.0, 0.3), None, 'cut')),
     # both boxes stop short of the publisher mark in the lower right
     # His face and the watch on his wrist cannot share one box without the publisher's pasted
     # render, so the panel stacks two cuts of the same photograph: face above, wrist below.
