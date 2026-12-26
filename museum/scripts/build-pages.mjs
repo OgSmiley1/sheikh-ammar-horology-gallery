@@ -188,7 +188,7 @@ const lightSection = pick => `<section class="light on-night" id="light" aria-la
 ${pick.length === 3
   ? [b('p', 'ساعات سموّه', 'His timepieces', 'class="label"'),
      b('h2', 'ما اختاره ليبقى.', 'What he chose to keep.', 'class="title" id="lightTitle"'),
-     b('p', 'أربعٌ وخمسون ساعة من إبداعات إحدى عشرة داراً. وهذه ثلاثٌ منها عن قُرب، كما صوّرتها دورُها.', 'Fifty-four timepieces from eleven maisons. Here are three of them up close, as their makers photographed them.', 'class="body-2" style="margin-inline:auto"')].join('\n')
+     b('p', 'تسعٌ وخمسون ساعة من إبداعات اثنتي عشرة داراً. وهذه ثلاثٌ منها عن قُرب، كما صوّرتها دورُها.', 'Fifty-nine timepieces from twelve maisons. Here are three of them up close, as their makers photographed them.', 'class="body-2" style="margin-inline:auto"')].join('\n')
   : [b('p', 'في الضوء', 'In the light', 'class="label"'),
      b('h2', 'كلّما اقتربت، رأيت أكثر.', 'The closer you look, the more you see.', 'class="title" id="lightTitle"'),
      b('p', 'أربع تفاصيل من مجموعة سموّه، كما صوّرتها دورُها.', 'Four details from His Highness’s collection, as their makers photographed them.', 'class="body-2" style="margin-inline:auto"')].join('\n')}
@@ -337,14 +337,14 @@ ${b('p', 'كلّ خطٍّ على هذا الميناء ساعةٌ من المج�
 const collection = shell({
   page: 'collection', route: '/collection/',
   titleAr: 'المجموعة | الشيخ عمّار بن حميد النعيمي', titleEn: 'The Collection | Sheikh Ammar bin Humaid Al Nuaimi',
-  descAr: 'أربعٌ وخمسون ساعة من إحدى عشرة داراً، كلٌّ منها على معصم صاحب السمو الشيخ عمّار بن حميد النعيمي.',
+  descAr: 'تسعٌ وخمسون ساعة من اثنتي عشرة داراً، كلٌّ منها على معصم صاحب السمو الشيخ عمّار بن حميد النعيمي.',
   main: `<section class="living on-night" id="living" aria-labelledby="collectionTitle">
 <div class="living-hold">
 <div class="living-stage" aria-hidden="true"><picture><source media="(max-width: 767px)" srcset="/assets/vitrine/living-phone.webp" width="1000" height="2000"><img src="/assets/vitrine/living.webp" alt="" width="2000" height="1000" fetchpriority="high"></picture><div id="livingWatch"></div></div>
 <div class="living-words">
 ${b('p', 'المجموعة', 'The Collection', 'class="label"')}
 ${b('h1', 'للنفائس تفاصيلها.', 'Distinction is in the details.', 'class="display" id="collectionTitle"')}
-${b('p', 'أربعٌ وخمسون ساعة من إبداعات إحدى عشرة داراً، على امتداد أكثر من ثمانية عقود. وكلٌّ منها في صورةٍ لصاحب السمو مرتديًا إياها.', 'Fifty-four timepieces from eleven maisons, spanning more than eight decades, each shown on the wrist of His Highness.', 'class="lede"')}
+${b('p', 'تسعٌ وخمسون ساعة من إبداعات اثنتي عشرة داراً، على امتداد أكثر من ثمانية عقود. وكلٌّ منها في صورةٍ لصاحب السمو مرتديًا إياها.', 'Fifty-nine timepieces from twelve maisons, spanning more than eight decades, each shown on the wrist of His Highness.', 'class="lede"')}
 <p class="living-doors"><a class="button" href="#collection">${b('span', 'اكتشف المجموعة', 'Discover the collection')}</a><a class="link" href="/vitrine/">${b('span', 'خذها بين يديك', 'Take it in your hands')}${arrow}</a></p>
 ${b('p', 'الساعة خلف هذه الكلمات تعمل الآن، وتشير إلى وقت عجمان.', 'The watch behind these words is running now, and it shows the time in Ajman.', 'class="fine living-note"')}
 </div>
@@ -692,7 +692,7 @@ ${body}
 const watchStage = `<div class="stage" id="watchStage" data-lenis-prevent><div class="stage-inner" id="stageInner">${stageFace('front')}${stageFace('back')}</div></div>`;
 // ————— the time machine: one watch, drawn once —————
 // Ticks at 28,800 vph in Ajman time until a hand touches it; then the crown sets the
-// hands through the years the models in the collection were introduced (1940→2026).
+// hands through the years the models in the collection were introduced (1937→2026).
 // Pure SVG. Required ids: #hourHand #minuteHand #secondHand #yearWindow #crown #eraHand.
 const tmPolar = (r, deg, cx = 200, cy = 200) => { const a = (deg - 90) * Math.PI / 180; return [+(cx + r * Math.cos(a)).toFixed(2), +(cy + r * Math.sin(a)).toFixed(2)]; };
 const tmLine = (r1, r2, deg, w, extra = '') => { const [x1, y1] = tmPolar(r1, deg), [x2, y2] = tmPolar(r2, deg); return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke-width="${w}"${extra}/>`; };
@@ -706,11 +706,11 @@ const tmIndices = Array.from({ length: 12 }, (_, i) => {
   if (i === 9) return ''; // the era register sits at nine
   const [x, y] = tmPolar(141, i * 30); return `<rect x="${x - 3}" y="${y - 12}" width="6" height="24" rx="1" transform="rotate(${i * 30} ${x} ${y})"/>`;
 }).join('');
-const TM_DECADES = [1940, 1950, 1960, 1970, 1980, 1990, 2000, 2010, 2020];
-const tmEraTicks = TM_DECADES.map((_, i) => { const d = -120 + i * (240 / 8); const [x1, y1] = tmPolar(22, d, 124, 200), [x2, y2] = tmPolar(28, d, 124, 200); return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke-width="${i % 2 ? .6 : 1.1}"/>`; }).join('');
+const TM_DECADES = [1930, 1940, 1950, 1960, 1970, 1980, 1990, 2000, 2010, 2020];
+const tmEraTicks = TM_DECADES.map((_, i) => { const d = -120 + i * (240 / 9); const [x1, y1] = tmPolar(22, d, 124, 200), [x2, y2] = tmPolar(28, d, 124, 200); return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke-width="${i % 2 ? .6 : 1.1}"/>`; }).join('');
 const tmDigits = [0, 1, 2, 3].map(c => `<g class="tm-digit" data-col="${c}" transform="translate(0 0)">${Array.from({ length: 10 }, (_, d) => `<text x="${170 + c * 20}" y="${282 + d * 34}" data-d="${d}">${d}</text>`).join('')}</g>`).join('');
 const tmKnurl = Array.from({ length: 14 }, (_, i) => `<line x1="398" x2="428" y1="${176 + i * 4}" y2="${176 + i * 4}"/>`).join('');
-const timeMachineSVG = `<svg class="tm-watch" id="timeMachine" viewBox="0 0 440 400" role="slider" tabindex="0" aria-valuemin="1940" aria-valuemax="2026" aria-valuenow="2026" aria-label="آلة الزمن — أدِر التاج لتختار عاماً" data-label-ar="آلة الزمن — أدِر التاج لتختار عاماً" data-label-en="The time machine — turn the crown to choose a year">
+const timeMachineSVG = `<svg class="tm-watch" id="timeMachine" viewBox="0 0 440 400" role="slider" tabindex="0" aria-valuemin="1930" aria-valuemax="2026" aria-valuenow="2026" aria-label="آلة الزمن — أدِر التاج لتختار عاماً" data-label-ar="آلة الزمن — أدِر التاج لتختار عاماً" data-label-en="The time machine — turn the crown to choose a year">
 <defs>
 <linearGradient id="tmMetal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a7046"/><stop offset=".45" stop-color="#e6cf9f"/><stop offset=".55" stop-color="#b8975f"/><stop offset="1" stop-color="#5d4a2c"/></linearGradient>
 <radialGradient id="tmDialFill" cx="42%" cy="36%" r="70%"><stop offset="0" stop-color="#23201b"/><stop offset=".7" stop-color="#121110"/><stop offset="1" stop-color="#0b0a09"/></radialGradient>

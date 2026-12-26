@@ -222,7 +222,7 @@ for (const route of ['/collection/', '/exhibition/', '/watchmaking/', '/his-high
   if (!sitemap.includes(route)) fail(`sitemap missing ${route}`);
 
 const data = JSON.parse(read('dist/watches.json'));
-if (!Array.isArray(data.watches) || data.watches.length !== 54) fail('watches.json: expected exactly 54 records');
+if (!Array.isArray(data.watches) || data.watches.length !== 59) fail('watches.json: expected exactly 59 records');
 const ids = new Set();
 const isWebp = file => { const b = readFileSync(file); return b.length > 1000 && b.subarray(0, 4).toString('latin1') === 'RIFF' && b.subarray(8, 12).toString('latin1') === 'WEBP' && b.readUInt32LE(4) + 8 === b.length; };
 for (const watch of data.watches) {
@@ -370,8 +370,9 @@ if (!/id="sheet3dWrap"[^>]*data-lenis-prevent/.test(app)) fail('app.js: #sheet3d
 // They are not filled from secondary sources, which disagree — the Rolex 4130 is
 // quoted at both 70 and 72 hours. This is a ratchet, so the debt can only shrink:
 // lower SPEC_GAPS as records are completed against a maker's own documentation. It rose once,
-// from 10 to 17, on 22 Dec 2026 when fifteen pieces joined: seven have no maker's figure we could read.
-const SPEC_GAPS = 17;
+// from 10 to 17, on 22 Dec 2026 when fifteen pieces joined: seven have no maker's figure we could read;
+// and to 18 on 26 Dec 2026, when the Centregraph of 1937 joined without one.
+const SPEC_GAPS = 18;
 const specGaps = data.watches.filter(w => !w.powerReserveEn || !w.complicationsEn);
 if (specGaps.length > SPEC_GAPS)
   fail(`technical record: ${specGaps.length} folios lack a power reserve or complications (was ${SPEC_GAPS}) — ${specGaps.slice(0, 3).map(w => w.slug).join(', ')}…`);
@@ -391,7 +392,7 @@ for (const w of data.watches) {
 }
 
 const royalFiles = readdirSync(path.join(root, 'dist/assets/royal')).filter(f => f.endsWith('.webp')); // responsive variants live in v/
-if (royalFiles.length !== 54) fail(`assets/royal: expected 54 images, found ${royalFiles.length}`);
+if (royalFiles.length !== 59) fail(`assets/royal: expected 59 images, found ${royalFiles.length}`);
 if (statSync(path.join(root, 'dist/images/sheikh/sheikh-portrait-1.webp')).size < 10000) fail('hero portrait missing');
 
 console.log(`Museum verification passed: ${routes.length} routes, ${data.watches.length} records, each shown with His Highness (${data.watches.filter(w => w.royalPairing === 'photograph').length} photographs, ${data.watches.filter(w => w.royalPairing === 'portrait').length} portrait pairings).`);

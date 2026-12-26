@@ -92,10 +92,10 @@ for (const m of pages.matchAll(/data-ar="([^"]*)"/g)) {
 }
 
 // Counts.
-if (!Array.isArray(data.watches) || data.watches.length !== 54) fail('language gate: canonical collection count must be 54');
+if (!Array.isArray(data.watches) || data.watches.length !== 59) fail('language gate: canonical collection count must be 59');
 const maisons = new Set(data.watches.map(w => w.brand));
-if (maisons.size !== 11) fail(`language gate: canonical Maison count must be 11, found ${maisons.size}`);
-if (manifest && manifest.site.recordCount !== 54) fail('language gate: release manifest recordCount must be 54');
+if (maisons.size !== 12) fail(`language gate: canonical Maison count must be 12, found ${maisons.size}`);
+if (manifest && manifest.site.recordCount !== 59) fail('language gate: release manifest recordCount must be 59');
 if (!app.includes("replace(/\\bCaliber\\b/g, 'Calibre')")) fail('language gate: Caliber source values need runtime normalisation');
 
 const named = new Map(data.watches.map(w => [w.id, w]));
@@ -103,4 +103,4 @@ if (named.get(60028)?.nameEn !== 'Chronomètre à Résonance') fail('language ga
 // (90006, the FFC Calibre 1300.3, was withdrawn on 21 Dec 2026: no photograph of His Highness wearing it.)
 if (data.watches.some(w => w.brand === 'Artisans de Geneve')) fail('language gate: Artisans de Genève accent regressed');
 if (data.watches.some(w => /^\d{8}$/.test(String(w.yearReleased)))) fail('language gate: malformed year in ledger');
-console.log('Language gate passed: Arabic-first purity, English register, 54 timepieces, 11 Maisons.');
+console.log('Language gate passed: Arabic-first purity, English register, 59 timepieces, 12 Maisons.');

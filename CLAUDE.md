@@ -1,6 +1,6 @@
 # CLAUDE.md — Sheikh Ammar Royal Horology Collection
 **Read this, then `docs/PROJECT_STATE.md`, before touching anything.**
-Owner: Smiley (OgSmiley1) · Facts below re-verified against the data on 22 December 2026.
+Owner: Smiley (OgSmiley1) · Facts below re-verified against the data on 26 December 2026.
 
 ---
 
@@ -60,13 +60,13 @@ house's provenance essay crossed with an Islamic manuscript.
 
 ## 3. THE NUMBERS (authoritative — from `museum/dist/watches.json`)
 
-- **54** timepieces (15 joined on 22 Dec 2026)
-- **11** maisons: Patek Philippe (21), Rolex (13), Audemars Piguet (5), F.P. Journe (5),
+- **59** timepieces (15 joined on 22 Dec 2026, 5 on 26 Dec 2026)
+- **12** maisons: Patek Philippe (21), Rolex (15), Audemars Piguet (6), F.P. Journe (6),
   Richard Mille (3), Artisans de Genève (2), H. Moser & Cie (1), Lederer (1),
-  Xhevdet Rexhepi (1), Cartier (1), Akrivia (1)
-- **1940 – 2026**; 2 pieces undated
-- **54** photographs of His Highness wearing the piece · **0** portrait pairings
-- **7** further records wait in `museum/source-media/awaiting-photograph.json` (§5)
+  Xhevdet Rexhepi (1), Cartier (1), Akrivia (1), Simon Brette (1)
+- **1937 – 2026**; 2 pieces undated
+- **59** photographs of His Highness wearing the piece · **0** portrait pairings
+- **6** further records wait in `museum/source-media/awaiting-photograph.json` (§5)
 
 > **There is no Tudor in this collection.** The post naming one shows a different man.
 > Earlier drafts of this file claimed 33 pieces and 9 maisons including Tudor — a different,
@@ -168,7 +168,7 @@ MUSEUM_URL=http://127.0.0.1:3000 npm run test:rendered   # 192 real-browser chec
   maker. They are the makers' copyright; remove one if its maker asks. The script also re-sets the watch half
   of ten royal images at 1600 px from the maker's file; his half is only enlarged.
 - **The watch beside him stands whole on black** (`cut` in `build_royal_media.py`, outlines in `source-media/cut/`), never on a blurred copy of the photograph.
-  Pass the changed slugs to `build-variants.mjs` too; without them it re-encodes all 54.
+  Pass the changed slugs to `build-variants.mjs` too; without them it re-encodes all 59.
 - **His official photographs** (`dist/images/sheikh/official/`, `scripts/build_official_media.py`) come from
   ammarbinhumaid.ae. Only photographs of him alone; never name a watch seen in one without identifying it.
 - Royal imagery is built by `scripts/build_royal_media.py <slug> …` into `dist/assets/royal/`. **Name the slugs**:
@@ -190,14 +190,15 @@ MUSEUM_URL=http://127.0.0.1:3000 npm run test:rendered   # 192 real-browser chec
   specific refused photographs, blocked by SHA-256 so a rename does not slip past; and any
   wear claim without a photograph of His Highness.
 - **Every piece shown in a photograph of His Highness wearing it** (owner, 21 Dec 2026): one photograph per piece, never shared between pieces, never an official portrait beside a watch he is not wearing. Pieces without such a photograph live in `museum/source-media/awaiting-photograph.json` until one is found.
-  The 21 Dec 2026 hunt (`checked` in that file) found none for the seven records withdrawn then: the McLaren W1 and
+  The 21 Dec 2026 hunt (`checked` in that file) found none for the records withdrawn then: the McLaren W1 and
   lineSport posts show other men, the FFC post's wrist watch is too small to identify, and the shell cannot download
-  from Instagram. Restore a record only from a clear photograph of him wearing that exact watch, with a credit.
+  from Instagram. A second hunt on 26 Dec 2026 opened Instagram posts one by one (`/p/<id>/embed/captioned/`; profiles need a login, never go round it) and found the blue
+  ceramic Royal Oak and four new pieces. Captions were wrong about two of the five: read the wrist, not the caption. Restore a record only from a clear photograph of him wearing that exact watch, with a credit.
 - **3D stages own the wheel** — every 3D stage (`#watchStage`, `#vStage`, `#sheet3dWrap`) carries `data-lenis-prevent`; without it the
   smooth-scroll library scrolls the page while the wheel zooms the watch. The sheet's photo and 3D stage are sized from the window height
   so the "View in 3D" button never sits under the bottom bar.
 - **Arabic numerals** — years, dates and measurements in Arabic text use Eastern Arabic digits (٤١ مم); reference and calibre codes stay Latin.
-- **The technical record** — `SPEC_GAPS` (17) must equal the number of folios without a power reserve or
+- **The technical record** — `SPEC_GAPS` (18) must equal the number of folios without a power reserve or
   complications line. Fill a gap only from the maker's own figure, then lower the number.
 - **Arabic-first**, RTL, both registers present on every page.
 - **WCAG AAA contrast**, including against the marbled-paper shader's darkest vein.
@@ -239,11 +240,11 @@ runs 192 checks in a real browser: 6 pages, both languages, 8 viewports, both mo
 
 ## 7. OPEN — NEEDS THE OWNER
 
-- [ ] **17 folios still have a gap** in power reserve or complications: seven of the pieces added on
-      22 Dec 2026 (2499, 3939HP, 5004A, 5959P, 1463, 5650G, Daytona 6241 champagne); the vintage Daytonas, the
+- [ ] **18 folios still have a gap** in power reserve or complications: seven of the pieces added on
+      22 Dec 2026 (2499, 3939HP, 5004A, 5959P, 1463, 5650G, Daytona 6241 champagne); the vintage Daytonas, the Centregraph 3346, the
       Day-Date 18239 (published as both 44 and 48 hours), the customised pieces, the Rolex 6100,
       and the RM 67-02 (time only).
-- [ ] A photograph of him wearing each of the 7 waiting pieces, if one exists.
+- [ ] A photograph of him wearing each of the 6 waiting pieces, if one exists.
 - [ ] Retire the `MOATH123` password (§6).
 - [ ] The `…-6264-green-strap` and `…-6241-john-player-special` images look like one watch;
       both carry `identityReview`. Needs his word, or an expert's.
@@ -251,7 +252,7 @@ runs 192 checks in a real browser: 6 pages, both languages, 8 viewports, both mo
 - [ ] **Whether any evidenced-but-unlisted piece joins the ledger.** Each would need its own
       folio, a royal image and a provenance trail; some would add a maison, which the counts
       in §3 and the language gate would have to follow:
-      a **Breitling** Avenger Blackbird, a Rolex **Day-Date "Puzzle"**, a **Cartier** Tank with a
+      a **Breitling** Avenger Blackbird, a **Cartier** Tank with a
       salmon dial and a second steel Tank, and a **Greubel Forsey** GMT Sport.
       The 22 Dec 2026 posts add eleven more that need a larger, single photograph first:
       they are listed at the end of `museum/docs/SIGHTING_LEADS.md`.

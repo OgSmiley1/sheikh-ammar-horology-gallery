@@ -1,6 +1,14 @@
 # Sheikh Ammar Horology Museum — Current Project State
 
-Updated: 25 December 2026
+Updated: 26 December 2026
+
+## 26 December 2026 — five watches found on his wrist
+The owner: "everything is on Instagram … you'll find the details." The owner was right; the earlier statement that no photograph existed was wrong.
+- **54 → 59 pieces, 11 → 12 maisons** (Simon Brette is new), 1937 to 2026: the blue ceramic Royal Oak 26579CS (restored from waiting), the Rolex Centregraph 3346 of 1937
+  (now the oldest piece), the Day-Date 36 Puzzle, the F.P. Journe Centigraphe in platinum with a pink-gold dial, and the Simon Brette Chronomètre Artisans.
+- Each was matched on his wrist. Two captions were wrong and are recorded as such in `identityNote`.
+- The time machine now starts in the 1930s.
+- **Still waiting**: six records. The FFC was looked at again and cannot be read.
 
 ## 25 December 2026 — what was not needed is gone
 The owner: "if it's not necessary, remove it. If it's necessary, leave it. And finish."
@@ -26,7 +34,7 @@ The owner: go above and beyond; study what amazes a visitor and what His Highnes
 The owner: "Imagine you were the one who gonna present this to the sheikh. Will you give it to him like this?" The answer was no: it was a page
 to scroll. The Exhibition is now a room to be received in.
 - **The hall** (`/exhibition/`): carved doors open on «تفضّلوا»; his official portrait faces the guest from the far wall; above it, under a painted dome of
-  gold stars, hangs the working Royal Oak tourbillon on Ajman's time, some two and a half metres across; four galleries hold all 54 pieces, each in its own
+  gold stars, hangs the working Royal Oak tourbillon on Ajman's time, some two and a half metres across; four galleries hold all 59 pieces, each in its own
   arch. The tour leads by itself, piece after piece, and starts again at the end; every piece opens its folio. Hand, wheel, pinch, keys and a list of galleries.
 - **How it is made**: the architecture was modelled for this museum and its light calculated in advance (Blender's Cycles), so a phone only has to show it.
   The architecture is imagined; it depicts no real building, and the emblem of Ajman is not used.

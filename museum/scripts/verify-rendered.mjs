@@ -188,7 +188,7 @@ try {
     // the hall: entered on a phone and on a desk, in both languages
     if([390,1440].includes(width)){
      await page.locator('#hallEnter').evaluate(e=>e.click());await page.waitForFunction(()=>window.__hall?.inside||document.querySelector('.is-sorry'),null,{timeout:90000});
-     assert.equal(await page.evaluate(()=>window.__hall.list.filter(s=>s.kind==='piece').length),54,'every piece hangs in the hall');
+     assert.equal(await page.evaluate(()=>window.__hall.list.filter(s=>s.kind==='piece').length),59,'every piece hangs in the hall');
      await page.evaluate(()=>window.__hall.play(false));
      assert.deepEqual(await page.evaluate(()=>window.__hall.list.map((_,i,l)=>[i,window.__hall.strays(i,(i+1)%l.length)]).filter(x=>x[1]<.3)),[],'the tour never walks through a wall or the dais');
      assert.deepEqual(await page.evaluate(()=>window.__hall.list.slice(0,3).map(s=>s.kind)),['watch','sky','portrait'],'the tour goes from the watch to the sky of his birth, and down to him');
