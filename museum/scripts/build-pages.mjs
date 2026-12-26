@@ -188,7 +188,6 @@ const lightSection = pick => `<section class="light on-night" id="light" aria-la
 ${pick.length === 3
   ? [b('p', 'ساعات سموّه', 'His timepieces', 'class="label"'),
      b('h2', 'ما اختاره ليبقى.', 'What he chose to keep.', 'class="title" id="lightTitle"'),
-     b('p', 'الوقتُ سِرٌّ ما يُقاسُ بعقربٍ<br>لكنّه في كفِّ عمّارٍ يُصان', 'Time is a secret no hand can measure;<br>in Ammar’s keeping, it is held in trust.', 'class="verse-line"'),
      b('p', 'أربعٌ وخمسون ساعة من إبداعات إحدى عشرة داراً. وهذه ثلاثٌ منها عن قُرب، كما صوّرتها دورُها.', 'Fifty-four timepieces from eleven maisons. Here are three of them up close, as their makers photographed them.', 'class="body-2" style="margin-inline:auto"')].join('\n')
   : [b('p', 'في الضوء', 'In the light', 'class="label"'),
      b('h2', 'كلّما اقتربت، رأيت أكثر.', 'The closer you look, the more you see.', 'class="title" id="lightTitle"'),
@@ -548,9 +547,9 @@ ${b('p', 'السيرة والإرث', 'Life and heritage', 'class="label"')}
 ${b('h2', 'مكانٌ، وسيرة، وشغفٌ يدوم.', 'A place. A life. A lasting interest.', 'class="title" id="royalChaptersTitle"')}
 </div>
 <div class="records">
-<article><span class="index" aria-hidden="true">01</span>${b('h3', 'التعلّم والخدمة', 'Learning and service')}${b('p', 'من مدارس عجمان إلى الدفعة الأولى من كلية الشرطة، وفيها نال المركز الأول في الرماية وفي الفروسية، ثم التدريب المتخصص في المملكة المتحدة؛ محطاتٌ تسبق مسيرة سموّه في الخدمة العامة.', 'Schools in Ajman, the inaugural Police College cohort, where he came first in both shooting and equestrianism, then specialist training in the United Kingdom: an education preceding a life of public service.')}</article>
-<article><span class="index" aria-hidden="true">02</span>${b('h3', 'إرثٌ حيّ', 'A living heritage')}${b('p', 'تُوثّق السيرة الرسمية اهتمام سموّه بالفروسية والصقارة؛ حضورٌ للتراث الإماراتي في الممارسة، إلى جانب اهتمامه بالرياضة المعاصرة.', 'The official biography records his interest in horsemanship and falconry: Emirati heritage in practice, alongside contemporary sport.')}</article>
-<article><span class="index" aria-hidden="true">03</span>${b('h3', 'عينٌ تعرف الإتقان', 'An eye for craft')}${b('p', 'وتسجّل السيرة ذاتها اهتمامه بالساعات وبدقّة إتقانها. ومن هنا تمضي الزيارة إلى الموانئ والعيارات، وإلى اللمسات الأخيرة التي تمنح كلّ ساعةٍ هويّتها. ذائقةٌ يعرفها أهل الخبرة ويقدّرونها.', 'The same biography records an interest in horology and craftsmanship. From here the visit continues through dials, movements and the details that give each timepiece its identity. A discernment that connoisseurs of the craft recognise.')}</article>
+<article>${b('span', '١', '01', 'class="index" aria-hidden="true"')}${b('h3', 'التعلّم والخدمة', 'Learning and service')}${b('p', 'من مدارس عجمان إلى الدفعة الأولى من كلية الشرطة، وفيها نال المركز الأول في الرماية وفي الفروسية، ثم التدريب المتخصص في المملكة المتحدة؛ محطاتٌ تسبق مسيرة سموّه في الخدمة العامة.', 'Schools in Ajman, the inaugural Police College cohort, where he came first in both shooting and equestrianism, then specialist training in the United Kingdom: an education preceding a life of public service.')}</article>
+<article>${b('span', '٢', '02', 'class="index" aria-hidden="true"')}${b('h3', 'إرثٌ حيّ', 'A living heritage')}${b('p', 'تُوثّق السيرة الرسمية اهتمام سموّه بالفروسية والصقارة؛ حضورٌ للتراث الإماراتي في الممارسة، إلى جانب اهتمامه بالرياضة المعاصرة.', 'The official biography records his interest in horsemanship and falconry: Emirati heritage in practice, alongside contemporary sport.')}</article>
+<article>${b('span', '٣', '03', 'class="index" aria-hidden="true"')}${b('h3', 'عينٌ تعرف الإتقان', 'An eye for craft')}${b('p', 'وتسجّل السيرة ذاتها اهتمامه بالساعات وبدقّة إتقانها. ومن هنا تمضي الزيارة إلى الموانئ والعيارات، وإلى اللمسات الأخيرة التي تمنح كلّ ساعةٍ هويّتها. ذائقةٌ يعرفها أهل الخبرة ويقدّرونها.', 'The same biography records an interest in horology and craftsmanship. From here the visit continues through dials, movements and the details that give each timepiece its identity. A discernment that connoisseurs of the craft recognise.')}</article>
 </div>
 </section>
 <section class="section white" aria-labelledby="milestonesTitle">
@@ -582,7 +581,7 @@ const lexicon = [
 ];
 const lexiconSection = `<section class="section" id="lexicon" aria-labelledby="lexTitle">
 <div class="inner center">
-${b('p', '٠٤ · معجم الساعات', '04 · A watch lexicon', 'class="label"')}
+${b('p', 'معجم الساعات', 'A watch lexicon', 'class="label"')}
 ${b('h2', 'كلماتٌ مرّت بالعربية.', 'Words that came through Arabic.', 'class="title" id="lexTitle"')}
 ${b('p', 'بعض ما يُقال اليوم عن الساعات والسماء وصل إلى أوروبا على لسانٍ عربي.', 'Some of the words used today for watches and for the sky reached Europe on an Arabic tongue.', 'class="body-2" style="margin-inline:auto"')}
 </div>
@@ -793,14 +792,14 @@ ${timeMachineSVG}
 </section>
 ${journeySection}
 <nav class="chapters" aria-label="فصول الساعات الراقية" data-label-ar="فصول الساعات الراقية" data-label-en="Watchmaking chapters">
-<a href="#anatomy">${b('span', '٠١', '01', 'aria-hidden="true"')}${b('b', 'أجزاء الساعة', 'The parts')}</a>
-<a href="#complications">${b('span', '٠٢', '02', 'aria-hidden="true"')}${b('b', 'التعقيدات', 'Complications')}</a>
-<a href="#technical-record">${b('span', '٠٣', '03', 'aria-hidden="true"')}${b('b', 'السجل التقني', 'The technical record')}</a>
-<a href="#lexicon">${b('span', '٠٤', '04', 'aria-hidden="true"')}${b('b', 'معجم الساعات', 'The lexicon')}</a>
+<a href="#anatomy">${b('span', '١', '01', 'aria-hidden="true"')}${b('b', 'أجزاء الساعة', 'The parts')}</a>
+<a href="#complications">${b('span', '٢', '02', 'aria-hidden="true"')}${b('b', 'التعقيدات', 'Complications')}</a>
+<a href="#technical-record">${b('span', '٣', '03', 'aria-hidden="true"')}${b('b', 'السجل التقني', 'The technical record')}</a>
+<a href="#lexicon">${b('span', '٤', '04', 'aria-hidden="true"')}${b('b', 'معجم الساعات', 'The lexicon')}</a>
 </nav>
 <section class="section" id="anatomy" aria-labelledby="anatomyTitle">
 <div class="inner center">
-${b('p', '٠١ · أجزاء الساعة', '01 · The parts of a watch', 'class="label"')}
+${b('p', 'أجزاء الساعة', 'The parts of a watch', 'class="label"')}
 ${b('h2', 'الساعة، جزءاً جزءاً.', 'A watch, part by part.', 'class="title" id="anatomyTitle"')}
 ${b('p', 'تجمع هذه الساعة أربعة تعقيدات في علبةٍ واحدة: التوربيون، ومُكرِّر الدقائق، وأطوار القمر، والكرونوغراف. وأسماء أجزائها مكتوبةٌ عليها.', 'This is as complicated as a watch becomes: a tourbillon, a minute repeater, a moon phase and a chronograph. The names of its parts are written on it.', 'class="body-2" style="margin-inline:auto"')}
 </div>
@@ -833,7 +832,7 @@ ${anatomy.map(([ar, en, pAr, pEn, part], i) => `<article><button type="button" c
 </section>
 <section class="section night" id="complications" aria-labelledby="complicationsTitle">
 <div class="inner center">
-${b('p', '٠٢ · التعقيدات والآليات', '02 · Complications & mechanisms', 'class="label"')}
+${b('p', 'التعقيدات والآليات', 'Complications & mechanisms', 'class="label"')}
 ${b('h2', 'حين تعرف الساعة أكثر من الوقت.', 'When a watch knows more than the time.', 'class="title" id="complicationsTitle"')}
 ${b('p', 'في عالم الساعات الراقية، «التعقيد» هو كلّ وظيفةٍ تتجاوز عرض الوقت: قياس زمن سباق، أو حفظ أيام الشهر، أو دقّ الساعة في الظلام. ومعها هنا التوربيون، وهو آليةٌ تخدم الدقّة.', 'In Haute Horlogerie, a “complication” is anything a watch does beyond showing the time: it times a race, knows the length of the month, or tells you the hour in the dark. The tourbillon is here too, as a mechanism that serves precision.', 'class="body-2" style="margin-inline:auto"')}
 </div>
@@ -856,7 +855,7 @@ ${b('p', 'صبمارينر اسم ساعةٍ من رولكس أُعدّت للغ
 </section>
 <section class="section" id="technical-record" aria-labelledby="recordTitle">
 <div class="inner center">
-${b('p', '٠٣ · قراءة السجل التقني', '03 · Reading the technical record', 'class="label"')}
+${b('p', 'قراءة السجل التقني', 'Reading the technical record', 'class="label"')}
 ${b('h2', 'ماذا تعني هذه الكلمات؟', 'What do these words mean?', 'class="title" id="recordTitle"')}
 </div>
 <dl class="record-guide">
@@ -876,7 +875,7 @@ ${lightSection([1, 2, 5, 7])}
 ${procession}
 <section class="section night" aria-labelledby="closingTitle">
 <div class="split">
-<figure><img src="/images/sheikh-examining-watches.webp" alt="صاحب السمو يتأمّل كتاب ساعات" data-alt-ar="صاحب السمو يتأمّل كتاب ساعات" data-alt-en="His Highness studying a book of timepieces" width="1179" height="1607" loading="lazy"></figure>
+<figure><img src="/images/sheikh-examining-watches.webp" alt="صاحب السمو يتأمّل كتاب ساعات" data-alt-ar="صاحب السمو يتأمّل كتاب ساعات" data-alt-en="His Highness studying a book of timepieces" width="1179" height="1438" loading="lazy"></figure>
 <div class="words">
 ${b('p', 'صاحب السمو', 'His Highness', 'class="label"')}
 ${b('h2', 'الآن، انظر إليها من جديد.', 'Now look at them again.', 'class="title" id="closingTitle"')}

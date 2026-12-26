@@ -1300,8 +1300,6 @@ body:is([data-page=home],[data-page=collection]) .colophon :is(p,.sub){color:var
 .his-wide img{object-position:58% 42%}
 .his-wide figcaption{padding:1rem var(--gutter) 0;color:var(--moon-2);font-size:.95rem;line-height:1.7}
 .his-wide .link{color:var(--moon);margin-inline-start:.4rem;min-height:44px}
-.verse-line{margin:0 auto 1.6rem;max-width:30ch;color:var(--moon-2);font:400 clamp(1.2rem,1.8vw,1.5rem)/1.9 'Amiri',serif;text-align:center}
-:root[lang=en] .verse-line{font:italic 400 1.2rem/1.7 var(--serif)}
 
 /* ————— the collection opens on a watch that is running ————— */
 .living{position:relative;background:var(--night);color:var(--moon)}
@@ -1420,4 +1418,3 @@ body:is([data-page=home],[data-page=collection]) .colophon :is(p,.sub){color:var
 :root[lang=ar] .v-title{line-height:1.35;margin-top:.55rem}
 :root[lang=ar] .proc-cap{direction:rtl}
 :root[lang=ar] :is(.sheet-copy .ref,.specs dd[dir=ltr],.v-specs-list dd[dir=ltr]){text-align:right}
-:root[lang=en] .verse-line{max-width:40ch}
