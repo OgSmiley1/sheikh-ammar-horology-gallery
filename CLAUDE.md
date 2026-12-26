@@ -59,16 +59,16 @@ house's provenance essay crossed with an Islamic manuscript.
 
 ## 3. THE NUMBERS (authoritative — from `museum/dist/watches.json`)
 
-- **46** timepieces
-- **9** maisons: Patek Philippe (12), Rolex (12), Audemars Piguet (6), F.P. Journe (6),
+- **48** timepieces
+- **11** maisons: Patek Philippe (12), Rolex (12), Audemars Piguet (6), F.P. Journe (6),
   Richard Mille (5), Artisans de Genève (2), H. Moser & Cie (1), Lederer (1),
-  Xhevdet Rexhepi (1)
+  Xhevdet Rexhepi (1), Simon Brette (1), Rémy Cools (1)
 - **1954 – 2025**; 3 pieces undated
-- **39** photographs of His Highness with the piece · **7** portrait pairings
+- **41** photographs of His Highness with the piece · **7** portrait pairings
 
 > **There is no Tudor in this collection.** The post naming one shows a different man.
 > Earlier drafts of this file claimed 33 pieces and 9 maisons including Tudor — a different,
-> wrong 9. The current 9th maison is Xhevdet Rexhepi (added 7 Dec 2026), not Tudor.
+> wrong 9. Xhevdet Rexhepi was added 7 Dec 2026; Simon Brette and Rémy Cools on 26 Dec 2026. No Tudor.
 
 > **Valuations are not published on the site.** Do not add price figures to any page.
 
@@ -142,14 +142,15 @@ runs 160 checks in a real browser across both languages, 8 viewports and both mo
 - [ ] The `…-6264-green-strap` and `…-6241-john-player-special` images look like one watch;
       both carry `identityReview`. Needs his word, or an expert's.
 - [ ] A clean maker image for the Patek 5278 "Horse" (the current one came from a spotter post).
+- [ ] Name the watches in the 26 Dec photographs held back (7, 8, 12, 15 — see `museum/docs/PHOTO_AUDIT.md` §6), and confirm the Simon Brette edition (zirconium subscription vs titanium).
 - [ ] **Whether any evidenced-but-unlisted piece joins the ledger.** Each would need its own
       folio, a royal image and a provenance trail; some would add a maison, which the counts
       in §3 and the language gate would have to follow:
       the Patek **5531G** World Time Minute Repeater, the **5610/1A**, and a black
       split-seconds chronograph (all three from Oct 2026 spotter posts);
-      and from the Sept 2026 set — **Breitling** Avenger Blackbird (a 9th maison),
+      and from the Sept 2026 set — **Breitling** Avenger Blackbird (a new maison),
       Rolex **Day-Date "Puzzle"**, Patek ref. **1463 "Tasti Tondi"**,
-      and a **Cartier** Tank, salmon dial, plus a second steel Tank (a 10th maison).
+      and a **Cartier** Tank, salmon dial, plus a second steel Tank (another new maison).
       `patron.jpg`'s own caption also named a **Cartier Crash** the ledger has never held.
       Treat every one as a lead, not a provenance (§8).
 - [ ] `docs/assets/emblem.png` — an authentic official Ajman emblem. Never generate one.

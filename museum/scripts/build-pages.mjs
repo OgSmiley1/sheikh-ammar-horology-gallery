@@ -257,7 +257,7 @@ ${b('p', 'ولي عهد عجمان ورئيس المجلس التنفيذي. ت�
 
 <section class="section stone center" aria-labelledby="maisonsTitle">
 ${b('p', 'الدور', 'The Maisons', 'class="label"')}
-${b('h2', 'تسع دور، وسبعة عقود من صناعة الساعات.', 'Nine maisons. Seven decades of watchmaking.', 'class="title" id="maisonsTitle"')}
+${b('h2', 'إحدى عشرة داراً، وسبعة عقود من صناعة الساعات.', 'Eleven maisons. Seven decades of watchmaking.', 'class="title" id="maisonsTitle"')}
 <ul class="maisons-strip" id="maisons"></ul>
 <p style="margin-top:2.5rem"><a class="link" href="/watchmaking/">${b('span', 'اكتشف فن صناعة الساعات', 'Discover the art of watchmaking')}${arrow}</a></p>
 </section>`
@@ -286,7 +286,7 @@ const STORY = [
 const collection = shell({
   page: 'collection', route: '/collection/',
   titleAr: 'المجموعة | الشيخ عمّار بن حميد النعيمي', titleEn: 'The Collection | Sheikh Ammar bin Humaid Al Nuaimi',
-  descAr: 'ستٌّ وأربعون قطعة من تسع دور، تُعرض كلٌّ منها إلى جانب صاحب السمو الشيخ عمّار بن حميد النعيمي.',
+  descAr: 'ثمانٍ وأربعون قطعة من إحدى عشرة داراً، تُعرض كلٌّ منها إلى جانب صاحب السمو الشيخ عمّار بن حميد النعيمي.',
   main: `<section class="reel">
 <div class="reel-frames" id="reelFrames"></div>
 <p class="reel-caption" id="reelCaption"></p>
@@ -295,7 +295,7 @@ const collection = shell({
 ${b('p', 'المجموعة', 'The Collection', 'class="label"')}
 ${b('h1', 'للنفائس تفاصيلها.', 'Distinction is in the details.', 'class="display" id="collectionTitle"')}
 <span class="rule" aria-hidden="true"></span>
-${b('p', 'ستٌّ وأربعون قطعة من تسع دور، امتدّت عبر سبعة عقود — كلٌّ منها إلى جانب صاحب السمو، وكلٌّ منها حكايةٌ يعرفها هواة الصنعة.', 'Forty-six timepieces from nine maisons, spanning seven decades — each shown with His Highness, each a story the connoisseurs of the craft already know.', 'class="lede"')}
+${b('p', 'ثمانٍ وأربعون قطعة من إحدى عشرة داراً، امتدّت عبر سبعة عقود — كلٌّ منها إلى جانب صاحب السمو، وكلٌّ منها حكايةٌ يعرفها هواة الصنعة.', 'Forty-eight timepieces from eleven maisons, spanning seven decades — each shown with His Highness, each a story the connoisseurs of the craft already know.', 'class="lede"')}
 </section>
 <section class="films on-night" id="films" aria-labelledby="filmsTitle">
 <div class="inner center">

@@ -27,7 +27,7 @@
     "framework": "static-html-css-js-data",
     "publicHost": "railway",
     "referenceLegacyRoot": "docs",
-    "recordCount": 46,
+    "recordCount": 48,
     "productionEntry": "/",
     "routes": [
       "/",
@@ -42,7 +42,7 @@
       "complicationCount": 9,
       "ownerSuppliedImage": "/images/sheikh/watchmaking-event.webp"
     },
-    "maisonCount": 9
+    "maisonCount": 11
   },
   "railway": {
     "projectName": "Sheikh Ammar Horology Museum",

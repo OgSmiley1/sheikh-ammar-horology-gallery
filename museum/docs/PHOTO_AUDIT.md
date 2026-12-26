@@ -70,3 +70,22 @@ upgrade the piece from a pairing to a wrist image.
   show the *same watch* remains open (`identityReview` on both). Needs his word or an expert's.
 - **Greubel Forsey, Rolex Day-Date "Puzzle", Cartier, Breitling:** none is in the ledger, so there
   is no photograph of them on the site to fix. They remain leads (CLAUDE.md §7), not provenance.
+
+## 6. 26 December 2026 — the owner's set of nine photographs
+
+Each was compared by perceptual hash against every image in the repository, then read by eye.
+
+| # | What it shows | Decision |
+|---|---|---|
+| 7 | His Highness in a white kandura, a white-dial watch on a green strap | **Held** — the watch is too small to name. Needs the owner's word. |
+| 8 | His Highness with a phone, a dark watch | **Held** — too small to name. |
+| 9 | The Andrea Pirlo Submariner post | Already in the ledger (same photograph, dHash distance 2). No change. |
+| 10 | His Highness at his desk + the **Simon Brette Chronomètre Artisans** maker image pasted on | **Added** (id 190004). "WO" mark cropped out. 410×487 source — low resolution; a better original is wanted. |
+| 11 | His Highness + the **Rémy Cools Tourbillon Atelier** maker render | **Added** (id 190005). "WO" mark on the seam cropped out. 447×447 source — low resolution. |
+| 12 | A "Time Keeper KW" post, black square-cased watch | **Held** — the banned publisher mark, and this publisher's earlier attribution (RM 27-03) proved wrong. Watch unidentified. |
+| 13 | A ten-panel collage of pieces already in the ledger | No upgrade: each panel is ~110 px, smaller than the current images. |
+| 14 | The Rolex 6100 dragon | Already in the ledger; 447 px is smaller than the current 1262×835 source. No change. |
+| 15 | A formal seated portrait, a watch with two sub-dials (possibly the F.P. Journe Résonance) | **Held** — too small to confirm. Needs the owner's word. |
+
+The Simon Brette edition (zirconium subscription edition of 12, versus the later titanium series)
+is inferred from the dial and carries `identityReview` until the owner confirms it.

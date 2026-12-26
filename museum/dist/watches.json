@@ -3725,6 +3725,203 @@
         "webp": "/assets/royal/v/xhevdet-rexhepi-minute-inerte-400.webp 400w, /assets/royal/v/xhevdet-rexhepi-minute-inerte-600.webp 600w, /assets/royal/xhevdet-rexhepi-minute-inerte.webp 800w",
         "avif": "/assets/royal/v/xhevdet-rexhepi-minute-inerte-400.avif 400w, /assets/royal/v/xhevdet-rexhepi-minute-inerte-600.avif 600w, /assets/royal/v/xhevdet-rexhepi-minute-inerte-800.avif 800w"
       }
+    },
+    {
+      "id": 190004,
+      "brand": "Simon Brette",
+      "slug": "simon-brette-chronometre-artisans",
+      "nameEn": "Chronomètre Artisans — Subscription Edition",
+      "nameAr": "«كرونومتر أرتيزان» — إصدار الاكتتاب",
+      "referenceNumber": "Chronomètre Artisans",
+      "referenceEn": "Zirconium · engraved red-gold dial",
+      "referenceAr": "زركونيوم · ميناء من الذهب الأحمر المنقوش",
+      "editorialEn": "The first watch under Simon Brette's own name, offered by subscription: twelve pieces, each paid for before it was made. A zirconium case of 39 mm; a dial of solid red gold, hand-engraved into a mosaic of small scales by the artisan Yasmina Anti; and behind it the SBCA calibre — twin barrels and a slow 2.5 Hz balance, finished by hand. Seen on the wrist of His Highness.",
+      "editorialAr": "أولى ساعات سيمون بريت باسمه، طرحها بالاكتتاب: اثنتا عشرة قطعة، دُفع ثمن كلٍّ منها قبل أن تُصنع. علبةٌ من الزركونيوم قطرها ٣٩ مم، وميناءٌ من الذهب الأحمر الخالص نقشته بيدها الحِرَفية ياسمينة آنتي فسيفساءَ من حراشف دقيقة، ومن خلفه عيارُ الدار الخاص ببرميلين وعجلة اتزانٍ وئيدة الإيقاع، مشطّبٌ باليد. رُصدت على معصم سموّه.",
+      "materialEn": "Zirconium",
+      "materialAr": "زركونيوم",
+      "caseSizeEn": "39 mm × 10.5 mm",
+      "caseSizeAr": "٣٩ مم × ١٠٫٥ مم",
+      "movementEn": "Calibre SBCA, manual winding, twin barrels, 18,000 vph (2.5 Hz), 24 jewels",
+      "movementAr": "العيار SBCA، حركة يدوية التعبئة ببرميلين، بتردد ١٨٬٠٠٠ ذبذبة في الساعة، و٢٤ حجراً",
+      "powerReserveEn": "72 hours",
+      "powerReserveAr": "٧٢ ساعة",
+      "complicationsEn": "Time only — hours, minutes and seconds; chronometer-grade regulation",
+      "complicationsAr": "الوقت وحده — الساعات والدقائق والثواني، بضبطٍ بدقّة الكرونومتر",
+      "yearReleased": 2023,
+      "displayOrder": 47,
+      "displayImage": "/assets/plates/simon-brette-chronometre-artisans.webp",
+      "mediaNoteEn": "Owner-supplied photograph from a watch-spotter post (26 Dec 2026); the maker's image pasted into the post is shown beside him, and the publisher's mark is cropped out",
+      "mediaNoteAr": "صورة قدّمها المالك من منشور لرصد الساعات (٢٦ ديسمبر ٢٠٢٦)، تُعرض إلى جانبه صورة الدار الملصقة في المنشور، مع استبعاد علامة الناشر.",
+      "sourceUrls": [
+        "https://gphg.org/en/watches/chronometre-artisans",
+        "https://www.phillips.com/article/128243632/simon-brette-watch-2023-geneva",
+        "https://monochrome-watches.com/simon-brette-chronometre-artisans-subscription-edition-new-independent-watchmaker-hands-on-review-price",
+        "https://hypebeast.com/2023/4/simon-brette-chronometre-artisans-limited-edition-release-info"
+      ],
+      "identityNote": "Identified 26 Dec 2026 from the maker's image in the spotter post: round case on a green strap, an engraved red-gold dial in a scale mosaic, the Simon Brette signature on the chapter ring — the Chronomètre Artisans, cross-checked against the GPHG entry, Phillips and Monochrome. The first series was 12 pieces by subscription in zirconium (2023); a later series in titanium followed. The case metal cannot be read from the photograph, so the subscription edition is inferred from the dial and the spotter's caption, not confirmed. The watch is small in the frame of His Highness; the identification rests on the maker's image the post pairs with him.",
+      "identityReview": "Edition inferred (zirconium subscription vs later titanium series) — confirm with the owner.",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "royalImage": "/assets/royal/simon-brette-chronometre-artisans.webp",
+      "royalPairing": "photograph",
+      "imageClass": "wrist",
+      "wornClaim": true,
+      "provenance": [
+        {
+          "type": "owner_archive",
+          "subject": "photograph",
+          "source": "source-media/simon-brette-chronometre-artisans-sheikh-ammar.jpg (supplied in session, 26 Dec 2026; the publisher's \"WO\" mark cropped out of the published image; the maker's image pasted over the left of the post is shown as the watch panel)",
+          "url": null,
+          "date": "2026-12-26",
+          "permission": "gathered by the owner from public social media; owner-confirmed 26 Dec 2026",
+          "status": "owner-confirmed"
+        },
+        {
+          "type": "sighting_report",
+          "subject": "identity",
+          "source": "watch-spotter post, supplied by the owner: His Highness at his desk, with the Simon Brette Chronomètre Artisans image set beside him",
+          "url": null,
+          "date": "2026-12-26",
+          "permission": "spotter post; treated as a lead, verified against the maker's coverage before entry (see identityNote)",
+          "status": "cited-no-url"
+        },
+        {
+          "type": "manufacturer",
+          "subject": "identity",
+          "source": "GPHG (Grand Prix d'Horlogerie de Genève) entry for the Chronomètre Artisans",
+          "url": "https://gphg.org/en/watches/chronometre-artisans",
+          "date": null,
+          "permission": "public editorial reference",
+          "status": "url-cited"
+        },
+        {
+          "type": "manufacturer",
+          "subject": "identity",
+          "source": "Phillips: Simon Brette, Geneva 2023",
+          "url": "https://www.phillips.com/article/128243632/simon-brette-watch-2023-geneva",
+          "date": null,
+          "permission": "public editorial reference",
+          "status": "url-cited"
+        },
+        {
+          "type": "manufacturer",
+          "subject": "identity",
+          "source": "Monochrome Watches: Chronomètre Artisans Subscription Edition, hands-on",
+          "url": "https://monochrome-watches.com/simon-brette-chronometre-artisans-subscription-edition-new-independent-watchmaker-hands-on-review-price",
+          "date": null,
+          "permission": "public editorial reference",
+          "status": "url-cited"
+        }
+      ],
+      "royalSrcset": {
+        "webp": "/assets/royal/v/simon-brette-chronometre-artisans-400.webp 400w, /assets/royal/v/simon-brette-chronometre-artisans-600.webp 600w, /assets/royal/simon-brette-chronometre-artisans.webp 800w",
+        "avif": "/assets/royal/v/simon-brette-chronometre-artisans-400.avif 400w, /assets/royal/v/simon-brette-chronometre-artisans-600.avif 600w, /assets/royal/v/simon-brette-chronometre-artisans-800.avif 800w"
+      }
+    },
+    {
+      "id": 190005,
+      "brand": "Rémy Cools",
+      "slug": "remy-cools-tourbillon-atelier",
+      "nameEn": "Tourbillon Atelier",
+      "nameAr": "«توربيون أتولييه»",
+      "referenceNumber": "Tourbillon Atelier",
+      "referenceEn": "Platinum · rose-gold dial",
+      "referenceAr": "بلاتين · ميناء من الذهب الوردي",
+      "editorialEn": "Rémy Cools, an independent French watchmaker, makes a dozen of these a year, thirty-six in all. A platinum case of 39 mm; a rose-gold dial, finely grained, with the hours and minutes set high at twelve; and below them an oversized one-minute tourbillon of 15.5 mm, given the whole lower half of the dial. Two hundred and thirty-five components, each finished by hand. Seen on the wrist of His Highness.",
+      "editorialAr": "ريمي كولز صانع ساعاتٍ فرنسي مستقل، يصنع منها اثنتي عشرة قطعة في العام، وستاً وثلاثين في مجملها. علبةٌ من البلاتين قطرها ٣٩ مم، وميناءٌ من الذهب الوردي بحبيباتٍ ناعمة، تعلوه الساعات والدقائق عند الثانية عشرة، ومن تحتها توربيونٌ بدورة دقيقةٍ واحدة قطرُ قفصه ١٥٫٥ مم، أُفرد له النصف الأسفل من الميناء كلّه. مئتان وخمس وثلاثون قطعة، شُطّبت كلٌّ منها باليد. رُصدت على معصم سموّه.",
+      "materialEn": "Platinum",
+      "materialAr": "بلاتين",
+      "caseSizeEn": "39 mm × 12 mm (including the domed sapphire)",
+      "caseSizeAr": "٣٩ مم × ١٢ مم (مع زجاج الياقوت (السافير) المقبّب)",
+      "movementEn": "Manual-winding calibre of 235 hand-finished components, 33 mm, one-minute tourbillon",
+      "movementAr": "حركة يدوية التعبئة من ٢٣٥ قطعة مشطّبة باليد، قطرها ٣٣ مم، بتوربيون يُتمّ دورته في دقيقة",
+      "powerReserveEn": "48 hours",
+      "powerReserveAr": "٤٨ ساعة",
+      "complicationsEn": "One-minute tourbillon (15.5 mm cage); off-centre hours and minutes",
+      "complicationsAr": "توربيون بدورة دقيقة واحدة (قفص بقطر ١٥٫٥ مم)، وساعات ودقائق خارج المركز",
+      "yearReleased": 2023,
+      "displayOrder": 48,
+      "displayImage": "/assets/plates/remy-cools-tourbillon-atelier.webp",
+      "mediaNoteEn": "Owner-supplied photograph from a watch-spotter post (26 Dec 2026), paired in the post with the maker's image; the publisher's mark on the seam is cropped out",
+      "mediaNoteAr": "صورة قدّمها المالك من منشور لرصد الساعات (٢٦ ديسمبر ٢٠٢٦)، مقرونةً فيه بصورة الدار، مع استبعاد علامة الناشر عند خط الفصل.",
+      "sourceUrls": [
+        "https://www.dubaiwatchweek.com/2023/brands/remy-cools",
+        "https://monochrome-watches.com/independent-watchmaker-remy-cools-tourbillon-atelier-hands-on-review-specs-price",
+        "https://www.watchonista.com/watches/remy-cools-tourbillon-atelier/",
+        "https://revolutionwatch.com/remy-cools-tourbillon-atelier-review"
+      ],
+      "identityNote": "Identified 26 Dec 2026 from the maker's image in the spotter post, which reads RÉMY COOLS on the dial: rose-gold dial, off-centre hours and minutes at twelve, an oversized tourbillon at six, polished case on a black strap — the Tourbillon Atelier (late 2023, 36 pieces in platinum, 12 a year), cross-checked against Dubai Watch Week, Monochrome, Watchonista and Revolution. Not the earlier Tourbillon Souscription (2020, steel, silver dial, 9 pieces). The movement's frequency is not published, so none is given.",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "royalImage": "/assets/royal/remy-cools-tourbillon-atelier.webp",
+      "royalPairing": "photograph",
+      "imageClass": "wrist",
+      "wornClaim": true,
+      "provenance": [
+        {
+          "type": "owner_archive",
+          "subject": "photograph",
+          "source": "source-media/remy-cools-tourbillon-atelier-sheikh-ammar.jpg (supplied in session, 26 Dec 2026; the publisher's \"WO\" mark cropped out of the published image)",
+          "url": null,
+          "date": "2026-12-26",
+          "permission": "gathered by the owner from public social media; owner-confirmed 26 Dec 2026",
+          "status": "owner-confirmed"
+        },
+        {
+          "type": "sighting_report",
+          "subject": "identity",
+          "source": "watch-spotter post, supplied by the owner: His Highness with the piece on his wrist, paired with the Rémy Cools Tourbillon Atelier maker image",
+          "url": null,
+          "date": "2026-12-26",
+          "permission": "spotter post; treated as a lead, verified against the maker's coverage before entry (see identityNote)",
+          "status": "cited-no-url"
+        },
+        {
+          "type": "manufacturer",
+          "subject": "identity",
+          "source": "Dubai Watch Week 2023: Rémy Cools",
+          "url": "https://www.dubaiwatchweek.com/2023/brands/remy-cools",
+          "date": null,
+          "permission": "public editorial reference",
+          "status": "url-cited"
+        },
+        {
+          "type": "manufacturer",
+          "subject": "identity",
+          "source": "Monochrome Watches: Rémy Cools Tourbillon Atelier, hands-on",
+          "url": "https://monochrome-watches.com/independent-watchmaker-remy-cools-tourbillon-atelier-hands-on-review-specs-price",
+          "date": null,
+          "permission": "public editorial reference",
+          "status": "url-cited"
+        },
+        {
+          "type": "manufacturer",
+          "subject": "identity",
+          "source": "Watchonista: Rémy Cools Tourbillon Atelier",
+          "url": "https://www.watchonista.com/watches/remy-cools-tourbillon-atelier/",
+          "date": null,
+          "permission": "public editorial reference",
+          "status": "url-cited"
+        }
+      ],
+      "complicationEssayAr": [
+        {
+          "id": "tourbillon",
+          "title": "التوربيون",
+          "text": "التوربيون قفصٌ دوّار يحمل عجلة الاتزان ونظام الإفلات معاً، ويُتمّ دورته عادةً كل ستين ثانية. سجّله أبراهام-لوي بريغيه عام 1801 ليبدّد أثر الجاذبية الأرضية على دقّة عجلة الاتزان حين تسكن الساعة في وضعٍ واحد، إذ يوزّع انحرافات الأوضاع على الدورة كلها فتتعادل. ويُصاغ القفص من أجزاءٍ لا يتجاوز وزنها جزءاً من الغرام؛ ولذلك صار شاهداً على براعة الصانع قبل أن يكون أداةً للدقة."
+        }
+      ],
+      "complicationEssayEn": [
+        {
+          "id": "tourbillon",
+          "title": "The tourbillon",
+          "text": "The tourbillon is a rotating cage carrying the balance and escapement together, typically turning once a minute. Abraham-Louis Breguet patented it in 1801 to counter gravity’s effect on the balance when a watch rests in one position: by turning the whole regulating organ, positional errors average out over each rotation. The cage weighs a fraction of a gram — proof of the watchmaker’s hand as much as an instrument of precision."
+        }
+      ],
+      "royalSrcset": {
+        "webp": "/assets/royal/v/remy-cools-tourbillon-atelier-400.webp 400w, /assets/royal/v/remy-cools-tourbillon-atelier-600.webp 600w, /assets/royal/remy-cools-tourbillon-atelier.webp 800w",
+        "avif": "/assets/royal/v/remy-cools-tourbillon-atelier-400.avif 400w, /assets/royal/v/remy-cools-tourbillon-atelier-600.avif 600w, /assets/royal/v/remy-cools-tourbillon-atelier-800.avif 800w"
+      }
     }
   ]
 }

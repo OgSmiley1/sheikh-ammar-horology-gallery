@@ -83,10 +83,10 @@ for (const m of pages.matchAll(/data-ar="([^"]*)"/g)) {
 }
 
 // Counts.
-if (!Array.isArray(data.watches) || data.watches.length !== 46) fail('language gate: canonical collection count must be 46');
+if (!Array.isArray(data.watches) || data.watches.length !== 48) fail('language gate: canonical collection count must be 48');
 const maisons = new Set(data.watches.map(w => w.brand));
-if (maisons.size !== 9) fail(`language gate: canonical Maison count must be 9, found ${maisons.size}`);
-if (manifest && manifest.site.recordCount !== 46) fail('language gate: release manifest recordCount must be 46');
+if (maisons.size !== 11) fail(`language gate: canonical Maison count must be 11, found ${maisons.size}`);
+if (manifest && manifest.site.recordCount !== 48) fail('language gate: release manifest recordCount must be 48');
 if (!app.includes("replace(/\\bCaliber\\b/g, 'Calibre')")) fail('language gate: Caliber source values need runtime normalisation');
 
 const named = new Map(data.watches.map(w => [w.id, w]));
@@ -94,4 +94,4 @@ if (named.get(60028)?.nameEn !== 'Chronomètre à Résonance') fail('language ga
 if (named.get(90006)?.nameAr !== '«إف إف سي» — العيار 1300.3') fail('language gate: Arabic calibre terminology regressed');
 if (data.watches.some(w => w.brand === 'Artisans de Geneve')) fail('language gate: Artisans de Genève accent regressed');
 if (data.watches.some(w => /^\d{8}$/.test(String(w.yearReleased)))) fail('language gate: malformed year in ledger');
-console.log('Language gate passed: Arabic-first purity, English register, 46 timepieces, 9 Maisons.');
+console.log('Language gate passed: Arabic-first purity, English register, 48 timepieces, 11 Maisons.');

@@ -72,6 +72,9 @@ PHOTOGRAPHS = {
     # owner-supplied 26 Sept 2026. His Highness with the piece on his wrist | the maker's
     # render from the same post. Both boxes stop short of the price badge and publisher mark.
     'fp-journe-chronographe-monopoussoir-rattrapante-titanium': ('museum/source-media/fp-journe-chronographe-rattrapante-sheikh-ammar.jpg', ('split', (372, 160, 882, 1180), (0.5, 0.5), (60, 590, 366, 1015), 'contain')),
+    # Owner-supplied spotter posts, 26 Dec 2026: the publisher's 'WO' mark is cropped out of both.
+    'simon-brette-chronometre-artisans': ('museum/source-media/simon-brette-chronometre-artisans-sheikh-ammar.jpg', ('split', (180, 0, 410, 460), (0.5, 0.2), (10, 112, 200, 470), 'contain')),
+    'remy-cools-tourbillon-atelier': ('museum/source-media/remy-cools-tourbillon-atelier-sheikh-ammar.jpg', ('split', (0, 0, 218, 372), (0.4, 0.25), (240, 20, 447, 372), 'contain')),
 }
 
 # (source, pre-crop box as fractions or None, cover focus). Nine distinct framings of

@@ -1,6 +1,26 @@
 # Sheikh Ammar Horology Museum — Current Project State
 
-Updated: 17 December 2026
+Updated: 26 December 2026
+
+## 26 December 2026 — two new pieces from the owner's photographs (48 pieces, 11 maisons)
+
+The owner sent nine photographs. Two showed pieces the ledger did not hold, and both were
+verified against the makers' coverage before entry:
+
+- **Simon Brette — Chronomètre Artisans, Subscription Edition** (id 190004). Zirconium, 39 × 10.5 mm,
+  engraved red-gold dial by Yasmina Anti, calibre SBCA (manual, twin barrels, 2.5 Hz, 72 h).
+  The edition is inferred from the dial, so the record carries `identityReview`.
+- **Rémy Cools — Tourbillon Atelier** (id 190005). Platinum, 39 × 12 mm, rose-gold dial, one-minute
+  tourbillon of 15.5 mm, 235 hand-finished components, 48 h, 36 pieces (12 a year).
+
+Both are royal photographs ("WO" publisher mark cropped out), with 800 × 800 plates, full English and
+Arabic specs, provenance trails, the tourbillon essay on the Rémy Cools, and phone-sized variants.
+The counts move everywhere they are pinned: the gates, unit tests, release manifest, page copy
+(«ثمانٍ وأربعون قطعة من إحدى عشرة داراً» / "Forty-eight timepieces from eleven maisons") and CLAUDE.md.
+
+Held, and waiting for the owner to name the watch: photographs 7, 8 and 15 (the watch is too small
+to identify) and 12 (a "Time Keeper" post — a banned mark from a publisher already proved wrong once).
+Three others were already in the ledger at a higher resolution. Detail: `museum/docs/PHOTO_AUDIT.md` §6.
 
 ## 17 December 2026 — the five-mission brief (branch `feat/one-of-not-many`, `81b891d`…`34d7cf2`)
 
