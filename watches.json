@@ -4676,6 +4676,381 @@
         "webp": "/sheikh-ammar-horology-gallery/assets/royal/v/rolex-daytona-6241-champagne-paul-newman-400.webp 400w, /sheikh-ammar-horology-gallery/assets/royal/v/rolex-daytona-6241-champagne-paul-newman-600.webp 600w, /sheikh-ammar-horology-gallery/assets/royal/v/rolex-daytona-6241-champagne-paul-newman-800.webp 800w, /sheikh-ammar-horology-gallery/assets/royal/rolex-daytona-6241-champagne-paul-newman.webp 1200w",
         "avif": "/sheikh-ammar-horology-gallery/assets/royal/v/rolex-daytona-6241-champagne-paul-newman-400.avif 400w, /sheikh-ammar-horology-gallery/assets/royal/v/rolex-daytona-6241-champagne-paul-newman-600.avif 600w, /sheikh-ammar-horology-gallery/assets/royal/v/rolex-daytona-6241-champagne-paul-newman-800.avif 800w, /sheikh-ammar-horology-gallery/assets/royal/v/rolex-daytona-6241-champagne-paul-newman-1200.avif 1200w"
       }
+    },
+    {
+      "id": 60047,
+      "brand": "Audemars Piguet",
+      "slug": "audemars-piguet-royal-oak-perpetual-calendar-blue-ceramic-26579cs",
+      "nameEn": "Royal Oak Perpetual Calendar, Blue Ceramic",
+      "nameAr": "رويال أوك بالتقويم الدائم، سيراميك أزرق",
+      "referenceNumber": "26579CS",
+      "referenceEn": "26579CS · blue ceramic",
+      "referenceAr": "26579CS · سيراميك أزرق",
+      "editorialEn": "One blue runs through the case, the bracelet and the dial. It was the first Royal Oak perpetual calendar made wholly in blue ceramic, and it keeps the week, the leap year and the moon.",
+      "editorialAr": "زرقةٌ واحدة تجمع العلبة والسوار والميناء. وهي أولى ساعات رويال أوك بالتقويم الدائم التي جاءت كلّها من السيراميك الأزرق، تحفظ الأسبوع والسنة الكبيسة ووجه القمر.",
+      "materialEn": "Blue ceramic",
+      "materialAr": "سيراميك أزرق",
+      "caseSizeEn": "41 mm × 9.5 mm",
+      "caseSizeAr": "٤١ مم × ٩٫٥ مم",
+      "movementEn": "Calibre 5134, self-winding",
+      "movementAr": "عيار 5134، ذاتي التعبئة",
+      "powerReserveEn": "40 hours",
+      "powerReserveAr": "٤٠ ساعة",
+      "complicationsEn": "Perpetual calendar; week of the year; astronomical moon; leap year",
+      "complicationsAr": "تقويم دائم؛ أسبوع السنة؛ القمر الفلكي؛ السنة الكبيسة",
+      "yearReleased": 2022,
+      "displayOrder": 26,
+      "displayImage": "/sheikh-ammar-horology-gallery/assets/watches/audemars-piguet-royal-oak-perpetual-calendar-blue-ceramic-26579cs.webp",
+      "mediaNoteEn": "Photograph from a public post; every mark and price left out of the frame",
+      "mediaNoteAr": "صورة من منشورٍ عام، من دون أي علامةٍ أو سعر.",
+      "sourceUrls": [
+        "https://blog.iflwatches.com/watch-collection-of-the-crown-prince-of-ajman/",
+        "https://www.audemarspiguet.com/us/en/watch-collection/royal-oak/26579CS.OO.1225CS.01"
+      ],
+      "identityNote": "Matched 26 Dec 2026: blue ceramic case and bracelet and the four subdials are plain on his wrist, beside the maker's image of the 26579CS. Figures from the maker's own page. An earlier photograph filed under this record showed the steel 16204ST; this is a different photograph.",
+      "imageWidth": 474,
+      "imageHeight": 794,
+      "royalImage": "/sheikh-ammar-horology-gallery/assets/royal/audemars-piguet-royal-oak-perpetual-calendar-blue-ceramic-26579cs.webp",
+      "royalPairing": "photograph",
+      "imageClass": "wrist",
+      "wornClaim": true,
+      "provenance": [
+        {
+          "type": "owner_archive",
+          "subject": "photograph",
+          "source": "source-media/audemars-piguet-royal-oak-perpetual-calendar-blue-ceramic-26579cs-sheikh-ammar.jpg (found 26 Dec 2026 at the owner's request; his half of the frame only)",
+          "url": "https://blog.iflwatches.com/watch-collection-of-the-crown-prince-of-ajman/",
+          "date": "2026-12-26",
+          "permission": "public post or article; gathered at the owner's direction",
+          "status": "pending-owner"
+        },
+        {
+          "type": "sighting_report",
+          "subject": "identity",
+          "source": "the post or article, checked against published references; see identityNote",
+          "url": "https://blog.iflwatches.com/watch-collection-of-the-crown-prince-of-ajman/",
+          "date": "2026-12-26",
+          "permission": "a lead, not a provenance",
+          "status": "url-cited"
+        },
+        {
+          "type": "manufacturer",
+          "subject": "specification",
+          "source": "the maker's own page",
+          "url": "https://www.audemarspiguet.com/us/en/watch-collection/royal-oak/26579CS.OO.1225CS.01",
+          "date": "2026-12-26",
+          "permission": "cited",
+          "status": "url-cited"
+        }
+      ],
+      "complicationEssayAr": [
+        {
+          "id": "perpetual-calendar",
+          "title": "التقويم الدائم",
+          "text": "التقويم الدائم ذاكرةٌ ميكانيكية تعرف أطوال الشهور كلها، وتحسب السنة الكبيسة كل أربع سنوات، فتعرض التاريخ الصحيح دون تصحيحٍ يدوي حتى الأول من مارس عام 2100، حين تُسقط القواعد الغريغورية يوم الكبيسة. وفي قلبه، في بنائه التقليدي، كامةٌ تُتمّ دورتها في أربع سنوات، ينزل ذراعٌ في أثلامها المتفاوتة العمق فيعرف طول كل شهر. لهذا يعدّه الجامعون من التعقيدات الكبرى: آلةٌ تحفظ التقويم قرناً كاملاً."
+        },
+        {
+          "id": "moon-phase",
+          "title": "أطوار القمر الفلكية",
+          "text": "أطوار القمر الفلكية ترسم على الميناء قمراً يكتمل ويغيب على إيقاع الشهر القمري، ومدّته تسعة وعشرون يوماً واثنتا عشرة ساعة وأربعٌ وأربعون دقيقة. والآلية الشائعة تقرّبه بعجلةٍ من 59 سنّاً تنحرف يوماً كل سنتين وثمانية أشهر تقريباً، أما الآليات الفلكية الأدقّ فلا تنحرف يوماً إلا كل 122 عاماً أو أكثر. ويحبّه الجامعون لأنه أقرب التعقيدات إلى الشعر: سماءٌ على المعصم."
+        }
+      ],
+      "complicationEssayEn": [
+        {
+          "id": "perpetual-calendar",
+          "title": "The perpetual calendar",
+          "text": "The perpetual calendar is a mechanical memory: it knows the length of every month and the four-year leap cycle, and shows the correct date without correction until 1 March 2100, when the Gregorian rules skip a leap day. At its heart, in the traditional layout, a cam turns once in four years; a lever drops into its notches and reads from their depth the length of each month. Collectors count it among the grand complications: a machine that keeps the calendar for a century."
+        },
+        {
+          "id": "moon-phase",
+          "title": "The moon phase",
+          "text": "The moon phase shows a moon waxing and waning to the rhythm of the lunar month — twenty-nine days, twelve hours and forty-four minutes. The common 59-tooth wheel drifts by a day roughly every two years and eight months; finer astronomical trains err by a day only once in 122 years or more. Collectors love it as the poetry of the craft: the sky on the wrist."
+        }
+      ],
+      "royalSrcset": {
+        "webp": "/sheikh-ammar-horology-gallery/assets/royal/v/audemars-piguet-royal-oak-perpetual-calendar-blue-ceramic-26579cs-400.webp 400w, /sheikh-ammar-horology-gallery/assets/royal/v/audemars-piguet-royal-oak-perpetual-calendar-blue-ceramic-26579cs-600.webp 600w, /sheikh-ammar-horology-gallery/assets/royal/v/audemars-piguet-royal-oak-perpetual-calendar-blue-ceramic-26579cs-800.webp 800w, /sheikh-ammar-horology-gallery/assets/royal/audemars-piguet-royal-oak-perpetual-calendar-blue-ceramic-26579cs.webp 1200w",
+        "avif": "/sheikh-ammar-horology-gallery/assets/royal/v/audemars-piguet-royal-oak-perpetual-calendar-blue-ceramic-26579cs-400.avif 400w, /sheikh-ammar-horology-gallery/assets/royal/v/audemars-piguet-royal-oak-perpetual-calendar-blue-ceramic-26579cs-600.avif 600w, /sheikh-ammar-horology-gallery/assets/royal/v/audemars-piguet-royal-oak-perpetual-calendar-blue-ceramic-26579cs-800.avif 800w, /sheikh-ammar-horology-gallery/assets/royal/v/audemars-piguet-royal-oak-perpetual-calendar-blue-ceramic-26579cs-1200.avif 1200w"
+      }
+    },
+    {
+      "id": 200016,
+      "brand": "Rolex",
+      "slug": "rolex-centregraph-3346",
+      "nameEn": "Centregraph",
+      "nameAr": "سنترغراف",
+      "referenceNumber": "3346",
+      "referenceEn": "3346 · steel · 1937",
+      "referenceAr": "3346 · فولاذ · ١٩٣٧",
+      "editorialEn": "The oldest watch here. In 1937 Rolex gave it the first chronograph movement of its own, and a bezel that turns. One press sends the hand back to zero, and it sets off again at once.",
+      "editorialAr": "هي أقدم ساعات المجموعة. منحتها رولكس عام ١٩٣٧ أول حركة كرونوغراف من إبداعها، وإطاراً يدور باليد. ضغطةٌ واحدة تعيد العقرب إلى الصفر، فينطلق من جديد في الحال.",
+      "materialEn": "Stainless steel",
+      "materialAr": "فولاذ مقاوم للصدأ",
+      "caseSizeEn": "32 mm",
+      "caseSizeAr": "٣٢ مم",
+      "movementEn": "Rolex 10½-ligne movement, manual-winding, 17 jewels",
+      "movementAr": "حركة من رولكس، يدوية التعبئة، ١٧ جوهرة",
+      "complicationsEn": "Single-button flyback chronograph; rotating bezel",
+      "complicationsAr": "كرونوغراف فلاي باك بزرٍّ واحد؛ إطار دوّار",
+      "yearReleased": 1937,
+      "displayOrder": 26,
+      "displayImage": "/sheikh-ammar-horology-gallery/assets/watches/rolex-centregraph-3346.webp",
+      "mediaNoteEn": "Photograph from a public post; every mark and price left out of the frame",
+      "mediaNoteAr": "صورة من منشورٍ عام، من دون أي علامةٍ أو سعر.",
+      "sourceUrls": [
+        "https://waqt.com/en/article/rolex-centregraph-ref-3346-an-ultra-rare-timepiece-from-1937"
+      ],
+      "identityNote": "Matched 26 Dec 2026: steel case and bracelet, turning bezel, one button above the crown and a pale dial with Arabic numerals, as in the auction photographs in the same article, which reports him wearing it. Figures from that article. Sources disagree on how many were made, so no number is given; no power reserve was found.",
+      "imageWidth": 364,
+      "imageHeight": 651,
+      "royalImage": "/sheikh-ammar-horology-gallery/assets/royal/rolex-centregraph-3346.webp",
+      "royalPairing": "photograph",
+      "imageClass": "wrist",
+      "wornClaim": true,
+      "provenance": [
+        {
+          "type": "owner_archive",
+          "subject": "photograph",
+          "source": "source-media/rolex-centregraph-3346-sheikh-ammar.jpg (found 26 Dec 2026 at the owner's request; his half of the frame only)",
+          "url": "https://waqt.com/en/article/rolex-centregraph-ref-3346-an-ultra-rare-timepiece-from-1937",
+          "date": "2026-12-26",
+          "permission": "public post or article; gathered at the owner's direction",
+          "status": "pending-owner"
+        },
+        {
+          "type": "sighting_report",
+          "subject": "identity",
+          "source": "the post or article, checked against published references; see identityNote",
+          "url": "https://waqt.com/en/article/rolex-centregraph-ref-3346-an-ultra-rare-timepiece-from-1937",
+          "date": "2026-12-26",
+          "permission": "a lead, not a provenance",
+          "status": "url-cited"
+        }
+      ],
+      "complicationEssayAr": [
+        {
+          "id": "chronograph",
+          "title": "الكرونوغراف",
+          "text": "الكرونوغراف آليةٌ مستقلة لقياس الأزمنة القصيرة، تنطلق وتتوقف وتعود إلى الصفر بأزرارٍ على جانب العلبة، فيما تواصل الساعة عرض الوقت دون انقطاع. تحكم تعشيقَه عجلةٌ عمودية أو كامة، وتسجّل عدّاداته الفرعية الدقائق والساعات المنقضية. ولأنه رفيق السباقات والطيران منذ أوائل القرن العشرين، صار من أحبّ التعقيدات إلى الجامعين وأغناها تاريخاً."
+        }
+      ],
+      "complicationEssayEn": [
+        {
+          "id": "chronograph",
+          "title": "The chronograph",
+          "text": "The chronograph is an independent mechanism for timing short intervals: it starts, stops and returns to zero by pushers on the case-band while the watch keeps the time without pause. A column wheel or cam governs its coupling, and sub-counters record elapsed minutes and hours. Companion of racing and aviation since the early twentieth century, it is among the most beloved — and storied — complications."
+        }
+      ],
+      "royalSrcset": {
+        "webp": "/sheikh-ammar-horology-gallery/assets/royal/v/rolex-centregraph-3346-400.webp 400w, /sheikh-ammar-horology-gallery/assets/royal/v/rolex-centregraph-3346-600.webp 600w, /sheikh-ammar-horology-gallery/assets/royal/v/rolex-centregraph-3346-800.webp 800w, /sheikh-ammar-horology-gallery/assets/royal/rolex-centregraph-3346.webp 1200w",
+        "avif": "/sheikh-ammar-horology-gallery/assets/royal/v/rolex-centregraph-3346-400.avif 400w, /sheikh-ammar-horology-gallery/assets/royal/v/rolex-centregraph-3346-600.avif 600w, /sheikh-ammar-horology-gallery/assets/royal/v/rolex-centregraph-3346-800.avif 800w, /sheikh-ammar-horology-gallery/assets/royal/v/rolex-centregraph-3346-1200.avif 1200w"
+      }
+    },
+    {
+      "id": 200017,
+      "brand": "Rolex",
+      "slug": "rolex-day-date-36-puzzle-128235",
+      "nameEn": "Day-Date 36, Puzzle Dial",
+      "nameAr": "داي-ديت ٣٦ بميناء الأحجية",
+      "referenceNumber": "128235",
+      "referenceEn": "128235 · Everose gold",
+      "referenceAr": "128235 · ذهب إيفروز",
+      "editorialEn": "Rolex at its most playful. A jigsaw in coloured enamel fills the dial, a kind word stands where the weekday should be, and a small picture takes the place of the date.",
+      "editorialAr": "رولكس في أكثر حالاتها مرحاً. أحجيةٌ من المينا الملوّنة تملأ الميناء، وكلمةٌ طيبة تقف مكان اسم اليوم، ورسمٌ صغير يحلّ محلّ التاريخ.",
+      "materialEn": "18k Everose gold",
+      "materialAr": "ذهب إيفروز عيار ١٨",
+      "caseSizeEn": "36 mm",
+      "caseSizeAr": "٣٦ مم",
+      "movementEn": "Calibre 3255, self-winding",
+      "movementAr": "عيار 3255، ذاتي التعبئة",
+      "powerReserveEn": "About 70 hours",
+      "powerReserveAr": "نحو ٧٠ ساعة",
+      "complicationsEn": "A word in the day window; an emoji in the date window",
+      "complicationsAr": "كلمة في نافذة اليوم؛ رمز تعبيري في نافذة التاريخ",
+      "yearReleased": 2023,
+      "displayOrder": 26,
+      "displayImage": "/sheikh-ammar-horology-gallery/assets/watches/rolex-day-date-36-puzzle-128235.webp",
+      "mediaNoteEn": "Photograph from a public post; every mark and price left out of the frame",
+      "mediaNoteAr": "صورة من منشورٍ عام، من دون أي علامةٍ أو سعر.",
+      "sourceUrls": [
+        "https://www.instagram.com/p/C9UUn-Et0Cb/"
+      ],
+      "identityNote": "Matched 26 Dec 2026: the coloured jigsaw dial, fluted bezel and Everose President bracelet are plain on his wrist. Calibre and power reserve from the maker's Day-Date 36 pages; the maker does not list this dial online. 2023 is the year the dial was introduced; the reference itself is older.",
+      "imageWidth": 344,
+      "imageHeight": 663,
+      "royalImage": "/sheikh-ammar-horology-gallery/assets/royal/rolex-day-date-36-puzzle-128235.webp",
+      "royalPairing": "photograph",
+      "imageClass": "wrist",
+      "wornClaim": true,
+      "provenance": [
+        {
+          "type": "owner_archive",
+          "subject": "photograph",
+          "source": "source-media/rolex-day-date-36-puzzle-128235-sheikh-ammar.jpg (found 26 Dec 2026 at the owner's request; his half of the frame only)",
+          "url": "https://www.instagram.com/p/C9UUn-Et0Cb/",
+          "date": "2026-12-26",
+          "permission": "public post or article; gathered at the owner's direction",
+          "status": "pending-owner"
+        },
+        {
+          "type": "sighting_report",
+          "subject": "identity",
+          "source": "the post or article, checked against published references; see identityNote",
+          "url": "https://www.instagram.com/p/C9UUn-Et0Cb/",
+          "date": "2026-12-26",
+          "permission": "a lead, not a provenance",
+          "status": "url-cited"
+        }
+      ],
+      "royalSrcset": {
+        "webp": "/sheikh-ammar-horology-gallery/assets/royal/v/rolex-day-date-36-puzzle-128235-400.webp 400w, /sheikh-ammar-horology-gallery/assets/royal/v/rolex-day-date-36-puzzle-128235-600.webp 600w, /sheikh-ammar-horology-gallery/assets/royal/v/rolex-day-date-36-puzzle-128235-800.webp 800w, /sheikh-ammar-horology-gallery/assets/royal/rolex-day-date-36-puzzle-128235.webp 1200w",
+        "avif": "/sheikh-ammar-horology-gallery/assets/royal/v/rolex-day-date-36-puzzle-128235-400.avif 400w, /sheikh-ammar-horology-gallery/assets/royal/v/rolex-day-date-36-puzzle-128235-600.avif 600w, /sheikh-ammar-horology-gallery/assets/royal/v/rolex-day-date-36-puzzle-128235-800.avif 800w, /sheikh-ammar-horology-gallery/assets/royal/v/rolex-day-date-36-puzzle-128235-1200.avif 1200w"
+      }
+    },
+    {
+      "id": 200018,
+      "brand": "F.P. Journe",
+      "slug": "fp-journe-centigraphe-souverain-platinum",
+      "nameEn": "Centigraphe Souverain, Pink-Gold Dial",
+      "nameAr": "سنتيغراف سوفران بميناءٍ من الذهب الوردي",
+      "referenceNumber": "Centigraphe Souverain, ref. CT",
+      "referenceEn": "Platinum · pink-gold dial",
+      "referenceAr": "بلاتين · ميناء من الذهب الوردي",
+      "editorialEn": "A chronograph that reads the hundredth of a second, on three small dials. It has its own drive, so timing an instant never disturbs the hour. Platinum with a pink-gold dial is the pairing seldom seen.",
+      "editorialAr": "كرونوغراف يقرأ جزءاً من مئةٍ من الثانية على ثلاثة عدّادات. له مصدر طاقةٍ مستقلّ عن الساعات والدقائق، فلا يضطرب الوقت حين يُقاس. وقليلاً ما يجتمع البلاتين وميناء الذهب الوردي.",
+      "materialEn": "Platinum",
+      "materialAr": "بلاتين",
+      "caseSizeEn": "40 mm × 10.1 mm",
+      "caseSizeAr": "٤٠ مم × ١٠٫١ مم",
+      "movementEn": "Calibre 1506, manual-winding, in 18k rose gold, 3 Hz",
+      "movementAr": "عيار 1506 من الذهب الوردي عيار ١٨، يدوي التعبئة، بتردد ٣ هرتز",
+      "powerReserveEn": "80 hours; 24 with the chronograph running",
+      "powerReserveAr": "٨٠ ساعة؛ و٢٤ ساعة مع تشغيل الكرونوغراف",
+      "complicationsEn": "Chronograph to 1/100 of a second; 1-second, 20-second and 10-minute counters",
+      "complicationsAr": "كرونوغراف بدقّة جزءٍ من مئةٍ من الثانية؛ عدّادات لثانية واحدة و٢٠ ثانية و١٠ دقائق",
+      "yearReleased": 2008,
+      "displayOrder": 26,
+      "displayImage": "/sheikh-ammar-horology-gallery/assets/watches/fp-journe-centigraphe-souverain-platinum.webp",
+      "mediaNoteEn": "Photograph from a public post; every mark and price left out of the frame",
+      "mediaNoteAr": "صورة من منشورٍ عام، من دون أي علامةٍ أو سعر.",
+      "sourceUrls": [
+        "https://www.instagram.com/p/DhX5kucxHyU/",
+        "https://www.fpjourne.com/collections/souveraine-collection/retrospective-centigraphe-souverain-souveraine"
+      ],
+      "identityNote": "Matched 26 Dec 2026: salmon dial with three white counters on his wrist. The caption says rose gold, but the case on his wrist and in the picture beside him is a white metal; the maker offered platinum or 6N gold, so this is the platinum. Phillips has catalogued the platinum case with a pink-gold dial. Figures from the maker's own page. He wears it on a blue strap; the picture beside him has a grey one.",
+      "imageWidth": 427,
+      "imageHeight": 762,
+      "royalImage": "/sheikh-ammar-horology-gallery/assets/royal/fp-journe-centigraphe-souverain-platinum.webp",
+      "royalPairing": "photograph",
+      "imageClass": "wrist",
+      "wornClaim": true,
+      "provenance": [
+        {
+          "type": "owner_archive",
+          "subject": "photograph",
+          "source": "source-media/fp-journe-centigraphe-souverain-platinum-sheikh-ammar.jpg (found 26 Dec 2026 at the owner's request; his half of the frame only)",
+          "url": "https://www.instagram.com/p/DhX5kucxHyU/",
+          "date": "2026-12-26",
+          "permission": "public post or article; gathered at the owner's direction",
+          "status": "pending-owner"
+        },
+        {
+          "type": "sighting_report",
+          "subject": "identity",
+          "source": "the post or article, checked against published references; see identityNote",
+          "url": "https://www.instagram.com/p/DhX5kucxHyU/",
+          "date": "2026-12-26",
+          "permission": "a lead, not a provenance",
+          "status": "url-cited"
+        },
+        {
+          "type": "manufacturer",
+          "subject": "specification",
+          "source": "the maker's own page",
+          "url": "https://www.fpjourne.com/collections/souveraine-collection/retrospective-centigraphe-souverain-souveraine",
+          "date": "2026-12-26",
+          "permission": "cited",
+          "status": "url-cited"
+        }
+      ],
+      "complicationEssayAr": [
+        {
+          "id": "chronograph",
+          "title": "الكرونوغراف",
+          "text": "الكرونوغراف آليةٌ مستقلة لقياس الأزمنة القصيرة، تنطلق وتتوقف وتعود إلى الصفر بأزرارٍ على جانب العلبة، فيما تواصل الساعة عرض الوقت دون انقطاع. تحكم تعشيقَه عجلةٌ عمودية أو كامة، وتسجّل عدّاداته الفرعية الدقائق والساعات المنقضية. ولأنه رفيق السباقات والطيران منذ أوائل القرن العشرين، صار من أحبّ التعقيدات إلى الجامعين وأغناها تاريخاً."
+        }
+      ],
+      "complicationEssayEn": [
+        {
+          "id": "chronograph",
+          "title": "The chronograph",
+          "text": "The chronograph is an independent mechanism for timing short intervals: it starts, stops and returns to zero by pushers on the case-band while the watch keeps the time without pause. A column wheel or cam governs its coupling, and sub-counters record elapsed minutes and hours. Companion of racing and aviation since the early twentieth century, it is among the most beloved — and storied — complications."
+        }
+      ],
+      "royalSrcset": {
+        "webp": "/sheikh-ammar-horology-gallery/assets/royal/v/fp-journe-centigraphe-souverain-platinum-400.webp 400w, /sheikh-ammar-horology-gallery/assets/royal/v/fp-journe-centigraphe-souverain-platinum-600.webp 600w, /sheikh-ammar-horology-gallery/assets/royal/v/fp-journe-centigraphe-souverain-platinum-800.webp 800w, /sheikh-ammar-horology-gallery/assets/royal/fp-journe-centigraphe-souverain-platinum.webp 1200w",
+        "avif": "/sheikh-ammar-horology-gallery/assets/royal/v/fp-journe-centigraphe-souverain-platinum-400.avif 400w, /sheikh-ammar-horology-gallery/assets/royal/v/fp-journe-centigraphe-souverain-platinum-600.avif 600w, /sheikh-ammar-horology-gallery/assets/royal/v/fp-journe-centigraphe-souverain-platinum-800.avif 800w, /sheikh-ammar-horology-gallery/assets/royal/v/fp-journe-centigraphe-souverain-platinum-1200.avif 1200w"
+      }
+    },
+    {
+      "id": 200019,
+      "brand": "Simon Brette",
+      "slug": "simon-brette-chronometre-artisans-titanium",
+      "nameEn": "Chronomètre Artisans",
+      "nameAr": "كرونوميتر أرتيزان",
+      "referenceNumber": "Chronomètre Artisans",
+      "referenceEn": "Titanium · engraved dial",
+      "referenceAr": "تيتانيوم · ميناء محفور يدوياً",
+      "editorialEn": "Simon Brette signed the dial at the top and named the watch for the artisans who made it with him. The surface is engraved by hand, and it opens where the gears are turning.",
+      "editorialAr": "وضع سيمون بريت اسمه في أعلى الميناء، وأهدى اسم الساعة إلى الحِرفيين الذين أبدعوها معه. سطحٌ محفورٌ باليد، ينفتح حيث تدور التروس.",
+      "materialEn": "Titanium",
+      "materialAr": "تيتانيوم",
+      "caseSizeEn": "39 mm",
+      "caseSizeAr": "٣٩ مم",
+      "movementEn": "Calibre SBCA, manual-winding, twin barrels, 2.5 Hz",
+      "movementAr": "عيار SBCA، يدوي التعبئة، بخزّانَي طاقة، بتردد ٢٫٥ هرتز",
+      "powerReserveEn": "72 hours",
+      "powerReserveAr": "٧٢ ساعة",
+      "complicationsEn": "Small seconds",
+      "complicationsAr": "ثوانٍ صغيرة",
+      "yearReleased": 2023,
+      "displayOrder": 26,
+      "displayImage": "/sheikh-ammar-horology-gallery/assets/watches/simon-brette-chronometre-artisans-titanium.webp",
+      "mediaNoteEn": "Photograph from a public post; every mark and price left out of the frame",
+      "mediaNoteAr": "صورة من منشورٍ عام، من دون أي علامةٍ أو سعر.",
+      "sourceUrls": [
+        "https://www.instagram.com/p/DXZeCL_k51E/"
+      ],
+      "identityNote": "Matched 26 Dec 2026: warm gold-toned dial, the gear train open at the left, grey case and green strap agree with the watch pictured beside him. The post's caption names another watch, because the post holds several pictures. Titanium edition, December 2023; metal and diameter from the Phillips catalogue, movement from the Geneva prize entry and press. Its edition size is reported differently, so none is given.",
+      "imageWidth": 610,
+      "imageHeight": 1054,
+      "royalImage": "/sheikh-ammar-horology-gallery/assets/royal/simon-brette-chronometre-artisans-titanium.webp",
+      "royalPairing": "photograph",
+      "imageClass": "wrist",
+      "wornClaim": true,
+      "provenance": [
+        {
+          "type": "owner_archive",
+          "subject": "photograph",
+          "source": "source-media/simon-brette-chronometre-artisans-titanium-sheikh-ammar.jpg (found 26 Dec 2026 at the owner's request; his half of the frame only)",
+          "url": "https://www.instagram.com/p/DXZeCL_k51E/",
+          "date": "2026-12-26",
+          "permission": "public post or article; gathered at the owner's direction",
+          "status": "pending-owner"
+        },
+        {
+          "type": "sighting_report",
+          "subject": "identity",
+          "source": "the post or article, checked against published references; see identityNote",
+          "url": "https://www.instagram.com/p/DXZeCL_k51E/",
+          "date": "2026-12-26",
+          "permission": "a lead, not a provenance",
+          "status": "url-cited"
+        }
+      ],
+      "royalSrcset": {
+        "webp": "/sheikh-ammar-horology-gallery/assets/royal/v/simon-brette-chronometre-artisans-titanium-400.webp 400w, /sheikh-ammar-horology-gallery/assets/royal/v/simon-brette-chronometre-artisans-titanium-600.webp 600w, /sheikh-ammar-horology-gallery/assets/royal/v/simon-brette-chronometre-artisans-titanium-800.webp 800w, /sheikh-ammar-horology-gallery/assets/royal/simon-brette-chronometre-artisans-titanium.webp 1200w",
+        "avif": "/sheikh-ammar-horology-gallery/assets/royal/v/simon-brette-chronometre-artisans-titanium-400.avif 400w, /sheikh-ammar-horology-gallery/assets/royal/v/simon-brette-chronometre-artisans-titanium-600.avif 600w, /sheikh-ammar-horology-gallery/assets/royal/v/simon-brette-chronometre-artisans-titanium-800.avif 800w, /sheikh-ammar-horology-gallery/assets/royal/v/simon-brette-chronometre-artisans-titanium-1200.avif 1200w"
+      }
     }
   ]
 }

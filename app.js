@@ -80,7 +80,7 @@ const maisonAr = {
   'Patek Philippe': 'باتيك فيليب', 'Audemars Piguet': 'أوديمار بيغيه', 'Rolex': 'رولكس',
   'Richard Mille': 'ريتشارد ميل', 'F.P. Journe': 'إف بي جورن', 'H. Moser & Cie': 'إتش موزر وشركاه',
   'Artisans de Genève': 'أرتيزان دو جنيف', 'Lederer': 'ليديرير', 'Xhevdet Rexhepi': 'جفدت ريجبي',
-  'Cartier': 'كارتييه', 'Akrivia': 'أكريفيا'
+  'Cartier': 'كارتييه', 'Akrivia': 'أكريفيا', 'Simon Brette': 'سيمون بريت'
 };
 const maison = w => state.ar ? (maisonAr[w.brand] || w.brand) : w.brand;
 const reference = w => local(w, 'reference') || w.referenceNumber || '';
@@ -823,11 +823,11 @@ function initFilms() {
 // The Watchmaking hero watch beats in Ajman time until a hand touches it. Then the
 // crown comes out (the seconds hand stops, as it does when a watch is set) and turning
 // it — or the dial — carries the hands through the years the models in the collection
-// were introduced, 1940 to 2026. Every year, decade and count comes from watches.json.
-const TM = { start: 1940, end: 2026, t: 2026, v: 0, travelling: false, drag: null, raf: 0, live: 0, year: null, decade: null,
+// were introduced, 1937 to 2026. Every year, decade and count comes from watches.json.
+const TM = { start: 1930, end: 2026, t: 2026, v: 0, travelling: false, drag: null, raf: 0, live: 0, year: null, decade: null,
   pieces: [], undated: [], detents: [], sec: 0, visible: true, hinted: false };
-const TM_DECADES = [1940, 1950, 1960, 1970, 1980, 1990, 2000, 2010, 2020];
-const TM_DECADE_NAMES = { 1940: ['الأربعينيات', 'The 1940s'], 1950: ['الخمسينيات', 'The 1950s'], 1960: ['الستينيات', 'The 1960s'], 1970: ['السبعينيات', 'The 1970s'], 1980: ['الثمانينيات', 'The 1980s'],
+const TM_DECADES = [1930, 1940, 1950, 1960, 1970, 1980, 1990, 2000, 2010, 2020];
+const TM_DECADE_NAMES = { 1930: ['الثلاثينيات', 'The 1930s'], 1940: ['الأربعينيات', 'The 1940s'], 1950: ['الخمسينيات', 'The 1950s'], 1960: ['الستينيات', 'The 1960s'], 1970: ['السبعينيات', 'The 1970s'], 1980: ['الثمانينيات', 'The 1980s'],
   1990: ['التسعينيات', 'The 1990s'], 2000: ['العقد الأول من الألفية', 'The 2000s'], 2010: ['العقد الثاني من الألفية', 'The 2010s'], 2020: ['العقد الثالث من الألفية', 'The 2020s'] };
 const TM_YEARS_PER_TURN = 5, TM_PX_PER_YEAR = 22;
 const tmDecadeOf = w => { const y = Number(w.yearReleased); if (y) return Math.floor(y / 10) * 10; const m = /^(\d{4})s$/.exec(w.yearLabelEn || ''); return m ? Number(m[1]) : null; };
@@ -843,7 +843,7 @@ function tmHands(h, m, s) {
   rot('#hourHand', h); rot('#minuteHand', m); rot('#secondHand', s);
 }
 function tmEraHand(t) {
-  const deg = -120 + Math.max(0, Math.min(8, (t - 1940) / 10)) * (240 / 8);
+  const deg = -120 + Math.max(0, Math.min(9, (t - 1930) / 10)) * (240 / 9);
   $('#eraHand')?.setAttribute('transform', `rotate(${deg.toFixed(2)} 124 200)`);
 }
 // Ajman keeps UTC+4 all year; eight beats a second, like a 28,800 vph calibre.
