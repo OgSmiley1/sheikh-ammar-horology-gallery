@@ -90,7 +90,7 @@ function shell({ page, route, titleAr, titleEn, descAr, main, sheet = true }) {
 <link rel="stylesheet" href="/fonts/fonts.css">
 <link rel="stylesheet" href="/styles.css">
 <script defer src="/app.js"></script>
-<script defer src="/royal.js"></script>${page === 'collection' || page === 'vitrine' ? '\n<script defer src="/gongs.js"></script>' : ''}${page === 'collection' ? '\n<script defer src="/hour.js"></script>\n<script defer src="/living.js"></script>' : page === 'exhibition' ? '\n<script type="module" src="/hall.js"></script>' : ''}
+<script defer src="/royal.js"></script>${['collection', 'vitrine', 'watchmaking'].includes(page) ? '\n<script defer src="/gongs.js"></script>' : ''}${page === 'collection' ? '\n<script defer src="/hour.js"></script>\n<script defer src="/living.js"></script>' : page === 'exhibition' ? '\n<script type="module" src="/hall.js"></script>' : ''}
 </head>
 <body data-page="${page}">
 ${b('a', 'انتقل إلى المحتوى', 'Skip to content', 'class="skip" href="#main"')}
@@ -429,13 +429,15 @@ ${named('hallFull', 'ملء الشاشة', 'Full screen', icon('<path d="M4 9V4h
 </div>
 <nav class="hall-list" id="hallList" aria-label="أروقة القاعة" data-label-ar="أروقة القاعة" data-label-en="The galleries of the hall" hidden><ul id="hallHouses"></ul></nav>
 <div class="hall-foot">
-<div class="hall-words" aria-live="polite"><p class="maison" id="hallMaison"></p><p class="name" id="hallName"></p><p class="ref" id="hallRef"></p><button type="button" class="link" id="hallMore" hidden><span id="hallMoreText"></span>${arrow}</button></div>
+<div class="hall-words" aria-live="polite"><p class="maison" id="hallMaison"></p><p class="name" id="hallName"></p><p class="ref" id="hallRef"></p><button type="button" class="hall-detail" id="hallDetail" aria-expanded="false" aria-controls="hallFacts">${b('span', 'تفاصيل القطعة', 'The details')}<i aria-hidden="true">⌄</i></button><dl class="facts" id="hallFacts"></dl><p class="story" id="hallStory"></p><p class="seen" id="hallSeen"></p><button type="button" class="link" id="hallMore" hidden><span id="hallMoreText"></span>${arrow}</button></div>
 <div class="hall-keys">
 ${named('hallPrev', 'القطعة السابقة', 'Previous piece', icon('<path d="M9 5l7 7-7 7"/>'), ' data-turn')}
 ${named('hallPlay', 'إيقاف الجولة', 'Pause the tour', '<span aria-hidden="true">❚❚</span>')}
 ${named('hallNext', 'القطعة التالية', 'Next piece', icon('<path d="M15 5l-7 7 7 7"/>'), ' data-turn')}
 <span class="hall-n" id="hallCount" dir="ltr"></span>
+${named('hallLevel', 'اعتدل بنظرك', 'Level my view', icon('<path d="M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4"/>'), ' data-level')}
 </div>
+${b('p', 'اسحب بالفأرة لتنظر حولك، وأدِر العجلة أو اضغط W و S لتمشي، و A و D لتلتفت، و Q و E لترفع نظرك أو تخفضه، و L لتعتدل. قِف أمام أيّ ساعة لتقرأ قصّتها.', 'Drag with the mouse to look around; scroll, or press W and S, to walk; A and D to turn; Q and E to look up or down; L to level your view. Stand before any watch to read its story.', 'class="hall-howto"')}
 </div>
 </div>
 </section>`;
@@ -695,6 +697,7 @@ const watchStage = `<div class="stage" id="watchStage" data-lenis-prevent><div c
 // hands through the years the models in the collection were introduced (1937→2026).
 // Pure SVG. Required ids: #hourHand #minuteHand #secondHand #yearWindow #crown #eraHand.
 const tmPolar = (r, deg, cx = 200, cy = 200) => { const a = (deg - 90) * Math.PI / 180; return [+(cx + r * Math.cos(a)).toFixed(2), +(cy + r * Math.sin(a)).toFixed(2)]; };
+const tmArc = (r, d1, d2) => { const [x1, y1] = tmPolar(r, d1), [x2, y2] = tmPolar(r, d2); return `M${x1} ${y1}A${r} ${r} 0 0 1 ${x2} ${y2}`; };
 const tmLine = (r1, r2, deg, w, extra = '') => { const [x1, y1] = tmPolar(r1, deg), [x2, y2] = tmPolar(r2, deg); return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke-width="${w}"${extra}/>`; };
 const tmSunburst = Array.from({ length: 144 }, (_, i) => tmLine(8, 158, i * 2.5, .5)).join('');
 const tmRings = Array.from({ length: 12 }, (_, i) => `<circle cx="200" cy="200" r="${38 + i * 10}" stroke-width=".35"/>`).join('');
@@ -726,6 +729,7 @@ const timeMachineSVG = `<svg class="tm-watch" id="timeMachine" viewBox="0 0 440 
 <rect class="tm-crown-hit" x="374" y="150" width="66" height="100" fill="transparent" stroke="none"/>
 </g>
 <circle cx="200" cy="200" r="194" fill="url(#tmMetal)"/>
+<path class="tm-groove" d="${tmArc(186, 232, 292)}" fill="none" stroke="#3b2f1c" stroke-width="7" stroke-linecap="round" opacity=".55"/>
 <circle cx="200" cy="200" r="186" fill="#16140f"/>
 <g class="tm-track" stroke="#d8bd8a" opacity=".85">${tmTrack}</g>
 <circle cx="200" cy="200" r="160" fill="url(#tmDialFill)"/>
@@ -741,6 +745,8 @@ const timeMachineSVG = `<svg class="tm-watch" id="timeMachine" viewBox="0 0 440 
 <g id="secondHand" class="tm-hand"><line x1="200" y1="238" x2="200" y2="52" stroke="#f3efe7" stroke-width="1.1"/><circle cx="200" cy="228" r="4.5" fill="#f3efe7"/></g>
 <circle cx="200" cy="200" r="6" fill="url(#tmMetal)"/><circle cx="200" cy="200" r="2" fill="#16140f"/>
 <circle cx="200" cy="200" r="160" fill="url(#tmGlass)" pointer-events="none"/>
+<g class="tm-slide" id="tmSlide"><g class="tm-slide-knob"><rect x="${tmPolar(186, 288)[0] - 7}" y="${tmPolar(186, 288)[1] - 15}" width="14" height="30" rx="5" fill="url(#tmMetal)" stroke="#3b2f1c" stroke-width="1.1" transform="rotate(18 ${tmPolar(186, 288).join(' ')})"/><line x1="${tmPolar(181, 288)[0]}" y1="${tmPolar(181, 288)[1]}" x2="${tmPolar(191, 288)[0]}" y2="${tmPolar(191, 288)[1]}" stroke="#3b2f1c" stroke-width="1.2"/></g>
+<path class="tm-slide-hit" d="${tmArc(186, 226, 298)}" fill="none" stroke="transparent" stroke-width="34" stroke-linecap="round"/></g>
 </svg>`;
 
 // ————— inside the watch: the page's own scroll turns, opens and closes the 3D study watch —————
@@ -785,6 +791,11 @@ ${timeMachineSVG}
 <p class="tm-era" id="eraCaption" aria-live="polite"></p>
 <p class="tm-hint" id="tmHint" data-ar="أدِر التاج لتعود بالسنين، وترى ساعات كلّ عقد." data-en="Turn the crown to go back through the years, and see the watches of each decade.">أدِر التاج لتعود بالسنين، وترى ساعات كلّ عقد.</p>
 <button type="button" class="tm-now" id="tmNow" hidden>${b('span', 'عودة إلى الآن', 'Return to the present')}</button>
+<div class="tm-repeater">
+<button type="button" class="tm-strike" id="tmStrike" aria-pressed="false">${b('span', 'اسمع الوقت', 'Hear the time')}</button>
+${b('p', 'ساعةُ الزمن مُكرِّرُ دقائق: اسحب المزلاج على جانب العلبة، أو اضغط الزر، فتدقّ وقت عجمان الآن — الساعاتُ بنغمةٍ خفيضة، والأرباعُ بنغمتين، والدقائقُ بنغمةٍ عالية.', 'The time machine is a minute repeater: draw the slide on the side of the case, or press the button, and it strikes the time in Ajman now: hours low, quarters on two notes, minutes high.', 'class="tm-strike-hint"')}
+<p class="tm-strike-say" id="tmStrikeSay" aria-live="polite"></p>
+</div>
 </div>
 </div>
 <nav class="era-rail" id="eraRail" aria-label="العقود" data-label-ar="العقود" data-label-en="The decades"></nav>

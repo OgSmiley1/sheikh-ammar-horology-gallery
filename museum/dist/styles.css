@@ -520,6 +520,24 @@ blockquote.epigraph{margin:2rem auto 0;padding:0;border:none;max-width:640px}
 .tm-now{margin-top:1rem;min-height:44px;padding:0 1.5rem;color:var(--moon);border:1px solid rgba(216,189,138,.55);font:400 .72rem/1 'Jost',sans-serif;letter-spacing:.22em;text-transform:uppercase;transition:border-color var(--hover),background var(--hover)}
 :root[lang=ar] .tm-now{font:500 .95rem/1 'IBM Plex Sans Arabic',sans-serif;letter-spacing:0}
 .tm-now:hover,.tm-now:focus-visible{border-color:var(--gold);background:rgba(216,189,138,.08)}
+/* the time machine strikes the hour (27 Dec 2026) */
+.tm-watch .tm-slide{cursor:ns-resize;touch-action:none}
+.tm-watch .tm-slide-knob{filter:drop-shadow(0 1px 1px rgba(0,0,0,.5))}
+.tm-watch.arming .tm-slide-knob,.tm-watch .tm-slide:hover .tm-slide-knob{filter:drop-shadow(0 0 6px rgba(230,207,159,.75))}
+.tm-watch .tm-indices{transition:filter .5s var(--ease-ambient)}
+.tm-watch.striking .tm-indices{filter:drop-shadow(0 0 3px rgba(230,207,159,.45))}
+.tm-watch.lo .tm-indices{animation:tm-lo .7s var(--ease-ambient)}
+.tm-watch.hi .tm-indices{animation:tm-hi .45s var(--ease-ambient)}
+@keyframes tm-lo{0%{filter:drop-shadow(0 0 14px rgba(230,207,159,.95))}100%{filter:drop-shadow(0 0 3px rgba(230,207,159,.45))}}
+@keyframes tm-hi{0%{filter:drop-shadow(0 0 9px rgba(255,244,220,1))}100%{filter:drop-shadow(0 0 3px rgba(230,207,159,.45))}}
+.tm-repeater{margin:1.5rem auto 0;max-width:30rem}
+.tm-strike{min-height:44px;padding:0 1.6rem;color:var(--moon);border:1px solid rgba(216,189,138,.55);font:400 .72rem/1 'Jost',sans-serif;letter-spacing:.22em;text-transform:uppercase;transition:border-color var(--hover),background var(--hover)}
+:root[lang=ar] .tm-strike{font:500 .95rem/1 'IBM Plex Sans Arabic',sans-serif;letter-spacing:0}
+.tm-strike:hover,.tm-strike:focus-visible,.tm-strike[aria-pressed=true]{border-color:var(--gold);background:rgba(216,189,138,.1)}
+.tm-strike-hint{margin:.8rem auto 0;color:var(--moon-2);font-size:.9rem;line-height:1.7}
+.tm-strike-say{margin:.6rem auto 0;min-height:1.7em;color:var(--gold);font:300 1.05rem/1.6 var(--sans)}
+:root[lang=ar] .tm-strike-say{font-family:'IBM Plex Sans Arabic',sans-serif}
+@media (prefers-reduced-motion:reduce){.tm-watch.lo .tm-indices,.tm-watch.hi .tm-indices{animation:none}}
 .era-rail{grid-column:1/-1;display:flex;gap:.25rem;overflow-x:auto;scrollbar-width:none;justify-content:safe center;border-block:1px solid rgba(243,239,231,.14);padding:.35rem 0;margin-top:1rem}
 .era-rail::-webkit-scrollbar{display:none}
 .era-rail button{flex:0 0 auto;min-width:5.5rem;min-height:56px;padding:.45rem .8rem;color:var(--moon-2);display:grid;gap:.2rem;justify-items:center;border-bottom:1px solid transparent;transition:color var(--hover),border-color var(--hover)}
@@ -1418,3 +1436,30 @@ body:is([data-page=home],[data-page=collection]) .colophon :is(p,.sub){color:var
 :root[lang=ar] .v-title{line-height:1.35;margin-top:.55rem}
 :root[lang=ar] .proc-cap{direction:rtl}
 :root[lang=ar] :is(.sheet-copy .ref,.specs dd[dir=ltr],.v-specs-list dd[dir=ltr]){text-align:right}
+/* the hall's card, read in full before a piece; the howto for a mouse; a level gaze (27 Dec 2026) */
+.hall-words .facts,.hall-words .story,.hall-words .seen{display:none}
+.has-plaque .hall-words .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr));gap:.55rem 1.4rem;max-width:44rem;margin:.85rem auto .2rem;padding:.8rem 0 .2rem;border-top:1px solid rgba(216,189,138,.28);text-align:start}
+.has-plaque .hall-words .facts div{min-width:0}
+.hall-words .facts dt{font:400 .7rem/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+:root[lang=ar] .hall-words .facts dt{font:500 .78rem/1.5 'IBM Plex Sans Arabic',sans-serif;letter-spacing:0}
+.hall-words .facts dd{margin:.12rem 0 0;font:300 .9rem/1.45 var(--sans);color:var(--moon)}
+.has-plaque .hall-words .story{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;max-width:44rem;margin:.55rem auto 0;font:300 .95rem/1.7 var(--sans);color:var(--moon-2)}
+.has-plaque .hall-words .seen{display:block;margin:.45rem auto 0;font:italic 300 .85rem/1.5 var(--serif);color:var(--gold)}
+.hall-howto{display:none;margin:.2rem auto 0;max-width:46rem;text-align:center;font:300 .78rem/1.6 var(--sans);color:var(--moon-2);opacity:.8}
+@media (hover:hover) and (pointer:fine){.hall-howto{display:block}}
+@media (max-width:760px){
+  .has-plaque .hall-words .facts{grid-template-columns:1fr 1fr;gap:.4rem .9rem;margin-top:.55rem;padding-top:.55rem}
+  .hall-words .facts dd{font-size:.8rem}
+  .has-plaque .hall-words .story{-webkit-line-clamp:2;font-size:.85rem;margin-top:.35rem}
+  .has-plaque .hall-words .facts div:nth-child(n+5){display:none}
+}
+@media (max-height:640px){.has-plaque .hall-words .story{display:none}}
+.hall-detail{display:none}
+@media (max-width:760px){
+  .has-plaque .hall-detail{display:inline-flex;align-items:center;gap:.4rem;min-height:40px;margin:.35rem auto 0;padding:0 1rem;color:var(--moon);border:1px solid rgba(216,189,138,.45);border-radius:999px;font:400 .82rem/1 var(--sans)}
+  :root[lang=ar] .has-plaque .hall-detail{font-family:'IBM Plex Sans Arabic',sans-serif}
+  .hall-detail i{font-style:normal;transition:transform var(--hover)}
+  .plaque-open .hall-detail i{transform:rotate(180deg)}
+  .hall-room:not(.plaque-open) .hall-words .facts,.hall-room .hall-words .story{display:none}
+  .hall-room:not(.plaque-open) .hall-words .seen{margin-top:.3rem}
+}
