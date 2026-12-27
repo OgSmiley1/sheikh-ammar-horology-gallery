@@ -286,7 +286,7 @@ function normaliseEnglish(v) {
 }
 const materialAr = { 'Platinum': 'بلاتين', 'White Gold': 'ذهب أبيض', '18k White Gold': 'ذهب أبيض عيار 18', 'Stainless Steel': 'فولاذ مقاوم للصدأ', 'Steel': 'فولاذ', 'Titanium': 'تيتانيوم', 'White Ceramic': 'سيراميك أبيض', 'Blue Ceramic': 'سيراميك أزرق', 'Sapphire': 'زجاج الياقوت (السافير)', 'Sapphire Crystal': 'زجاج الياقوت (السافير)', 'Yellow Gold': 'ذهب أصفر', 'Carbon': 'كربون' };
 function normaliseArabic(v) {
-  return String(v).replace(/,\s*/g, '، ').replace(/;\s*/g, ' · ').replace(/(\d(?:\.\d+)?)\s*(مم|ساعة|ساعات)/g, (m, n, u) => indic(n).replace('.', '٫') + ' ' + u)
+  return String(v).replace(/,\s*/g, '، ').replace(/;\s*/g, ' · ').replace(/(\d+(?:\.\d+)?)\s*(مم|ساعة|ساعات)/g, (m, n, u) => indic(n).replace('.', '٫') + ' ' + u)
     .replace(/(ذهب(?: \S+)? عيار) (\d{2})(?!\d)/g, (m, a, n) => `${a} ${indic(n)}`)
     .replace(/^ذاتية التعبئة$/, 'حركة ذاتية التعبئة').replace(/^يدوية التعبئة$/, 'حركة يدوية التعبئة')
     .replace(/مكرر الدقائق|مكرّر الدقائق/g, 'مُكرِّر الدقائق');
@@ -296,7 +296,8 @@ function spec(w, k) {
   if (!v) return '';
   if (Array.isArray(v)) v = v.join(' · ');
   if (k === 'yearReleased') return state.ar ? indic(v) : String(v);
-  return state.ar ? normaliseArabic(materialAr[v] || v) : normaliseEnglish(v);
+  // Arabic figures throughout the Arabic record; a maker's code (CH 29-535 PS Q) stays as written
+  return state.ar ? indicText(normaliseArabic(materialAr[v] || v)) : normaliseEnglish(v);
 }
 // The folio's views: his photograph with the piece always leads; after it, the maker's own
 // photographs of the same reference (build_studio_media.py), credited, fetched when chosen.
@@ -680,7 +681,8 @@ function initJourney(film, stage, w3d, chosen) {
       on = here; w3d.moveTo(here ? room : stage);
       if (!here) { w3d.settle(); const p = chosen(); if (p) w3d.select(p); const x = $('#mvExplode').value / 100; if (x) w3d.setExplode(x); w3d.canvas.style.opacity = ''; }
     }
-    if (r.top < 72) head?.classList.toggle('over', r.bottom > 72);
+    // see-through only while the film itself is under the header; scrolling back up must give the header its ground again
+    head?.classList.toggle('over', r.top < 72 && r.bottom > 72);
     if (!here) return;
     const p = Math.max(0, Math.min(1, -r.top / Math.max(1, r.height - vh)));
     w3d.play(p); w3d.canvas.style.opacity = Math.min(1, (r.bottom / vh - .3) / .5);
@@ -1014,6 +1016,7 @@ function initTimeMachine() {
   const angle = p => Math.atan2(p.y - 200, p.x - 200) * 180 / Math.PI;
   svg.addEventListener('pointerdown', e => {
     if (e.button !== undefined && e.button !== 0) return;
+    if (e.target.closest?.('#tmSlide')) return; // the repeater's slide is its own
     const p = pt(e), crown = e.target.closest?.('#crown');
     if (!crown && Math.hypot(p.x - 200, p.y - 200) > 196) return;
     e.preventDefault();
@@ -1064,7 +1067,70 @@ function initTimeMachine() {
   const hero = $('.craft-hero');
   if (hero && 'IntersectionObserver' in window) new IntersectionObserver(([en]) => { TM.visible = en.isIntersecting; tmLoop(); }).observe(hero);
   document.addEventListener('visibilitychange', tmLoop);
-  tmLive(); tmLoop();
+  tmLive(); tmLoop(); initRepeater(svg, pt, angle);
+}
+
+// ————— the time machine is a minute repeater (owner's request, 27 Dec 2026) —————
+// Its slide, on the case band at nine o'clock, travels down 54°; drawn far enough, or tapped, it strikes Ajman's time
+// on the two gongs of gongs.js, then creeps home as a repeater's governor lets it. The button under it does the same.
+const REP = { quiet: null, timers: [], travel: 0, busy: false, raf: 0 };
+function repKnob(deg) { REP.travel = deg; $('#tmSlide .tm-slide-knob')?.setAttribute('transform', `rotate(${(-deg).toFixed(2)} 200 200)`); }
+function repSay(text) { const el = $('#tmStrikeSay'); if (el) el.textContent = text; }
+function repButton(on) {
+  const b = $('#tmStrike'); if (!b) return; const span = b.querySelector('span');
+  b.setAttribute('aria-pressed', String(on));
+  span.dataset.ar = on ? 'إيقاف الدقّات' : 'اسمع الوقت'; span.dataset.en = on ? 'Stop the strike' : 'Hear the time';
+  span.textContent = state.ar ? span.dataset.ar : span.dataset.en;
+}
+function repHome(ms) {
+  cancelAnimationFrame(REP.raf); const from = REP.travel, t0 = performance.now();
+  const step = now => { const k = Math.min(1, (now - t0) / Math.max(1, ms)); repKnob(from * (1 - k)); if (k < 1) REP.raf = requestAnimationFrame(step); };
+  if (reduceMotion() || ms < 30) repKnob(0); else REP.raf = requestAnimationFrame(step);
+}
+function repStop(say = true) {
+  REP.timers.forEach(clearTimeout); REP.timers = []; if (REP.quiet) REP.quiet(); REP.quiet = null; REP.busy = false;
+  $('#timeMachine')?.classList.remove('striking', 'lo', 'hi'); repButton(false); repHome(600);
+  if (say) repSay('');
+}
+function tmStrike() {
+  const G = window.museumGongs; if (!G) return;
+  if (REP.busy) { repStop(); return; }
+  const now = new Date(Date.now() + 144e5), h = now.getUTCHours(), m = now.getUTCMinutes(), list = G.strikes(h, m), end = list[list.length - 1].at + 1.6;
+  REP.busy = true; repButton(true); repKnob(54);
+  const svg = $('#timeMachine'); svg?.classList.add('striking');
+  const head = state.ar ? `الوقت الآن في عجمان ${indic(String(h % 12 || 12))}:${indic(String(m).padStart(2, '0'))} — ` : `Now in Ajman, ${h % 12 || 12}:${String(m).padStart(2, '0')} — `;
+  repSay(head);
+  REP.quiet = window.museumGongs.ring(list) || null;   // false where the device has no sound: the strike is still read aloud in words
+  const so = {};
+  for (const s of list) REP.timers.push(setTimeout(() => {
+    if (s.h) so.h = s.h; if (s.q) so.q = s.q; if (s.m) so.m = s.m;
+    repSay(head + G.reading(so));
+    if (svg && !reduceMotion()) { svg.classList.remove('lo', 'hi'); void svg.getBoundingClientRect(); svg.classList.add(s.gong); }
+    try { navigator.vibrate?.(s.gong === 'lo' ? 22 : 12); } catch {}
+  }, (s.at + .06) * 1000));
+  repHome(end * 1000);
+  REP.timers.push(setTimeout(() => { REP.quiet = null; REP.busy = false; svg?.classList.remove('striking', 'lo', 'hi'); repButton(false); }, end * 1000));
+}
+function initRepeater(svg, pt, angle) {
+  const slide = $('#tmSlide'); if (!slide) return;   // gongs.js arrives after this file; it is asked for only at the press
+  $('#tmStrike')?.addEventListener('click', tmStrike);
+  let drag = null;
+  slide.addEventListener('pointerdown', e => {
+    if (REP.busy || (e.button !== undefined && e.button !== 0)) return;
+    e.preventDefault(); e.stopPropagation(); cancelAnimationFrame(REP.raf);
+    drag = { a: angle(pt(e)), moved: 0, t: performance.now() }; slide.setPointerCapture?.(e.pointerId); svg.classList.add('arming');
+  });
+  slide.addEventListener('pointermove', e => {
+    if (!drag) return; const a = angle(pt(e)); let d = a - drag.a; if (d > 180) d -= 360; if (d < -180) d += 360; drag.a = a;
+    drag.moved += Math.abs(d); repKnob(Math.max(0, Math.min(54, REP.travel - d)));
+  });
+  const let_go = e => {
+    if (!drag) return; const tap = drag.moved < 4 && performance.now() - drag.t < 600; drag = null; svg.classList.remove('arming');
+    try { slide.releasePointerCapture?.(e.pointerId); } catch {}
+    if (tap || REP.travel > 34) tmStrike(); else repHome(300);
+  };
+  slide.addEventListener('pointerup', let_go); slide.addEventListener('pointercancel', let_go);
+  document.addEventListener('visibilitychange', () => { if (document.hidden && REP.busy) repStop(); });
 }
 
 // ————— exhibition —————
