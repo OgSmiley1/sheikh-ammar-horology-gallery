@@ -1,6 +1,23 @@
 # Sheikh Ammar Horology Museum — Current Project State
 
-Updated: 26 December 2026
+Updated: 28 December 2026
+
+## 28 December 2026 — the upgrade brief (U0–U6), built and checked in a browser
+
+The owner sent an upgrade brief. It was built in order, and checked against the code and the gates first; where the brief clashed with a rule
+of this repository, the rule won and the PR says so.
+
+- **U0 (a real defect):** «اكتشف القطعة» on the home page did nothing, because the home page never loaded the ledger. It now fetches the ledger at
+  the first press (or when `#light` comes near) and opens the folio. Covered by a unit test that fails without the fix.
+- **U1:** «أنصت لتوقيت عجمان» inside the minute-repeater scene of `#light` strikes Ajman's time. The home page keeps its three sections.
+- **U2:** discovery on the collection: curated paths, complications, case metal, decade, all computed from the ledger. The brief's
+  "photographed on his wrist" path was dropped, because all 59 qualify.
+- **U3:** `?watch=` deep links and a share button that keeps `?for=`. `#slug` still works.
+- **U4:** the loupe at 3×, for touch and the keyboard as well as the mouse; two pieces side by side.
+- **U5:** an audio guide in the device's voice, labelled as such, both on the stops and inside the 3D hall. It stays silent without a matching voice.
+- **U6:** no key in the footer. Alt+Shift+K, g then k, or a long press on the monogram ع.
+- **Found while checking:** the discovery row widened the collection page to 937 px on a phone. It was fixed before commit and is checked in a
+  real browser.
 
 ## 27 December 2026 — the visitor's walk: a repeater in the time machine, names over the wings, a card before every piece
 

@@ -31,6 +31,7 @@
 <link rel="stylesheet" href="/styles.css">
 <script defer src="/app.js"></script>
 <script defer src="/royal.js"></script>
+<script defer src="/museum-plus.js"></script>
 <script type="module" src="/hall.js"></script>
 </head>
 <body data-page="exhibition">
@@ -62,6 +63,7 @@
 <div class="hall-top">
 <button type="button" id="hallClose" class="hall-key" aria-label="الخروج من القاعة" data-label-ar="الخروج من القاعة" data-label-en="Leave the hall"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
 <button type="button" id="hallMap" class="hall-key hall-map" aria-expanded="false" aria-controls="hallList"><span data-ar="الأروقة" data-en="The galleries">الأروقة</span></button>
+<button type="button" id="hallGuide" class="hall-key hall-guide" aria-pressed="false" hidden><span data-ar="الدليل الصوتي" data-en="Audio guide">الدليل الصوتي</span></button>
 <button type="button" id="hallFull" class="hall-key" aria-label="ملء الشاشة" data-label-ar="ملء الشاشة" data-label-en="Full screen" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
 </div>
 <nav class="hall-list" id="hallList" aria-label="أروقة القاعة" data-label-ar="أروقة القاعة" data-label-en="The galleries of the hall" hidden><ul id="hallHouses"></ul></nav>
@@ -101,7 +103,9 @@
 <span class="hall-count" id="tourCount" dir="ltr" role="status"></span>
 <button id="tourNext"><span data-ar="المحطة التالية" data-en="Next">المحطة التالية</span></button>
 <button id="tourPlay" aria-pressed="false"><span data-ar="جولة تلقائية" data-en="Guided tour">جولة تلقائية</span></button>
+<span class="guide" id="audioGuide"><button type="button" id="guideToggle" aria-pressed="false"><span data-ar="الدليل الصوتي" data-en="Audio guide">الدليل الصوتي</span></button></span>
 </div>
+<p class="guide-note" id="guideNote" role="status" aria-live="polite"></p>
 <p class="center" style="margin-top:2.5rem"><a class="link" href="/collection/" style="color:var(--moon)"><span data-ar="المجموعة كاملة" data-en="The full collection">المجموعة كاملة</span><span class="arrow" aria-hidden="true">→</span></a></p>
 </section>
 <section class="crown-room on-night" id="crown" aria-labelledby="crownTitle">
@@ -131,10 +135,9 @@
 <nav aria-label="روابط التذييل" data-label-ar="روابط التذييل" data-label-en="Footer links"><a href="/" data-ar="الرئيسية" data-en="Home">الرئيسية</a><a href="/collection/" data-ar="المجموعة" data-en="The Collection">المجموعة</a><a href="/exhibition/" data-ar="المعرض" data-en="The Exhibition">المعرض</a><a href="/his-highness/" data-ar="صاحب السمو" data-en="His Highness">صاحب السمو</a><a href="/watchmaking/" data-ar="الساعات الراقية" data-en="Watchmaking">الساعات الراقية</a><a href="/vitrine/" data-ar="بين يديك" data-en="In Your Hands">بين يديك</a></nav>
 <p data-ar="مجموعة خاصة تُعرض للتأمّل، لا للبيع." data-en="A private collection, shown for contemplation — never for sale.">مجموعة خاصة تُعرض للتأمّل، لا للبيع.</p>
 <p class="edition" id="edition" hidden></p>
-<a class="keeper" href="/admin/" rel="nofollow" aria-label="إدارة المتحف" data-label-ar="إدارة المتحف" data-label-en="Museum keeper"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="8" cy="8" r="4.2"/><path d="M11 11l9 9M16.5 16.5l2.6-2.6M13.6 13.6l2-2"/></g></svg></a>
 </footer>
 <dialog class="sheet" id="detail" aria-labelledby="detailTitle">
-<div class="sheet-bar"><p class="label" data-ar="من المجموعة" data-en="From the collection">من المجموعة</p><div class="actions"><button id="detailLang" lang="en" aria-label="Switch to English">EN</button><button id="detailClose" class="close" aria-label="إغلاق" data-label-ar="إغلاق" data-label-en="Close">×</button></div></div>
+<div class="sheet-bar"><p class="label" data-ar="من المجموعة" data-en="From the collection">من المجموعة</p><div class="actions"><span class="share-note" id="shareNote" role="status" aria-live="polite"></span><button type="button" id="detailShare" class="share" aria-label="شارك هذه القطعة" data-label-ar="شارك هذه القطعة" data-label-en="Share this piece"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7.5 7.5 12 3l4.5 4.5"/><path d="M5 12v7.5a1.5 1.5 0 0 0 1.5 1.5h11a1.5 1.5 0 0 0 1.5-1.5V12"/></g></svg></button><button id="detailLang" lang="en" aria-label="Switch to English">EN</button><button id="detailClose" class="close" aria-label="إغلاق" data-label-ar="إغلاق" data-label-en="Close">×</button></div></div>
 <div class="sheet-body" id="detailBody" data-lenis-prevent><div id="detailContent"></div></div>
 <div class="sheet-nav"><button id="detailPrev"><span data-ar="القطعة السابقة" data-en="Previous">القطعة السابقة</span></button><p id="detailPosition" dir="ltr" aria-live="polite"></p><button id="detailNext"><span data-ar="القطعة التالية" data-en="Next">القطعة التالية</span></button></div>
 </dialog>

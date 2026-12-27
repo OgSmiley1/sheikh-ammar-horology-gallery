@@ -140,7 +140,7 @@ if (/ease:\s*['"]/.test(royal)) fail('royal.js: every GSAP ease goes through EAS
 for (const [route, doc] of Object.entries(html)) if (doc.includes('/vendor/')) fail(`${route}: vendor scripts load from royal.js, not the page`);
 if (!/if \(reduce\) reduced\(\); else motion\(\);/.test(royal)) fail('royal.js: reduced motion must never fetch the motion libraries');
 const gz = file => gzipSync(readFileSync(path.join(root, file)), { level: 9 }).length;
-const scriptKB = ['dist/vendor/gsap.min.js', 'dist/vendor/lenis.min.js', 'dist/royal.js', 'dist/app.js'].reduce((s, f) => s + gz(f), 0) / 1024;
+const scriptKB = ['dist/vendor/gsap.min.js', 'dist/vendor/lenis.min.js', 'dist/royal.js', 'dist/app.js', 'dist/museum-plus.js'].reduce((s, f) => s + gz(f), 0) / 1024;
 if (scriptKB > 84) fail(`scripts weigh ${scriptKB.toFixed(1)} KB gzip, over the 84 KB budget`);
 
 // The hour (22 Dec 2026; on the collection page since 24 Dec): there only, small, no sound file, and no sound before a press.
@@ -153,7 +153,7 @@ if ((hour.match(/[^.\w]ring\(/g) || []).length !== 2 || !/function strike\(\) \{
 // repeater is called from one place: the button of its lesson or the slide on the watch, both pressed by a visitor.
 {
   const gongs = read('dist/gongs.js'), lessons = read('dist/lessons.js'), vit = read('dist/vitrine.js');
-  for (const [route, doc] of Object.entries(html)) if (doc.includes('/gongs.js') !== ['dist/collection/index.html', 'dist/vitrine/index.html', 'dist/watchmaking/index.html'].includes(route)) fail(`${route}: gongs.js belongs to the collection page, the vitrine and the time machine only`);
+  for (const [route, doc] of Object.entries(html)) if (doc.includes('/gongs.js') !== ['dist/index.html', 'dist/collection/index.html', 'dist/vitrine/index.html', 'dist/watchmaking/index.html'].includes(route)) fail(`${route}: gongs.js belongs to the home page's repeater, the collection, the vitrine and the time machine only`);
   if (gz('dist/gongs.js') / 1024 > 3) fail('gongs.js is over its 3 KB gzip budget');
   if (/<audio|new Audio\(|\.(?:mp3|ogg|wav|m4a)\b|addEventListener|setTimeout/i.test(gongs)) fail('gongs.js: synthesised sound only, and it may not start itself');
   if ((lessons.match(/museumGongs\.ring\(/g) || []).length !== 1 || /museumGongs/.test(vit)) fail('the vitrine: the gongs are struck in one place, on a press');
@@ -204,9 +204,15 @@ if ((watchmaking.match(/<article>/g) || []).length !== 19) fail('watchmaking gui
 for (const [, part] of watchmaking.matchAll(/class="anatomy-card" data-part="(\w+)"/g))
   if (!w3dSrc.includes(`['${part}', `)) fail(`watch3d: no name is written on the ${part}`);
 
-// The keeper's board: reached only from the small key in the footer, never listed, and never
-// able to carry its own key. This repository is public, so nothing secret may enter it.
-for (const [route, doc] of Object.entries(html)) if ((doc.match(/class="keeper" href="\/admin\/"/g) || []).length !== 1) fail(`${route}: the keeper's door is missing from the footer`);
+// The keeper's board: never listed, and never able to carry its own key. This repository is public, so nothing secret
+// may enter it. Since 28 Dec 2026 (owner's brief) the key is out of sight: no link in any footer, and the way in is a chord
+// (Alt+Shift+K, or g then k) or a long press on the footer's monogram, kept in museum-plus.js, which every page loads.
+{ const plus = read('dist/museum-plus.js');
+  for (const [route, doc] of Object.entries(html)) { if (/class="keeper"|href="\/admin\/"/.test(doc)) fail(`${route}: the keeper's door is back in sight`); if (!doc.includes('<script defer src="/museum-plus.js"></script>')) fail(`${route}: museum-plus.js (the keeper's way in) is missing`); }
+  if (!/const ADMIN = '\/admin\/'/.test(plus) || !/e\.altKey && e\.shiftKey && e\.code === 'KeyK'/.test(plus) || !/\.colophon \.monogram/.test(plus)) fail('museum-plus.js: the keeper\'s chord and long press are gone; the owner would be locked out');
+  if ((plus.match(/museumGongs\.ring\(/g) || []).length !== 1 || !/function listenStrike\(\)/.test(plus)) fail('museum-plus.js: the home page strikes from one place, listenStrike(), on a press');
+  if ((plus.match(/\.speak\(/g) || []).length !== 1 || !/function utter\(text\) \{\n\s+const synth = window\.speechSynthesis; if \(!G\.on/.test(plus)) fail('museum-plus.js: the audio guide speaks from one place, utter(), and only once a guest has turned it on');
+}
 const board = read('dist/admin/index.html'), boardJs = read('dist/admin/admin.js');
 if (!/name="robots" content="noindex/.test(board)) fail('admin: must stay out of search engines');
 if (!/script-src 'self'; /.test(board) || !/connect-src 'self' https:\/\/api\.github\.com;/.test(board)) fail('admin: may run only its own script and speak only to GitHub');

@@ -46,6 +46,21 @@ for (const route of ['home', 'collection', 'biography', 'exhibition', 'watchmaki
     dom.window.close();
   });
 
+// the home page shows three of his pieces; it fetched no ledger, so their buttons opened nothing (found 28 Dec 2026)
+test('the home page opens each of its three pieces at the first press', async () => {
+  const { dom, doc } = await mount('home', 'ar');
+  const buttons = [...doc.querySelectorAll('#light .light-open[data-watch]')];
+  assert.equal(buttons.length, 3);
+  for (const b of buttons) {
+    b.click();
+    for (let i = 0; i < 6; i++) await new Promise(r => setImmediate(r));
+    assert.equal(doc.querySelector('#detail').open, true, `${b.dataset.watch} opens its folio`);
+    assert.equal(doc.querySelector('#detailTitle').textContent, data.watches.find(x => x.slug === b.dataset.watch).nameAr);
+    doc.querySelector('#detailClose').click();
+  }
+  dom.window.close();
+});
+
 test('Arabic is the default and the language switch is complete', async () => {
   const { dom, doc } = await mount('home', 'ar');
   assert.match(doc.querySelector('#heroTitle').innerHTML, /سمو الشيخ عمّار<em>بن حميد النعيمي<\/em>/);
