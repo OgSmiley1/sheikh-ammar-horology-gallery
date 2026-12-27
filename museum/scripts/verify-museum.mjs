@@ -153,10 +153,12 @@ if ((hour.match(/[^.\w]ring\(/g) || []).length !== 2 || !/function strike\(\) \{
 // repeater is called from one place: the button of its lesson or the slide on the watch, both pressed by a visitor.
 {
   const gongs = read('dist/gongs.js'), lessons = read('dist/lessons.js'), vit = read('dist/vitrine.js');
-  for (const [route, doc] of Object.entries(html)) if (doc.includes('/gongs.js') !== ['dist/collection/index.html', 'dist/vitrine/index.html'].includes(route)) fail(`${route}: gongs.js belongs to the collection page and the vitrine only`);
+  for (const [route, doc] of Object.entries(html)) if (doc.includes('/gongs.js') !== ['dist/collection/index.html', 'dist/vitrine/index.html', 'dist/watchmaking/index.html'].includes(route)) fail(`${route}: gongs.js belongs to the collection page, the vitrine and the time machine only`);
   if (gz('dist/gongs.js') / 1024 > 3) fail('gongs.js is over its 3 KB gzip budget');
   if (/<audio|new Audio\(|\.(?:mp3|ogg|wav|m4a)\b|addEventListener|setTimeout/i.test(gongs)) fail('gongs.js: synthesised sound only, and it may not start itself');
   if ((lessons.match(/museumGongs\.ring\(/g) || []).length !== 1 || /museumGongs/.test(vit)) fail('the vitrine: the gongs are struck in one place, on a press');
+  // the time machine (27 Dec 2026, owner's request) strikes from one place too: its slide or its button, both a visitor's press
+  { const app = read('dist/app.js'); if ((app.match(/museumGongs\.ring\(/g) || []).length !== 1 || !/function tmStrike\(\)/.test(app)) fail('the time machine: the gongs are struck in one place, tmStrike(), on a press'); }
 }
 // The first page is his alone (owner, 24 Dec 2026): his portrait, his life, and three of his timepieces as the way on.
 {

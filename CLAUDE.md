@@ -148,6 +148,16 @@ MUSEUM_URL=http://127.0.0.1:3000 npm run test:rendered   # 192 real-browser chec
   then stored with `node scripts/build-hall3d.mjs rooms <out>`. The still of the closed doors is rendered from the hall itself.
   New pieces hang themselves: the hall reads the ledger. **Nothing may hang between the doors and his portrait, and no caption may cross a picture** (browser check).
   Without WebGL2 the three stops (`STOPS`) remain the exhibition.
+- **The hall, as a guest walks it** (owner's request, 27 Dec 2026): each wing has its house's name on a lacquered panel hung just inside its arch
+  (`lettering()`; Arabic in gold, English beneath, the smaller houses it shelters under them; the fourth wing is «صنّاع الساعات المستقلّون»).
+  Standing before a piece, whether the tour led there or the guest walked there (`standing()`), shows the full card: maison, name, reference and year, then
+  case, size, movement, complications, reserve, a few lines of story. The card is laid out unseen and measured; the camera then narrows or widens and lifts
+  the view (`framing()`, `setViewOffset`) until the whole picture sits above it, and only then is the card shown, so no word crosses His Highness.
+  On a phone the card opens short, with «تفاصيل القطعة» for the rest. On a laptop: drag to look, wheel or W/S to walk, A/D to turn, Q/E to look up/down,
+  L or the level button to look straight ahead; walking levels the gaze by itself, so nobody is left staring at the dome.
+- **The time machine is a minute repeater** (`/watchmaking/`, owner's request, 27 Dec 2026): the slide on its case band at nine o'clock, drawn or tapped,
+  or the «اسمع الوقت» button under it, strikes Ajman's time on the gongs of `gongs.js` (now loaded on this page too) and reads each blow aloud in words.
+  Struck from one place, `tmStrike()` in `app.js` (gate). Nothing sounds before a press.
 - **The dome's muqarnas** (25 Dec 2026): `muqarnas()` in `rooms.py` carves five rows of pointed cells over pierced windows, painted for a sixteenth of the round and
   worn mirrored (`twin`), each cell with its own flat chart so nothing smears. Do not go back to a displaced surface, and keep the cove lamp dim: at 200 W it burnt the first row white.
   Corners hidden behind the next cell bake pure black: `mend()` in `hall.py` fills them, and `hall.py mend dome 3072 <png>` does it alone, without a new bake.

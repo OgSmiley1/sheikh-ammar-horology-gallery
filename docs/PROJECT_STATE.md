@@ -2,6 +2,19 @@
 
 Updated: 26 December 2026
 
+## 27 December 2026 — the visitor's walk: a repeater in the time machine, names over the wings, a card before every piece
+
+The owner's request, from his phone: make the time machine a minute repeater that rings; in the hall, an entrance for each house,
+and when you stand before a piece it comes close and you read it in Arabic; fix walking on a laptop (the view stayed looking up).
+
+- **Time machine:** a slide on the case band and a «اسمع الوقت» button strike Ajman's time (hours low, quarters on two notes, minutes high),
+  read aloud in words as they fall. Shared gongs, one strike function, gated.
+- **Hall:** maison panels at the four wing entrances; a full card (case, size, movement, complications, reserve, story) whenever a guest stands
+  before a piece, by tour or on foot; the picture is re-framed above the card before the card appears (the browser check that no word crosses
+  His Highness still holds); short card with a details button on a phone; laptop keys and a level button; walking levels the gaze.
+- **Fixed on the way:** the Watchmaking header stayed see-through after scrolling back from the film, so the page text ran under it (the owner's
+  screenshot); Arabic figures were half converted in every folio («4١ مم», «من 55 إلى 6٥ ساعة»); now whole, with maker codes kept as written.
+
 ## 26 December 2026 — five watches found on his wrist
 The owner: "everything is on Instagram … you'll find the details." The owner was right; the earlier statement that no photograph existed was wrong.
 - **54 → 59 pieces, 11 → 12 maisons** (Simon Brette is new), 1937 to 2026: the blue ceramic Royal Oak 26579CS (restored from waiting), the Rolex Centregraph 3346 of 1937

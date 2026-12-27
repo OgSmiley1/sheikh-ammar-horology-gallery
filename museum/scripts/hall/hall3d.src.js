@@ -20,7 +20,7 @@ async function meshes(url) {
   return out;
 }
 
-export async function build(stage, { items, portrait, crop = [.5, .5], reduced = false, onStop, onLoad, onTap }) {
+export async function build(stage, { items, portrait, crop = [.5, .5], reduced = false, onStop, onLoad, onTap, sign }) {
   const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' }), el = renderer.domElement; el.style.cssText = 'display:block;width:100%;height:100%;touch-action:none;outline:none'; el.tabIndex = 0; el.setAttribute('role', 'img'); stage.appendChild(el);
   renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.NeutralToneMapping; renderer.toneMappingExposure = 1.06; renderer.setClearColor(0x000000);
   const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(56, 1, .08, 90), real = new THREE.Group(), under = new THREE.Group(); under.scale.y = -1; scene.add(real, under);
@@ -40,6 +40,19 @@ export async function build(stage, { items, portrait, crop = [.5, .5], reduced =
     s.fragmentShader = 'varying vec3 wp;\n' + s.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment>\n float ct = abs(normalize(cameraPosition - wp).y); diffuseColor.a = 1. - mix(.16, .62, pow(1. - ct, 3.));'); }; return m; };
   const M = { bay: stone(tBay, 11), dome: stone(tDome, 19), end: stone(tEnd, 10), port: stone(tPort, 10), door: stone(tDoor, 11), fBay: marble(tBay), fDome: marble(tDome), fEnd: marble(tEnd), fPort: marble(tPort), fDoor: marble(tDoor) };
 
+  // ——— a maison's name, gilt on a lacquered panel hung just inside the arch into its wing
+  function lettering({ ar, en, sub } = {}) {
+    if (!ar) return null; const W = 2048, H = 512, c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d');
+    const gold = g.createLinearGradient(0, 0, 0, H); gold.addColorStop(0, '#f3dfae'); gold.addColorStop(.48, '#c9a461'); gold.addColorStop(.52, '#a8833f'); gold.addColorStop(1, '#e7cf98');
+    const R = 46; g.fillStyle = '#0d1311'; g.beginPath(); g.roundRect(6, 6, W - 12, H - 12, R); g.fill();
+    g.strokeStyle = gold; g.lineWidth = 6; g.beginPath(); g.roundRect(26, 26, W - 52, H - 52, R - 16); g.stroke(); g.lineWidth = 2; g.beginPath(); g.roundRect(44, 44, W - 88, H - 88, R - 26); g.stroke();
+    g.textAlign = 'center'; g.textBaseline = 'middle'; g.direction = 'rtl'; g.shadowColor = 'rgba(30,18,6,.55)'; g.shadowBlur = 10; g.shadowOffsetY = 5; g.fillStyle = gold;
+    let size = 200; g.font = `700 ${size}px Amiri, 'Noto Naskh Arabic', serif`; while (g.measureText(ar).width > W * .84 && size > 90) { size -= 8; g.font = `700 ${size}px Amiri, 'Noto Naskh Arabic', serif`; }
+    g.fillText(ar, W / 2, sub ? 178 : 205);
+    g.direction = 'ltr'; g.font = `400 70px 'Cormorant Garamond', 'Jost', serif`; g.letterSpacing = '14px'; g.fillText(en.toUpperCase(), W / 2, sub ? 318 : 360);
+    if (sub) { g.font = `400 54px 'IBM Plex Sans Arabic', sans-serif`; g.letterSpacing = '0px'; g.direction = 'rtl'; g.globalAlpha = .82; let k = 54; while (g.measureText(sub).width > W * .84 && k > 30) { k -= 4; g.font = `400 ${k}px 'IBM Plex Sans Arabic', sans-serif`; } g.fillText(sub, W / 2, 412); }
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
+  }
   // several copies of a piece of stone, set in place once and drawn as one
   function gather(g, places) { // places: [mirrored, turn, x, z]
     const P = g.attributes.position.array, U = g.attributes.uv.array, I = g.index.array, n = P.length / 3, X = new Float32Array(P.length * places.length), W = new Uint16Array(U.length * places.length), K = new Uint32Array(I.length * places.length);
@@ -57,6 +70,7 @@ export async function build(stage, { items, portrait, crop = [.5, .5], reduced =
     const mine = names ? names.flatMap(n => items.filter(w => w.brand === n)) : items.filter(w => !HOUSES.some(h => h && h.includes(w.brand))), bays = Math.ceil(mine.length / 2), g = [new THREE.Group(), new THREE.Group()]; real.add(g[0]); under.add(g[1]); g.forEach(x => { x.rotation.y = ANGLE[k]; });
     const at = Array.from({ length: bays }, (_, b) => [[0, 0, 0, start - b * B], [1, 0, 0, start - b * B]]).flat(); put(gather(bay.body, at), M.bay, false, g); put(gather(bay.floor, at), M.fBay, true, g); const far = [[0, 0, 0, start - bays * B]]; put(gather(end.body, far), M.end, false, g); put(gather(end.floor, far), M.fEnd, true, g);
     const wing = { k, a: ANGLE[k], bays, g, len: bays * B }; wings.push(wing);
+    if (sign && mine.length) { const t = lettering(sign([...new Set(mine.map(w => w.brand))])); if (t) { const m = new THREE.MeshBasicMaterial({ map: t, toneMapped: false, side: THREE.DoubleSide }), o = put(new THREE.PlaneGeometry(2.4, .6), m, false, g), q = g[1].children[g[1].children.length - 1]; for (const x of [o, q]) x.position.set(0, 3.36, start - .35); wing.sign = t; } }
     mine.forEach((w, i) => {              // down the right-hand wall, back along the left
       const right = i < bays, b = right ? i : 2 * bays - 1 - i, z = start - (b + .5) * B, s = right ? 1 : -1, m = new THREE.MeshBasicMaterial({ color: 0x0b0a09, toneMapped: false }), p = put(flat, m, false, g), q = g[1].children[g[1].children.length - 1];
       for (const o of [p, q]) { o.position.set(s * PICX, PICY, z); o.rotation.y = -s * PI / 2; } stops.push({ kind: 'piece', w, wing, s, z, m, n: ++N });
@@ -117,7 +131,7 @@ export async function build(stage, { items, portrait, crop = [.5, .5], reduced =
 
   // ——— the guest: where they stand, where they look
   const pos = new THREE.Vector3(0, EYE, DOORZ + 5), view = { yaw: 0, pitch: .07 }, look = { yaw: 0, pitch: 0 }, vel = { f: 0, yaw: 0, pitch: 0 }; let w = 1, h = 1, tall = false, moving = null, here = null, at = -1, playing = false, wait = 0, clock = 0, veil = 0;
-  const tanV = () => Math.tan(camera.fov * PI / 360);
+  let FOV = 50, zk = 0, card = 0, offY = 0, snap = false, framed = null, roaming = false, leveling = false, lastNear = 0; const tanV = () => Math.tan(FOV * PI / 360);
   function stand(s) {                    // where to stand for a stop: x, z, yaw, pitch, eye height
     if (s.kind === 'watch') { const d = clamp(1.3 / (tanV() * min(1, camera.aspect)), 4.7, 6.2); return { x: 0, z: d, yaw: 0, pitch: max(atan2(HANG - EYE, d) + .04, atan2(PORT[2] + PORT[1] + .16 - EYE, d - start) + camera.fov * PI / 360), y: EYE }; } // his portrait stays out of the frame here, so that no words cross it
     if (s.kind === 'sky') { const t = HORSE + .8, r = tall ? 2.2 : 2.95, x = r * sin(t), z = -r * cos(t), hx = 5.9 * sin(HORSE), hz = -5.9 * cos(HORSE); return { x, z, yaw: atan2(x - hx, z - hz), pitch: atan2((tall ? 11.4 : 12.3) - EYE, hypot(hx - x, hz - z)), y: EYE }; }
@@ -138,8 +152,8 @@ export async function build(stage, { items, portrait, crop = [.5, .5], reduced =
   function go(i, quick = false) {
     if (entering) { entering = null; inside = true; facing(false); swing(0); if (pos.z > A - .6) pos.z = A - .6; }
     if (!inside) { inside = true; facing(false); swing(0); }
-    at = (i + list.length) % list.length; const s = list[at], to = stand(s); view.yaw += look.yaw; view.pitch += look.pitch; look.yaw = look.pitch = vel.f = vel.yaw = vel.pitch = 0; here = null; onStop && onStop(s, at, false);
-    if (reduced || quick) { moving = null; pos.set(to.x, to.y, to.z); view.yaw = to.yaw; view.pitch = to.pitch; arrive(s); veil = 1; return; }
+    roaming = leveling = false; at = (i + list.length) % list.length; const s = list[at], to = stand(s); view.yaw += look.yaw; view.pitch += look.pitch; look.yaw = look.pitch = vel.f = vel.yaw = vel.pitch = 0; here = null; onStop && onStop(s, at, false);
+    if (reduced || quick) { moving = null; pos.set(to.x, to.y, to.z); view.yaw = to.yaw; view.pitch = to.pitch; snap = true; arrive(s); veil = 1; return; }
     const c = curve(route(pos, to, s)), near = c.len < B * 1.7 && abs(turnTo(view.yaw, to.yaw) - view.yaw) < .5; moving = { s, to, c, near, t: 0, d: near ? clamp(1.1 + c.len * .32, 1.2, 3) : clamp(1.4 + c.len / 3.6, 2.4, 9), y0: view.yaw, p0: view.pitch }; wake();
   }
   function arrive(s) { moving = null; here = s; wait = s.kind === 'piece' ? 5.2 : s.kind === 'sky' ? 9 : 4.6; onStop && onStop(s, list.indexOf(s), true); wake(); }
@@ -154,7 +168,7 @@ export async function build(stage, { items, portrait, crop = [.5, .5], reduced =
 
   // ——— the hand
   const pts = new Map(); let pinch = 0, travel = 0, downAt = 0, lx = 0, ly = 0;
-  const free = () => { if (moving) { moving = null; } if (playing) { playing = false; onStop && onStop(here, at, !!here, true); } };
+  const free = () => { roaming = true; if (moving) { moving = null; } if (playing) { playing = false; onStop && onStop(here, at, !!here, true); } };
   el.addEventListener('pointerdown', e => { if (entering) return; try { el.setPointerCapture(e.pointerId); } catch {} pts.set(e.pointerId, [e.clientX, e.clientY]); travel = 0; downAt = performance.now(); lx = e.clientX; ly = e.clientY; pinch = 0; vel.yaw = vel.pitch = 0; });
   el.addEventListener('pointermove', e => { if (!pts.has(e.pointerId)) return; pts.set(e.pointerId, [e.clientX, e.clientY]);
     if (pts.size === 1) { const dx = e.clientX - lx, dy = e.clientY - ly; travel += abs(dx) + abs(dy); lx = e.clientX; ly = e.clientY; if (travel > 8) { free(); const k = camera.fov * PI / 180 / h * 1.25; look.yaw += dx * k; look.pitch += dy * k; vel.yaw = mix(vel.yaw, dx * k * 60, .4); vel.pitch = mix(vel.pitch, dy * k * 60, .4); settle(); } }
@@ -165,7 +179,21 @@ export async function build(stage, { items, portrait, crop = [.5, .5], reduced =
   function walk(d) {                    // forwards along the gaze, kept off the walls and the dais
     const y = view.yaw + look.yaw, x = pos.x - sin(y) * d, z = pos.z - cos(y) * d, r = hypot(x, z); let ok = [x, z];
     if (r < 2.7) ok = [x / r * 2.7, z / r * 2.7]; else if (r > 6.5) { let best = null; for (const g of wings) { const u = x * cos(g.a) - z * sin(g.a), v = x * sin(g.a) + z * cos(g.a); if (v < 0 && abs(u) < 3.2 && v > start - g.len) { best = world(g, clamp(u, -2.1, 2.1), clamp(v, start - g.len + .9, 0)); break; } } const pv = place(pos).room; ok = best || (pv ? [pos.x, pos.z] : [x / r * 6.5, z / r * 6.5]); }
-    if (hypot(...ok) !== hypot(pos.x, pos.z)) { pos.x = ok[0]; pos.z = ok[1]; if (here) { here = null; onStop && onStop(null, at, false); } }
+    if (hypot(...ok) !== hypot(pos.x, pos.z)) { pos.x = ok[0]; pos.z = ok[1]; if (here && here.kind !== 'piece') { here = null; onStop && onStop(null, at, false); } }
+  }
+  function framing() {                 // the lens and lift that draw the piece whole above its card
+    const s = here && here.kind === 'piece' && !moving && !entering ? here : null; let f = FOV, o = 0;
+    if (s && card > 0) { const top = 76, room = max(140, h - card - top), px = min(room * .92, w * .9), d = hypot(...away(s)); f = clamp(2 * Math.atan(PIC * h / (2 * d * px)) * 180 / PI, FOV * .55, FOV * 1.65);
+      const a = Math.atan2(PICY - pos.y, d) - (view.pitch + look.pitch), cy = -Math.tan(a) / Math.tan(f * PI / 360) * h / 2, want = top + room / 2 - h / 2; o = cy - want; }
+    else if (s) f = FOV * .84;
+    return [f, o, s];
+  }
+  function lens(changed = true) { if (!changed) return; if (abs(offY) > .5) camera.setViewOffset(w, h, 0, offY, w, h); else camera.clearViewOffset(); camera.updateProjectionMatrix(); }
+  function standing() {
+    const y = view.yaw + look.yaw; let best = null, bd = 9;
+    for (const s of stops) { if (!s.wing.g[0].visible) continue; const [dx, dz] = away(s), d = hypot(dx, dz); if (d > 4.4) continue; const off = abs(turnTo(y, atan2(-dx, -dz)) - y); if (off < .5 && d < bd) { bd = d; best = s; } }
+    if (best && best !== here) { here = best; at = list.indexOf(best); onStop && onStop(best, at, true); }
+    else if (!best && here && here.kind === 'piece') { const [dx, dz] = away(here), d = hypot(dx, dz), off = abs(turnTo(y, atan2(-dx, -dz)) - y); if (d > 5.2 || off > .95) { here = null; onStop && onStop(null, at, false); } }
   }
   const v = new THREE.Vector3(), screen = (x, y, z) => { v.set(x, y, z).project(camera); return v.z > 1 ? null : [(v.x + 1) / 2 * w, (1 - v.y) / 2 * h]; };
   function boxOf(s) { const [x, z] = world(s.wing, s.s * PICX, s.z), [tx, tz] = world(s.wing, 0, 1), o = world(s.wing, 0, 0), dx = tx - o[0], dz = tz - o[1], c = []; for (const a of [-1, 1]) for (const b of [-1, 1]) { const p = screen(x + dx * a * PIC / 2, PICY + b * PIC / 2, z + dz * a * PIC / 2); if (!p) return null; c.push(p); } const X = c.map(p => p[0]), Y = c.map(p => p[1]); return [min(...X), min(...Y), max(...X), max(...Y)]; }
@@ -176,7 +204,7 @@ export async function build(stage, { items, portrait, crop = [.5, .5], reduced =
 
   // ——— every frame
   const cap = PHONE ? 2.4e6 : 5.2e6; let ratio = 1, slow = 0, raf = 0, last = 0, dead = false, lastPics = 0;
-  function resize() { const r = stage.getBoundingClientRect(); if (!r.width) return; w = r.width; h = r.height; tall = w < h; camera.aspect = w / h; camera.fov = tall ? 62 : 50; camera.updateProjectionMatrix(); ratio = min(devicePixelRatio || 1, PHONE ? 2.2 : 2, Math.sqrt(cap / (w * h))); renderer.setPixelRatio(ratio); renderer.setSize(w, h, false); if (here && !moving) { const t = stand(here); pos.set(t.x, t.y, t.z); view.yaw = t.yaw; view.pitch = t.pitch; } if (raf) draw(); wake(); }
+  function resize() { const r = stage.getBoundingClientRect(); if (!r.width) return; w = r.width; h = r.height; tall = w < h; camera.aspect = w / h; FOV = tall ? 62 : 50; if (!zk) camera.fov = FOV; if (abs(offY) > .5) camera.setViewOffset(w, h, 0, offY, w, h); camera.updateProjectionMatrix(); ratio = min(devicePixelRatio || 1, PHONE ? 2.2 : 2, Math.sqrt(cap / (w * h))); renderer.setPixelRatio(ratio); renderer.setSize(w, h, false); if (here && !moving) { const t = stand(here); pos.set(t.x, t.y, t.z); view.yaw = t.yaw; view.pitch = t.pitch; } if (raf) draw(); wake(); }
   function see() { // only the rooms that can be seen are drawn
     const p = place(pos), y = view.yaw + look.yaw; for (const g of wings) { const open = abs(turnTo(0, g.a - y)) < 1.25 + (tall ? 0 : .25); const on = p.room ? p.room === g : inside || ajar > 0 ? open : false; g.g[0].visible = g.g[1].visible = on; }
     hang.visible = beam.visible = !p.room || cos(y - p.room.a) < .3; real.children[0].visible = true;
@@ -191,9 +219,14 @@ export async function build(stage, { items, portrait, crop = [.5, .5], reduced =
       if (m.near) { view.yaw = mix(m.y0, turnTo(m.y0, m.to.yaw), k); } else { if (hypot(ax - x, az - z) > .02) m.dir = atan2(-(ax - x), -(az - z)); const a = turnTo(m.y0, m.dir ?? m.y0), one = mix(m.y0, a, step(0, .3, m.t)); view.yaw = mix(one, turnTo(one, m.to.yaw), step(.5, .97, m.t)); } view.pitch = mix(m.p0, m.to.pitch, m.near ? k : step(.45, 1, m.t)) * 1; if (m.t === 1) arrive(m.s);
     } else {
       if (!pts.size) { look.yaw += vel.yaw * dt; look.pitch += vel.pitch * dt; vel.yaw *= Math.exp(-dt * 4); vel.pitch *= Math.exp(-dt * 4); settle(); }
-      if (abs(vel.f) > .01) { walk(vel.f * dt); vel.f *= Math.exp(-dt * 2.6); }
+      if (abs(vel.f) > .01) { walk(vel.f * dt); vel.f *= Math.exp(-dt * 2.6); if (!pts.size) leveling = true; }   // a person walking looks ahead, not at the dome
+      if (leveling && !pts.size) { const tot = view.pitch + look.pitch, d = .05 - tot; look.pitch += d * (1 - Math.exp(-dt * 2.4)); if (abs(d) < .01 && abs(vel.f) < .01) leveling = false; }
+      if (roaming && inside && !playing && now - lastNear > 180) { lastNear = now; standing(); }
       if (playing && here && !pts.size) { wait -= dt; if (wait < 0) { go(at + 1); } }
     }
+    // before a piece the picture is drawn whole in the room above its card, never under it: the camera narrows or widens until it fits there, and the view is lifted to its middle
+    { const [f, o, s] = framing(), k = 1 - Math.exp(-dt * (s ? 4 : 3)), f0 = camera.fov, o0 = offY; camera.fov += (f - camera.fov) * k; offY += (o - offY) * k; zk = s ? 1 : 0; lens(abs(camera.fov - f0) > 1e-3 || abs(offY - o0) > .05);
+      if (framed && s && abs(camera.fov - f) < .08 && abs(offY - o) < .6) { const done = framed; framed = null; done(); } }
     if (watch) { if (!reduced) { watch.run && watch.run(clock); hang.rotation.y = .5 * sin(clock * .16); hang.position.y = HANG + .03 * sin(clock * .5); } const t = Date.now(); watch.time && watch.time(ajman(t), t); if (watch.shade && watch.shade.next(4)) watch.shade = null; }
     dust.t.value = clock; if (!reduced) { sky.t.value = clock; if (here && here.kind === 'sky') sky.drawn.value = min(1.2, sky.drawn.value + dt / 4); } if (now - lastPics > 250) { lastPics = now; pictures(); } for (const s of stops) if (s.on != null && s.on < 1) { s.on = min(1, s.on + dt * 1.6); s.m.color.copy(dim).lerp(lit, smooth(s.on)); }
     // a slower device gets fewer pixels, never a missed step; the size changes before the drawing, for changing it wipes the picture
@@ -205,6 +238,7 @@ export async function build(stage, { items, portrait, crop = [.5, .5], reduced =
   const back = () => { last = performance.now(); wake(); }; document.addEventListener('visibilitychange', back); const ro = new ResizeObserver(resize); ro.observe(stage); resize(); hangWatch(); draw(); onLoad && onLoad(1); wake();
   return {
     enter, go, renderer, camera, pos, view, list, next: () => go(at + 1), prev: () => go(max(0, at - 1)), get at() { return at; }, get here() { return here; }, get inside() { return inside; }, get moving() { return !!moving || !!entering; }, get playing() { return playing; }, get picture() { if (here && here.kind === 'portrait') { const a = screen(-PORT[0], PORT[2] + PORT[1], start - .375), b = screen(PORT[0], PORT[2] - PORT[1], start - .375); return [a[0], a[1], b[0], b[1]]; } return here && here.kind === 'piece' ? boxOf(here) : null; },
+    turn(d) { free(); look.yaw += d; wake(); }, room(px, then) { card = px; framed = then || null; if (snap || reduced) { snap = false; const [f, o] = framing(); camera.fov = f; offY = o; lens(); if (framed) { const done = framed; framed = null; done(); } } wake(); }, tilt(d) { free(); leveling = false; look.pitch += d; settle(); wake(); }, level() { free(); leveling = true; wake(); },
     play(on) { playing = on; if (on && !moving && !entering && inside) { if (here) wait = min(wait, .4); else go(max(0, at)); } wake(); }, walk(d) { free(); vel.f = clamp(vel.f + d, -5, 5); wake(); },
     // for the checks: how close the walk between two stops comes to the walls and to the dais, in metres (negative: through them)
     strays(i, j) { const a = stand(list[i]), b = stand(list[j]), c = curve(route(a, b, list[j])); let worst = 9; for (let k = 0; k <= 160; k++) { const [x, z] = c.at(k / 160), r = hypot(x, z); let room = r > 1.72 ? A - max(...wings.map(g => 0), ...[0, 1, 2, 3, 4, 5, 6, 7].map(q => abs(x * sin(q * PI / 4) + z * cos(q * PI / 4)))) : -1; if (r < A) room = min(room, r - 1.72); for (const g of wings) { const u = x * cos(g.a) - z * sin(g.a), v = x * sin(g.a) + z * cos(g.a); if (v < -5 && v > start - g.len) room = max(room, (v > start - .1 ? 2.62 : 3) - abs(u)); } if (list[j].kind === 'portrait' || list[i].kind === 'portrait') room = max(room, z < -5 && abs(x) < 1.6 ? .2 : -9); worst = min(worst, room); } return worst; },
