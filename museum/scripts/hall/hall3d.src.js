@@ -162,8 +162,11 @@ export async function build(stage, { items, portrait, crop = [.5, .5], reduced =
   let entering = null;
   function enter() { if (inside) return; if (reduced) { inside = true; facing(false); swing(0); go(0); return; } entering = { t: 0 }; wake(); }
   function walkIn(dt) {
-    entering.t += dt; const t = entering.t, to = stand(list[0]); swing(step(.1, 3.6, t)); const k = step(1.0, 6.2, t), u = step(3.4, 5.4, t) * (1 - step(6.2, 9.0, t)); pos.set(0, EYE, mix(DOORZ + 5, to.z, k)); view.yaw = 0; view.pitch = mix(.07, to.pitch, step(3.2, 6.6, t)) + u * .34;
-    if (!inside && pos.z < A - .4) { inside = true; } if (inside && t > 6.4 && ajar === 1) { facing(false); swing(0); } if (t > 9.1) { entering = null; at = 0; arrive(list[0]); }
+    // heavy carved doors (owner, 28 Dec 2026: "slowly, like a real door"): a breath of stillness, then the leaves gather way from rest and
+    // settle open over five and a half seconds; the guest stands and watches, steps in at 3.2 s, and crosses the threshold (61% of the walk,
+    // near 6.4 s) only after the leaves are fully open at 6.2 s
+    entering.t += dt; const t = entering.t, to = stand(list[0]); swing(smooth(step(.6, 6.2, t))); const k = step(3.2, 8.8, t), u = step(5.8, 7.9, t) * (1 - step(8.8, 11.8, t)); pos.set(0, EYE, mix(DOORZ + 5, to.z, k)); view.yaw = 0; view.pitch = mix(.07, to.pitch, step(5.6, 9.2, t)) + u * .34;
+    if (!inside && pos.z < A - .4) { inside = true; } if (inside && t > 9.0 && ajar === 1) { facing(false); swing(0); } if (t > 11.9) { entering = null; at = 0; arrive(list[0]); }
   }
 
   // ——— the hand
