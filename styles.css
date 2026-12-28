@@ -1572,3 +1572,9 @@ body:is([data-page=home],[data-page=collection]) .colophon :is(p,.sub){color:var
 .welcome-back{margin:1.4rem 0 0;display:flex;flex-wrap:wrap;gap:.4rem 1rem;align-items:baseline}
 .welcome-back .wb-hi{font:400 1.15rem/1.6 var(--serif);color:var(--gold)}
 .welcome-back .link{font-size:1rem}
+/* the walk-through of 28 Dec 2026: a pill's count stands apart from its words, whatever their script; a row that scrolls says so */
+.pill{display:inline-flex;align-items:center;gap:.45em}
+.pill .n{margin:0}
+.discover-pills.more{-webkit-mask-image:linear-gradient(to left,transparent 0,#000 2.6rem);mask-image:linear-gradient(to left,transparent 0,#000 2.6rem)}
+:root[dir=rtl] .discover-pills.more{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 2.6rem);mask-image:linear-gradient(to right,transparent 0,#000 2.6rem)}
+.wordmark{padding-block:13px;margin-block:-13px}

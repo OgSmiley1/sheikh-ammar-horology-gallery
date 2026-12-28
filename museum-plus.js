@@ -1,9 +1,6 @@
 'use strict';
-// The quiet upgrades of 28 Dec 2026 (owner's brief): hear Ajman's time on the home page, walk the collection by
-// complication, case and decade, share one piece by its own link, the watchmaker's loupe and a side-by-side
-// comparison, a spoken guide in the exhibition, and the keeper's door moved out of sight.
-// A classic script after app.js: it reads app.js's state and helpers, and app.js calls it back through three
-// hooks (museumFacet, museumAfterRender, museumAfterDetail). Nothing here sounds or speaks before a press.
+// The visitor's tools (28 Dec 2026; CLAUDE.md §4). A classic script after app.js, sharing its globals; app.js calls back
+// through museumFacet, museumAfterRender and museumAfterDetail. Nothing here sounds or speaks before a press.
 (() => {
   const say = (ar, en) => state.ar ? ar : en, num = n => state.ar ? indic(n) : String(n);
   const ADMIN = '/sheikh-ammar-horology-gallery/admin/';
@@ -73,7 +70,7 @@
   const facet = { path: 'all', comps: new Set(), material: 'all', decade: 'all' };
   const compText = w => [w.nameEn, w.complicationsEn, w.complicationsAr, w.movementEn, w.movement].flat().filter(Boolean).join(' ').toLowerCase();
   const hasComp = (w, id) => { const c = COMPLICATIONS.find(x => x[0] === id); return !!c && c[3].test(compText(w)); };
-  // the cases, read the way the ledger writes them ("18k Everose gold", "Oystersteel", "Carbon TPT and black ceramic"…)
+  // the cases, read as the ledger writes them
   const MATERIALS = [
     ['platinum', 'البلاتين', 'Platinum', /platinum|platine/i],
     ['white-gold', 'الذهب الأبيض', 'White gold', /white gold/i],
@@ -101,13 +98,22 @@
     if (facet.decade !== 'all') { const d = tmDecadeOf(w); if (facet.decade === 'undated' ? d !== null : d !== Number(facet.decade)) return false; }
     return true;
   };
+  // a row wider than the phone fades at its far end: more to swipe, not a word cut in two
+  function edges() {
+    for (const r of $$('.discover-pills')) {
+      const more = () => r.classList.toggle('more', r.scrollWidth - r.clientWidth - Math.abs(r.scrollLeft) > 4);
+      if (!r.dataset.edged) { r.dataset.edged = '1'; r.addEventListener('scroll', more, { passive: true }); }
+      more();
+    }
+  }
   function renderDiscovery() {
     const box = $('#discover'); if (!box || state.loading || !state.all.length) return;
-    const pill = (attr, value, label, n, on) => `<button type="button" class="pill" data-${attr}="${esc(value)}" aria-pressed="${on}">${esc(label)}${n == null ? '' : `<span class="n">${num(n)}</span>`}</button>`;
+    const pill = (attr, value, label, n, on) => `<button type="button" class="pill" data-${attr}="${esc(value)}" aria-pressed="${on}"><bdi>${esc(label)}</bdi>${n == null ? '' : `<span class="n">${num(n)}</span>`}</button>`;
     $('#pathPills').innerHTML = pill('path', 'all', say('المجموعة كلّها', 'The whole collection'), null, facet.path === 'all') +
       PATHS.map(p => pill('path', p.id, say(p.ar, p.en), state.all.filter(p.test).length, facet.path === p.id)).join('');
     $('#compPills').innerHTML = COMPLICATIONS.map(([id, en, ar]) => [id, en, ar, state.all.filter(w => hasComp(w, id)).length]).filter(c => c[3])
       .map(([id, en, ar, n]) => pill('comp', id, say(ar, en), n, facet.comps.has(id))).join('');
+    edges();
     const mat = $('#materialFilter'), dec = $('#decadeFilter');
     mat.innerHTML = `<option value="all">${esc(say('كلّ المواد', 'Every case'))}</option>` + MATERIALS.map(m => [m, state.all.filter(w => m[3].test(materialText(w))).length]).filter(x => x[1])
       .map(([m, n]) => `<option value="${m[0]}">${esc(say(m[1], m[2]))} (${num(n)})</option>`).join('');
@@ -218,8 +224,7 @@
   }
 
   // ————— 5. the exhibition: a spoken guide, offered and never imposed —————
-  // No recordings exist yet, so the device's own voice reads each stop, and only where it has a voice for the language
-  // on screen; where it has none the guide says so instead of reading Arabic in an English voice. Labelled as the device's voice.
+  // the device's own voice, labelled as such, and only where it has one for the language on screen
   const G = { on: false };
   const voiceFor = () => { const vs = window.speechSynthesis?.getVoices() || [], want = state.ar ? 'ar' : 'en'; return vs.find(v => v.lang?.toLowerCase().startsWith(want) && v.localService) || vs.find(v => v.lang?.toLowerCase().startsWith(want)) || null; };
   function utter(text) {
@@ -296,7 +301,7 @@
     if (!name) { input.focus(); return; }
     const u = new URL($('.wordmark')?.getAttribute('href') || '/', location.href); u.search = ''; u.hash = ''; u.searchParams.set('for', name);
     const url = u.href, text = say(`بدعوةٍ خاصة إلى ${name}: مجموعة ساعات سموّ الشيخ عمّار بن حميد النعيمي، ولي عهد عجمان.`, `A private invitation for ${name}: the horological collection of H.H. Sheikh Ammar bin Humaid Al Nuaimi, Crown Prince of Ajman.`);
-    const show = msg => { const a = document.createElement('a'); a.href = url; a.textContent = url; a.dir = 'ltr'; a.className = 'gift-link'; const p = document.createElement('span'); p.textContent = msg; out.replaceChildren(p, a); };
+    const show = msg => { const a = document.createElement('a'); a.href = url; try { a.textContent = decodeURI(url); } catch { a.textContent = url; } a.dir = 'ltr'; a.className = 'gift-link'; const p = document.createElement('span'); p.textContent = msg; out.replaceChildren(p, a); };
     const plain = () => show(say('هذا رابط الدعوة:', 'Here is the invitation:'));
     const copy = () => { if (!navigator.clipboard) return plain(); navigator.clipboard.writeText(url).then(() => show(say(`نُسخ رابط الدعوة باسم ${name}. أرسلوه لمن شئتم.`, `The invitation for ${name} is copied. Send it to them as you wish.`)), plain); };
     if (navigator.share) navigator.share({ title: say('دعوةٌ خاصة', 'A private invitation'), text, url }).then(() => show(say(`الدعوة باسم ${name} جاهزة.`, `The invitation for ${name} is ready.`)), err => { if (err && err.name === 'AbortError') plain(); else copy(); });

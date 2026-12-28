@@ -76,7 +76,7 @@ if (room && able()) {
   $('hallPlay').onclick = () => { hall && hall.play(!hall.playing); say(); };
   $('hallMap').onclick = () => list($('hallList').hidden);
   $('hallLevel') && ($('hallLevel').onclick = () => { hall && hall.level(); });
-  $('hallDetail').onclick = () => { const open = !box.classList.contains('plaque-open'); box.classList.toggle('plaque-open', open); $('hallDetail').setAttribute('aria-expanded', String(open)); framedFor = null; say(); };
+  $('hallDetail').onclick = () => { const open = !box.classList.contains('plaque-open'); box.classList.toggle('plaque-open', open); $('hallDetail').setAttribute('aria-expanded', String(open)); if (open && hall.playing) hall.play(false); /* a guest reading the details is not walked away from them */ framedFor = null; say(); };
   $('hallHouses').onclick = e => { const b = e.target.closest('button'); if (b) { list(false); hall.play(false); hall.go(+b.dataset.to); $('hallMap').focus(); } };
   addEventListener('keydown', e => {
     if (box.hidden || document.querySelector('dialog[open]')) return; const fwd = ar() ? 'ArrowLeft' : 'ArrowRight', back = ar() ? 'ArrowRight' : 'ArrowLeft';

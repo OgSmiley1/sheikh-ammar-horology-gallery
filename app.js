@@ -689,8 +689,9 @@ function initJourney(film, stage, w3d, chosen) {
       on = here; w3d.moveTo(here ? room : stage);
       if (!here) { w3d.settle(); const p = chosen(); if (p) w3d.select(p); const x = $('#mvExplode').value / 100; if (x) w3d.setExplode(x); w3d.canvas.style.opacity = ''; }
     }
-    // see-through only while the film itself is under the header; scrolling back up must give the header its ground again
-    head?.classList.toggle('over', r.top < 72 && r.bottom > 72);
+    // see-through only while the film itself is under the header; scrolling back up must give the header its ground again,
+    // and so must the film's last stretch, before its foot line («انتقل إلى الأجزاء», ~60 px above its edge) slides under the name
+    head?.classList.toggle('over', r.top < 72 && r.bottom > 160);
     if (!here) return;
     const p = Math.max(0, Math.min(1, -r.top / Math.max(1, r.height - vh)));
     w3d.play(p); w3d.canvas.style.opacity = Math.min(1, (r.bottom / vh - .3) / .5);
