@@ -236,7 +236,8 @@ function renderGrid() {
   if (state.loading) return;
   const q = state.query.toLocaleLowerCase().trim();
   state.list = state.all.filter(w => (state.filter === 'all' || w.brand === state.filter) &&
-    (!q || [w.nameAr, w.nameEn, w.referenceNumber, w.brand, maisonAr[w.brand]].join(' ').toLocaleLowerCase().includes(q)));
+    (!q || [w.nameAr, w.nameEn, w.referenceNumber, w.brand, maisonAr[w.brand]].join(' ').toLocaleLowerCase().includes(q)) &&
+    (!window.museumFacet || window.museumFacet(w)));   // complication, case, decade, path (museum-plus.js)
   const shown = state.list;
   grid.setAttribute('aria-busy', 'false');
   grid.innerHTML = state.error ? `<p class="empty">${esc(t('failure'))}</p>`
@@ -254,6 +255,7 @@ function renderMaisons() {
 function renderAll() {
   renderFilters(); renderGrid(); renderFeatured(); renderMaisons(); buildFrames(); buildReel(); renderToday(); renderDial(); renderGuest(); renderTimeMachine(); renderCrowns(); renderHotspotNumbers();  buildProcession(); window.museumHour?.();
   observeReveals();
+  window.museumAfterRender?.();
 }
 
 // ————— detail sheet —————
@@ -354,10 +356,12 @@ ${complicationEssays(w)}
   const zoom = $('#zoom');
   attachLoupe(zoom);
   attachPan(zoom);
+  window.museumAfterDetail?.(w);   // share, the loupe's switch, compare (museum-plus.js)
   if (has3d) { $('#view3d').onclick = () => toggle3d(w); if (keep3d) show3d(w); }
   $$('#views .view').forEach(b => { b.onclick = () => showView(w, Number(b.dataset.view)); });
   zoom.onclick = e => {
     if (zoom._dragged) { zoom._dragged = false; return; }
+    if (LOUPE.on) return;   // with the loupe in hand, a touch moves the lens and never enlarges
     const on = zoom.getAttribute('aria-pressed') !== 'true';
     if (on && e.clientX) {
       const r = zoom.getBoundingClientRect();
@@ -452,7 +456,11 @@ function initDetail() {
   });
   document.addEventListener('click', e => {
     const b = e.target.closest('[data-watch]');
-    if (b) openDetail(bySlug(b.dataset.watch));
+    if (!b) return;
+    const w = bySlug(b.dataset.watch);
+    if (w) { openDetail(w); return; }
+    // a page that shows no grid (the home page) fetches the ledger at the first press, then opens the piece
+    if (!state.all.length) ledger().then(() => { const x = bySlug(b.dataset.watch); if (x) { state.opener = b; openDetail(x); } });
   });
 }
 
@@ -1307,23 +1315,37 @@ function initDial() {
 }
 
 // ————— the loupe: a jeweller's lens over the royal image —————
+// The watchmaker's loupe: a circle that magnifies three times. A mouse carries it whenever it is over the photograph;
+// a finger, a pen or the keyboard (arrow keys) once the visitor takes it up with the switch beside the photograph.
+const LOUPE = { on: false, hide: null, centre: null };
 function attachLoupe(zoom) {
   const lens = document.createElement('span');
   lens.className = 'loupe'; lens.setAttribute('aria-hidden', 'true');
   zoom.append(lens);
-  const power = 2.6;
-  zoom.addEventListener('pointermove', e => {
-    if (e.pointerType !== 'mouse' || zoom.getAttribute('aria-pressed') === 'true') { lens.classList.remove('on'); return; }
-    const r = zoom.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, size = lens.offsetWidth || 180;
-    lens.style.left = (x - size / 2) + 'px';
-    lens.style.top = (y - size / 2) + 'px';
+  const power = 3; let at = null;
+  const place = (x, y) => {
+    const r = zoom.getBoundingClientRect(), size = lens.offsetWidth || 200; x = Math.max(0, Math.min(r.width, x)); y = Math.max(0, Math.min(r.height, y)); at = [x, y];
+    lens.style.left = (x - size / 2) + 'px'; lens.style.top = (y - size / 2) + 'px';
     const img = zoom.querySelector('img');   // the view may have changed
     lens.style.backgroundImage = `url("${img.currentSrc || img.src}")`;
     lens.style.backgroundSize = `${r.width * power}px ${r.height * power}px`;
     lens.style.backgroundPosition = `${-(x * power - size / 2)}px ${-(y * power - size / 2)}px`;
     lens.classList.add('on');
+  };
+  const hide = () => lens.classList.remove('on');
+  const from = e => { const r = zoom.getBoundingClientRect(); place(e.clientX - r.left, e.clientY - r.top); };
+  LOUPE.hide = hide; LOUPE.centre = () => { const r = zoom.getBoundingClientRect(), royal = /\/assets\/royal\//.test(zoom.querySelector('img')?.currentSrc || ''); place(r.width * (royal ? .75 : .5), r.height / 2); };   // in his photograph the watch stands on the right half: the lens opens on it
+  zoom.addEventListener('pointermove', e => {
+    if (zoom.getAttribute('aria-pressed') === 'true' || (e.pointerType !== 'mouse' && !LOUPE.on)) { hide(); return; }
+    from(e);
   });
-  zoom.addEventListener('pointerleave', () => lens.classList.remove('on'));
+  zoom.addEventListener('pointerdown', e => { if (LOUPE.on && e.pointerType !== 'mouse') from(e); });
+  zoom.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && !LOUPE.on) hide(); });
+  zoom.addEventListener('keydown', e => {
+    if (!LOUPE.on || !at) return; const step = e.shiftKey ? 40 : 12, k = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] }[e.key];
+    if (k) { e.preventDefault(); place(at[0] + k[0], at[1] + k[1]); }
+  });
+  if (LOUPE.on) requestAnimationFrame(LOUPE.centre);
 }
 
 
@@ -1485,6 +1507,9 @@ function applyEdits(e) {
 window.museumLedger = () => Promise.all([fetch('/sheikh-ammar-horology-gallery/watches.json').then(r => { if (!r.ok) throw Error('load'); return r.json(); }), editsReady]).then(([d, e]) => mergeLedger(d.watches, e));
 
 // ————— data —————
+// fetched once, by whoever asks first: the page itself, a press on a piece, or a link to one
+let ledgerOnce = null;
+const ledger = () => ledgerOnce ||= load();
 async function load() {
   state.loading = true; state.error = false;
   const grid = $('#grid'), retry = $('#retry');
@@ -1514,7 +1539,7 @@ $('#filters')?.addEventListener('click', e => {
   state.filter = b.dataset.brand; renderFilters(); renderGrid();
 });
 $('#search')?.addEventListener('input', e => { state.query = e.target.value; renderGrid(); });
-$('#retry')?.addEventListener('click', load);
+$('#retry')?.addEventListener('click', () => { ledgerOnce = load(); });
 document.addEventListener('keydown', e => {
   const d = $('#detail');
   if (e.key === 'Escape' && $('#menu')?.getAttribute('aria-expanded') === 'true') { setMenu(false); $('#menu').focus(); }
@@ -1553,6 +1578,10 @@ setInterval(tickClock, 1000);
 initDial();
 initVeil();
 // pages that show no timepieces never fetch the ledger
-if (!$('#grid') && !$('#featuredGrid') && !$('#frames') && !$('#eraRail') && !$('#crownPieces') && !$('#dialMarks') && !$('#procession') && page !== 'exhibition' && page !== 'vitrine') state.loading = false;
-else load();
+if (!$('#grid') && !$('#featuredGrid') && !$('#frames') && !$('#eraRail') && !$('#crownPieces') && !$('#dialMarks') && !$('#procession') && page !== 'exhibition' && page !== 'vitrine') {
+  state.loading = false;
+  // the home page shows three pieces: their folios are fetched as the visitor nears them, so the first press opens at once
+  const near = $('#light');
+  if (near && $('#detail') && 'IntersectionObserver' in window) { const io = new IntersectionObserver(es => { if (es.some(x => x.isIntersecting)) { io.disconnect(); ledger(); } }, { rootMargin: '600px 0px' }); io.observe(near); }
+} else ledger();
 editsReady.then(applyEdits);
