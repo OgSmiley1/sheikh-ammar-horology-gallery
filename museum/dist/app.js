@@ -18,7 +18,7 @@ const words = {
     count: (n, total) => `${n} من ${total} قطعة`,
     zoom: 'تكبير الصورة', zoomOut: 'تصغير الصورة', zoomHint: 'اضغط على الصورة للتكبير، واسحبها لتحريكها',
     views: 'صور القطعة', withHim: 'مع سموّه', makerPhoto: 'المرجع نفسه، من تصوير',
-    view3d: 'عرض ثلاثي الأبعاد', viewPhoto: 'العودة إلى الصورة', zoomIn3d: 'تكبير', zoomOut3d: 'تصغير', reset3d: 'إعادة الوضع',
+    view3d: 'عرض ثلاثي الأبعاد', viewPhoto: 'العودة إلى الصورة', s3wait: 'يُحضَّر النموذج الثلاثي الأبعاد، والصورة باقية حتى يكتمل…', s3none: 'تعذّر عرض النموذج الثلاثي الأبعاد على هذا الجهاز، فبقيت الصورة.', s3retry: 'أعيدوا المحاولة', s3cancel: 'إلغاء', undoc: 'غير موثّق', zoomIn3d: 'تكبير', zoomOut3d: 'تصغير', reset3d: 'إعادة الوضع',
     hint3d: 'اسحب لتدوير الساعة، وباعد بين إصبعيك لتكبيرها، وانقر مرتين للعودة.',
     note3d: 'نموذجٌ ثلاثي الأبعاد أعدّه المتحف للدراسة، وليس ملف الدار الصانعة.',
     reference: 'المرجع', material: 'مادة العلبة', movement: 'العيار / الحركة', caseSize: 'أبعاد العلبة',
@@ -45,7 +45,7 @@ const words = {
     count: (n, total) => `${n} of ${total} timepieces`,
     zoom: 'Enlarge image', zoomOut: 'Reduce image', zoomHint: 'Select the image to enlarge it, then drag to move it',
     views: 'Views of the timepiece', withHim: 'With him', makerPhoto: 'The same reference, photographed by',
-    view3d: 'View in 3D', viewPhoto: 'Back to the photograph', zoomIn3d: 'Zoom in', zoomOut3d: 'Zoom out', reset3d: 'Reset the view',
+    view3d: 'View in 3D', viewPhoto: 'Back to the photograph', s3wait: 'Preparing the 3D model; the photograph stays until it is ready…', s3none: 'The 3D model could not be shown on this device, so the photograph remains.', s3retry: 'Try again', s3cancel: 'Cancel', undoc: 'Not documented', zoomIn3d: 'Zoom in', zoomOut3d: 'Zoom out', reset3d: 'Reset the view',
     hint3d: 'Drag to turn the watch, pinch to zoom, double-tap to return.',
     note3d: 'A three-dimensional study prepared by the museum — not the maison’s own file.',
     reference: 'Reference', material: 'Case material', movement: 'Calibre', caseSize: 'Case dimensions',
@@ -331,9 +331,9 @@ function renderDetail() {
   const keep3d = state.view3d === w.id; if (!keep3d) state.view3d = null; dispose3d();
   const has3d = MODEL_IDS.has(w.id) && !!window.WebGL2RenderingContext;
   const specs = ['reference', 'material', 'caseSize', 'movement', 'powerReserve', 'complications', 'yearReleased']
-    .map(k => [k, k === 'reference' ? reference(w) : spec(w, k)]).filter(([, v]) => v);
+    .map(k => [k, k === 'reference' ? reference(w) : spec(w, k)]).map(([k, v]) => [k, v, !v && k !== 'reference']).filter(([, v, gap]) => v || gap);   // a field the record cannot document says so, rather than vanish
   $('#detailContent').innerHTML = `<div class="sheet-layout">
-<div class="sheet-visual${viewsOf(w).length ? ' has-views' : ''}"><div><button type="button" id="zoom" class="zoom" aria-pressed="false" aria-label="${esc(t('zoom'))}"><picture id="zoomPic"><img src="${esc(royalImage(w))}" alt="${esc(t('royalAlt')(local(w, 'name')))}" width="800" height="800"></picture></button>${viewStrip(w)}<p class="zoom-hint" id="viewCredit" aria-live="polite">${esc(t('zoomHint'))}</p>${has3d ? `<button type="button" id="view3d" class="view3d" aria-pressed="false" aria-controls="sheet3d"><span>${esc(t('view3d'))}</span></button>
+<div class="sheet-visual${viewsOf(w).length ? ' has-views' : ''}"><div><button type="button" id="zoom" class="zoom" aria-pressed="false" aria-label="${esc(t('zoom'))}"><picture id="zoomPic"><img src="${esc(royalImage(w))}" alt="${esc(t('royalAlt')(local(w, 'name')))}" width="800" height="800"></picture></button>${viewStrip(w)}<p class="zoom-hint" id="viewCredit" aria-live="polite">${esc(t('zoomHint'))}</p>${has3d ? `<button type="button" id="view3d" class="view3d" aria-pressed="false" aria-controls="sheet3d"><span>${esc(t('view3d'))}</span></button><p class="sheet-3d-status" id="sheet3dStatus" role="status" aria-live="polite" hidden></p>
 <div class="sheet-3d-wrap" id="sheet3dWrap" hidden data-lenis-prevent><div class="sheet-3d" id="sheet3d"></div><div class="sheet-3d-tools" role="group" aria-label="${esc(t('view3d'))}"><button type="button" id="s3In" aria-label="${esc(t('zoomIn3d'))}">+</button><button type="button" id="s3Out" aria-label="${esc(t('zoomOut3d'))}">−</button><button type="button" id="s3Home" aria-label="${esc(t('reset3d'))}">↺</button></div></div>
 <p class="zoom-hint sheet-3d-hint" id="sheet3dHint" hidden>${esc(t('hint3d'))}</p><p class="zoom-hint sheet-3d-hint" id="sheet3dNote" hidden>${esc(t('note3d'))}</p>` : ''}</div></div>
 <div class="sheet-copy">
@@ -344,7 +344,7 @@ function renderDetail() {
 <p class="label story-label detail-kicker">${esc(t('editorialRecord'))}</p>
 <p class="story description">${esc(local(w, 'editorial') || local(w, 'description'))}</p>
 <h3 class="specs-title detail-tech-title">${esc(t('technicalRecord'))}</h3>
-<dl class="specs">${specs.map(([k, v]) => `<div><dt>${esc(t(k))}</dt><dd${k === 'reference' ? ' dir="ltr"' : ''}>${esc(k === 'reference' || !state.ar ? v : indicText(v))}</dd></div>`).join('')}</dl>
+<dl class="specs">${specs.map(([k, v, gap]) => `<div${gap ? ' class="undoc"' : ''}><dt>${esc(t(k))}</dt><dd${k === 'reference' ? ' dir="ltr"' : ''}>${gap ? esc(t('undoc')) : esc(k === 'reference' || !state.ar ? v : indicText(v))}</dd></div>`).join('')}</dl>
 ${complicationLinks(w)}
 ${complicationEssays(w)}
 <p style="margin-top:2rem"><a class="link" href="/watchmaking/#complications"><span>${esc(t('understandCraft'))}</span><span class="arrow" aria-hidden="true">→</span></a></p>
@@ -379,32 +379,46 @@ let sheet3d = null;
 function dispose3d() { if (sheet3d) { try { sheet3d.viewer?.dispose(); } catch {} sheet3d = null; } }
 function toggle3d(w) { if (state.view3d === w.id) hide3d(); else show3d(w); }
 function hide3d() {
-  state.view3d = null; dispose3d();
-  const wrap = $('#sheet3dWrap'); if (wrap) { wrap.hidden = true; $('#sheet3d').replaceChildren(); }
+  state.view3d = null; dispose3d(); show3d.gen++; s3say('');
+  const wrap = $('#sheet3dWrap'); if (wrap) { wrap.hidden = true; wrap.classList.remove('pending'); $('#sheet3d').replaceChildren(); }
   $$('.sheet-3d-hint').forEach(el => { el.hidden = true; });
   const z = $('#zoom'); if (z) { z.hidden = false; z.parentElement.querySelector('.zoom-hint:not(.sheet-3d-hint)').hidden = false; }
   const b = $('#view3d'); if (b) { b.setAttribute('aria-pressed', 'false'); b.firstElementChild.textContent = t('view3d'); }
 }
+// the photograph stays until the model has truly drawn; any failure says so, keeps the photograph and offers another try
+function s3say(key, w) {
+  const st = $('#sheet3dStatus'); if (!st) return;
+  st.hidden = !key; st.textContent = key ? t(key) : '';
+  if (key === 's3none') { const r = document.createElement('button'); r.type = 'button'; r.className = 'link'; r.textContent = t('s3retry'); r.onclick = () => show3d(w); st.append(' ', r); }
+}
 async function show3d(w) {
   const btn = $('#view3d'), wrap = $('#sheet3dWrap'), stage = $('#sheet3d'), photo = $('#zoom');
   if (!btn || !wrap || !photo) return;
-  state.view3d = w.id; dispose3d();
-  photo.hidden = true; photo.parentElement.querySelector('.zoom-hint:not(.sheet-3d-hint)').hidden = true;
-  wrap.hidden = false; $$('.sheet-3d-hint').forEach(el => { el.hidden = false; });
-  btn.setAttribute('aria-pressed', 'true'); btn.firstElementChild.textContent = t('viewPhoto');
-  stage.replaceChildren();
+  state.view3d = w.id; dispose3d(); const gen = ++show3d.gen;
+  wrap.hidden = false; wrap.classList.add('pending'); stage.replaceChildren();
+  btn.setAttribute('aria-pressed', 'true'); btn.firstElementChild.textContent = t('s3cancel'); s3say('s3wait');
+  const live = () => gen === show3d.gen && state.selected === w && state.view3d === w.id && stage.isConnected;
   try {
+    const c = document.createElement('canvas'); if (!(c.getContext('webgl2') || c.getContext('webgl'))) throw new Error('no WebGL');
     const m = await import('/vitrine3d.js');
-    if (state.selected !== w || state.view3d !== w.id || !stage.isConnected) return;
-    const piece = m.PIECES.find(p => p.id === w.id);
+    if (!live()) return;
+    const piece = m.PIECES.find(p => p.id === w.id); if (!piece) throw new Error('no model');
     const viewer = m.mount(stage, { reduced: reduceMotion() });
     sheet3d = { viewer };
     $('#s3In').onclick = () => viewer.zoomBy(.8);
     $('#s3Out').onclick = () => viewer.zoomBy(1.25);
     $('#s3Home').onclick = () => viewer.home();
-    await viewer.show(piece, { intro: !reduceMotion() });
-  } catch { if (state.selected === w) hide3d(); }
+    await Promise.race([viewer.show(piece, { intro: !reduceMotion() }), new Promise((_, no) => setTimeout(() => no(new Error('timeout')), 25000))]);
+    await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+    if (!live()) return;
+    wrap.classList.remove('pending'); photo.hidden = true; photo.parentElement.querySelector('.zoom-hint:not(.sheet-3d-hint)').hidden = true;
+    $$('.sheet-3d-hint').forEach(el => { el.hidden = false; }); btn.firstElementChild.textContent = t('viewPhoto'); s3say('');
+  } catch {
+    if (gen !== show3d.gen || state.selected !== w) return;
+    hide3d(); s3say('s3none', w);
+  }
 }
+show3d.gen = 0;
 // when the photograph is enlarged, a finger or the mouse slides it about
 function attachPan(zoom) {
   const SCALE = 1.9; let drag = null;
@@ -1202,7 +1216,8 @@ function exhibitionStartIndex() {
 // ————— a private invitation: ?for=Name makes this a one-of-one edition —————
 function guestName() {
   let name = '';
-  try { name = new URLSearchParams(location.search).get('for') || ''; } catch {}
+  // ?for= (older links) or #for= (since 28 Dec 2026: after the #, the name is never sent to any server)
+  try { name = new URLSearchParams(location.search).get('for') || new URLSearchParams(location.hash.slice(1)).get('for') || ''; } catch {}
   name = name.replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, 60);
   try {
     if (name) sessionStorage.setItem('ammar-guest', name);

@@ -2,6 +2,16 @@
 
 Updated: 28 December 2026
 
+## 28 December 2026 — the Royal brief («مجلس الوقت»): resilience first
+
+The brief arrived as a master prompt; its candidate patch and QA script did not arrive with it. Both were built here, to the brief's own acceptance criteria.
+- **Reproduced on `main` 52f0ed8 before any fix (6 of 8 checks failed):** Reset left Rolex and the search in place (1 card, not 59). An empty search offered
+  no way back. The folio's 3D view failed silently without WebGL. The vitrine showed 0 watches. The exhibition had no way in without WebGL2. Closing the hall while
+  it loaded still built it, and reopening made **two WebGL canvases**.
+- **Fixed:** all eight pass (see CLAUDE.md §4, "Every interaction works or has an equal alternative"). New gates fail on the old code and pass on the new.
+- **Photographs from the owner (nine):** read at the wrist and listed in `museum/docs/SIGHTING_LEADS.md`. Three are pieces already shown, one is refused (the Time Keeper
+  mark), one is a collage, and four need an exact reference first, among them a possible Rémy Cox, which would be a thirteenth maison.
+
 ## 28 December 2026 — the visit, in order: the farewell, one door forward, an invitation to give
 
 From the visitor-journey plan (nine acts: threshold, hook, the man, temptation, the hall, free discovery, intimacy, belonging, farewell), approved by the owner.

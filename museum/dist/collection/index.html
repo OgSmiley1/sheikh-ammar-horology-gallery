@@ -33,6 +33,7 @@
 <script defer src="/royal.js"></script>
 <script defer src="/gongs.js"></script>
 <script defer src="/museum-plus.js"></script>
+<script defer src="/archive.js"></script>
 <script defer src="/hour.js"></script>
 <script defer src="/living.js"></script>
 </head>
@@ -219,6 +220,7 @@
 <div class="discover-row" role="group" aria-labelledby="compLabel"><p class="discover-label" id="compLabel" data-ar="التعقيدات" data-en="Complications">التعقيدات</p><div class="discover-pills" id="compPills"></div></div>
 <div class="discover-row discover-selects"><label class="discover-label" for="materialFilter" data-ar="مادة العلبة" data-en="Case material">مادة العلبة</label><select id="materialFilter" class="discover-select"></select><label class="discover-label" for="decadeFilter" data-ar="العقد" data-en="Decade">العقد</label><select id="decadeFilter" class="discover-select"></select><button type="button" class="link discover-reset" id="discoverReset" hidden><span data-ar="إعادة الضبط" data-en="Reset">إعادة الضبط</span></button></div>
 </div>
+<div class="chips" id="activeChips" role="group" aria-label="الاختيارات الحالية" data-label-ar="الاختيارات الحالية" data-label-en="Current choices" hidden></div>
 <p class="count" id="resultCount" role="status" aria-live="polite"></p>
 <div class="grid" id="grid" aria-busy="true"><p class="status" data-ar="جارٍ فتح المجموعة…" data-en="Opening the collection…">جارٍ فتح المجموعة…</p></div>
 <button class="button retry" id="retry" hidden><span data-ar="حاول مرة أخرى" data-en="Try again">حاول مرة أخرى</span></button>
@@ -236,9 +238,10 @@
 <a class="way-on" href="/vitrine/"><span class="way-label" data-ar="الطريق التالي" data-en="The way on">الطريق التالي</span><span class="way-name" data-ar="بين يديك" data-en="In Your Hands">بين يديك</span><span class="way-words" data-ar="خذوا ساعةً بين أيديكم: أديروها، وافتحوها، وأنصتوا لمكرّر دقائقها." data-en="Hold a watch: turn it, open it, and hear its minute repeater strike.">خذوا ساعةً بين أيديكم: أديروها، وافتحوها، وأنصتوا لمكرّر دقائقها.</span><span class="arrow" aria-hidden="true">→</span></a>
 <form class="gift" id="gift" autocomplete="off">
 <p class="gift-title" data-ar="أهدوا هذه الزيارة" data-en="Give this visit">أهدوا هذه الزيارة</p>
-<p class="gift-note" data-ar="اكتبوا اسم من تدعونه، فيُفتح له المتحف باسمه، بدعوةٍ خاصة منكم. يبقى الاسم في الرابط وحده." data-en="Write the name of the one you invite; the museum will open for them by name, as your private invitation. The name lives in the link alone.">اكتبوا اسم من تدعونه، فيُفتح له المتحف باسمه، بدعوةٍ خاصة منكم. يبقى الاسم في الرابط وحده.</p>
+<p class="gift-note" data-ar="اكتبوا اسم من تدعونه، فيُفتح له المتحف باسمه. يظهر الاسم في الرابط لكلّ من يفتحه: إنّها دعوةٌ شخصية منكم، لا دخولٌ خاصّ ولا حمايةٌ لشيء." data-en="Write the name of the one you invite, and the museum will open for them by name. The name shows in the link to anyone who opens it: a personal invitation from you, not private or protected access.">اكتبوا اسم من تدعونه، فيُفتح له المتحف باسمه. يظهر الاسم في الرابط لكلّ من يفتحه: إنّها دعوةٌ شخصية منكم، لا دخولٌ خاصّ ولا حمايةٌ لشيء.</p>
 <div class="gift-row"><label class="sr-only" for="giftName" data-ar="اسم الضيف" data-en="Your guest’s name">اسم الضيف</label><input id="giftName" name="giftName" maxlength="60" required placeholder="اسم الضيف" data-placeholder-ar="اسم الضيف" data-placeholder-en="Your guest’s name"><button type="submit" class="button"><span data-ar="أعدّوا الدعوة" data-en="Prepare the invitation">أعدّوا الدعوة</span></button></div>
 <p class="gift-out" id="giftOut" role="status" aria-live="polite"></p>
+<p class="gift-guest" id="giftGuest" hidden></p>
 </form>
 <a class="link rest-top" href="#main"><span data-ar="عودةٌ إلى البداية" data-en="Return to the beginning">عودةٌ إلى البداية</span></a>
 </div>

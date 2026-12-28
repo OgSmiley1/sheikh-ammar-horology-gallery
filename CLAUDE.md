@@ -81,11 +81,12 @@ house's provenance essay crossed with an Islamic manuscript.
 ```bash
 cd museum
 npm ci
-npm test                 # gates + 66 unit tests — must be green before any push
+npm test                 # gates + 68 unit tests — must be green before any push
 npm start                # serves dist/ on :3000
 node scripts/build-hall3d.mjs       # bundles the hall
 node scripts/build-pages.mjs        # regenerates the six HTML pages from one template
 MUSEUM_URL=http://127.0.0.1:3000 npm run test:rendered   # 192 real-browser checks
+MUSEUM_URL=http://127.0.0.1:3000/ QA_OUTPUT=/tmp/qa node scripts/qa-royal-release.mjs   # release QA: Pass / Fail / Not verified
 # faster: QA_SHARD=1/4 … 4/4 in parallel, each with its own MUSEUM_QA_DIR
 ```
 
@@ -192,6 +193,19 @@ MUSEUM_URL=http://127.0.0.1:3000 npm run test:rendered   # 192 real-browser chec
   «أهدوا هذه الزيارة», which makes a `?for=` invitation link for a name the guest writes. The home page is the threshold: no farewell, three sections.
   A guest who comes back in a new session is greeted «أهلاً بعودتكم» in the hero's words (beside the portrait, never on it) and offered the piece they last
   opened. The visit's start (`ammar-arrived`, shared with `hour.js`), the returning flag and the last piece live in the visitor's own storage; nothing is sent.
+- **Every interaction works or has an equal alternative** (the Royal brief, 28 Dec 2026). The script `qa-royal-release.mjs` checks each of these, and the gates hold them:
+  - **The archive** lives in `dist/archive.js`. It runs on the collection only and has its own budget (≤ 4 KB gzip), so the other pages never carry it. Every active choice
+    shows as a chip that can be removed, one Reset clears the maison, the search and every facet together, and an empty result offers «اعرضوا المجموعة كاملة».
+  - **A folio's 3D view** loads unseen beneath the photograph. The photograph stays until the model has drawn a frame. Loading shows a status and the button reads «إلغاء».
+    No WebGL, a failed engine or a 25-second timeout keeps the photograph and says so, with «أعيدوا المحاولة». A field the record cannot document reads «غير موثّق».
+  - **The vitrine** fetches its engine inside a guard, never as a static import. Its seven are always on the page in his photographs (`#vPhotos`); the list is built
+    from the model registry (`PIECES` in `vitrine3d.src.js`) and gated. Without 3D, only the photographs and a note remain.
+  - **The exhibition** has «تفضّلوا إلى الجولة المصوّرة» (`#illustrated`): all the ledger's pieces by maison, static markup from `watches.json`, gated to hold every piece once.
+    It is there on every device. Pieces added later by the owner's board join it at the next build. The hall carries a generation guard (`gen` in `hall.js`):
+    a guest who leaves while it loads never has a hall built behind them.
+  - **The home page's two doors:** «تفضّلوا إلى المعرض» and «استكشفوا المجموعة».
+  - **Invitations** put the name after the `#` (`/#for=…`), which is never sent to a server; older `?for=` links still open. The note says the name shows to anyone
+    who opens the link, and a guest may remove it («امحوا الاسم»).
 - **The makers' photographs** (`dist/assets/studio/`, built by `scripts/build_studio_media.py`) come second, always:
   on a folio they are the thumbnails after his photograph, and in «في الضوء» (`#light`: three scenes on the home page, four on Watchmaking) every
   scene carries his photograph with that same piece. Only an exact-reference match is listed, credited to the

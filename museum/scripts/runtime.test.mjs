@@ -6,7 +6,7 @@ import { JSDOM } from 'jsdom';
 const data = JSON.parse(readFileSync(new URL('../dist/watches.json', import.meta.url)));
 const code = readFileSync(new URL('../dist/app.js', import.meta.url), 'utf8');
 const hourCode = ['gongs', 'hour'].map(f => readFileSync(new URL(`../dist/${f}.js`, import.meta.url), 'utf8')).join('\n;');
-const plusCode = ['gongs', 'museum-plus'].map(f => readFileSync(new URL(`../dist/${f}.js`, import.meta.url), 'utf8')).join('\n;');
+const plusCode = ['gongs', 'museum-plus', 'archive'].map(f => readFileSync(new URL(`../dist/${f}.js`, import.meta.url), 'utf8')).join('\n;');
 const files = { home: 'index.html', collection: 'collection/index.html', biography: 'his-highness/index.html', exhibition: 'exhibition/index.html', watchmaking: 'watchmaking/index.html' };
 const paths = { home: '', collection: 'collection/', biography: 'his-highness/', exhibition: 'exhibition/', watchmaking: 'watchmaking/' };
 
@@ -91,7 +91,8 @@ test('a guest may prepare a private invitation, and its name stays plain text', 
   const link = doc.querySelector('#giftOut .gift-link');
   assert.ok(link, 'the invitation is shown');
   assert.equal(new URL(link.href).pathname, '/');
-  assert.equal(new URL(link.href).searchParams.get('for'), 'Ahmed b');
+  assert.equal(new URL(link.href).search, '', 'the name is never sent to a server');
+  assert.equal(new URLSearchParams(new URL(link.href).hash.slice(1)).get('for'), 'Ahmed b');
   assert.equal(doc.querySelector('#giftOut b'), null, 'a name never becomes markup');
   dom.window.close();
 });
@@ -108,6 +109,32 @@ test('a returning guest is welcomed beside his name, with the piece they last op
   const first = await mount('home', 'ar', { plus: true });
   assert.equal(first.doc.querySelector('#welcomeBack').hidden, true, 'a first visit is not welcomed back');
   first.dom.window.close();
+});
+
+// the Royal brief (28 Dec 2026): Reset left a maison and the search in place, so the archive never came back whole
+test('the archive comes back whole from one Reset: maison, words and every facet', async () => {
+  const { dom, w, doc } = await mount('collection', 'ar', { plus: true });
+  doc.querySelector('#filters [data-brand="Rolex"]').click();
+  const q = doc.querySelector('#search'); q.value = '6263'; q.dispatchEvent(new w.Event('input'));
+  doc.querySelector('#compPills .pill').click();
+  assert.ok(doc.querySelectorAll('#activeChips .chip').length >= 3, 'each choice shows as a chip');
+  doc.querySelector('#discoverReset').click();
+  assert.equal(doc.querySelectorAll('#grid .card').length, data.watches.length);
+  assert.equal(q.value, '');
+  assert.equal(doc.querySelector('#filters [aria-pressed="true"]').dataset.brand, 'all');
+  assert.equal(doc.querySelector('#activeChips').hidden, true);
+  q.value = 'zzzz'; q.dispatchEvent(new w.Event('input'));
+  doc.querySelector('#grid .empty-all').click();
+  assert.equal(doc.querySelectorAll('#grid .card').length, data.watches.length, 'an empty search offers the way back');
+  dom.window.close();
+});
+
+test('a folio names what it cannot document, instead of dropping the line', async () => {
+  const gap = data.watches.find(x => !x.powerReserveEn);
+  const { dom, doc } = await mount('collection', 'ar', { hash: '#' + gap.slug });
+  for (let i = 0; i < 6; i++) await new Promise(r => setImmediate(r));
+  assert.match(doc.querySelector('#detailContent .specs').textContent, /غير موثّق/);
+  dom.window.close();
 });
 
 test('Arabic is the default and the language switch is complete', async () => {

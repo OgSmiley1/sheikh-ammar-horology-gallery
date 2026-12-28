@@ -1,7 +1,8 @@
 // In Your Hands — page logic. The 3D engine is /vitrine3d.js (scripts/vitrine3d.src.js).
 // Only pieces with a photograph of His Highness wearing them (wornClaim) are shown;
 // each caption carries that photograph, per the owner's directive of 24 Sept 2026.
-import { mount, PIECES } from '/vitrine3d.js';
+// the 3D engine is fetched inside start(), never as a static import: if it cannot load, the page keeps its seven photographs
+let mount, PIECES;
 import { LESSONS, repeat, hush } from '/lessons.js';
 
 const $ = id => document.getElementById(id);
@@ -65,7 +66,9 @@ film();
 
 async function start() {
   const stage = $('vStage'), rail = $('vRail'), veil = $('vVeil');
-  if (!webgl()) { veil.textContent = ar() ? 'يتطلّب هذا العرض متصفحًا يدعم WebGL.' : 'This view requires a browser with WebGL.'; veil.removeAttribute('aria-hidden'); return; }
+  const fall = () => { document.body.classList.add('v-flat'); veil.innerHTML = ar() ? 'لا يعرض هذا الجهاز الساعات بأبعادها الثلاثة. <a href="#vPhotos">الساعات السبع في صورها لسموّه</a>.' : 'This device cannot show the watches in three dimensions. <a href="#vPhotos">The seven, in his photographs</a>.'; veil.removeAttribute('aria-hidden'); };
+  if (!webgl()) return fall();
+  try { ({ mount, PIECES } = await import('/vitrine3d.js')); } catch (e) { console.warn(e); return fall(); }
   const ledger = await (window.museumLedger ? window.museumLedger() : fetch('/watches.json').then(r => r.json()).then(d => d.watches));
   const pieces = PIECES.map(p => ({ ...p, w: ledger.find(w => w.id === p.id) })).filter(p => p.w && p.w.wornClaim === true && p.w.royalImage);
   if (!pieces.length) return;
@@ -191,4 +194,4 @@ async function start() {
   await select(index, false);
   stage.classList.add('is-ready');
 }
-start().catch(err => { console.error(err); const v = $('vVeil'); if (v) { v.textContent = ar() ? 'تعذّر تحميل العرض.' : 'The view could not be loaded.'; v.removeAttribute('aria-hidden'); } });
+start().catch(err => { console.error(err); document.body.classList.add('v-flat'); const v = $('vVeil'); if (v) { v.innerHTML = ar() ? 'تعذّر تحميل العرض. <a href="#vPhotos">الساعات السبع في صورها لسموّه</a>.' : 'The view could not be loaded. <a href="#vPhotos">The seven, in his photographs</a>.'; v.removeAttribute('aria-hidden'); } });
