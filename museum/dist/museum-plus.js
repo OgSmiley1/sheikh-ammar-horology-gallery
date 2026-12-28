@@ -7,26 +7,53 @@
 (() => {
   const say = (ar, en) => state.ar ? ar : en, num = n => state.ar ? indic(n) : String(n);
   const ADMIN = '/admin/';
+  // the visit: when it began (shared with hour.js), and whether this guest has been before. Kept on this device; sent nowhere.
+  const VISIT = (() => {
+    let start = Date.now(), back = false;
+    try {
+      const was = Number(sessionStorage.getItem('ammar-arrived'));
+      if (was) { start = was; back = sessionStorage.getItem('ammar-back') === '1'; }
+      else { back = localStorage.getItem('ammar-been') === '1'; sessionStorage.setItem('ammar-arrived', String(start)); sessionStorage.setItem('ammar-back', back ? '1' : '0'); localStorage.setItem('ammar-been', '1'); }
+    } catch {}
+    return { start, back };
+  })();
+  const visitMinutes = () => Math.floor((Date.now() - VISIT.start) / 6e4);
+  const minutesAr = n => n === 1 ? 'دقيقةً' : n === 2 ? 'دقيقتين' : `${indic(n)} ${n <= 10 ? 'دقائق' : 'دقيقة'}`;
 
-  // ————— 1. the home page: hear the time on the minute repeater that is shown there —————
-  const L = { quiet: null, timers: [], busy: false };
-  function listenLabel(on) {
-    const b = $('#listenChime'); if (!b) return; const s = b.querySelector('[data-ar]');
+  // ————— 1. hear a time struck: Ajman's now, on the home page's minute repeater; at the farewell, the time the guest gave —————
+  // One strike at a time, from one place. A press starts it, a second press stops it.
+  const L = { quiet: null, timers: [], busy: false, btn: null };
+  function chimeLabel(b, on) {
+    if (!b) return; const s = b.querySelector('[data-ar]');
+    if (!s.dataset.idleAr) { s.dataset.idleAr = s.dataset.ar; s.dataset.idleEn = s.dataset.en; }
     b.setAttribute('aria-pressed', String(on));
-    s.dataset.ar = on ? 'إيقاف الدقّات' : 'أنصت لتوقيت عجمان'; s.dataset.en = on ? 'Stop the strike' : 'Listen to Ajman’s time';
+    s.dataset.ar = on ? 'إيقاف الدقّات' : s.dataset.idleAr; s.dataset.en = on ? 'Stop the strike' : s.dataset.idleEn;
     s.textContent = say(s.dataset.ar, s.dataset.en);
   }
+  const sceneOf = b => b && (b.id === 'stayChime' ? b.closest('.rest')?.querySelector('.stay') : $('#listenScene'));
+  const sayOf = b => b && (b.id === 'stayChime' ? b.closest('.rest')?.querySelector('.stay-say') : $('#listenSay'));
   function listenStop() {
     L.timers.forEach(clearTimeout); L.timers = []; if (L.quiet) L.quiet(); L.quiet = null; L.busy = false;
-    $('#listenScene')?.classList.remove('striking', 'lo', 'hi'); listenLabel(false);
+    sceneOf(L.btn)?.classList.remove('striking', 'lo', 'hi'); chimeLabel(L.btn, false); L.btn = null;
   }
-  function listenStrike() {
-    const G = window.museumGongs, out = $('#listenSay'); if (!G || !out) return;
-    if (L.busy) { listenStop(); out.textContent = ''; return; }
-    const { h, m } = ajmanNow(), list = G.strikes(h, m), end = list[list.length - 1].at + 1.6, scene = $('#listenScene');
-    const clock = num(String(h % 12 || 12)) + ':' + num(String(m).padStart(2, '0'));
-    const head = say(`الوقت الآن في عجمان ${clock} — `, `Now in Ajman, ${clock} — `);
-    L.busy = true; listenLabel(true); out.textContent = head;
+  // the visit, struck as a repeater strikes the hour: hours low, quarters on two notes, then the minutes; under an hour, no hours at all
+  function stayStrikes(G) {
+    const min = Math.min(Math.max(1, visitMinutes()), 719), h = Math.floor(min / 60), m = min % 60;
+    let list = G.strikes(h || 12, m);
+    if (!h) { list = list.filter(s => !s.h); const off = list[0].at - .15; list = list.map(s => ({ ...s, at: s.at - off })); }
+    return list;
+  }
+  function listenStrike(e) {
+    const G = window.museumGongs, btn = e.currentTarget, out = sayOf(btn); if (!G || !out) return;
+    if (L.busy) { const was = L.btn; listenStop(); sayOf(was).textContent = ''; if (was === btn) return; }
+    let list, head;
+    if (btn.id === 'stayChime') { list = stayStrikes(G); head = say('وقتكم معنا — ', 'Your time with us — '); }
+    else {
+      const { h, m } = ajmanNow(), clock = num(String(h % 12 || 12)) + ':' + num(String(m).padStart(2, '0'));
+      list = G.strikes(h, m); head = say(`الوقت الآن في عجمان ${clock} — `, `Now in Ajman, ${clock} — `);
+    }
+    const end = list[list.length - 1].at + 1.6, scene = sceneOf(btn);
+    L.busy = true; L.btn = btn; chimeLabel(btn, true); out.textContent = head;
     L.quiet = window.museumGongs.ring(list) || null;   // false where the device has no sound: the strike is still read in words
     const so = {};
     for (const s of list) L.timers.push(setTimeout(() => {
@@ -38,8 +65,7 @@
     L.timers.push(setTimeout(listenStop, end * 1000));
   }
   function initListen() {
-    const b = $('#listenChime'); if (!b) return;
-    b.addEventListener('click', listenStrike);
+    for (const b of $$('#listenChime, #stayChime')) b.addEventListener('click', listenStrike);
     document.addEventListener('visibilitychange', () => { if (document.hidden && L.busy) listenStop(); });
   }
 
@@ -137,6 +163,7 @@
   function sheetTools(w) {
     if (!$('#detail')?.open && !state.selected) return;
     writeWatch(w.slug);
+    try { localStorage.setItem('ammar-last', JSON.stringify({ slug: w.slug, ar: w.nameAr || '', en: w.nameEn || w.name || '' })); } catch {}
     const sb = $('#detailShare'); if (sb) sb.onclick = () => share(w);
     // the loupe: a toggle beside the photograph, for a finger or the keyboard as much as for a mouse
     const zoom = $('#zoom');
@@ -255,8 +282,54 @@
     mono.addEventListener('contextmenu', e => e.preventDefault());
   }
 
+  // ————— 7. the farewell: the time the guest gave, a door forward, and an invitation they may give —————
+  function stayWords() {
+    const min = visitMinutes(), line = $('#stayLine'), shown = Math.min(60, Math.max(0, (Date.now() - VISIT.start) / 6e4));
+    if (line) line.textContent = min < 1 || min > 180 ? say(line.dataset.ar, line.dataset.en)
+      : say(`منحتم هذه المجموعة ${minutesAr(min)} من وقتكم، والوقت أثمن ما يُهدى.`, `You gave this collection ${min === 1 ? 'a minute' : `${min} minutes`} of your time. It is the rarest thing one can give.`);
+    for (const a of $$('.stay-arc')) a.style.strokeDasharray = `${shown.toFixed(2)} 60`;
+    for (const h of $$('.stay-hand')) h.style.transform = `rotate(${(shown * 6).toFixed(1)}deg)`;
+  }
+  function invite(e) {
+    e.preventDefault();
+    const input = $('#giftName'), out = $('#giftOut'), name = input.value.replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, 60);
+    if (!name) { input.focus(); return; }
+    const u = new URL($('.wordmark')?.getAttribute('href') || '/', location.href); u.search = ''; u.hash = ''; u.searchParams.set('for', name);
+    const url = u.href, text = say(`بدعوةٍ خاصة إلى ${name}: مجموعة ساعات سموّ الشيخ عمّار بن حميد النعيمي، ولي عهد عجمان.`, `A private invitation for ${name}: the horological collection of H.H. Sheikh Ammar bin Humaid Al Nuaimi, Crown Prince of Ajman.`);
+    const show = msg => { const a = document.createElement('a'); a.href = url; a.textContent = url; a.dir = 'ltr'; a.className = 'gift-link'; const p = document.createElement('span'); p.textContent = msg; out.replaceChildren(p, a); };
+    const plain = () => show(say('هذا رابط الدعوة:', 'Here is the invitation:'));
+    const copy = () => { if (!navigator.clipboard) return plain(); navigator.clipboard.writeText(url).then(() => show(say(`نُسخ رابط الدعوة باسم ${name}. أرسلوه لمن شئتم.`, `The invitation for ${name} is copied. Send it to them as you wish.`)), plain); };
+    if (navigator.share) navigator.share({ title: say('دعوةٌ خاصة', 'A private invitation'), text, url }).then(() => show(say(`الدعوة باسم ${name} جاهزة.`, `The invitation for ${name} is ready.`)), err => { if (err && err.name === 'AbortError') plain(); else copy(); });
+    else copy();
+  }
+  function initFarewell() {
+    const rests = $$('.rest').filter(r => r.querySelector('.stay')); if (!rests.length) return;
+    $('#gift')?.addEventListener('submit', invite);
+    stayWords();
+    let tick = 0;
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(es => {
+        for (const e of es) {
+          const here = e.isIntersecting && e.intersectionRatio > .35;
+          if (here) { e.target.classList.add('set', 'seen'); stayWords(); clearInterval(tick); tick = setInterval(stayWords, 10000); } else clearInterval(tick);
+        }
+      }, { threshold: [0, .36] });
+      rests.forEach(r => io.observe(r));
+    } else rests.forEach(r => r.classList.add('set', 'seen'));
+  }
+
+  // ————— 8. a guest who returns is welcomed, and offered the piece they last opened —————
+  function welcome() {
+    const el = $('#welcomeBack'); if (!el || !VISIT.back) return;
+    let last = null; try { last = JSON.parse(localStorage.getItem('ammar-last') || 'null'); } catch {}
+    const nm = last && (state.ar ? last.ar : last.en);
+    el.innerHTML = `<span class="wb-hi">${esc(say('أهلاً بعودتكم.', 'Welcome back.'))}</span>` + (last && last.slug && nm ? `<button type="button" class="link" data-watch="${esc(last.slug)}"><span>${esc(say('آخر ما تأمّلتموه: ', 'Where you left off: ') + nm)}</span><span class="arrow" aria-hidden="true">→</span></button>` : '');
+    el.hidden = false;
+  }
+  new MutationObserver(() => { stayWords(); welcome(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+
   window.museumAfterRender = renderDiscovery;
   window.museumAfterDetail = sheetTools;
-  initListen(); initDiscovery(); initLinks(); initGuide(); initKeeper();
+  initListen(); initDiscovery(); initLinks(); initGuide(); initKeeper(); initFarewell(); welcome();
   if (!state.loading) { renderDiscovery(); renderGrid(); }
 })();

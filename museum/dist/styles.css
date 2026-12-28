@@ -1528,3 +1528,47 @@ body:is([data-page=home],[data-page=collection]) .colophon :is(p,.sub){color:var
 .hall-guide{padding:0 1.1rem;font:400 .9rem/1 var(--sans)}
 :root[lang=en] .hall-guide{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase}
 .hall-guide[aria-pressed=true]{background:#0f0f0e;border-color:var(--gold)}
+/* ————— the farewell on every page but the first (28 Dec 2026): the time the guest gave, a door forward, an invitation ————— */
+.farewell{min-height:auto;padding-block:clamp(5rem,12vw,8rem)}
+.stay{width:min(46vw,190px);margin:2.4rem auto 0;color:var(--gold)}
+.stay-dial{display:block;width:100%;height:auto;overflow:visible}
+.stay-ticks line{stroke:rgba(216,189,138,.42);stroke-width:.6}
+.stay-ring{fill:none;stroke:rgba(243,239,231,.1);stroke-width:2.2}
+.stay-arc{fill:none;stroke:var(--gold);stroke-width:2.2;stroke-linecap:round;stroke-dasharray:0 60;transform:rotate(-90deg);transform-origin:50px 50px}
+.stay-hand{stroke:var(--moon);stroke-width:1.1;stroke-linecap:round;transform-origin:50px 50px}
+.stay-pin{fill:var(--gold)}
+@media (prefers-reduced-motion:no-preference){
+  .stay-arc{transition:stroke-dasharray 2.6s var(--ease-entry) .3s}
+  .stay-hand{transition:transform 2.6s var(--ease-entry) .3s}
+  .stay.striking.lo .stay-dial{animation:stayLo .5s var(--ease-entry)}
+  .stay.striking.hi .stay-ring{animation:stayHi .45s var(--ease-entry)}
+}
+@keyframes stayLo{30%{transform:scale(.982)}}
+@keyframes stayHi{30%{stroke:rgba(216,189,138,.75)}}
+.rest:not(.seen) .stay-arc{stroke-dasharray:0 60!important}
+.rest:not(.seen) .stay-hand{transform:none!important}
+.stay-listen{margin:1.6rem 0 0}
+.stay-say{min-height:1.8em;margin:.9rem auto 0;max-width:34rem;color:var(--gold);font-size:1rem;line-height:1.8}
+.way-on{display:grid;gap:.45rem;justify-items:center;margin:3.4rem auto 0;padding:2rem clamp(1.2rem,4vw,2.4rem);max-width:34rem;border-block:1px solid rgba(216,189,138,.4);color:var(--moon);text-decoration:none;transition:background var(--hover)}
+.way-on:hover,.way-on:focus-visible{background:rgba(216,189,138,.07)}
+.way-on:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.way-label{font:400 .72rem/1 'Jost',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+:root[lang=ar] .way-label{font:500 .95rem/1.4 'IBM Plex Sans Arabic',sans-serif;letter-spacing:0}
+.way-name{font:400 clamp(1.9rem,4.6vw,2.8rem)/1.2 var(--serif)}
+.way-words{color:var(--moon-2);font-size:1rem;line-height:1.8;max-width:30rem;text-wrap:balance}
+.way-on .arrow{color:var(--gold);font-size:1.3rem}
+.gift{margin:3.2rem auto 0;max-width:34rem;text-align:center}
+.gift-title{margin:0;font:400 clamp(1.4rem,3vw,1.8rem)/1.4 var(--serif);color:var(--moon)}
+.gift-note{margin:.6rem auto 0;color:var(--moon-2);font-size:.98rem;line-height:1.8;max-width:30rem}
+.gift-row{display:flex;flex-wrap:wrap;gap:.7rem;justify-content:center;margin-top:1.3rem}
+.gift-row input{flex:1 1 14rem;min-width:0;min-height:48px;padding:0 1rem;font:400 16px/1 var(--sans);color:var(--moon);background:transparent;border:1px solid rgba(243,239,231,.35);border-radius:0}
+.gift-row input::placeholder{color:var(--moon-2);opacity:1}
+.gift-row input:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-color:var(--gold)}
+.gift .button{min-height:48px}
+.gift-out{min-height:1.6em;margin:1rem auto 0;color:var(--moon-2);font-size:.95rem;line-height:1.8;overflow-wrap:anywhere}
+.gift-out span{display:block}
+.gift-link{color:var(--gold)}
+.rest-top{display:inline-flex;margin-top:3rem}
+.welcome-back{margin:1.4rem 0 0;display:flex;flex-wrap:wrap;gap:.4rem 1rem;align-items:baseline}
+.welcome-back .wb-hi{font:400 1.15rem/1.6 var(--serif);color:var(--gold)}
+.welcome-back .link{font-size:1rem}

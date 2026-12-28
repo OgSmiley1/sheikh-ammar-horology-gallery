@@ -21,14 +21,48 @@ const arrow = '<span class="arrow" aria-hidden="true">→</span>';
 // describes the share card itself, not the page: what a reader hears when it cannot be shown
 const ogAlt = 'صاحب السمو الشيخ عمّار بن حميد النعيمي، ولي عهد عجمان — مجموعة الساعات';
 
+// in the order of the visit (owner, 28 Dec 2026): him, the hall, the whole collection, a watch in the hand, the art behind it
 const NAV = [
   ['/', 'الرئيسية', 'Home'],
-  ['/collection/', 'المجموعة', 'The Collection'],
-  ['/exhibition/', 'المعرض', 'The Exhibition'],
   ['/his-highness/', 'صاحب السمو', 'His Highness'],
-  ['/watchmaking/', 'الساعات الراقية', 'Watchmaking'],
-  ['/vitrine/', 'بين يديك', 'In Your Hands']
+  ['/exhibition/', 'المعرض', 'The Exhibition'],
+  ['/collection/', 'المجموعة', 'The Collection'],
+  ['/vitrine/', 'بين يديك', 'In Your Hands'],
+  ['/watchmaking/', 'الساعات الراقية', 'Watchmaking']
 ];
+// ————— the farewell: how every page but the first ends —————
+// One door forward, in the order of the visit; the time the guest gave, drawn on a dial and struck on the gongs at a press;
+// and a private invitation they may make for someone else. The home page is the threshold and keeps its three sections.
+const NEXT = {
+  biography: ['/exhibition/', 'المعرض', 'The Exhibition', 'بابٌ يُفتح لكم، وقبّةٌ تحمل سماء عجمان كما كانت فجرَ يوم مولده.', 'A door opens, under a dome that carries the sky over Ajman as it stood at dawn on the day he was born.'],
+  exhibition: ['/collection/', 'المجموعة', 'The Collection', 'ساعات سموّه كلّها، كلٌّ منها في صورةٍ له وهو يرتديها.', 'Every one of his timepieces, each in a photograph of him wearing it.'],
+  collection: ['/vitrine/', 'بين يديك', 'In Your Hands', 'خذوا ساعةً بين أيديكم: أديروها، وافتحوها، وأنصتوا لمكرّر دقائقها.', 'Hold a watch: turn it, open it, and hear its minute repeater strike.'],
+  vitrine: ['/watchmaking/', 'الساعات الراقية', 'Watchmaking', 'تسعة عشر جزءاً في ساعةٍ واحدة، وكلماتٌ عبرت إلى أوروبا من العربية.', 'Nineteen parts in a single watch, and the watch words that reached Europe through Arabic.'],
+  watchmaking: ['/his-highness/', 'صاحب السمو', 'His Highness', 'من عجمان، ولعجمان: سيرة صاحب هذه المجموعة.', 'From Ajman, for Ajman: the life of the man behind this collection.']
+};
+const ticks = Array.from({ length: 60 }, (_, i) => { const a = i * Math.PI / 30, r1 = i % 5 ? 43 : 40; return `<line x1="${(50 + r1 * Math.sin(a)).toFixed(2)}" y1="${(50 - r1 * Math.cos(a)).toFixed(2)}" x2="${(50 + 46 * Math.sin(a)).toFixed(2)}" y2="${(50 - 46 * Math.cos(a)).toFixed(2)}"/>`; }).join('');
+const farewellParts = page => {
+  const [href, ar, en, wAr, wEn] = NEXT[page];
+  return `<div class="stay" aria-hidden="true"><svg class="stay-dial" viewBox="0 0 100 100" focusable="false"><g class="stay-ticks">${ticks}</g><circle class="stay-ring" cx="50" cy="50" r="34" pathLength="60"/><circle class="stay-arc" id="stayArc" cx="50" cy="50" r="34" pathLength="60"/><line class="stay-hand" id="stayHand" x1="50" y1="50" x2="50" y2="20"/><circle class="stay-pin" cx="50" cy="50" r="2.2"/></svg></div>
+<p class="stay-listen"><button type="button" class="light-chime stay-chime" id="stayChime" aria-pressed="false"><span class="light-chime-dot" aria-hidden="true"></span>${b('span', 'أنصتوا لوقتكم معنا', 'Hear the time you gave')}</button></p>
+<p class="stay-say" id="staySay" role="status" aria-live="polite"></p>
+<a class="way-on" href="${href}">${b('span', 'الطريق التالي', 'The way on', 'class="way-label"')}${b('span', ar, en, 'class="way-name"')}${b('span', wAr, wEn, 'class="way-words"')}${arrow}</a>
+<form class="gift" id="gift" autocomplete="off">
+${b('p', 'أهدوا هذه الزيارة', 'Give this visit', 'class="gift-title"')}
+${b('p', 'اكتبوا اسم من تدعونه، فيُفتح له المتحف باسمه، بدعوةٍ خاصة منكم. يبقى الاسم في الرابط وحده.', 'Write the name of the one you invite; the museum will open for them by name, as your private invitation. The name lives in the link alone.', 'class="gift-note"')}
+<div class="gift-row"><label class="sr-only" for="giftName" data-ar="اسم الضيف" data-en="Your guest’s name">اسم الضيف</label><input id="giftName" name="giftName" maxlength="60" required placeholder="اسم الضيف" data-placeholder-ar="اسم الضيف" data-placeholder-en="Your guest’s name"><button type="submit" class="button">${b('span', 'أعدّوا الدعوة', 'Prepare the invitation')}</button></div>
+<p class="gift-out" id="giftOut" role="status" aria-live="polite"></p>
+</form>`;
+};
+const farewell = page => `<aside class="rest farewell on-night" id="farewell" aria-labelledby="farewellTitle">
+<div class="rest-in">
+<span class="rest-sky" aria-hidden="true"><i></i></span>
+${b('h2', 'شكراً على وقتكم.', 'Thank you for your time.', 'id="farewellTitle"')}
+<p class="rest-line" id="stayLine" data-ar="الوقت أثمن ما يُهدى." data-en="It is the rarest thing one can give.">الوقت أثمن ما يُهدى.</p>
+${farewellParts(page)}
+<a class="link rest-top" href="#main">${b('span', 'عودةٌ إلى البداية', 'Return to the beginning')}</a>
+</div>
+</aside>`;
 const arabicDigits = n => String(n).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
 
 // ————— motion graphics —————
@@ -90,7 +124,7 @@ function shell({ page, route, titleAr, titleEn, descAr, main, sheet = true }) {
 <link rel="stylesheet" href="/fonts/fonts.css">
 <link rel="stylesheet" href="/styles.css">
 <script defer src="/app.js"></script>
-<script defer src="/royal.js"></script>${['home', 'collection', 'vitrine', 'watchmaking'].includes(page) ? '\n<script defer src="/gongs.js"></script>' : ''}\n<script defer src="/museum-plus.js"></script>${page === 'collection' ? '\n<script defer src="/hour.js"></script>\n<script defer src="/living.js"></script>' : page === 'exhibition' ? '\n<script type="module" src="/hall.js"></script>' : ''}
+<script defer src="/royal.js"></script>\n<script defer src="/gongs.js"></script>\n<script defer src="/museum-plus.js"></script>${page === 'collection' ? '\n<script defer src="/hour.js"></script>\n<script defer src="/living.js"></script>' : page === 'exhibition' ? '\n<script type="module" src="/hall.js"></script>' : ''}
 </head>
 <body data-page="${page}">
 ${b('a', 'انتقل إلى المحتوى', 'Skip to content', 'class="skip" href="#main"')}
@@ -108,7 +142,7 @@ ${b('a', 'انتقل إلى المحتوى', 'Skip to content', 'class="skip" hr
 ${page === 'home' ? `<div class="veil" id="veil" hidden><div class="veil-inner"><span class="veil-mark" aria-hidden="true">ع</span><span class="veil-rule" aria-hidden="true"></span><p class="veil-line" data-ar="الشيخ عمّار بن حميد النعيمي" data-en="Sheikh Ammar bin Humaid Al Nuaimi">الشيخ عمّار بن حميد النعيمي</p><p class="veil-guest" id="veilGuest" hidden></p></div></div>` : ''}
 <main id="main" tabindex="-1">
 ${main}
-</main>
+</main>${NEXT[page] && page !== 'collection' ? '\n' + farewell(page) : ''}
 <footer class="colophon">
 <span class="monogram" aria-hidden="true">ع</span>
 ${b('span', 'الشيخ عمّار بن حميد النعيمي · عجمان', 'Sheikh Ammar bin Humaid Al Nuaimi · Ajman', 'class="sub"')}
@@ -145,6 +179,7 @@ ${b('h1', 'سمو الشيخ عمّار<em>بن حميد النعيمي</em>', '
 ${b('p', 'ولي عهد عجمان · رئيس المجلس التنفيذي', 'Crown Prince of Ajman · Chairman of the Executive Council', 'class="role"')}
 ${b('p', 'الوقتُ يمضي، والأثرُ يبقى.', 'Time passes. What we leave in it remains.', 'class="standfirst"')}
 <p class="hero-ways"><a class="button" href="#life">${b('span', 'سيرة سموّه', 'His life')}</a><a class="link" href="#light">${b('span', 'ساعات سموّه', 'His timepieces')}</a></p>
+<p class="welcome-back" id="welcomeBack" hidden></p>
 </div>
 </section>`;
 // Every fact here is one the His Highness page already carries, with its source, in `timeline`.
@@ -263,7 +298,8 @@ const restSection = `<section class="rest on-night" id="rest" aria-labelledby="r
 ${b('h2', 'شكراً على وقتكم.', 'Thank you for your time.', 'id="restTitle"')}
 <p class="rest-line" id="restLine" data-ar="الوقت أثمن ما يُهدى." data-en="It is the rarest thing one can give.">الوقت أثمن ما يُهدى.</p>
 <p class="rest-now" id="restNow"></p>
-<a class="link" href="#main">${b('span', 'عودةٌ إلى البداية', 'Return to the beginning')}</a>
+${farewellParts('collection')}
+<a class="link rest-top" href="#main">${b('span', 'عودةٌ إلى البداية', 'Return to the beginning')}</a>
 </div>
 </section>`;
 

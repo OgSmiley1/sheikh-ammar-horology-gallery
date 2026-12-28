@@ -43,7 +43,7 @@ house's provenance essay crossed with an Islamic manuscript.
 | **Its source** | `museum/dist/` — plain HTML/CSS/JS, no framework, no build step for the pages |
 | **Railway service** | `museum-current`, built from `museum/Dockerfile` (which runs `npm test` — a failing test refuses to ship) |
 | **Preview service** | `museum-vision` → `https://museum-vision-production.up.railway.app`, pinned to whichever branch is under review |
-| **`main`** | What the live site was built from (22 Dec 2026). A merge to `main` is not live until the snapshot is rebuilt: copy `museum/dist` onto `gh-pages-preview` **without its `owner/` folder** (§6), run `scripts/pages-snapshot.py` on that copy, push. The commit message there names its `main` commit |
+| **`main`** | What the live site was built from (22 Dec 2026). A merge to `main` is not live until the snapshot is rebuilt: copy `museum/dist` onto `gh-pages-preview` **without its `owner/` folder** (§6), run `scripts/pages-snapshot.py` on that copy, push. A new root script must be added to that script's `names`, or it 404s on the live site (gated since 28 Dec 2026) The commit message there names its `main` commit |
 | **Current work** | none open: `feat/one-salon` was merged in PR #49 with the owner's full permission |
 
 ### Retired, kept on disk — do not serve, do not edit
@@ -81,7 +81,7 @@ house's provenance essay crossed with an Islamic manuscript.
 ```bash
 cd museum
 npm ci
-npm test                 # gates + 63 unit tests — must be green before any push
+npm test                 # gates + 66 unit tests — must be green before any push
 npm start                # serves dist/ on :3000
 node scripts/build-hall3d.mjs       # bundles the hall
 node scripts/build-pages.mjs        # regenerates the six HTML pages from one template
@@ -112,7 +112,7 @@ MUSEUM_URL=http://127.0.0.1:3000 npm run test:rendered   # 192 real-browser chec
   asks its owner first, so there the tilt button must be pressed. The readings never leave the device.
 - **The horse minute repeater** (`/vitrine/`, 25 Dec 2026): his white-gold 5278 with the horse opens the room. Its relief is measured from the watch's own
   picture and re-cut by `scripts/build_horse_relief.py` into `dist/assets/models/` (slopes and heights), then built as metal in `scripts/vitrine/horse.js`.
-  Its slide strikes Ajman's time on two gongs. The sound lives in one place, `dist/gongs.js` (≤ 3 KB; home, collection, vitrine and watchmaking pages only), shared with the hour;
+  Its slide strikes Ajman's time on two gongs. The sound lives in one place, `dist/gongs.js` (≤ 3 KB; on every page since 28 Dec 2026, for the farewell), shared with the hour;
   nothing sounds before a press. For looks at the back the strap dissolves (`bare`). "Grand feu" and "flinqué" enamel are unconfirmed: do not claim them.
 - **The long exposure** (`scripts/vitrine/exposure.js`): when the watch rests, many frames are added into one, each a step within the pixel, a point of the lens and
   a point of the lamp, so edges, depth of field and shadows settle as in a studio photograph. Moving parts are kept out of it (layer 5). `viewer.settle(n)` does it at once, for stills and film.
@@ -183,6 +183,13 @@ MUSEUM_URL=http://127.0.0.1:3000 npm run test:rendered   # 192 real-browser chec
   - «اختر للمقارنة» puts two folios side by side (`#compareSheet`). The pictures stand whole and the words sit beneath them.
   - the audio guide on `/exhibition/` reads the stops, or inside the hall the card the guest stands before. It uses the device's voice, says so, and is silent
     where the device has no voice for the language on screen. Speech comes from one place, `utter()` (gate). Replace it with recorded narration when it exists.
+- **The visit has an order** (owner, 28 Dec 2026, from the journey plan): the menu runs الرئيسية · صاحب السمو · المعرض · المجموعة · بين يديك · الساعات الراقية
+  (gated), and every page but the home page ends on **the farewell** (`farewell()` / `farewellParts()` in `build-pages.mjs`; on the collection it is part of `#rest`):
+  «شكراً على وقتكم», the minutes the guest gave drawn on a dial, «أنصتوا لوقتكم معنا» which strikes that time on the gongs as a repeater strikes the hour
+  (no hours under an hour), **one** door forward (`NEXT`: his page → the hall → the collection → In Your Hands → Watchmaking → his page), and
+  «أهدوا هذه الزيارة», which makes a `?for=` invitation link for a name the guest writes. The home page is the threshold: no farewell, three sections.
+  A guest who comes back in a new session is greeted «أهلاً بعودتكم» in the hero's words (beside the portrait, never on it) and offered the piece they last
+  opened. The visit's start (`ammar-arrived`, shared with `hour.js`), the returning flag and the last piece live in the visitor's own storage; nothing is sent.
 - **The makers' photographs** (`dist/assets/studio/`, built by `scripts/build_studio_media.py`) come second, always:
   on a folio they are the thumbnails after his photograph, and in «في الضوء» (`#light`: three scenes on the home page, four on Watchmaking) every
   scene carries his photograph with that same piece. Only an exact-reference match is listed, credited to the

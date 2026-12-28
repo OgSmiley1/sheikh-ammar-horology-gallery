@@ -2,6 +2,17 @@
 
 Updated: 28 December 2026
 
+## 28 December 2026 — the visit, in order: the farewell, one door forward, an invitation to give
+
+From the visitor-journey plan (nine acts: threshold, hook, the man, temptation, the hall, free discovery, intimacy, belonging, farewell), approved by the owner.
+
+- **Menu in the order of the visit:** الرئيسية · صاحب السمو · المعرض · المجموعة · بين يديك · الساعات الراقية.
+- **The farewell on every page but the home page:** thanks; the minutes given, drawn on a dial and struck on the gongs at a press; one door to the next act;
+  and «أهدوا هذه الزيارة», a private `?for=` invitation a guest can send. Before this only the collection ended this way.
+- **«أهلاً بعودتكم»** in the hero's words for a returning guest, with the piece they last opened. Kept on their device.
+- **Caught before release:** `museum-plus.js` (PR #68) was missing from `pages-snapshot.py`, so the live site would have requested it at the wrong
+  address and every new feature would have been silently absent there. Fixed, and a gate now refuses any page script the snapshot cannot re-root.
+
 ## 28 December 2026 — the upgrade brief (U0–U6), built and checked in a browser
 
 The owner sent an upgrade brief. It was built in order, and checked against the code and the gates first; where the brief clashed with a rule

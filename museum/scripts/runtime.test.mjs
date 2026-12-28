@@ -6,6 +6,7 @@ import { JSDOM } from 'jsdom';
 const data = JSON.parse(readFileSync(new URL('../dist/watches.json', import.meta.url)));
 const code = readFileSync(new URL('../dist/app.js', import.meta.url), 'utf8');
 const hourCode = ['gongs', 'hour'].map(f => readFileSync(new URL(`../dist/${f}.js`, import.meta.url), 'utf8')).join('\n;');
+const plusCode = ['gongs', 'museum-plus'].map(f => readFileSync(new URL(`../dist/${f}.js`, import.meta.url), 'utf8')).join('\n;');
 const files = { home: 'index.html', collection: 'collection/index.html', biography: 'his-highness/index.html', exhibition: 'exhibition/index.html', watchmaking: 'watchmaking/index.html' };
 const paths = { home: '', collection: 'collection/', biography: 'his-highness/', exhibition: 'exhibition/', watchmaking: 'watchmaking/' };
 
@@ -14,12 +15,14 @@ const paths = { home: '', collection: 'collection/', biography: 'his-highness/',
 const opened = [];
 after(() => opened.forEach(w => w.close()));
 
-async function mount(route = 'collection', lang = 'ar', { reduce = false, fail = false, hash = '', edits = { v: 1 } } = {}) {
+async function mount(route = 'collection', lang = 'ar', { reduce = false, fail = false, hash = '', edits = { v: 1 }, plus = false, session = {}, local = {} } = {}) {
   const html = readFileSync(new URL('../dist/' + files[route], import.meta.url), 'utf8');
   const dom = new JSDOM(html, { url: 'https://museum.test/' + paths[route] + hash, runScripts: 'outside-only', pretendToBeVisual: true });
   const w = dom.window, timers = [];
   opened.push(w);
   w.localStorage.setItem('museum-language', lang);
+  for (const [k, v] of Object.entries(session)) w.sessionStorage.setItem(k, v);
+  for (const [k, v] of Object.entries(local)) w.localStorage.setItem(k, v);
   w.matchMedia = () => ({ matches: reduce, addEventListener() {} });
   w.IntersectionObserver = class { observe() {} unobserve() {} };
   w.setInterval = (fn, ms) => { timers.push({ fn, ms }); return timers.length; };
@@ -28,7 +31,7 @@ async function mount(route = 'collection', lang = 'ar', { reduce = false, fail =
   w.HTMLDialogElement.prototype.close = function () { if (this.open) { this.open = false; this.dispatchEvent(new w.Event('close')); } };
   w.fetch = async url => ({ ok: !fail, json: async () => structuredClone(String(url).includes('/owner/') ? edits : data) });
   // two classic scripts share one scope in a browser; jsdom's eval gives each its own, so they run as one
-  w.eval(route === 'collection' ? code + '\n;' + hourCode : code);
+  w.eval(plus ? code + '\n;' + plusCode : route === 'collection' ? code + '\n;' + hourCode : code);
   for (let i = 0; i < 3; i++) await new Promise(r => setImmediate(r));
   return { dom, w, doc: w.document, timers };
 }
@@ -59,6 +62,52 @@ test('the home page opens each of its three pieces at the first press', async ()
     doc.querySelector('#detailClose').click();
   }
   dom.window.close();
+});
+
+// the farewell (28 Dec 2026): the time a guest gave is struck as a repeater strikes the hour, with no hours under an hour
+test('the farewell strikes the time the guest gave, and counts it on the device', async () => {
+  for (const [ago, want] of [[7.5, { h: 0, q: 0, m: 7 }], [75.2, { h: 1, q: 1, m: 0 }]]) {
+    const { dom, w, doc } = await mount('exhibition', 'ar', { plus: true, session: { 'ammar-arrived': String(Date.now() - ago * 6e4) } });
+    let struck = null; w.museumGongs.ring = list => { struck = list; return () => {}; };
+    assert.match(doc.querySelector('#stayLine').textContent, new RegExp(`منحتم هذه المجموعة ${want.h ? '' : '٧ دقائق'}`));
+    doc.querySelector('#stayChime').click();
+    assert.ok(struck, 'the gongs are struck at a press');
+    assert.equal(struck.filter(s => s.h).length, want.h, `${ago} min: hours`);
+    assert.equal(struck.filter(s => s.q).length, want.q, `${ago} min: quarters`);
+    assert.equal(struck.filter(s => s.m).length, want.m, `${ago} min: minutes`);
+    assert.ok(Math.abs(struck[0].at - .15) < 1e-9, 'the first blow falls at once, with no silence left by missing hours');
+    assert.equal(doc.querySelector('#stayChime').getAttribute('aria-pressed'), 'true');
+    doc.querySelector('#stayChime').click();
+    assert.equal(doc.querySelector('#stayChime').getAttribute('aria-pressed'), 'false', 'a second press stops it');
+    dom.window.close();
+  }
+});
+
+test('a guest may prepare a private invitation, and its name stays plain text', async () => {
+  const { dom, w, doc } = await mount('watchmaking', 'ar', { plus: true });
+  Object.defineProperty(w.navigator, 'clipboard', { value: undefined, configurable: true });
+  doc.querySelector('#giftName').value = '  Ahmed <b>  ';
+  doc.querySelector('#gift').dispatchEvent(new w.Event('submit', { cancelable: true }));
+  const link = doc.querySelector('#giftOut .gift-link');
+  assert.ok(link, 'the invitation is shown');
+  assert.equal(new URL(link.href).pathname, '/');
+  assert.equal(new URL(link.href).searchParams.get('for'), 'Ahmed b');
+  assert.equal(doc.querySelector('#giftOut b'), null, 'a name never becomes markup');
+  dom.window.close();
+});
+
+test('a returning guest is welcomed beside his name, with the piece they last opened', async () => {
+  const last = data.watches[3];
+  const { dom, doc } = await mount('home', 'ar', { plus: true, local: { 'ammar-been': '1', 'ammar-last': JSON.stringify({ slug: last.slug, ar: last.nameAr, en: last.nameEn }) } });
+  const el = doc.querySelector('#welcomeBack');
+  assert.equal(el.hidden, false);
+  assert.ok(el.closest('.hero-copy'), 'the greeting stands in the words beside the portrait, never on it');
+  assert.match(el.textContent, /أهلاً بعودتكم/);
+  assert.equal(el.querySelector('[data-watch]').dataset.watch, last.slug);
+  dom.window.close();
+  const first = await mount('home', 'ar', { plus: true });
+  assert.equal(first.doc.querySelector('#welcomeBack').hidden, true, 'a first visit is not welcomed back');
+  first.dom.window.close();
 });
 
 test('Arabic is the default and the language switch is complete', async () => {
