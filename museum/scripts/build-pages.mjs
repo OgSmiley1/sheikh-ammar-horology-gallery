@@ -21,14 +21,48 @@ const arrow = '<span class="arrow" aria-hidden="true">→</span>';
 // describes the share card itself, not the page: what a reader hears when it cannot be shown
 const ogAlt = 'صاحب السمو الشيخ عمّار بن حميد النعيمي، ولي عهد عجمان — مجموعة الساعات';
 
+// in the order of the visit (owner, 28 Dec 2026): him, the hall, the whole collection, a watch in the hand, the art behind it
 const NAV = [
   ['/', 'الرئيسية', 'Home'],
-  ['/collection/', 'المجموعة', 'The Collection'],
-  ['/exhibition/', 'المعرض', 'The Exhibition'],
   ['/his-highness/', 'صاحب السمو', 'His Highness'],
-  ['/watchmaking/', 'الساعات الراقية', 'Watchmaking'],
-  ['/vitrine/', 'بين يديك', 'In Your Hands']
+  ['/exhibition/', 'المعرض', 'The Exhibition'],
+  ['/collection/', 'المجموعة', 'The Collection'],
+  ['/vitrine/', 'بين يديك', 'In Your Hands'],
+  ['/watchmaking/', 'الساعات الراقية', 'Watchmaking']
 ];
+// ————— the farewell: how every page but the first ends —————
+// One door forward, in the order of the visit; the time the guest gave, drawn on a dial and struck on the gongs at a press;
+// and a private invitation they may make for someone else. The home page is the threshold and keeps its three sections.
+const NEXT = {
+  biography: ['/exhibition/', 'المعرض', 'The Exhibition', 'بابٌ يُفتح لكم، وقبّةٌ تحمل سماء عجمان كما كانت فجرَ يوم مولده.', 'A door opens, under a dome that carries the sky over Ajman as it stood at dawn on the day he was born.'],
+  exhibition: ['/collection/', 'المجموعة', 'The Collection', 'ساعات سموّه كلّها، كلٌّ منها في صورةٍ له وهو يرتديها.', 'Every one of his timepieces, each in a photograph of him wearing it.'],
+  collection: ['/vitrine/', 'بين يديك', 'In Your Hands', 'خذوا ساعةً بين أيديكم: أديروها، وافتحوها، وأنصتوا لمكرّر دقائقها.', 'Hold a watch: turn it, open it, and hear its minute repeater strike.'],
+  vitrine: ['/watchmaking/', 'الساعات الراقية', 'Watchmaking', 'تسعة عشر جزءاً في ساعةٍ واحدة، وكلماتٌ عبرت إلى أوروبا من العربية.', 'Nineteen parts in a single watch, and the watch words that reached Europe through Arabic.'],
+  watchmaking: ['/his-highness/', 'صاحب السمو', 'His Highness', 'من عجمان، ولعجمان: سيرة صاحب هذه المجموعة.', 'From Ajman, for Ajman: the life of the man behind this collection.']
+};
+const ticks = Array.from({ length: 60 }, (_, i) => { const a = i * Math.PI / 30, r1 = i % 5 ? 43 : 40; return `<line x1="${(50 + r1 * Math.sin(a)).toFixed(2)}" y1="${(50 - r1 * Math.cos(a)).toFixed(2)}" x2="${(50 + 46 * Math.sin(a)).toFixed(2)}" y2="${(50 - 46 * Math.cos(a)).toFixed(2)}"/>`; }).join('');
+const farewellParts = page => {
+  const [href, ar, en, wAr, wEn] = NEXT[page];
+  return `<div class="stay" aria-hidden="true"><svg class="stay-dial" viewBox="0 0 100 100" focusable="false"><g class="stay-ticks">${ticks}</g><circle class="stay-ring" cx="50" cy="50" r="34" pathLength="60"/><circle class="stay-arc" id="stayArc" cx="50" cy="50" r="34" pathLength="60"/><line class="stay-hand" id="stayHand" x1="50" y1="50" x2="50" y2="20"/><circle class="stay-pin" cx="50" cy="50" r="2.2"/></svg></div>
+<p class="stay-listen"><button type="button" class="light-chime stay-chime" id="stayChime" aria-pressed="false"><span class="light-chime-dot" aria-hidden="true"></span>${b('span', 'أنصتوا لوقتكم معنا', 'Hear the time you gave')}</button></p>
+<p class="stay-say" id="staySay" role="status" aria-live="polite"></p>
+<a class="way-on" href="${href}">${b('span', 'الطريق التالي', 'The way on', 'class="way-label"')}${b('span', ar, en, 'class="way-name"')}${b('span', wAr, wEn, 'class="way-words"')}${arrow}</a>
+<form class="gift" id="gift" autocomplete="off">
+${b('p', 'أهدوا هذه الزيارة', 'Give this visit', 'class="gift-title"')}
+${b('p', 'اكتبوا اسم من تدعونه، فيُفتح له المتحف باسمه، بدعوةٍ خاصة منكم. يبقى الاسم في الرابط وحده.', 'Write the name of the one you invite; the museum will open for them by name, as your private invitation. The name lives in the link alone.', 'class="gift-note"')}
+<div class="gift-row"><label class="sr-only" for="giftName" data-ar="اسم الضيف" data-en="Your guest’s name">اسم الضيف</label><input id="giftName" name="giftName" maxlength="60" required placeholder="اسم الضيف" data-placeholder-ar="اسم الضيف" data-placeholder-en="Your guest’s name"><button type="submit" class="button">${b('span', 'أعدّوا الدعوة', 'Prepare the invitation')}</button></div>
+<p class="gift-out" id="giftOut" role="status" aria-live="polite"></p>
+</form>`;
+};
+const farewell = page => `<aside class="rest farewell on-night" id="farewell" aria-labelledby="farewellTitle">
+<div class="rest-in">
+<span class="rest-sky" aria-hidden="true"><i></i></span>
+${b('h2', 'شكراً على وقتكم.', 'Thank you for your time.', 'id="farewellTitle"')}
+<p class="rest-line" id="stayLine" data-ar="الوقت أثمن ما يُهدى." data-en="It is the rarest thing one can give.">الوقت أثمن ما يُهدى.</p>
+${farewellParts(page)}
+<a class="link rest-top" href="#main">${b('span', 'عودةٌ إلى البداية', 'Return to the beginning')}</a>
+</div>
+</aside>`;
 const arabicDigits = n => String(n).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
 
 // ————— motion graphics —————
@@ -90,7 +124,7 @@ function shell({ page, route, titleAr, titleEn, descAr, main, sheet = true }) {
 <link rel="stylesheet" href="/fonts/fonts.css">
 <link rel="stylesheet" href="/styles.css">
 <script defer src="/app.js"></script>
-<script defer src="/royal.js"></script>${['collection', 'vitrine', 'watchmaking'].includes(page) ? '\n<script defer src="/gongs.js"></script>' : ''}${page === 'collection' ? '\n<script defer src="/hour.js"></script>\n<script defer src="/living.js"></script>' : page === 'exhibition' ? '\n<script type="module" src="/hall.js"></script>' : ''}
+<script defer src="/royal.js"></script>\n<script defer src="/gongs.js"></script>\n<script defer src="/museum-plus.js"></script>${page === 'collection' ? '\n<script defer src="/hour.js"></script>\n<script defer src="/living.js"></script>' : page === 'exhibition' ? '\n<script type="module" src="/hall.js"></script>' : ''}
 </head>
 <body data-page="${page}">
 ${b('a', 'انتقل إلى المحتوى', 'Skip to content', 'class="skip" href="#main"')}
@@ -108,17 +142,16 @@ ${b('a', 'انتقل إلى المحتوى', 'Skip to content', 'class="skip" hr
 ${page === 'home' ? `<div class="veil" id="veil" hidden><div class="veil-inner"><span class="veil-mark" aria-hidden="true">ع</span><span class="veil-rule" aria-hidden="true"></span><p class="veil-line" data-ar="الشيخ عمّار بن حميد النعيمي" data-en="Sheikh Ammar bin Humaid Al Nuaimi">الشيخ عمّار بن حميد النعيمي</p><p class="veil-guest" id="veilGuest" hidden></p></div></div>` : ''}
 <main id="main" tabindex="-1">
 ${main}
-</main>
+</main>${NEXT[page] && page !== 'collection' ? '\n' + farewell(page) : ''}
 <footer class="colophon">
 <span class="monogram" aria-hidden="true">ع</span>
 ${b('span', 'الشيخ عمّار بن حميد النعيمي · عجمان', 'Sheikh Ammar bin Humaid Al Nuaimi · Ajman', 'class="sub"')}
 <nav aria-label="روابط التذييل" data-label-ar="روابط التذييل" data-label-en="Footer links">${foot}</nav>
 ${b('p', 'مجموعة خاصة تُعرض للتأمّل، لا للبيع.', 'A private collection, shown for contemplation — never for sale.')}
 <p class="edition" id="edition" hidden></p>
-<a class="keeper" href="/admin/" rel="nofollow" aria-label="إدارة المتحف" data-label-ar="إدارة المتحف" data-label-en="Museum keeper"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="8" cy="8" r="4.2"/><path d="M11 11l9 9M16.5 16.5l2.6-2.6M13.6 13.6l2-2"/></g></svg></a>
 </footer>
 ${sheet ? `<dialog class="sheet" id="detail" aria-labelledby="detailTitle">
-<div class="sheet-bar">${b('p', 'من المجموعة', 'From the collection', 'class="label"')}<div class="actions"><button id="detailLang" lang="en" aria-label="Switch to English">EN</button><button id="detailClose" class="close" aria-label="إغلاق" data-label-ar="إغلاق" data-label-en="Close">×</button></div></div>
+<div class="sheet-bar">${b('p', 'من المجموعة', 'From the collection', 'class="label"')}<div class="actions"><span class="share-note" id="shareNote" role="status" aria-live="polite"></span><button type="button" id="detailShare" class="share" aria-label="شارك هذه القطعة" data-label-ar="شارك هذه القطعة" data-label-en="Share this piece"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7.5 7.5 12 3l4.5 4.5"/><path d="M5 12v7.5a1.5 1.5 0 0 0 1.5 1.5h11a1.5 1.5 0 0 0 1.5-1.5V12"/></g></svg></button><button id="detailLang" lang="en" aria-label="Switch to English">EN</button><button id="detailClose" class="close" aria-label="إغلاق" data-label-ar="إغلاق" data-label-en="Close">×</button></div></div>
 <div class="sheet-body" id="detailBody" data-lenis-prevent><div id="detailContent"></div></div>
 <div class="sheet-nav"><button id="detailPrev">${b('span', 'القطعة السابقة', 'Previous')}</button><p id="detailPosition" dir="ltr" aria-live="polite"></p><button id="detailNext">${b('span', 'القطعة التالية', 'Next')}</button></div>
 </dialog>` : ''}
@@ -146,6 +179,7 @@ ${b('h1', 'سمو الشيخ عمّار<em>بن حميد النعيمي</em>', '
 ${b('p', 'ولي عهد عجمان · رئيس المجلس التنفيذي', 'Crown Prince of Ajman · Chairman of the Executive Council', 'class="role"')}
 ${b('p', 'الوقتُ يمضي، والأثرُ يبقى.', 'Time passes. What we leave in it remains.', 'class="standfirst"')}
 <p class="hero-ways"><a class="button" href="#life">${b('span', 'سيرة سموّه', 'His life')}</a><a class="link" href="#light">${b('span', 'ساعات سموّه', 'His timepieces')}</a></p>
+<p class="welcome-back" id="welcomeBack" hidden></p>
 </div>
 </section>`;
 // Every fact here is one the His Highness page already carries, with its source, in `timeline`.
@@ -183,6 +217,12 @@ const lightPic = (n, ar, en) => {
   const s = `/assets/studio/light-${n}`, tall = '(max-aspect-ratio:1/1)';
   return `<picture><source media="${tall}" type="image/avif" srcset="${s}-tall-640.avif 640w, ${s}-tall-1080.avif 1080w" sizes="100vw"><source media="${tall}" type="image/webp" srcset="${s}-tall-640.webp"><source type="image/avif" srcset="${s}-wide-1200.avif 1200w, ${s}-wide-1920.avif 1920w" sizes="100vw"><img src="${s}-wide-1200.webp" alt="${ar}" data-alt-ar="${ar}" data-alt-en="${en}" width="1200" height="675" loading="lazy" decoding="async"></picture>`;
 };
+// the home page's minute repeater can be heard where it is shown (owner's brief, 28 Dec 2026; museum-plus.js)
+const listens = (pick, slug) => pick.length === 3 && slug === 'patek-philippe-grand-complications-minute-repeater';
+const listenButton = `<div class="light-listen"><button type="button" class="light-chime" id="listenChime" aria-pressed="false"><span class="light-chime-dot" aria-hidden="true"></span>${b('span', 'أنصت لتوقيت عجمان', 'Listen to Ajman’s time')}</button>
+${b('p', 'يدقّ مُكرِّر الدقائق الوقتَ على جرسين: الساعاتُ بنغمةٍ خفيضة، والأرباعُ بنغمتين، والدقائقُ بنغمةٍ عالية.', 'A minute repeater strikes the time on two gongs: the hours low, the quarters on both, the minutes high.', 'class="light-chime-note"')}
+<p class="light-say" id="listenSay" role="status" aria-live="polite"></p></div>
+`;
 const lightSection = pick => `<section class="light on-night" id="light" aria-labelledby="lightTitle">
 <div class="inner center light-head">
 ${pick.length === 3
@@ -194,10 +234,10 @@ ${pick.length === 3
      b('p', 'أربع تفاصيل من مجموعة سموّه، كما صوّرتها دورُها.', 'Four details from His Highness’s collection, as their makers photographed them.', 'class="body-2" style="margin-inline:auto"')].join('\n')}
 </div>
 <ol class="light-scenes">
-${pick.map(n => [n, ...LIGHT[n - 1]]).map(([n, slug, maker, ar, en, pAr, pEn]) => `<li class="light-scene"><div class="light-pic">${lightPic(n, ar, en)}</div>
+${pick.map(n => [n, ...LIGHT[n - 1]]).map(([n, slug, maker, ar, en, pAr, pEn]) => `<li class="light-scene"><div class="light-pic"${listens(pick, slug) ? ' id="listenScene"' : ''}>${lightPic(n, ar, en)}</div>
 <div class="light-words">${b('h3', ar, en)}${b('p', pAr, pEn, 'class="light-line"')}
 <button type="button" class="light-open" data-watch="${slug}"><img src="/assets/royal/v/${slug}-400.webp" alt="صاحب السمو الشيخ عمّار بن حميد النعيمي مرتديًا هذه الساعة" data-alt-ar="صاحب السمو الشيخ عمّار بن حميد النعيمي مرتديًا هذه الساعة" data-alt-en="His Highness Sheikh Ammar bin Humaid Al Nuaimi wearing this timepiece" width="400" height="400" loading="lazy" decoding="async">${b('span', 'اكتشف القطعة', 'Discover the timepiece')}</button>
-<p class="light-credit">${b('span', 'تصوير:', 'Photograph:')} <span dir="ltr" lang="en">${maker}</span></p></div></li>`).join('\n')}
+${listens(pick, slug) ? listenButton : ''}<p class="light-credit">${b('span', 'تصوير:', 'Photograph:')} <span dir="ltr" lang="en">${maker}</span></p></div></li>`).join('\n')}
 </ol>
 ${pick.length === 3 ? `<p class="center light-all"><a class="button" href="/exhibition/">${b('span', 'تفضّلوا إلى القاعة', 'Come into the hall')}</a><a class="link" href="/collection/">${b('span', 'اكتشف المجموعة', 'Discover the collection')}${arrow}</a></p>` : ''}
 </section>`;
@@ -258,7 +298,8 @@ const restSection = `<section class="rest on-night" id="rest" aria-labelledby="r
 ${b('h2', 'شكراً على وقتكم.', 'Thank you for your time.', 'id="restTitle"')}
 <p class="rest-line" id="restLine" data-ar="الوقت أثمن ما يُهدى." data-en="It is the rarest thing one can give.">الوقت أثمن ما يُهدى.</p>
 <p class="rest-now" id="restNow"></p>
-<a class="link" href="#main">${b('span', 'عودةٌ إلى البداية', 'Return to the beginning')}</a>
+${farewellParts('collection')}
+<a class="link rest-top" href="#main">${b('span', 'عودةٌ إلى البداية', 'Return to the beginning')}</a>
 </div>
 </section>`;
 
@@ -397,6 +438,11 @@ ${b('h2', 'المجموعة بعدسة الإعلام.', 'The collection, throug
 <div class="filters" id="filters" role="group" aria-label="تصفية حسب الدار" data-label-ar="تصفية حسب الدار" data-label-en="Filter by maison"></div>
 <div class="search">${b('label', 'بحث', 'Search', 'for="search"')}<input id="search" type="search" autocomplete="off" placeholder="اسم القطعة أو مرجعها" data-placeholder-ar="اسم القطعة أو مرجعها" data-placeholder-en="Timepiece or reference"></div>
 </div>
+<div class="discover" id="discover">
+<div class="discover-row" role="group" aria-labelledby="pathsLabel">${b('p', 'مسارات مختارة', 'Curated paths', 'class="discover-label" id="pathsLabel"')}<div class="discover-pills" id="pathPills"></div></div>
+<div class="discover-row" role="group" aria-labelledby="compLabel">${b('p', 'التعقيدات', 'Complications', 'class="discover-label" id="compLabel"')}<div class="discover-pills" id="compPills"></div></div>
+<div class="discover-row discover-selects"><label class="discover-label" for="materialFilter" data-ar="مادة العلبة" data-en="Case material">مادة العلبة</label><select id="materialFilter" class="discover-select"></select><label class="discover-label" for="decadeFilter" data-ar="العقد" data-en="Decade">العقد</label><select id="decadeFilter" class="discover-select"></select><button type="button" class="link discover-reset" id="discoverReset" hidden>${b('span', 'إعادة الضبط', 'Reset')}</button></div>
+</div>
 <p class="count" id="resultCount" role="status" aria-live="polite"></p>
 <div class="grid" id="grid" aria-busy="true"><p class="status" data-ar="جارٍ فتح المجموعة…" data-en="Opening the collection…">جارٍ فتح المجموعة…</p></div>
 <button class="button retry" id="retry" hidden>${b('span', 'حاول مرة أخرى', 'Try again')}</button>
@@ -425,6 +471,7 @@ ${b('p', 'قبّةٌ تحمل سماء عجمان كما كانت فجرَ يو�
 <div class="hall-top">
 ${named('hallClose', 'الخروج من القاعة', 'Leave the hall', icon('<path d="M6 6l12 12M18 6L6 18"/>'))}
 <button type="button" id="hallMap" class="hall-key hall-map" aria-expanded="false" aria-controls="hallList">${b('span', 'الأروقة', 'The galleries')}</button>
+<button type="button" id="hallGuide" class="hall-key hall-guide" aria-pressed="false" hidden>${b('span', 'الدليل الصوتي', 'Audio guide')}</button>
 ${named('hallFull', 'ملء الشاشة', 'Full screen', icon('<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>'), ' hidden')}
 </div>
 <nav class="hall-list" id="hallList" aria-label="أروقة القاعة" data-label-ar="أروقة القاعة" data-label-en="The galleries of the hall" hidden><ul id="hallHouses"></ul></nav>
@@ -469,7 +516,9 @@ ${b('p', 'ثلاث محطات، من شخصية الميناء إلى جرأة �
 <span class="hall-count" id="tourCount" dir="ltr" role="status"></span>
 <button id="tourNext">${b('span', 'المحطة التالية', 'Next')}</button>
 <button id="tourPlay" aria-pressed="false">${b('span', 'جولة تلقائية', 'Guided tour')}</button>
+<span class="guide" id="audioGuide"><button type="button" id="guideToggle" aria-pressed="false">${b('span', 'الدليل الصوتي', 'Audio guide')}</button></span>
 </div>
+<p class="guide-note" id="guideNote" role="status" aria-live="polite"></p>
 <p class="center" style="margin-top:2.5rem"><a class="link" href="/collection/" style="color:var(--moon)">${b('span', 'المجموعة كاملة', 'The full collection')}${arrow}</a></p>
 </section>
 <section class="crown-room on-night" id="crown" aria-labelledby="crownTitle">
