@@ -155,6 +155,8 @@ MUSEUM_URL=http://127.0.0.1:3000 npm run test:rendered   # 192 real-browser chec
   the view (`framing()`, `setViewOffset`) until the whole picture sits above it, and only then is the card shown, so no word crosses His Highness.
   On a phone the card opens short, with «تفاصيل القطعة» for the rest. On a laptop: drag to look, wheel or W/S to walk, A/D to turn, Q/E to look up/down,
   L or the level button to look straight ahead; walking levels the gaze by itself, so nobody is left staring at the dome.
+  The carved doors open as heavy doors do (owner, 28 Dec 2026): still for a breath, then about five seconds of swing, and the guest steps in only once they
+  stand open (`walkIn()`). Opening «تفاصيل القطعة» pauses the tour, so «اكتشف القطعة» opens the piece being read.
 - **The time machine is a minute repeater** (`/watchmaking/`, owner's request, 27 Dec 2026): the slide on its case band at nine o'clock, drawn or tapped,
   or the «اسمع الوقت» button under it, strikes Ajman's time on the gongs of `gongs.js` (now loaded on this page too) and reads each blow aloud in words.
   Struck from one place, `tmStrike()` in `app.js` (gate). Nothing sounds before a press.
@@ -186,7 +188,7 @@ MUSEUM_URL=http://127.0.0.1:3000 npm run test:rendered   # 192 real-browser chec
 - **The visit has an order** (owner, 28 Dec 2026, from the journey plan): the menu runs الرئيسية · صاحب السمو · المعرض · المجموعة · بين يديك · الساعات الراقية
   (gated), and every page but the home page ends on **the farewell** (`farewell()` / `farewellParts()` in `build-pages.mjs`; on the collection it is part of `#rest`):
   «شكراً على وقتكم», the minutes the guest gave drawn on a dial, «أنصتوا لوقتكم معنا» which strikes that time on the gongs as a repeater strikes the hour
-  (no hours under an hour), **one** door forward (`NEXT`: his page → the hall → the collection → In Your Hands → Watchmaking → his page), and
+  (no hours under an hour), **one** door forward (`NEXT`: his page → the hall → the collection → In Your Hands → Watchmaking → back to the collection, «وسترون فيها ما لم تروه أول مرّة»; nothing else competes with it at a page's end), and
   «أهدوا هذه الزيارة», which makes a `?for=` invitation link for a name the guest writes. The home page is the threshold: no farewell, three sections.
   A guest who comes back in a new session is greeted «أهلاً بعودتكم» in the hero's words (beside the portrait, never on it) and offered the piece they last
   opened. The visit's start (`ammar-arrived`, shared with `hour.js`), the returning flag and the last piece live in the visitor's own storage; nothing is sent.

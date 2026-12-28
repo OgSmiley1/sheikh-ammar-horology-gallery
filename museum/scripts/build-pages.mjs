@@ -38,7 +38,8 @@ const NEXT = {
   exhibition: ['/collection/', 'المجموعة', 'The Collection', 'ساعات سموّه كلّها، كلٌّ منها في صورةٍ له وهو يرتديها.', 'Every one of his timepieces, each in a photograph of him wearing it.'],
   collection: ['/vitrine/', 'بين يديك', 'In Your Hands', 'خذوا ساعةً بين أيديكم: أديروها، وافتحوها، وأنصتوا لمكرّر دقائقها.', 'Hold a watch: turn it, open it, and hear its minute repeater strike.'],
   vitrine: ['/watchmaking/', 'الساعات الراقية', 'Watchmaking', 'تسعة عشر جزءاً في ساعةٍ واحدة، وكلماتٌ عبرت إلى أوروبا من العربية.', 'Nineteen parts in a single watch, and the watch words that reached Europe through Arabic.'],
-  watchmaking: ['/his-highness/', 'صاحب السمو', 'His Highness', 'من عجمان، ولعجمان: سيرة صاحب هذه المجموعة.', 'From Ajman, for Ajman: the life of the man behind this collection.']
+  // the craft ends where its own last words send the guest: back to his timepieces, seen with new eyes
+  watchmaking: ['/collection/', 'المجموعة', 'The Collection', 'صرتم تعرفون ما وراء الزجاج: عودوا إلى ساعات سموّه، وسترون فيها ما لم تروه أول مرّة.', 'Now you know what lies behind the glass: return to his timepieces, and see what you missed the first time.']
 };
 const ticks = Array.from({ length: 60 }, (_, i) => { const a = i * Math.PI / 30, r1 = i % 5 ? 43 : 40; return `<line x1="${(50 + r1 * Math.sin(a)).toFixed(2)}" y1="${(50 - r1 * Math.cos(a)).toFixed(2)}" x2="${(50 + 46 * Math.sin(a)).toFixed(2)}" y2="${(50 - 46 * Math.cos(a)).toFixed(2)}"/>`; }).join('');
 const farewellParts = page => {
@@ -611,7 +612,6 @@ ${b('h2', 'من الجذور، إلى المستقبل.', 'Rooted in heritage. L
 <ol class="timeline bio-timeline">
 ${timeline.map(([year, tAr, tEn, pAr, pEn, src]) => `<li><time datetime="${year}" data-year="${year}">${arabicDigits(year)}</time><div>${b('h3', tAr, tEn)}${b('p', pAr, pEn)}</div></li>`).join('\n')}
 </ol>
-<p class="center" style="margin-top:3.5rem"><a class="button" href="/collection/">${b('span', 'اكتشف المجموعة', 'Discover the collection')}</a></p>
 </section>`
 });
 
@@ -940,8 +940,6 @@ ${procession}
 ${b('p', 'صاحب السمو', 'His Highness', 'class="label"')}
 ${b('h2', 'الآن، انظر إليها من جديد.', 'Now look at them again.', 'class="title" id="closingTitle"')}
 ${b('p', 'صرتَ تعرف ما وراء الزجاج. عُد إلى ساعات المجموعة، وسترى فيها ما لم تره أول مرّة.', 'You know what lies behind the glass. Go back to the collection, and you will see what you missed the first time.', 'class="body-2"')}
-<p><a class="link" href="/collection/">${b('span', 'اكتشف المجموعة', 'Discover the collection')}${arrow}</a></p>
-<p><a class="link" href="/exhibition/">${b('span', 'ادخل المعرض', 'Enter the exhibition')}${arrow}</a></p>
 </div>
 </div>
 </section>`
