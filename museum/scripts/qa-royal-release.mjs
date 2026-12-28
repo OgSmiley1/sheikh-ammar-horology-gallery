@@ -19,11 +19,12 @@ const noGL = () => { const g = HTMLCanvasElement.prototype.getContext; HTMLCanva
 
 const browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
 const errors = [], failed = [];
+const INJECTED = new Set();   // failures this script fakes on purpose (engine 404) are the test, not a fault of the site
 async function page({ width = 1280, height = 900, gl = true, mobile = false, reduce = false } = {}) {
   const ctx = await browser.newContext({ viewport: { width, height }, isMobile: mobile, hasTouch: mobile, reducedMotion: reduce ? 'reduce' : 'no-preference' });
   const p = await ctx.newPage();
   p.on('pageerror', e => errors.push(`${p.url()}: ${e.message}`));
-  p.on('response', r => { if (r.url().startsWith(BASE) && r.status() >= 400) failed.push(`${r.status()} ${r.url()}`); });
+  p.on('response', r => { if (r.url().startsWith(BASE) && r.status() >= 400 && !INJECTED.has(r.url())) failed.push(`${r.status()} ${r.url()}`); });
   if (!gl) await p.addInitScript(noGL);
   return p;
 }
@@ -88,7 +89,7 @@ for (const lang of ['ar', 'en']) for (const w of WIDTHS) {
   await p.context().close(); }
 
 // ——— 5. the engine itself failing to load
-{ const p = await page(); await p.route('**/vitrine3d.js', r => r.fulfill({ status: 404, body: '' }));
+{ const p = await page(); await p.route('**/vitrine3d.js', r => { INJECTED.add(r.request().url()); return r.fulfill({ status: 404, body: '' }); });
   await p.goto(BASE + 'vitrine/'); await settle(p); await p.waitForTimeout(1200);
   rec('resilience', 'vitrine: failed engine import keeps the seven photographs', (await p.locator('#vPhotos li').count()) === 7 && (await p.locator('#vVeil').getAttribute('aria-hidden')) === null ? 'Pass' : 'Fail');
   await p.context().close(); }

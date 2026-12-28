@@ -632,10 +632,11 @@ ${b('p', 'وُلد في عجمان في ٣١ مارس ١٩٦٩. تلقّى تع�
 <section class="section stone center" aria-label="الوقت والقيادة" data-label-ar="الوقت والقيادة" data-label-en="Time and leadership">
 <div class="inner center">
 ${b('p', 'الوقت والقيادة', 'Time and leadership', 'class="label"')}
-<blockquote class="epigraph">
+<figure class="epigraph">
 <p class="verse" lang="ar" dir="rtl">الوقتُ انعكاسٌ للقيادة<br>والانضباط والوعي الراقي.</p>
 <p class="verse-rendering" lang="en" dir="ltr">Time is a reflection of leadership,<br>of discipline, and of a refined awareness.</p>
-</blockquote>
+${b('figcaption', 'تأمّلٌ من المتحف، لا قولٌ منسوبٌ إلى سموّه.', 'A reflection by the museum, not a quotation of His Highness.', 'class="epigraph-note"')}
+</figure>
 </div>
 </section>
 ${lifeSection}
