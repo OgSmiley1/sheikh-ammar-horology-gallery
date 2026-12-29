@@ -123,7 +123,9 @@
             "en": "The movement"
           }
         ]
-      }
+      },
+      "eyeAr": "عند السادسة، يمرّ القمر داخل حلقة التاريخ. ارفعوا أبصاركم إلى نافذتي اليوم والشهر، ثم اتبعوا عقرب الكرونوغراف الطويل: على هذا الأخضر المتدرّج تُقرأ السنة والثانية معاً.",
+      "eyeEn": "At six, the moon sits inside the date ring. Look up to the day and month, then follow the long chronograph hand. A year and a second share this green dial."
     },
     {
       "id": 60022,
@@ -246,7 +248,9 @@
             "en": "The movement"
           }
         ]
-      }
+      },
+      "eyeAr": "تنساب الخطوط الأفقية للميناء الأزرق بين ثلاثة عدّادات. وبقدر ما يبدو شكل نوتيلوس مألوفاً، تستحقّ تلك الدائرة الصغيرة التي تميّز السنة الكبيسة نظرة ثانية.",
+      "eyeEn": "Horizontal ribs run between three registers on the blue Nautilus dial. A small leap-year indication rewards a second look at a familiar silhouette."
     },
     {
       "id": 60029,
@@ -327,7 +331,9 @@
       "royalSrcset": {
         "webp": "/assets/royal/v/artisans-de-geneve-la-montoya-platinum-challenge-400.webp 400w, /assets/royal/v/artisans-de-geneve-la-montoya-platinum-challenge-600.webp 600w, /assets/royal/artisans-de-geneve-la-montoya-platinum-challenge.webp 800w",
         "avif": "/assets/royal/v/artisans-de-geneve-la-montoya-platinum-challenge-400.avif 400w, /assets/royal/v/artisans-de-geneve-la-montoya-platinum-challenge-600.avif 600w, /assets/royal/v/artisans-de-geneve-la-montoya-platinum-challenge-800.avif 800w"
-      }
+      },
+      "eyeAr": "تُبقي «لا مونتويا» على دوائر الكرونوغراف وتفتح ما بينها. تتبّعوا حافّة أحد العدّادات، وسترون كيف تصير العجلات خلفه جزءاً من الرسم.",
+      "eyeEn": "La Montoya keeps the circles of the chronograph and opens the spaces between them. Trace the rim of a counter and the wheels behind it become part of the drawing."
     },
     {
       "id": 60004,
@@ -406,7 +412,9 @@
       "royalSrcset": {
         "webp": "/assets/royal/v/audemars-piguet-royal-oak-chronograph-ice-blue-26317bc-400.webp 400w, /assets/royal/v/audemars-piguet-royal-oak-chronograph-ice-blue-26317bc-600.webp 600w, /assets/royal/audemars-piguet-royal-oak-chronograph-ice-blue-26317bc.webp 800w",
         "avif": "/assets/royal/v/audemars-piguet-royal-oak-chronograph-ice-blue-26317bc-400.avif 400w, /assets/royal/v/audemars-piguet-royal-oak-chronograph-ice-blue-26317bc-600.avif 600w, /assets/royal/v/audemars-piguet-royal-oak-chronograph-ice-blue-26317bc-800.avif 800w"
-      }
+      },
+      "eyeAr": "في الأزرق الجليدي مربّعات دقيقة تلتقط الضوء من حافّة وتردّه من أخرى. وتقطع دوائر الكرونوغراف انتظامها، فتبدو كأنها محفورة في سطح ساكن.",
+      "eyeEn": "Tiny squares catch light along opposing edges of the ice-blue dial. The chronograph registers interrupt the grid like circles cut into still water."
     },
     {
       "id": 60005,
@@ -485,7 +493,9 @@
       "royalSrcset": {
         "webp": "/assets/royal/v/audemars-piguet-royal-oak-flying-tourbillon-salmon-26530ti-400.webp 400w, /assets/royal/v/audemars-piguet-royal-oak-flying-tourbillon-salmon-26530ti-600.webp 600w, /assets/royal/audemars-piguet-royal-oak-flying-tourbillon-salmon-26530ti.webp 800w",
         "avif": "/assets/royal/v/audemars-piguet-royal-oak-flying-tourbillon-salmon-26530ti-400.avif 400w, /assets/royal/v/audemars-piguet-royal-oak-flying-tourbillon-salmon-26530ti-600.avif 600w, /assets/royal/v/audemars-piguet-royal-oak-flying-tourbillon-salmon-26530ti-800.avif 800w"
-      }
+      },
+      "eyeAr": "عند السادسة، ينفتح الميناء بلون السلمون على توربيون طائر. لا جسر يعلو القفص، فتبقى دورته مكشوفة تحت صفّ الأرقام العربية المشرقية.",
+      "eyeEn": "A flying tourbillon opens at six beneath Eastern Arabic numerals. With no upper bridge across the cage, its rotation is in full view against the salmon dial."
     },
     {
       "id": 60027,
@@ -576,7 +586,9 @@
       "royalSrcset": {
         "webp": "/assets/royal/v/fp-journe-tourbillon-souverain-red-dial-400.webp 400w, /assets/royal/v/fp-journe-tourbillon-souverain-red-dial-600.webp 600w, /assets/royal/fp-journe-tourbillon-souverain-red-dial.webp 800w",
         "avif": "/assets/royal/v/fp-journe-tourbillon-souverain-red-dial-400.avif 400w, /assets/royal/v/fp-journe-tourbillon-souverain-red-dial-600.avif 600w, /assets/royal/v/fp-journe-tourbillon-souverain-red-dial-800.avif 800w"
-      }
+      },
+      "eyeAr": "تستوقف العين حمرة الميناء أولاً، ثم تستقرّ عند حافّة الفتحة الدائرية. هناك، يمكن متابعة القفص وهو يغيّر موضعه فيما يظلّ الإطار ثابتاً.",
+      "eyeEn": "Red catches the eye first. At the edge of the aperture, the fixed rim gives a point of reference from which to follow the turning cage."
     },
     {
       "id": 60007,
@@ -641,7 +653,9 @@
       "royalSrcset": {
         "webp": "/assets/royal/v/rolex-day-date-18239-coral-red-400.webp 400w, /assets/royal/v/rolex-day-date-18239-coral-red-600.webp 600w, /assets/royal/rolex-day-date-18239-coral-red.webp 800w",
         "avif": "/assets/royal/v/rolex-day-date-18239-coral-red-400.avif 400w, /assets/royal/v/rolex-day-date-18239-coral-red-600.avif 600w, /assets/royal/v/rolex-day-date-18239-coral-red-800.avif 800w"
-      }
+      },
+      "eyeAr": "ينحني اسم اليوم مع تقوّس الميناء عند الثانية عشرة، فيما يكبّر زجاج العدسة رقم التاريخ عند الثالثة. لكلٍّ من نافذتي داي ديت طريقة مختلفة في مخاطبة العين.",
+      "eyeEn": "The weekday follows the curve at twelve. At three, a lens enlarges the date. Each opening on the Day-Date has its own way of drawing the eye."
     },
     {
       "id": 60008,
@@ -729,7 +743,9 @@
       "royalSrcset": {
         "webp": "/assets/royal/v/rolex-daytona-6263-quraysh-hawk-400.webp 400w, /assets/royal/v/rolex-daytona-6263-quraysh-hawk-600.webp 600w, /assets/royal/rolex-daytona-6263-quraysh-hawk.webp 800w",
         "avif": "/assets/royal/v/rolex-daytona-6263-quraysh-hawk-400.avif 400w, /assets/royal/v/rolex-daytona-6263-quraysh-hawk-600.avif 600w, /assets/royal/v/rolex-daytona-6263-quraysh-hawk-800.avif 800w"
-      }
+      },
+      "eyeAr": "بين عدّادات دايتونا يظهر الصقر. تأمّلوا المساحة التي يشغلها على ميناء تتنافس على كلّ جزء منه تدريجات الزمن وعلامات الساعات.",
+      "eyeEn": "A falcon occupies a small interval between the Daytona registers. Notice how much space the dial finds for it among the scales and hour markers."
     },
     {
       "id": 60025,
@@ -819,7 +835,9 @@
             "en": "The watch"
           }
         ]
-      }
+      },
+      "eyeAr": "يمتدّ لون سيريل كونغو من جسر إلى آخر، ثم يختفي في الفراغ بينهما. وبإدارة المعصم قليلاً، تتغيّر صلة الخطوط المرسومة بعضها ببعض.",
+      "eyeEn": "Cyril Kongo’s colour travels across a bridge, breaks over an opening and resumes on another plane. Tilt the watch and the painted lines realign."
     },
     {
       "id": 60024,
@@ -909,7 +927,9 @@
             "en": "The eye of fire"
           }
         ]
-      }
+      },
+      "eyeAr": "عين من المينا تحيط بها ألسنة من الذهب الأحمر المنقوش. على مقربة منها يدور قفص التوربيون، فيجاور الحركةَ الفعلية إيحاءُ اللهب بالحركة.",
+      "eyeEn": "Engraved red gold curls around an enamel eye. Beside it the tourbillon turns, giving the sculpted flames a moving counterpart."
     },
     {
       "id": 60011,
@@ -988,7 +1008,9 @@
       "royalSrcset": {
         "webp": "/assets/royal/v/rolex-daytona-paul-newman-6239-400.webp 400w, /assets/royal/v/rolex-daytona-paul-newman-6239-600.webp 600w, /assets/royal/rolex-daytona-paul-newman-6239.webp 800w",
         "avif": "/assets/royal/v/rolex-daytona-paul-newman-6239-400.avif 400w, /assets/royal/v/rolex-daytona-paul-newman-6239-600.avif 600w, /assets/royal/v/rolex-daytona-paul-newman-6239-800.avif 800w"
-      }
+      },
+      "eyeAr": "أدقّ ملامح ميناء بول نيومان تكاد تضيع في النظرة الأولى. اقتربوا من طرف كلّ تدريجة داخل العدّاد، حيث يمنحها مربّع صغير إيقاعها المميّز.",
+      "eyeEn": "Look to the ends of the marks inside the registers. Tiny square tips give this Paul Newman dial a rhythm easily missed at wrist distance."
     },
     {
       "id": 60012,
@@ -1173,7 +1195,9 @@
             "en": "The dial"
           }
         ]
-      }
+      },
+      "eyeAr": "يمنح الخزف الأبيض الميناء الأزرق حدّاً واضحاً. في الداخل تتوزّع بيانات التقويم الدائم، ويأخذ القمر مكانه في أسفل التكوين.",
+      "eyeEn": "White ceramic draws a crisp boundary around blue. Inside it the perpetual calendar spreads across the dial, with the moon anchoring the composition."
     },
     {
       "id": 60014,
@@ -1342,7 +1366,9 @@
             "en": "The openwork"
           }
         ]
-      }
+      },
+      "eyeAr": "ابحثوا عن المسار بين برميل النابض وعجلة التوازن. تُظهر الفتحات في جسور «جامبو» كيف تنتقل الحركة عبر العجلات، طبقة بعد أخرى.",
+      "eyeEn": "Follow the route from the mainspring to the balance. Openings in the Jumbo’s bridges reveal the train of wheels one level at a time."
     },
     {
       "id": 60016,
@@ -1423,7 +1449,9 @@
       "royalSrcset": {
         "webp": "/assets/royal/v/rolex-cosmograph-daytona-abu-dhabi-aet-remould-400.webp 400w, /assets/royal/v/rolex-cosmograph-daytona-abu-dhabi-aet-remould-600.webp 600w, /assets/royal/rolex-cosmograph-daytona-abu-dhabi-aet-remould.webp 800w",
         "avif": "/assets/royal/v/rolex-cosmograph-daytona-abu-dhabi-aet-remould-400.avif 400w, /assets/royal/v/rolex-cosmograph-daytona-abu-dhabi-aet-remould-600.avif 600w, /assets/royal/v/rolex-cosmograph-daytona-abu-dhabi-aet-remould-800.avif 800w"
-      }
+      },
+      "eyeAr": "في تعديل «أبوظبي» تمتدّ الشفافية إلى جوانب العلبة. من تلك الزاوية يظهر البعد بين الميناء والحركة، وهو ما تخفيه عادةً حافّة المعدن.",
+      "eyeEn": "In the Abu Dhabi customisation, transparency extends to the case sides. From there the distance between dial and movement becomes visible."
     },
     {
       "id": 60017,
@@ -1548,7 +1576,9 @@
             "en": "The movement"
           }
         ]
-      }
+      },
+      "eyeAr": "تلتقي أطراف الياقوت الأزرق بقطع الباغيت حول الإطار. تعكس كلّ واجهة ومضة منفصلة، فيما يحتفظ الميناء بدرجة أهدأ من اللون نفسه.",
+      "eyeEn": "Baguette sapphires meet edge to edge around the bezel. Each facet returns a distinct flash against the quieter blue of the dial."
     },
     {
       "id": 60020,
@@ -1613,7 +1643,9 @@
       "royalSrcset": {
         "webp": "/assets/royal/v/patek-philippe-nautilus-5711-1300a-olive-green-400.webp 400w, /assets/royal/v/patek-philippe-nautilus-5711-1300a-olive-green-600.webp 600w, /assets/royal/patek-philippe-nautilus-5711-1300a-olive-green.webp 800w",
         "avif": "/assets/royal/v/patek-philippe-nautilus-5711-1300a-olive-green-400.avif 400w, /assets/royal/v/patek-philippe-nautilus-5711-1300a-olive-green-600.avif 600w, /assets/royal/v/patek-philippe-nautilus-5711-1300a-olive-green-800.avif 800w"
-      }
+      },
+      "eyeAr": "في نوتيلوس هذه يقابل انتظامُ الخطوط الزيتونية على الميناء انتظامَ أحجار الإطار. يمرّ الضوء على الأولى في شريط، ويتجزّأ على الثانية إلى ومضات.",
+      "eyeEn": "Olive ridges across the dial answer the row of stones around the bezel. Light crosses one in bands and breaks into points on the other."
     },
     {
       "id": 120001,
@@ -1693,7 +1725,9 @@
       "royalSrcset": {
         "webp": "/assets/royal/v/rolex-daytona-diw-motley-carbon-400.webp 400w, /assets/royal/v/rolex-daytona-diw-motley-carbon-600.webp 600w, /assets/royal/v/rolex-daytona-diw-motley-carbon-800.webp 800w, /assets/royal/rolex-daytona-diw-motley-carbon.webp 1200w",
         "avif": "/assets/royal/v/rolex-daytona-diw-motley-carbon-400.avif 400w, /assets/royal/v/rolex-daytona-diw-motley-carbon-600.avif 600w, /assets/royal/v/rolex-daytona-diw-motley-carbon-800.avif 800w, /assets/royal/v/rolex-daytona-diw-motley-carbon-1200.avif 1200w"
-      }
+      },
+      "eyeAr": "على خلفية الكربون الداكنة تتوزّع الألوان بحسب مواقع العدّادات. اختارت DiW في تعديل «موتلي» أن تجعل لكلّ دائرة حضوراً يُعرف من بعيد.",
+      "eyeEn": "Colour marks out the registers against dark carbon. In DiW’s Motley interpretation, each counter is recognisable even at a glance."
     },
     {
       "id": 60013,
@@ -1774,7 +1808,9 @@
       "royalSrcset": {
         "webp": "/assets/royal/v/rolex-daytona-6265-paul-newman-400.webp 400w, /assets/royal/v/rolex-daytona-6265-paul-newman-600.webp 600w, /assets/royal/rolex-daytona-6265-paul-newman.webp 800w",
         "avif": "/assets/royal/v/rolex-daytona-6265-paul-newman-400.avif 400w, /assets/royal/v/rolex-daytona-6265-paul-newman-600.avif 600w, /assets/royal/v/rolex-daytona-6265-paul-newman-800.avif 800w"
-      }
+      },
+      "eyeAr": "ابدؤوا بالميناء الكريمي والعدّادات السوداء، ثم انظروا إلى جانب العلبة. يحيط بكلّ ضاغط طوق لولبي، تفصيل صغير يغيّر الخط الخارجي لدايتونا.",
+      "eyeEn": "From the cream dial and black counters, turn to the case flank. A threaded collar around each pusher subtly changes the outline of the Daytona."
     },
     {
       "id": 60019,
@@ -1839,7 +1875,9 @@
       "royalSrcset": {
         "webp": "/assets/royal/v/patek-philippe-calatrava-6007a-gray-blue-400.webp 400w, /assets/royal/v/patek-philippe-calatrava-6007a-gray-blue-600.webp 600w, /assets/royal/patek-philippe-calatrava-6007a-gray-blue.webp 800w",
         "avif": "/assets/royal/v/patek-philippe-calatrava-6007a-gray-blue-400.avif 400w, /assets/royal/v/patek-philippe-calatrava-6007a-gray-blue-600.avif 600w, /assets/royal/v/patek-philippe-calatrava-6007a-gray-blue-800.avif 800w"
-      }
+      },
+      "eyeAr": "دائرة داخل أخرى، وبينهما درجات من الرمادي والأزرق. عند الوسط يتبدّل اتجاه النقش، فينفصل قلب كالاترافا عن مسار الدقائق من دون خطّ ثقيل.",
+      "eyeEn": "Circles of blue-grey lead inward. A change of texture separates the centre of this Calatrava from the minute track without a heavy dividing line."
     },
     {
       "id": 60001,
@@ -1918,7 +1956,9 @@
       "royalSrcset": {
         "webp": "/assets/royal/v/h-moser-endeavour-tourbillon-vantablack-1804-0212-400.webp 400w, /assets/royal/v/h-moser-endeavour-tourbillon-vantablack-1804-0212-600.webp 600w, /assets/royal/h-moser-endeavour-tourbillon-vantablack-1804-0212.webp 800w",
         "avif": "/assets/royal/v/h-moser-endeavour-tourbillon-vantablack-1804-0212-400.avif 400w, /assets/royal/v/h-moser-endeavour-tourbillon-vantablack-1804-0212-600.avif 600w, /assets/royal/v/h-moser-endeavour-tourbillon-vantablack-1804-0212-800.avif 800w"
-      }
+      },
+      "eyeAr": "في سواد فانتا بلاك تكاد المسافة بين العقارب والميناء تختفي. وحده قفص التوربيون يردّ إلى العين إحساسها بالعمق.",
+      "eyeEn": "Vantablack all but erases the distance between hands and dial. The turning tourbillon cage restores a sense of depth."
     },
     {
       "id": 90001,
@@ -2033,7 +2073,9 @@
             "en": "The movement"
           }
         ]
-      }
+      },
+      "eyeAr": "تحت المينا الزرقاء الشفّافة تموّجات محفورة في الذهب. وحين يعمل مكرّر الدقائق، تُسمع الساعات ثم الأرباع ثم ما انقضى بعدها من دقائق.",
+      "eyeEn": "Waves engraved in gold lie beneath translucent blue enamel. Activate the repeater and the hours sound first, then the quarters, then the minutes since the last quarter."
     },
     {
       "id": 60010,
@@ -2128,7 +2170,9 @@
             "en": "The meteorite"
           }
         ]
-      }
+      },
+      "eyeAr": "على الميناء النيزكي خطوط متقاطعة لا تتبع تدريجاً. وفوقها يشير عقرب التوقيت الثاني إلى حلقة من أربع وعشرين ساعة يتقاسمها الأحمر والأزرق.",
+      "eyeEn": "Intersecting lines in the meteorite follow no scale. Above them, a second time-zone hand reads against a red and blue ring of twenty-four hours."
     },
     {
       "id": 60009,
@@ -2223,7 +2267,9 @@
             "en": "The dial"
           }
         ]
-      }
+      },
+      "eyeAr": "يدور عقرب الساعات المحلي مرتين في اليوم، ويكتفي عقرب التوقيت الثاني بدورة واحدة. وفي لونَي الإطار ما يميّز النهار من الليل بنظرة.",
+      "eyeEn": "The local hour hand makes two circuits a day; the GMT hand makes one. Two colours on the bezel separate daylight hours from night."
     },
     {
       "id": 60026,
@@ -2288,7 +2334,9 @@
       "royalSrcset": {
         "webp": "/assets/royal/v/richard-mille-rm-67-02-alexis-pinturault-400.webp 400w, /assets/royal/v/richard-mille-rm-67-02-alexis-pinturault-600.webp 600w, /assets/royal/richard-mille-rm-67-02-alexis-pinturault.webp 800w",
         "avif": "/assets/royal/v/richard-mille-rm-67-02-alexis-pinturault-400.avif 400w, /assets/royal/v/richard-mille-rm-67-02-alexis-pinturault-600.avif 600w, /assets/royal/v/richard-mille-rm-67-02-alexis-pinturault-800.avif 800w"
-      }
+      },
+      "eyeAr": "تُرسم هيئة العلبة المنحنية مرةً أخرى داخلها بخطوط الجسور المائلة. وبين هذه الخطوط يمكن رؤية ما تتركه الحركة مكشوفاً من فراغ.",
+      "eyeEn": "Angled bridges echo the sweep of the curved case. Open spaces between them make the lightness of the composition visible."
     },
     {
       "id": 60006,
@@ -2369,7 +2417,9 @@
             "en": "The dial"
           }
         ]
-      }
+      },
+      "eyeAr": "على ميناء بلون السلمون ينساب نقش المربّعات حتى حافّة نافذة التاريخ. ومن الجانب يتّضح سرّ التناسب بين رهافة العلبة وعرض الإطار المثمّن.",
+      "eyeEn": "A fine grid runs up to the date aperture on the salmon dial. Seen in profile, the broad octagonal bezel sits remarkably close to the wrist."
     },
     {
       "id": 60015,
@@ -2448,7 +2498,9 @@
       "royalSrcset": {
         "webp": "/assets/royal/v/rolex-cosmograph-daytona-116509-white-gold-400.webp 400w, /assets/royal/v/rolex-cosmograph-daytona-116509-white-gold-600.webp 600w, /assets/royal/rolex-cosmograph-daytona-116509-white-gold.webp 800w",
         "avif": "/assets/royal/v/rolex-cosmograph-daytona-116509-white-gold-400.avif 400w, /assets/royal/v/rolex-cosmograph-daytona-116509-white-gold-600.avif 600w, /assets/royal/v/rolex-cosmograph-daytona-116509-white-gold-800.avif 800w"
-      }
+      },
+      "eyeAr": "يتبدّل الأزرق حول العدّادات مع ميل المعصم. ويبقى تدريج السرعة محفوراً على الإطار المصنوع من الذهب الأبيض، خارج مسار العقارب.",
+      "eyeEn": "Blue shifts around the counters as the wrist turns. The engraved speed scale stays on the white-gold bezel, beyond the sweep of the hands."
     },
     {
       "id": 60028,
@@ -2555,7 +2607,9 @@
             "en": "The dial"
           }
         ]
-      }
+      },
+      "eyeAr": "لكلٍّ من الميناءين عجلة توازنه. وفي ظاهرة الرنين تميل عجلتا التوازن إلى التوافق في الإيقاع، ولو اختار المقتني أن يقرأ على كلّ ميناء توقيتاً مختلفاً.",
+      "eyeEn": "Each display has its own balance. Through resonance the balances tend towards a shared rhythm, even when the two dials show different hours."
     },
     {
       "id": 60023,
@@ -2634,7 +2688,9 @@
       "royalSrcset": {
         "webp": "/assets/royal/v/patek-philippe-world-time-5230g-013-manama-400.webp 400w, /assets/royal/v/patek-philippe-world-time-5230g-013-manama-600.webp 600w, /assets/royal/patek-philippe-world-time-5230g-013-manama.webp 800w",
         "avif": "/assets/royal/v/patek-philippe-world-time-5230g-013-manama-400.avif 400w, /assets/royal/v/patek-philippe-world-time-5230g-013-manama-600.avif 600w, /assets/royal/v/patek-philippe-world-time-5230g-013-manama-800.avif 800w"
-      }
+      },
+      "eyeAr": "على حلقة المدن اسمٌ قريب من الخليج: المنامة. حاذوه مع قرص الساعات الأربع والعشرين، ثم تتبّعوا كيف يختلف الوقت من مدينة إلى أخرى.",
+      "eyeEn": "Find Manama on the city ring. Read its hour against the twenty-four-hour disc, then trace the changes from city to city."
     },
     {
       "id": 60018,
@@ -2768,7 +2824,9 @@
             "en": "The movement"
           }
         ]
-      }
+      },
+      "eyeAr": "عند السفر يفترق عقربا الساعات، فيبقى أحدهما على توقيت الديار. وفوقهما نافذتان لليوم والشهر، من تقويم سنوي يحتاج إلى التصحيح عند انقضاء فبراير.",
+      "eyeEn": "When travelling, two hour hands part, one keeping home time. Above them sit the day and month of an annual calendar that needs attention at the end of February."
     },
     {
       "id": 90002,
@@ -2870,7 +2928,9 @@
       "royalSrcset": {
         "webp": "/assets/royal/v/fp-journe-tourbillon-souverain-400.webp 400w, /assets/royal/v/fp-journe-tourbillon-souverain-600.webp 600w, /assets/royal/v/fp-journe-tourbillon-souverain-800.webp 800w, /assets/royal/fp-journe-tourbillon-souverain.webp 1200w",
         "avif": "/assets/royal/v/fp-journe-tourbillon-souverain-400.avif 400w, /assets/royal/v/fp-journe-tourbillon-souverain-600.avif 600w, /assets/royal/v/fp-journe-tourbillon-souverain-800.avif 800w, /assets/royal/v/fp-journe-tourbillon-souverain-1200.avif 1200w"
-      }
+      },
+      "eyeAr": "في اليشم الأخضر تفاوت لطيف في اللون. وبمحاذاة الحجر يظهر انتظام دوران القفص، فيتجاور على الميناء أثر الطبيعة ودقّة الضبط.",
+      "eyeEn": "Subtle changes of green run through the jade. Beside the stone, the cage turns at a regular pace, setting natural variation against mechanical order."
     },
     {
       "id": 90004,
@@ -2985,7 +3045,9 @@
             "en": "The movement"
           }
         ]
-      }
+      },
+      "eyeAr": "للعُشر عقربه الخاص. يتقدّم على تدريج محيطي يتيح قراءة ما بين ثانية وأخرى، فيما يجمع ضاغط واحد البدء والإيقاف والإعادة إلى الصفر.",
+      "eyeEn": "The tenth of a second has a hand of its own. It reads against a peripheral scale, while one pusher starts, stops and resets the chronograph."
     },
     {
       "id": 90008,
@@ -3065,7 +3127,9 @@
       "royalSrcset": {
         "webp": "/assets/royal/v/patek-philippe-calatrava-400.webp 400w, /assets/royal/v/patek-philippe-calatrava-600.webp 600w, /assets/royal/v/patek-philippe-calatrava-800.webp 800w, /assets/royal/patek-philippe-calatrava.webp 1200w",
         "avif": "/assets/royal/v/patek-philippe-calatrava-400.avif 400w, /assets/royal/v/patek-philippe-calatrava-600.avif 600w, /assets/royal/v/patek-philippe-calatrava-800.avif 800w, /assets/royal/v/patek-philippe-calatrava-1200.avif 1200w"
-      }
+      },
+      "eyeAr": "تظهر الخيل على وجه الساعة، ويختبئ خلفها مكرّر الدقائق. وحين يخفت الضوء تبقى للساعة وسيلة أخرى للإفصاح عن الوقت.",
+      "eyeEn": "An equestrian scene occupies the dial. Behind it a minute repeater offers another way to tell the time when the light fades."
     },
     {
       "id": 180001,
@@ -3131,7 +3195,9 @@
       "royalSrcset": {
         "webp": "/assets/royal/v/artisans-de-geneve-andrea-pirlo-rolex-submariner-400.webp 400w, /assets/royal/v/artisans-de-geneve-andrea-pirlo-rolex-submariner-600.webp 600w, /assets/royal/v/artisans-de-geneve-andrea-pirlo-rolex-submariner-800.webp 800w, /assets/royal/artisans-de-geneve-andrea-pirlo-rolex-submariner.webp 1200w",
         "avif": "/assets/royal/v/artisans-de-geneve-andrea-pirlo-rolex-submariner-400.avif 400w, /assets/royal/v/artisans-de-geneve-andrea-pirlo-rolex-submariner-600.avif 600w, /assets/royal/v/artisans-de-geneve-andrea-pirlo-rolex-submariner-800.avif 800w, /assets/royal/v/artisans-de-geneve-andrea-pirlo-rolex-submariner-1200.avif 1200w"
-      }
+      },
+      "eyeAr": "في مشروع أندريا بيرلو، يحدّد إطار الغوص دائرة واضحة حول حركة مفرّغة. وداخل الدائرة تكشف الحواف المشطوفة عن مقدار ما أُزيل من المعدن.",
+      "eyeEn": "In the Andrea Pirlo project, the diving bezel draws a firm circle around an openworked movement. Bevelled edges trace the metal left behind."
     },
     {
       "id": 60043,
@@ -3192,7 +3258,9 @@
           "title": "Constant force",
           "text": "A constant-force mechanism (remontoire) sits between the mainspring barrel and the escapement. It stores energy in a small spring, rewound at regular intervals, and delivers it to the balance in equal measure from the first hour of the power reserve to the last. The mainspring weakens as it unwinds; the remontoire keeps the amplitude — and with it the rate — steady, which is why collectors seek it in the work of the great independents."
         }
-      ]
+      ],
+      "eyeAr": "تنقل «إنفرتو» جانباً من الحركة إلى الواجهة. انظروا إلى مواضع تثبيت الجسور، ثم اتبعوا الخطّ الذي ترسمه من محور إلى آخر.",
+      "eyeEn": "InVerto brings the movement to the front. Start at the bridge fixings and follow the line each bridge draws from one pivot to the next."
     },
     {
       "id": 190002,
@@ -3282,7 +3350,9 @@
       "royalSrcset": {
         "webp": "/assets/royal/v/rolex-6100-chinese-dragon-cloisonne-400.webp 400w, /assets/royal/v/rolex-6100-chinese-dragon-cloisonne-600.webp 600w, /assets/royal/v/rolex-6100-chinese-dragon-cloisonne-800.webp 800w, /assets/royal/rolex-6100-chinese-dragon-cloisonne.webp 1200w",
         "avif": "/assets/royal/v/rolex-6100-chinese-dragon-cloisonne-400.avif 400w, /assets/royal/v/rolex-6100-chinese-dragon-cloisonne-600.avif 600w, /assets/royal/v/rolex-6100-chinese-dragon-cloisonne-800.avif 800w, /assets/royal/v/rolex-6100-chinese-dragon-cloisonne-1200.avif 1200w"
-      }
+      },
+      "eyeAr": "قبل أن يأخذ التنّين ألوانه، ترسم أسلاك الذهب حدوده. تبقى تلك الخطوط الرفيعة ظاهرة بين مساحات المينا، فتفصل لوناً عن آخر.",
+      "eyeEn": "Fine gold wires draw the dragon before the enamel gives it colour. The lines remain visible between the cells, separating one shade from the next."
     },
     {
       "id": 60045,
@@ -3378,7 +3448,9 @@
             "en": "The movement"
           }
         ]
-      }
+      },
+      "eyeAr": "في الكرونوغراف الارتدادي تكفي ضغطة أثناء القياس لينطلق توقيت جديد من الصفر. تختصر «إف بي» الفاصل بين مدّتين متتاليتين في حركة إصبع.",
+      "eyeEn": "Press during a running interval and the flyback begins another from zero. The FB reduces the gap between successive timings to a single gesture."
     },
     {
       "id": 190003,
@@ -3472,7 +3544,9 @@
       "royalSrcset": {
         "webp": "/assets/royal/v/xhevdet-rexhepi-minute-inerte-400.webp 400w, /assets/royal/v/xhevdet-rexhepi-minute-inerte-600.webp 600w, /assets/royal/v/xhevdet-rexhepi-minute-inerte-800.webp 800w, /assets/royal/xhevdet-rexhepi-minute-inerte.webp 1200w",
         "avif": "/assets/royal/v/xhevdet-rexhepi-minute-inerte-400.avif 400w, /assets/royal/v/xhevdet-rexhepi-minute-inerte-600.avif 600w, /assets/royal/v/xhevdet-rexhepi-minute-inerte-800.avif 800w, /assets/royal/v/xhevdet-rexhepi-minute-inerte-1200.avif 1200w"
-      }
+      },
+      "eyeAr": "يبلغ عقرب الثواني أعلى الميناء قبل نهاية الدقيقة بثانيتين. ينتظر هناك، ثم ينطلق من جديد مع انتقال عقرب الدقائق، على إيقاع ساعات المحطّات السويسرية.",
+      "eyeEn": "The seconds hand reaches twelve two seconds early. It waits there until the minute hand advances, then sets off in the rhythm of a Swiss station clock."
     },
     {
       "id": 200001,

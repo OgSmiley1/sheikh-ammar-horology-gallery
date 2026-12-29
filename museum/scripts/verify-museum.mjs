@@ -405,6 +405,13 @@ if (specGaps.length > SPEC_GAPS)
   fail(`technical record: ${specGaps.length} folios lack a power reserve or complications (was ${SPEC_GAPS}) — ${specGaps.slice(0, 3).map(w => w.slug).join(', ')}…`);
 if (specGaps.length < SPEC_GAPS)
   fail(`technical record: ${specGaps.length} folios now complete — lower SPEC_GAPS in verify-museum.mjs to ${specGaps.length}`);
+// «عين المقتني» (owner's Majlis-59 copy, 29 Dec 2026): only DRAFT lines are published; HOLD means no public use
+{ const m = JSON.parse(read('source-media/majlis-59.json')), by = new Map(data.watches.map(w => [w.id, w]));
+  for (const x of m.pieces) { const w = by.get(x.id);
+    if (!w || (w.referenceNumber || '') !== x.ref) fail(`majlis-59: line ${x.n} names ${x.id} ${x.ref}, which the ledger does not hold`);
+    if (x.status === 'HOLD' && (w.eyeAr || w.eyeEn || x.ar || x.en)) fail(`majlis-59: ${w.slug} is HOLD: its line is not public, here or on the folio`);
+    if (x.status === 'DRAFT' && (w.eyeAr !== x.ar || w.eyeEn !== x.en)) fail(`majlis-59: ${w.slug} must carry its DRAFT line exactly (run scripts/build-eye.mjs)`); }
+  if (!read('dist/app.js').includes("local(w, 'eye')")) fail('folio: «عين المقتني» must be shown on the folio'); }
 // the illustrated tour holds every piece of the ledger, and the vitrine's photographs its seven models (Royal brief, 28 Dec 2026)
 { const ex = read('dist/exhibition/index.html'), ill = (ex.split('id="illustrated"')[1] || '').split('</section>')[0], slugs = [...ill.matchAll(/data-watch="([^"]+)"/g)].map(m => m[1]);
   if (!ex.includes('id="illustratedTour"') || slugs.length !== data.watches.length || new Set(slugs).size !== slugs.length || data.watches.some(w => !slugs.includes(w.slug))) fail(`exhibition: the illustrated tour must hold all ${data.watches.length} pieces, once each (found ${slugs.length})`);

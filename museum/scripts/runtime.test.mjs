@@ -574,7 +574,7 @@ test('six crown pieces, each shown with His Highness and numbered in the reading
   const { dom, doc } = await mount('exhibition', 'ar');
   const stages = [...doc.querySelectorAll('#crownPieces .crown-stage')];
   assert.deepEqual(stages.map(s => s.dataset.watch), crowns);
-  stages.forEach((s, i) => assert.equal(s.querySelector('img').getAttribute('src'), data.watches.find(x => x.slug === crowns[i]).royalImage));
+  stages.forEach((s, i) => { const w = data.watches.find(x => x.slug === crowns[i]), src = s.querySelector('img').getAttribute('src'); assert.ok(src === w.royalImage || w.royalSrcset.webp.split(', ').some(e => e.split(' ')[0] === src), src); });   // his photograph, at a size that fits
   assert.deepEqual([...doc.querySelectorAll('.crown-num')].map(n => n.textContent), ['١', '٢', '٣', '٤', '٥', '٦']);
   doc.querySelector('#lang').click();
   assert.deepEqual([...doc.querySelectorAll('.crown-num')].map(n => n.textContent), ['I', 'II', 'III', 'IV', 'V', 'VI']);

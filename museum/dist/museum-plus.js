@@ -277,6 +277,21 @@
     scrollTo(0, s.parentNode.getBoundingClientRect().top + scrollY + k * step);
   });
 
+  // ————— 10. from one piece to the next, the folio turns like a page: the old leaf eases away in the reading direction, the next settles,
+  // and his photograph comes up out of a breath of shade. The site's own entry curve; nothing moves where motion is reduced.
+  const turn = stepDetail;
+  stepDetail = function (n) {
+    const body = $('#detailBody');
+    if (!body || !body.animate || !$('#detail').open || reduceMotion() || turn.busy) return turn(n);
+    const ease = getComputedStyle(document.documentElement).getPropertyValue('--ease-entry').trim() || 'ease', x = (state.ar ? 16 : -16) * n;
+    turn.busy = true;
+    body.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: `translateX(${x}px)` }], { duration: 160, easing: ease }).finished.then(() => {
+      turn(n); turn.busy = false;
+      body.animate([{ opacity: 0, transform: `translateX(${-x}px)` }, { opacity: 1, transform: 'none' }], { duration: 480, easing: ease });
+      $('#zoom img')?.animate([{ transform: 'scale(1.03)', filter: 'brightness(.82)' }, { transform: 'none', filter: 'none' }], { duration: 950, easing: ease });
+    }, () => { turn.busy = false; turn(n); });
+  };
+
   window.museumAfterDetail = sheetTools;
   initListen(); initLinks(); initGuide(); initKeeper(); initFarewell(); welcome();
 })();

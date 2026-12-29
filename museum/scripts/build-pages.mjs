@@ -425,7 +425,7 @@ const collection = shell({
   descAr: 'تسعٌ وخمسون ساعة من اثنتي عشرة داراً، كلٌّ منها على معصم صاحب السمو الشيخ عمّار بن حميد النعيمي.',
   main: `<section class="living on-night" id="living" aria-labelledby="collectionTitle">
 <div class="living-hold">
-<div class="living-stage" aria-hidden="true"><picture><source media="(max-width: 767px)" srcset="/assets/vitrine/living-phone.webp" width="1000" height="2000"><img src="/assets/vitrine/living.webp" alt="" width="2000" height="1000" fetchpriority="high"></picture><div id="livingWatch"></div></div>
+<div class="living-stage" aria-hidden="true"><picture><source media="(max-width: 767px)" type="image/avif" srcset="/assets/vitrine/living-phone.avif" width="1000" height="2000"><source media="(max-width: 767px)" srcset="/assets/vitrine/living-phone.webp" width="1000" height="2000"><source type="image/avif" srcset="/assets/vitrine/living.avif"><img src="/assets/vitrine/living.webp" alt="" width="2000" height="1000" fetchpriority="high"></picture><div id="livingWatch"></div></div>
 <div class="living-words">
 ${b('p', 'المجموعة', 'The Collection', 'class="label"')}
 ${b('h1', 'للنفائس تفاصيلها.', 'Distinction is in the details.', 'class="display" id="collectionTitle"')}
@@ -478,6 +478,11 @@ ${b('h2', 'المجموعة بعدسة الإعلام.', 'The collection, throug
 </section>
 
 <section class="section" id="collection" aria-labelledby="collectionTitle" style="padding-top:0">
+<div class="majlis-invite">
+${b('p', 'مجلس الوقت', 'The Majlis of Time', 'class="label"')}
+${b('h2', 'حيّاكم في مجلس الوقت. اختاروا تفصيلاً نبدأ منه الجولة.', 'Welcome to the Majlis of Time. Choose a detail to begin.', 'class="majlis-title"')}
+${b('p', 'قد يلفتكم لون الميناء أولاً. اقتربوا قليلاً، وتأمّلوا ما يصنعه الضوء بين خطّين من النقش.', 'Colour might catch your eye first. Come closer and watch the light settle between two engraved lines.', 'class="majlis-eye"')}
+</div>
 <div class="tools">
 <div class="filters" id="filters" role="group" aria-label="تصفية حسب الدار" data-label-ar="تصفية حسب الدار" data-label-en="Filter by maison"></div>
 <div class="search">${b('label', 'بحث', 'Search', 'for="search"')}<input id="search" type="search" autocomplete="off" placeholder="اسم القطعة أو مرجعها" data-placeholder-ar="اسم القطعة أو مرجعها" data-placeholder-en="Timepiece or reference"></div>

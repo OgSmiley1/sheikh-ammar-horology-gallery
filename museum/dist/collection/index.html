@@ -54,7 +54,7 @@
 <main id="main" tabindex="-1">
 <section class="living on-night" id="living" aria-labelledby="collectionTitle">
 <div class="living-hold">
-<div class="living-stage" aria-hidden="true"><picture><source media="(max-width: 767px)" srcset="/assets/vitrine/living-phone.webp" width="1000" height="2000"><img src="/assets/vitrine/living.webp" alt="" width="2000" height="1000" fetchpriority="high"></picture><div id="livingWatch"></div></div>
+<div class="living-stage" aria-hidden="true"><picture><source media="(max-width: 767px)" type="image/avif" srcset="/assets/vitrine/living-phone.avif" width="1000" height="2000"><source media="(max-width: 767px)" srcset="/assets/vitrine/living-phone.webp" width="1000" height="2000"><source type="image/avif" srcset="/assets/vitrine/living.avif"><img src="/assets/vitrine/living.webp" alt="" width="2000" height="1000" fetchpriority="high"></picture><div id="livingWatch"></div></div>
 <div class="living-words">
 <p class="label" data-ar="المجموعة" data-en="The Collection">المجموعة</p>
 <h1 class="display" id="collectionTitle" data-ar="للنفائس تفاصيلها." data-en="Distinction is in the details.">للنفائس تفاصيلها.</h1>
@@ -211,6 +211,11 @@
 </section>
 
 <section class="section" id="collection" aria-labelledby="collectionTitle" style="padding-top:0">
+<div class="majlis-invite">
+<p class="label" data-ar="مجلس الوقت" data-en="The Majlis of Time">مجلس الوقت</p>
+<h2 class="majlis-title" data-ar="حيّاكم في مجلس الوقت. اختاروا تفصيلاً نبدأ منه الجولة." data-en="Welcome to the Majlis of Time. Choose a detail to begin.">حيّاكم في مجلس الوقت. اختاروا تفصيلاً نبدأ منه الجولة.</h2>
+<p class="majlis-eye" data-ar="قد يلفتكم لون الميناء أولاً. اقتربوا قليلاً، وتأمّلوا ما يصنعه الضوء بين خطّين من النقش." data-en="Colour might catch your eye first. Come closer and watch the light settle between two engraved lines.">قد يلفتكم لون الميناء أولاً. اقتربوا قليلاً، وتأمّلوا ما يصنعه الضوء بين خطّين من النقش.</p>
+</div>
 <div class="tools">
 <div class="filters" id="filters" role="group" aria-label="تصفية حسب الدار" data-label-ar="تصفية حسب الدار" data-label-en="Filter by maison"></div>
 <div class="search"><label for="search" data-ar="بحث" data-en="Search">بحث</label><input id="search" type="search" autocomplete="off" placeholder="اسم القطعة أو مرجعها" data-placeholder-ar="اسم القطعة أو مرجعها" data-placeholder-en="Timepiece or reference"></div>
