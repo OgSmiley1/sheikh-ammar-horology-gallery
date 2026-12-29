@@ -24,9 +24,9 @@ const words = {
     reference: 'المرجع', material: 'مادة العلبة', movement: 'العيار / الحركة', caseSize: 'أبعاد العلبة',
     powerReserve: 'احتياطي الطاقة', complications: 'التعقيدات', yearReleased: 'عام طرح الطراز',
     editorialRecord: 'عن هذه الساعة', technicalRecord: 'السجل التقني', understandCraft: 'اكتشف العيار والتعقيدات', essayTitle: 'تعقيداتها، بكلماتٍ واضحة',
-    pairedPhotograph: 'صاحب السمو مرتديًا هذه الساعة.',
-    pairedPortrait: 'صورة رسمية لصاحب السمو، تُعرض إلى جانب القطعة.',
-    royalAlt: w => `صاحب السمو الشيخ عمّار بن حميد النعيمي — ${w}`,
+    pairedPhotograph: 'سموّه مرتديًا هذه الساعة.',
+    pairedPortrait: 'صورة رسمية لسموّه، تُعرض إلى جانب القطعة.',
+    royalAlt: w => `سمو الشيخ عمّار بن حميد النعيمي — ${w}`,
     open: 'افتح القائمة', close: 'أغلق القائمة', lang: 'Switch to English',
     pause: 'إيقاف مؤقت', resume: 'متابعة', tourPlay: 'جولة تلقائية', tourPause: 'إيقاف الجولة',
     tmNow: 'الآن — بتوقيت عجمان', tmUndated: 'بلا عام طرح موثّق', tmThisYear: 'طُرح طرازها في هذا العام',
@@ -286,7 +286,7 @@ const COMPLICATIONS = [
   ['rattrapante', 'Split-seconds Chronograph / Rattrapante', 'كرونوغراف الثواني المنقسمة (راترابانت)', /split-seconds|rattrapante|المنقسمة|راترابانت/],
   ['world-time', 'World Time', 'التوقيت العالمي', /world time|التوقيت العالمي/],
   ['flyback', 'Flyback Chronograph', 'كرونوغراف فلاي باك', /flyback|فلاي باك/],
-  ['moon-phase', 'Moon-phase Indication', 'مؤشر أطوار القمر', /moon ?phase|أطوار القمر/]
+  ['moon-phase', 'Moon-phase Indication', 'مؤشر أطوار القمر', /moon ?phase|astronomical moon|أطوار القمر|القمر الفلكي/]
 ];
 function complicationLinks(w) {
   const raw = [w.nameEn, w.complicationsEn, w.complicationsAr, w.movementEn, w.movement].flat().filter(Boolean).join(' ').toLowerCase();
@@ -506,7 +506,7 @@ const FRAMES = [
   { slug: 'fp-journe-tourbillon-souverain', ar: 'توربيونٌ يدور أمام العين، إلى جانب ميناءٍ من اليشم الأخضر.', en: 'A tourbillon turning in plain sight beside a jade dial.' },
   { slug: 'patek-philippe-perpetual-calendar-5270p-green', ar: 'تقويمٌ دائم وكرونوغراف، في أخضرٍ عميق.', en: 'A perpetual calendar and chronograph, in deep green.' },
   { slug: 'audemars-piguet-royal-oak-flying-tourbillon-salmon-26530ti', ar: 'رويال أوك بتوربيون طائر، على ميناءٍ بلون السلمون.', en: 'A Royal Oak flying tourbillon on a salmon dial.' },
-  { slug: 'rolex-6100-chinese-dragon-cloisonne', ar: 'تنّينٌ من المينا المقصوصة (كلوازونيه) — من أندر إبداعات رولكس.', en: 'A dragon in cloisonné enamel — among the rarest Rolex ever made.' },
+  { slug: 'rolex-6100-chinese-dragon-cloisonne', ar: 'تنّينٌ من المينا المحجّزة (كلوازونيه) — من أندر إبداعات رولكس.', en: 'A dragon in cloisonné enamel — among the rarest Rolex ever made.' },
   { img: '/images/sheikh-examining-watches.webp', ar: 'الوقتُ يمضي، والأثرُ يبقى.', en: 'Time passes. What we leave in it remains.' }
 ];
 const screen = { i: 0, playing: false, timer: null };
@@ -1272,7 +1272,7 @@ function initVeil() {
 
 // ————— the piece of the day: one photograph of His Highness per Gulf day —————
 function pieceOfTheDay() {
-  const pool = state.all.filter(w => w.royalPairing === 'photograph').sort((a, b) => a.slug.localeCompare(b.slug));
+  const pool = state.all.filter(w => w.royalPairing === 'photograph' && !w.identityReview).sort((a, b) => a.slug.localeCompare(b.slug));
   if (!pool.length) return null;
   const parts = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Dubai' }).format(new Date());
   const day = Math.floor(Date.parse(parts + 'T00:00:00Z') / 86400000);

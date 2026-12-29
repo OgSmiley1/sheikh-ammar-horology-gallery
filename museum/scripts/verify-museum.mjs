@@ -276,9 +276,9 @@ for (const watch of data.watches) {
   if (watch.displayImage && !existsSync(path.join(root, 'dist', watch.displayImage.slice(1)))) fail(`watches.json: displayImage for ${watch.slug} does not exist (${watch.displayImage})`);
 }
 // Provenance: every record states how His Highness appears and what the image rests on.
-const TYPES = new Set(['owner_archive', 'manufacturer', 'auction', 'sighting_report']);
-const STATUSES = new Set(['url-cited', 'cited-no-url', 'pending-owner', 'owner-confirmed']);
-const pending = { 'pending-owner': 0, 'owner-confirmed': 0, 'cited-no-url': 0, 'url-cited': 0 };
+const TYPES = new Set(['owner_archive', 'manufacturer', 'auction', 'sighting_report', 'editorial_reference']);
+const STATUSES = new Set(['url-cited', 'url-checked', 'cited-no-url', 'pending-owner', 'owner-confirmed']);
+const pending = { 'pending-owner': 0, 'owner-confirmed': 0, 'cited-no-url': 0, 'url-cited': 0, 'url-checked': 0 };
 for (const watch of data.watches) {
   const expected = watch.royalPairing === 'portrait' ? 'portrait_pair' : 'wrist';
   if (watch.imageClass !== expected) fail(`watches.json: ${watch.slug} imageClass must be ${expected}`);
@@ -287,7 +287,7 @@ for (const watch of data.watches) {
   if (!watch.provenance.some(p => p.type === 'owner_archive')) fail(`watches.json: ${watch.slug} does not say where its image of His Highness comes from`);
   for (const p of watch.provenance) {
     if (!TYPES.has(p.type) || !STATUSES.has(p.status) || !p.source || !p.permission) fail(`watches.json: ${watch.slug} malformed provenance entry`);
-    if (p.status === 'url-cited' && !/^https:\/\//.test(p.url || '')) fail(`watches.json: ${watch.slug} url-cited entry without an https URL`);
+    if (['url-cited','url-checked'].includes(p.status) && !/^https:\/\//.test(p.url || '')) fail(`watches.json: ${watch.slug} url-cited entry without an https URL`);
     pending[p.status]++;
   }
 }
@@ -410,7 +410,7 @@ if (!/id="sheet3dWrap"[^>]*data-lenis-prevent/.test(app)) fail('app.js: #sheet3d
 // lower SPEC_GAPS as records are completed against a maker's own documentation. It rose once,
 // from 10 to 17, on 22 Dec 2026 when fifteen pieces joined: seven have no maker's figure we could read;
 // and to 18 on 26 Dec 2026, when the Centregraph of 1937 joined without one.
-const SPEC_GAPS = 15;
+const SPEC_GAPS = 14;
 const specGaps = data.watches.filter(w => !w.powerReserveEn || !w.complicationsEn);
 if (specGaps.length > SPEC_GAPS)
   fail(`technical record: ${specGaps.length} folios lack a power reserve or complications (was ${SPEC_GAPS}) — ${specGaps.slice(0, 3).map(w => w.slug).join(', ')}…`);
@@ -451,6 +451,6 @@ if (statSync(path.join(root, 'dist/images/sheikh/sheikh-portrait-1.webp')).size 
 
 console.log(`Museum verification passed: ${routes.length} routes, ${data.watches.length} records, each shown with His Highness (${data.watches.filter(w => w.royalPairing === 'photograph').length} photographs, ${data.watches.filter(w => w.royalPairing === 'portrait').length} portrait pairings).`);
 console.log(`Motion: three curves; paper shader floor ${paperFloor.toFixed(2)}:1 for bronze; scripts ${scriptKB.toFixed(1)} KB gzip; 3D watch ${w3dKB.toFixed(1)} KB gzip, on demand.`);
-console.log(`Provenance: ${pending['owner-confirmed']} confirmed by the owner, ${pending['pending-owner']} awaiting the owner, ${pending['cited-no-url']} citations without links, ${pending['url-cited']} links not re-checked; ${data.watches.filter(w => w.identityReview).length} identity reviews.`);
+console.log(`Provenance: ${pending['owner-confirmed']} confirmed by the owner, ${pending['pending-owner']} awaiting the owner, ${pending['cited-no-url']} citations without links, ${pending['url-cited']} links not re-checked, ${pending['url-checked']} source links checked; ${data.watches.filter(w => w.identityReview).length} identity reviews.`);
 // The collection's largest paint is the still picture of the working watch: it must be asked for first.
 if (!/<img[^>]*living\.webp[^>]*fetchpriority="high"/.test(html['dist/collection/index.html'])) fail('collection: the still picture of the working watch must load first');
