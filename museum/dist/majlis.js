@@ -8,7 +8,7 @@
   const DETAILS = [
     { k: 'moon', ar: 'القمر', en: 'The moon', test: /moon/i, lineAr: 'حيث يمرّ القمر على الميناء.', lineEn: 'Where the moon crosses the dial.' },
     { k: 'tourbillon', ar: 'التوربيون', en: 'The tourbillon', test: /tourbillon/i, lineAr: 'قفصٌ يدور ليعدل الزمن.', lineEn: 'A cage that turns to keep time true.' },
-    { k: 'chime', ar: 'الرنين', en: 'The chime', test: /repeater|r[ée]sonance|chim/i, lineAr: 'ساعاتٌ تُسمَع كما تُرى.', lineEn: 'Watches heard as well as seen.' }
+    { k: 'chime', ar: 'الرنين', en: 'The chime', test: /repeater|chim/i, lineAr: 'ساعاتٌ تُسمَع كما تُرى.', lineEn: 'Watches heard as well as seen.' }
   ];
   let pick = null, list = [], turning = !calm.matches;
   const pieces = d => state.all.filter(w => d.test.test(w.complicationsEn || '')).sort((a, b) => (a.yearReleased || 3000) - (b.yearReleased || 3000));

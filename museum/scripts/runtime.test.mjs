@@ -846,3 +846,24 @@ test('maker specifications distinguish time-only display and qualified calibre r
   }
   dom.window.close();
 });
+
+test('editorial tour classifies chiming watches and moon displays from documented indications', async () => {
+  for (const lang of ['ar','en']) {
+    const { dom, doc, w } = await mount('collection', lang, { plus: true, majlis: true, reduce: true });
+    for (let i=0; i<12 && !doc.querySelector('[data-k="chime"]'); i++) await new Promise(r=>setTimeout(r,80));
+    doc.querySelector('[data-k="chime"]').click();
+    const chimes = [...doc.querySelectorAll('#majlis [data-at]')].map(b=>b.dataset.watch);
+    assert.equal(chimes.length,5);
+    assert.ok(!chimes.includes('fp-journe-chronometre-resonance'), 'resonance is timekeeping, not a striking complication');
+    for (const slug of chimes) assert.match(data.watches.find(x=>x.slug===slug).complicationsEn,/repeater|chim/i);
+    doc.querySelector('[data-k="moon"]').click();
+    assert.equal(doc.querySelectorAll('#majlis [data-at]').length,9);
+    assert.ok(!data.watches.find(x=>x.slug===doc.querySelector('#todayOpen').dataset.watch).identityReview);
+    for (const watch of data.watches.filter(x=>x.identityReview)) {
+      doc.querySelector('#grid [data-watch="'+watch.slug+'"]').click();
+      assert.match(doc.querySelector('#detailContent .ref').textContent,lang==='ar'?/قيد التحقق/:/attributed/i);
+      doc.querySelector('#detailClose').click();
+    }
+    dom.window.close();
+  }
+});

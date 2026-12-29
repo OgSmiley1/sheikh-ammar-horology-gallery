@@ -72,7 +72,7 @@ try {
     }
     console.log(lang, eyes.length, 'decoded photo returns passed');
 
-    for (const [route, count] of [['moon', 9], ['tourbillon', 9], ['chime', 6]]) {
+    for (const [route, count] of [['moon', 9], ['tourbillon', 9], ['chime', 5]]) {
       await press('#majlis [data-k="' + route + '"]');
       const order = await p.locator('#majlis [data-at]').evaluateAll(items => items.map(b => b.dataset.watch));
       assert.equal(new Set(order).size, count);
