@@ -95,6 +95,8 @@
   // ————— 4. the watchmaker's loupe, and two pieces side by side —————
   const compare = [];
   function sheetTools(w) {
+    // the pieces either side are fetched and decoded now, so the next turn of the page has its photograph ready
+    const k = state.list.indexOf(w); for (const n of [state.list[k + 1], state.list[k - 1]]) if (n) { const i = new Image(); i.src = royalImage(n); i.decode().catch(() => {}); }
     if (!$('#detail')?.open && !state.selected) return;
     writeWatch(w.slug);
     try { localStorage.setItem('ammar-last', JSON.stringify({ slug: w.slug, ar: w.nameAr || '', en: w.nameEn || w.name || '' })); } catch {}
@@ -285,11 +287,15 @@
     if (!body || !body.animate || !$('#detail').open || reduceMotion() || turn.busy) return turn(n);
     const ease = getComputedStyle(document.documentElement).getPropertyValue('--ease-entry').trim() || 'ease', x = (state.ar ? 16 : -16) * n;
     turn.busy = true;
-    body.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: `translateX(${x}px)` }], { duration: 160, easing: ease }).finished.then(() => {
-      turn(n); turn.busy = false;
-      body.animate([{ opacity: 0, transform: `translateX(${-x}px)` }, { opacity: 1, transform: 'none' }], { duration: 480, easing: ease });
-      $('#zoom img')?.animate([{ transform: 'scale(1.03)', filter: 'brightness(.82)' }, { transform: 'none', filter: 'none' }], { duration: 950, easing: ease });
-    }, () => { turn.busy = false; turn(n); });
+    // the leaf stays turned until the next photograph is decoded (≤ 0.7 s), so the whole settling is seen, never swallowed by the work
+    const out = body.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: `translateX(${x}px)` }], { duration: 160, easing: ease, fill: 'forwards' });
+    out.finished.then(async () => {
+      turn(n); const img = $('#zoom img');
+      try { await Promise.race([img && img.decode(), new Promise(r => setTimeout(r, 700))]); } catch {}
+      requestAnimationFrame(() => { out.cancel(); turn.busy = false;
+        body.animate([{ opacity: 0, transform: `translateX(${-x}px)` }, { opacity: 1, transform: 'none' }], { duration: 480, easing: ease });
+        img?.animate([{ transform: 'scale(1.03)', filter: 'brightness(.82)' }, { transform: 'none', filter: 'none' }], { duration: 950, easing: ease }); });
+    }, () => { out.cancel(); turn.busy = false; turn(n); });
   };
 
   window.museumAfterDetail = sheetTools;

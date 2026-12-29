@@ -33,6 +33,8 @@
     if (matchMedia('(hover: hover) and (pointer: fine)').matches) room.addEventListener('pointermove', e => v.tilt((e.clientX / innerWidth - .5) * .5, (e.clientY / innerHeight - .5) * .4), { passive: true });
     ready = setInterval(() => { if (v.shaded) { clearInterval(ready); v.quiet = false; requestAnimationFrame(() => requestAnimationFrame(() => room.classList.add('runs'))); } }, 120);
   };
+  // under an open folio or comparison the watch is out of sight too: it sleeps, so the page turns smoothly, and wakes when it closes
+  new MutationObserver(() => { stage.style.display = document.querySelector('dialog[open]') ? 'none' : ''; }).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['open'] });
   // the page first, the watch after it
   const start = () => (window.requestIdleCallback || (f => setTimeout(f, 300)))(() => wake().catch(() => {}), { timeout: 2500 });
   document.readyState === 'complete' ? start() : addEventListener('load', start, { once: true });
