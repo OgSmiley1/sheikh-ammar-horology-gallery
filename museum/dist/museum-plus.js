@@ -101,6 +101,9 @@
       look.onclick = () => { const on = look.getAttribute('aria-pressed') !== 'true'; if (on) look.dataset.back = at(); showView(w, on ? eye : +look.dataset.back || 0); set(on);
         if (on) $('#zoom').scrollIntoView({ block: 'nearest', behavior: reduceMotion() ? 'auto' : 'smooth' }); look.focus({ preventScroll: true }); };
       $('#views')?.addEventListener('click', () => requestAnimationFrame(() => set(at() === eye))); }
+    // a photograph that exists only small sits at its true size on the mat, never stretched (19 of his are 800 px; CLAUDE.md §4)
+    const z = $('#zoom'), fit = () => { const i = z && z.querySelector('img'); if (!i) return; const n = !i.srcset && i.naturalWidth && i.naturalWidth < 1200; z.classList.toggle('native', !!n); if (n) z.style.setProperty('--nat', i.naturalWidth / Math.min(devicePixelRatio || 1, 2) + 'px'); };
+    $('#zoomPic')?.addEventListener('load', fit, true); fit();
     // the pieces either side, fetched ahead for the turn
     const k = state.list.indexOf(w); for (const n of [state.list[k + 1], state.list[k - 1]]) if (n) { const i = new Image(); i.src = royalImage(n); i.decode().catch(() => {}); }
     if (!$('#detail')?.open && !state.selected) return;

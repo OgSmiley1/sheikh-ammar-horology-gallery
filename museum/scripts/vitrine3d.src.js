@@ -281,6 +281,6 @@ export function mount(stage, { background = 0xf4f2ee, onReady, onSelect, onFrame
     set quiet(on) { quiet = on; dirty(); },
     swing(fn) { swing = fn; homing = null; dirty(); },
     aim(x, y) { shift.set(x, y, 0); draw(); },
-    dispose() { disposed = true; cancelAnimationFrame(raf); clearTimeout(timer); ro.disconnect(); io.disconnect(); for (const b of cache.values()) b.group.traverse(o => o.geometry && o.geometry.dispose()); dropMaterials(); film.dispose(); scene.environment.dispose(); for (const b of cache.values()) b.shade && b.shade.dispose(); renderer.dispose(); canvasEl.remove(); halo.remove(); }
+    dispose() { disposed = true; cancelAnimationFrame(raf); clearTimeout(timer); ro.disconnect(); io.disconnect(); for (const b of cache.values()) b.group.traverse(o => o.geometry && o.geometry.dispose()); dropMaterials(); film.dispose(); scene.environment.dispose(); for (const b of cache.values()) b.shade && b.shade.dispose(); renderer.dispose(); renderer.forceContextLoss(); canvasEl.remove(); halo.remove(); }   // dispose() alone keeps the GL context until collection
   };
 }

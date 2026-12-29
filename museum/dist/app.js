@@ -417,7 +417,7 @@ async function show3d(w) {
   btn.setAttribute('aria-pressed', 'true'); btn.firstElementChild.textContent = t('s3cancel'); s3say('s3wait');
   const live = () => gen === show3d.gen && state.selected === w && state.view3d === w.id && stage.isConnected;
   try {
-    const c = document.createElement('canvas'); if (!(c.getContext('webgl2') || c.getContext('webgl'))) throw new Error('no WebGL');
+    if (show3d.gl === undefined) { const x = document.createElement('canvas').getContext('webgl2') || document.createElement('canvas').getContext('webgl'); show3d.gl = !!x; x?.getExtension('WEBGL_lose_context')?.loseContext(); } if (!show3d.gl) throw new Error('no WebGL');   // asked once a page, and the test context given back
     const m = await import('/vitrine3d.js');
     if (!live()) return;
     const piece = m.PIECES.find(p => p.id === w.id); if (!piece) throw new Error('no model');
@@ -426,7 +426,7 @@ async function show3d(w) {
     $('#s3In').onclick = () => viewer.zoomBy(.8);
     $('#s3Out').onclick = () => viewer.zoomBy(1.25);
     $('#s3Home').onclick = () => viewer.home();
-    await Promise.race([viewer.show(piece, { intro: !reduceMotion() }), new Promise((_, no) => setTimeout(() => no(new Error('timeout')), 25000))]);
+    let late; try { await Promise.race([viewer.show(piece, { intro: !reduceMotion() }), new Promise((_, no) => { late = setTimeout(() => no(new Error('timeout')), 25000); })]); } finally { clearTimeout(late); }   // a waiting timer would hold the whole model
     await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
     if (!live()) return;
     wrap.classList.remove('pending'); photo.hidden = true; photo.parentElement.querySelector('.zoom-hint:not(.sheet-3d-hint)').hidden = true;
