@@ -74,9 +74,9 @@
     if (page === 'collection' && slug && decodeURIComponent(u.hash.slice(1)) === slug) u.hash = '';   // the old #slug, now carried by the query
     history.replaceState(history.state, '', u.pathname + u.search + u.hash);
   }
-  function linkFor(w) {   // always the collection page, which loads the ledger first; a private invitation (?for=) travels with it
-    const u = new URL('/collection/', location.href), guest = guestName();
-    u.searchParams.set('watch', w.slug); if (guest) u.hash = 'for=' + encodeURIComponent(guest);
+  function linkFor(w) {   // sharing a piece is separate from giving a named invitation
+    const u = new URL('/collection/', location.href);
+    u.searchParams.set('watch', w.slug);
     return u.href;
   }
   async function share(w) {
@@ -94,13 +94,20 @@
 
   // ————— 4. the watchmaker's loupe, and two pieces side by side —————
   const compare = [];
+  let eyeReturn = null; // stable across folio DOM rebuilds, only for the current watch
+  $('#detail')?.addEventListener('close', () => { eyeReturn = null; });
   function sheetTools(w) {
-    // «عين المقتني»: its line opens the very view it describes, and gives back the one the guest was on
-    const look = $('#eyeLook'), at = () => +($('#views [aria-pressed=true]')?.dataset.view || 0), eye = viewsOf(w).findIndex(v => v.key === w.eyeView) + 1;
+    // «عين المقتني»: remember the view's key, not the transient translated button's dataset
+    if (eyeReturn?.slug !== w.slug) eyeReturn = null;
+    const look = $('#eyeLook'), at = () => +($('#views [aria-pressed=true]')?.dataset.view || 0), views = viewsOf(w), eye = views.findIndex(v => v.key === w.eyeView) + 1;
     if (look) { const set = on => { look.setAttribute('aria-pressed', on); look.textContent = t(on ? 'eyeBack' : 'eyeLook'); }; requestAnimationFrame(() => set(at() === eye));
-      look.onclick = () => { const on = look.getAttribute('aria-pressed') !== 'true'; if (on) look.dataset.back = at(); showView(w, on ? eye : +look.dataset.back || 0); set(on);
+      look.onclick = () => { const on = at() !== eye;
+        if (on) eyeReturn = { slug: w.slug, key: views[at() - 1]?.key };
+        showView(w, on ? eye : views.findIndex(v => v.key === eyeReturn?.key) + 1);
+        if (!on) eyeReturn = null;
+        set(on);
         if (on) $('#zoom').scrollIntoView({ block: 'nearest', behavior: reduceMotion() ? 'auto' : 'smooth' }); look.focus({ preventScroll: true }); };
-      $('#views')?.addEventListener('click', () => requestAnimationFrame(() => set(at() === eye))); }
+      $('#views')?.addEventListener('click', () => requestAnimationFrame(() => { if (at() !== eye) eyeReturn = null; set(at() === eye); })); }
     // a photograph that exists only small sits at its true size on the mat, never stretched (19 of his are 800 px; CLAUDE.md §4)
     const z = $('#zoom'), fit = () => { const i = z && z.querySelector('img'); if (!i) return; const n = !i.srcset && i.naturalWidth && i.naturalWidth < 1200; z.classList.toggle('native', !!n); if (n) z.style.setProperty('--nat', i.naturalWidth / Math.min(devicePixelRatio || 1, 2) + 'px'); };
     $('#zoomPic')?.addEventListener('load', fit, true); fit();

@@ -252,15 +252,16 @@ function renderGrid() {
   if (!grid) return;
   if (state.loading) return;
   const q = state.query.toLocaleLowerCase().trim();
-  state.list = state.all.filter(w => (state.filter === 'all' || w.brand === state.filter) &&
+  const shown = state.all.filter(w => (state.filter === 'all' || w.brand === state.filter) &&
     (!q || [w.nameAr, w.nameEn, w.referenceNumber, w.brand, maisonAr[w.brand]].join(' ').toLocaleLowerCase().includes(q)) &&
     (!window.museumFacet || window.museumFacet(w)));   // complication, case, decade, path (museum-plus.js)
-  const shown = state.list;
+  state.gridList = shown;
+  if (!$('#detail')?.open) state.list = shown; // an open folio can be walking an ordered Majlis tour
   grid.setAttribute('aria-busy', 'false');
   grid.innerHTML = state.error ? `<p class="empty">${esc(t('failure'))}</p>`
     : shown.length ? shown.map(w => card(w, { lot: page === 'collection' })).join('') : `<p class="empty">${esc(t('empty'))}</p>`;
   const count = $('#resultCount');
-  if (count) count.textContent = state.error ? '' : state.ar ? indic(t('count')(state.list.length, state.all.length)) : t('count')(state.list.length, state.all.length);
+  if (count) count.textContent = state.error ? '' : state.ar ? indic(t('count')(shown.length, state.all.length)) : t('count')(shown.length, state.all.length);
   const retry = $('#retry');
   if (retry) retry.hidden = !state.error;
 }
@@ -481,6 +482,7 @@ function initDetail() {
     dispose3d(); state.view3d = null;
     const slug = state.selected?.slug;
     state.selected = null;
+    if (state.gridList) state.list = state.gridList;
     const back = state.opener?.isConnected && state.opener !== document.body ? state.opener : $$('[data-watch]').find(el => el.dataset.watch === slug);
     state.opener = null;
     back?.focus({ preventScroll: true });
