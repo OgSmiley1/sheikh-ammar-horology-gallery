@@ -231,6 +231,9 @@ for (const [, part] of watchmaking.matchAll(/class="anatomy-card" data-part="(\w
   // every script a page loads from the root must be one the GitHub Pages snapshot knows how to re-root, or it 404s on the live site
   { const snap = read('scripts/pages-snapshot.py'), names = (snap.match(/names = r"\(([^)]*)\)"/) || [])[1] || '';
     for (const [route, doc] of Object.entries(html)) for (const [, src] of doc.matchAll(/<script[^>]*src="\/([^"]+)"/g)) if (!names.split('|').some(n => new RegExp(`^${n}$`).test(src))) fail(`${route}: /${src} is not re-rooted by scripts/pages-snapshot.py; it would 404 on the live site`); }
+  if (gz('dist/majlis.js') > 5120) fail(`majlis.js: ${(gz('dist/majlis.js') / 1024).toFixed(1)} KB gzip, over its 5 KB budget`);
+  for (const [route, doc] of Object.entries(html)) if (doc.includes('src="/majlis.js"') !== (route === 'dist/collection/index.html')) fail(`${route}: majlis.js belongs to the collection only`);
+  if (!/state\.list = list\.slice\(\); openDetail/.test(read('dist/majlis.js')) || /for=|guestName/.test(read('dist/majlis.js'))) fail('majlis.js: the tour walks the folio in order, and a Story picture never carries a guest name');
   const guide = read('dist/guide.js');
   if (gz('dist/guide.js') > 2048) fail(`guide.js: ${(gz('dist/guide.js') / 1024).toFixed(1)} KB gzip, over its 2 KB budget`);
   for (const [route, doc] of Object.entries(html)) if (doc.includes('src="/guide.js"') !== (route === 'dist/exhibition/index.html')) fail(`${route}: guide.js belongs to the exhibition only`);

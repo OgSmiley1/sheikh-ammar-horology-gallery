@@ -423,9 +423,8 @@ async function show3d(w) {
     const piece = m.PIECES.find(p => p.id === w.id); if (!piece) throw new Error('no model');
     const viewer = m.mount(stage, { reduced: reduceMotion() });
     sheet3d = { viewer };
-    $('#s3In').onclick = () => viewer.zoomBy(.8);
-    $('#s3Out').onclick = () => viewer.zoomBy(1.25);
-    $('#s3Home').onclick = () => viewer.home();
+    // the tools ask for the viewer of the moment: a button that held one would keep every closed model alive
+    $('#s3In').onclick = () => sheet3d?.viewer.zoomBy(.8); $('#s3Out').onclick = () => sheet3d?.viewer.zoomBy(1.25); $('#s3Home').onclick = () => sheet3d?.viewer.home();
     let late; try { await Promise.race([viewer.show(piece, { intro: !reduceMotion() }), new Promise((_, no) => { late = setTimeout(() => no(new Error('timeout')), 25000); })]); } finally { clearTimeout(late); }   // a waiting timer would hold the whole model
     await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
     if (!live()) return;
