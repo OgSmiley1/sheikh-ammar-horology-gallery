@@ -90,6 +90,9 @@ const lum = hex => {
   return .2126 * c[0] + .7152 * c[1] + .0722 * c[2];
 };
 const ratio = (a, b) => { const [x, y] = [lum(token(a)), lum(token(b))].sort((m, n) => n - m); return (x + .05) / (y + .05); };
+// The centre label appears only after choosing a Majlis tour on a wide screen.
+const ringText = css.match(/\.mj-centre\s*\{[^}]*\bcolor:\s*var\(--([\w-]+)\)/)?.[1];
+if (!ringText || ratio(ringText, 'paper') < 7) fail('styles.css: Majlis centre label needs 7:1 contrast on paper');
 for (const [fg, bg] of [['ink', 'paper'], ['ink-2', 'paper'], ['bronze', 'paper'], ['ink', 'white'], ['ink-2', 'white'], ['bronze', 'white'], ['ink-2', 'stone'], ['bronze', 'stone'], ['moon', 'night'], ['moon-2', 'night'], ['gold', 'night'], ['moon-2', 'night-2']]) {
   const r = ratio(fg, bg);
   if (r < 7) fail(`styles.css: --${fg} on --${bg} is ${r.toFixed(2)}:1, below WCAG AAA 7:1`);
