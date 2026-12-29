@@ -7,7 +7,7 @@
 // files, no logos. A real model can replace one at any time: give the piece a `glb` URL.
 // Models: scripts/vitrine/*.js. Bundled by scripts/build-vitrine3d.mjs (three.js, MIT).
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
-import { THREE, MOBILE, canvas, clamp, smooth, sheen, bake, reseed, dropMaterials, mirror } from './vitrine/kit.js';
+import { THREE, MOBILE, canvas, clamp, smooth, sheen, bake, reseed, disposeObjects, mirror } from './vitrine/kit.js';
 import { occlude } from './vitrine/occlusion.js';
 import { exposure, aim, FRAMES } from './vitrine/exposure.js';
 import { buildRoyalOak, buildRoyalOakTourbillon } from './vitrine/royaloak.js';
@@ -46,7 +46,7 @@ function studio(renderer) {
   box(9, 9, 25, 27, 35, 13, { edge: .3, tint: warm }); box(5, 5, -30, -14, 42, 9, { edge: .3 }); box(4, 26, -14, 20, 50, 3.4, { edge: .2 });
   const flag = (w, h, x, y, z) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: 0x010101, side: THREE.DoubleSide })); m.position.set(x, y, z); m.lookAt(0, 0, 0); s.add(m); };
   flag(8, 60, -31, 0, 27); flag(9, 60, 33, 0, 22); flag(60, 7, 0, 31, 33); flag(50, 9, 0, -21, 42);
-  const pm = new THREE.PMREMGenerator(renderer), env = pm.fromScene(s, .006, .1, 100, { size: MOBILE ? 256 : 512 }).texture; pm.dispose(); s.traverse(o => { o.geometry && o.geometry.dispose(); o.material && o.material.dispose(); });
+  const pm = new THREE.PMREMGenerator(renderer), env = pm.fromScene(s, .006, .1, 100, { size: MOBILE ? 256 : 512 }); pm.dispose(); s.traverse(o => { o.geometry && o.geometry.dispose(); o.material && o.material.dispose(); });
   return env;
 }
 
@@ -60,6 +60,7 @@ export function ajman(ms = Date.now()) { const d = new Date(ms + 144e5); return 
 function faceOf(dial) { let f = null; dial && dial.updateMatrixWorld(true); dial && dial.traverse(o => { if (!f && o.isMesh && o.userData.faceR) { const m = o.matrixWorld, k = m.getMaxScaleOnAxis(); f = { map: o.material.map, r: o.userData.faceR * k, z: m.elements[14], layer: dial }; } }); return f; }
 const { WebGLRenderer, Scene, PerspectiveCamera, Group, Mesh, BufferGeometry, BufferAttribute, PlaneGeometry, MeshBasicMaterial, Texture, CanvasTexture, Vector3, Color, DirectionalLight, PMREMGenerator, AdditiveBlending, DoubleSide, RepeatWrapping, SRGBColorSpace, NeutralToneMapping } = THREE;
 export const GL = { WebGLRenderer, Scene, PerspectiveCamera, Group, Mesh, BufferGeometry, BufferAttribute, PlaneGeometry, MeshBasicMaterial, Texture, CanvasTexture, Vector3, Color, DirectionalLight, PMREMGenerator, AdditiveBlending, DoubleSide, RepeatWrapping, SRGBColorSpace, NeutralToneMapping };
+export const disposeGalleryObjects = roots => disposeObjects(roots, true);
 export function finished(piece, renderer) {
   reseed(7 + piece.id % 97); const b = piece.build(); b.group = new THREE.Group(); b.glow = piece.glow; b.face = faceOf(b.layers.dial);
   for (const l of Object.values(b.layers)) { l.userData.z = l.position.z; bake(l); b.group.add(l); }
@@ -72,7 +73,7 @@ export function mount(stage, { background = 0xf4f2ee, onReady, onSelect, onFrame
   renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.NeutralToneMapping; renderer.toneMappingExposure = 1.16;
   stage.appendChild(renderer.domElement);
   const canvasEl = renderer.domElement; canvasEl.style.cssText = 'display:block;width:100%;height:100%;touch-action:none;outline:none'; canvasEl.tabIndex = 0; canvasEl.setAttribute('role', 'img');
-  const scene = new THREE.Scene(); scene.background = new THREE.Color(background); scene.environment = studio(renderer);
+  const scene = new THREE.Scene(); scene.background = new THREE.Color(background); const environment = studio(renderer); scene.environment = environment.texture;
   const key = new THREE.DirectionalLight(0xfff4e6, 2.5); key.position.set(-30, 50, 72); scene.add(key);
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
   key.castShadow = true; key.shadow.mapSize.setScalar(2048); key.shadow.radius = 2.4; key.shadow.normalBias = .04; key.shadow.bias = -.0004; key.shadow.intensity = .8;
@@ -142,7 +143,7 @@ export function mount(stage, { background = 0xf4f2ee, onReady, onSelect, onFrame
     const [px, py, lx, ly, kx, ky] = aim(i), D = dist * zoom - 1.2, unit = h / (2 * D * Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2));
     holder.quaternion.copy(q).premultiply(leanQ.setFromEuler(leanE.set(lean.y, lean.x, 0))); carry(); key.position.x += kx * LAMP; key.position.y += ky * LAMP; shadow(); layers(); target.copy(focus).applyQuaternion(q).add(shift);
     camera.position.set(target.x, target.y, target.z + dist * zoom); camera.lookAt(target); camera.position.x += lx * LENS; camera.position.y += ly * LENS;
-    holder.updateMatrixWorld(); camera.updateMatrixWorld(); mirror.toWatch.value.copy(holder.matrixWorld).invert().multiply(camera.matrixWorld);
+    holder.updateMatrixWorld(); camera.updateMatrixWorld(); mirror.show(current?.face); mirror.toWatch.value.copy(holder.matrixWorld).invert().multiply(camera.matrixWorld);
     if (glassAt) { magnify(i); renderer.shadowMap.autoUpdate = false; }
     if (i) camera.setViewOffset(w, h, side * w + px / ratio - lx * LENS * unit, py / ratio + ly * LENS * unit, w, h); renderer.render(scene, camera); renderer.shadowMap.autoUpdate = true; if (i) aside();
   }
@@ -192,10 +193,11 @@ export function mount(stage, { background = 0xf4f2ee, onReady, onSelect, onFrame
   function wait() { clearTimeout(timer); const b = current.beat || .25, ms = 1000 / b; timer = setTimeout(dirty, ms - Date.now() % ms + 2); }
 
   // ——— one finger turns, two pinch; a tap can press what is under it; a double tap comes home
+  const handlers = new AbortController(), listen = (type, fn, options = {}) => canvasEl.addEventListener(type, fn, { ...options, signal: handlers.signal });
   const pts = new Map(), samples = []; let dragging = false, lx = 0, ly = 0, pinch = 0, lastTap = 0, travel = 0;
   const SPEED = () => Math.PI / Math.min(w, h) * 1.35 * Math.min(1, zoom + .25);
-  canvasEl.addEventListener('pointerdown', e => { try { canvasEl.setPointerCapture(e.pointerId); } catch {} pts.set(e.pointerId, [e.clientX, e.clientY]); homing = null; if (pts.size === 1) { dragging = true; lx = e.clientX; ly = e.clientY; vel.set(0, 0); travel = 0; samples.length = 0; } else if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = Math.hypot(a[0] - b[0], a[1] - b[1]); travel = 99; } stage.classList.add('is-grabbing'); dirty(); });
-  canvasEl.addEventListener('pointermove', e => {
+  listen('pointerdown', e => { try { canvasEl.setPointerCapture(e.pointerId); } catch {} pts.set(e.pointerId, [e.clientX, e.clientY]); homing = null; if (pts.size === 1) { dragging = true; lx = e.clientX; ly = e.clientY; vel.set(0, 0); travel = 0; samples.length = 0; } else if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = Math.hypot(a[0] - b[0], a[1] - b[1]); travel = 99; } stage.classList.add('is-grabbing'); dirty(); });
+  listen('pointermove', e => {
     if (e.pointerType === 'mouse' && !reduced) { const r = canvasEl.getBoundingClientRect(); lightGoal.set(clamp((e.clientX - r.left) / r.width * 2 - 1, -1, 1), clamp((e.clientY - r.top) / r.height * 2 - 1, -1, 1)); dirty(); }
     if (!pts.has(e.pointerId)) return; pts.set(e.pointerId, [e.clientX, e.clientY]);
     if (pts.size === 1 && dragging) { const dx = e.clientX - lx, dy = e.clientY - ly, now = performance.now(), k = SPEED(); lx = e.clientX; ly = e.clientY; travel += Math.abs(dx) + Math.abs(dy); turn(dx * k, dy * k); samples.push([now, dx * k, dy * k]); while (samples.length > 2 && now - samples[0][0] > 160) samples.shift(); dirty(); }
@@ -211,10 +213,10 @@ export function mount(stage, { background = 0xf4f2ee, onReady, onSelect, onFrame
       dirty();
     }
   };
-  canvasEl.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && !pts.size) { lightGoal.set(0, 0); dirty(); } });
-  canvasEl.addEventListener('pointerup', up); canvasEl.addEventListener('pointercancel', up);
-  canvasEl.addEventListener('wheel', e => { e.preventDefault(); zoomGoal = clamp(zoomGoal * Math.exp(e.deltaY * (e.deltaMode ? .05 : .0016)), ZMIN, ZMAX); dirty(); }, { passive: false });
-  canvasEl.addEventListener('keydown', e => {
+  listen('pointerleave', e => { if (e.pointerType === 'mouse' && !pts.size) { lightGoal.set(0, 0); dirty(); } });
+  listen('pointerup', up); listen('pointercancel', up);
+  listen('wheel', e => { e.preventDefault(); zoomGoal = clamp(zoomGoal * Math.exp(e.deltaY * (e.deltaMode ? .05 : .0016)), ZMIN, ZMAX); dirty(); }, { passive: false });
+  listen('keydown', e => {
     const k = { ArrowLeft: [-.6, 0], ArrowRight: [.6, 0], ArrowUp: [0, -.6], ArrowDown: [0, .6] }[e.key];
     if (k) { homing = null; vel.set(k[0] * 2.2, k[1] * 2.2); e.preventDefault(); dirty(); }
     else if (e.key === '+' || e.key === '=') zoomBy(.8); else if (e.key === '-') zoomBy(1.25); else if (e.key === '0' || e.key === 'Home') { onAct ? onAct('home') : home(); e.preventDefault(); }
@@ -235,11 +237,12 @@ export function mount(stage, { background = 0xf4f2ee, onReady, onSelect, onFrame
     if (b.layers.crystal) for (const o of [...b.layers.crystal.children]) if (o.isMesh && !o.material.userData.own) { const s = new THREE.Mesh(o.geometry, sheen()); s.frustumCulled = false; s.renderOrder = 2; o.parent.add(s); }
     cache.set(piece.key, b); return b;
   }
-  async function loadGLB(piece) { const g = (await new GLTFLoader().loadAsync(piece.glb)).scene, box = new THREE.Box3().setFromObject(g); g.position.sub(box.getCenter(new THREE.Vector3())); const b = { group: new THREE.Group().add(g), radius: box.getSize(new THREE.Vector3()).length() / 2 }; cache.set(piece.key, b); return b; }
+  async function loadGLB(piece) { const g = (await new GLTFLoader().loadAsync(piece.glb)).scene; if (disposed) { disposeObjects([g]); return null; } const box = new THREE.Box3().setFromObject(g); g.position.sub(box.getCenter(new THREE.Vector3())); const b = { group: new THREE.Group().add(g), radius: box.getSize(new THREE.Vector3()).length() / 2 }; cache.set(piece.key, b); return b; }
   async function show(piece, { intro = true } = {}) {
     if (document.fonts && document.fonts.load) await Promise.race([Promise.all(['400 20px Amiri', '600 20px Jost', '500 20px Jost'].map(f => document.fonts.load(f, f.includes('Amiri') ? 'عجمان' : '20'))), new Promise(r => setTimeout(r, 1500))]).catch(() => {});
     if (piece.load && !cache.has(piece.key)) await piece.load(); // a relief is fetched only for the watch that carries it
-    if (disposed) return; const b = piece.glb && !cache.has(piece.key) ? await loadGLB(piece).catch(() => get(piece)) : get(piece);
+    if (disposed) return; const b = piece.glb && !cache.has(piece.key) ? await loadGLB(piece).catch(() => disposed ? null : get(piece)) : get(piece);
+    if (disposed || !b) return;
     if (current) { bare = bareGoal = 0; strip(); holder.remove(current.group); current.reset && current.reset(); } current = b; film.follow(b.group); mirror.show(b.face); holder.add(b.group); radius = b.radius; fit(); step = -1; fast = null; setTime(); dusk();
     open = openGoal = 0; slow = 1; focus.set(0, 0, 0); focusGoal.set(0, 0, 0); q.copy(HOME); zoom = zoomGoal = 1; vel.set(0, 0); homing = null;
     if (intro && !reduced) { turn(-1.05, .22); go(HOME); zoom = 1.12; }
@@ -281,6 +284,18 @@ export function mount(stage, { background = 0xf4f2ee, onReady, onSelect, onFrame
     set quiet(on) { quiet = on; dirty(); },
     swing(fn) { swing = fn; homing = null; dirty(); },
     aim(x, y) { shift.set(x, y, 0); draw(); },
-    dispose() { disposed = true; cancelAnimationFrame(raf); clearTimeout(timer); ro.disconnect(); io.disconnect(); for (const b of cache.values()) b.group.traverse(o => o.geometry && o.geometry.dispose()); dropMaterials(); film.dispose(); scene.environment.dispose(); for (const b of cache.values()) b.shade && b.shade.dispose(); renderer.dispose(); renderer.forceContextLoss(); canvasEl.remove(); halo.remove(); }   // dispose() alone keeps the GL context until collection
+    dispose() {
+      if (disposed) return;
+      disposed = true; handlers.abort(); pts.clear(); samples.length = 0; cancelAnimationFrame(raf); clearTimeout(timer); ro.disconnect(); io.disconnect();
+      if (current?.face?.map === mirror.face.value) mirror.show(null);
+      film.follow(null); film.dispose();
+      for (const b of cache.values()) b.shade?.dispose();
+      // The cache can contain watches outside the scene. Explicit disposal removes renderer listeners.
+      disposeGalleryObjects([scene, ...[...cache.values()].map(b => b.group)]);
+      key.shadow.dispose(); environment.dispose(); scene.environment = null;
+      holder.clear(); scene.clear(); cache.clear(); current = null; fast = null; swing = null;
+      renderer.dispose(); renderer.forceContextLoss();
+      canvasEl.remove(); canvasEl.width = canvasEl.height = 1; halo.remove(); halo.width = halo.height = 1;
+    }   // dispose() alone keeps the GL context until collection
   };
 }

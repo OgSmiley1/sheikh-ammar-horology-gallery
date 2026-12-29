@@ -56,7 +56,25 @@ const metal = o => { const m = mat(o); m.onBeforeCompile = overDial; return m; }
 // ————— finishes. Every material is made once, so parts that share one can be merged into one draw.
 const lib = new Map(), once = (k, f) => { if (!lib.has(k)) lib.set(k, f()); return lib.get(k); };
 const mat = o => new THREE.MeshPhysicalMaterial({ vertexColors: true, ...o });
-export const dropMaterials = () => { for (const m of lib.values()) { for (const k in m) if (m[k] && m[k].isTexture) m[k].dispose(); m.dispose && m.dispose(); } lib.clear(); };
+// Three registers per-renderer dispose listeners on resources, not just on the renderer.
+// Release the actual scene assets, including locally-created materials and temporary strap veils.
+export function disposeObjects(roots, includeLibrary = false) {
+  const geometries = new Set(), materials = new Set(), textures = new Set();
+  const material = m => { for (const x of [].concat(m || [])) if (x?.isMaterial) materials.add(x); };
+  for (const root of roots) root?.traverse(o => {
+    if (o.geometry) geometries.add(o.geometry);
+    if (o.isInstancedMesh) o.dispose();
+    material(o.material); material(o.userData?.solid); material(o.userData?.veil);
+  });
+  if (includeLibrary) { for (const m of lib.values()) material(m); lib.clear(); }
+  for (const m of materials) {
+    for (const v of Object.values(m)) if (v?.isTexture) textures.add(v);
+    for (const uniform of Object.values(m.uniforms || {})) if (uniform?.value?.isTexture) textures.add(uniform.value);
+  }
+  for (const g of geometries) g.dispose();
+  for (const m of materials) m.dispose();
+  for (const t of textures) t.dispose();
+}
 // satin grain: lines run along u, 1 uv unit = 1 mm
 const grainCanvas = () => once('grain', () => {
   const S = 1024, c = canvas(S), g = c.getContext('2d'); g.fillStyle = '#d6d6d6'; g.fillRect(0, 0, S, S);

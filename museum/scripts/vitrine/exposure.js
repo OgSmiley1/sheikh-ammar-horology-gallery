@@ -42,6 +42,6 @@ export function exposure(renderer, scene, camera) {
       renderer.autoClear = false; lay.uniforms.S.value = shot; lay.uniforms.A.value = last.texture; lay.uniforms.k.value = i && aged ? 0 : 1 / min(i + 1, FRAMES); run(lay, plate);
       print.uniforms.S.value = plate.texture; run(print, null); renderer.autoClear = auto; renderer.shadowMap.autoUpdate = shade; n = min(n + 1, 1e6);
     },
-    free, dispose() { free(); for (const m of [lay, print, forget, flat]) m.dispose(); quad.geometry.dispose(); }
+    free, dispose() { free(); movers = []; was.clear(); for (const m of [lay, print, forget, flat]) { for (const u of Object.values(m.uniforms || {})) if (u.value?.isTexture) u.value = null; m.dispose(); } quad.geometry.dispose(); room.clear(); }
   };
 }
