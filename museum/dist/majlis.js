@@ -30,8 +30,12 @@
     if (e.target.closest('#mjBegin')) return tour(0);
     if (e.target.closest('#mjTurn')) { turning = !turning; draw(); $('#mjTurn')?.focus(); }
   }, true);
-  box.addEventListener('focusin', () => box.querySelector('.mj-stage')?.classList.add('held'));   // the ring stands still while it is read
-  box.addEventListener('focusout', () => box.querySelector('.mj-stage')?.classList.remove('held'));
+  // on the ring, the piece under the hand or the focus is named at its centre
+  const centre = w => { const c = box.querySelector('.mj-centre'); if (c) c.textContent = w ? local(w, 'name') : say(pick.ar, pick.en); };
+  box.addEventListener('pointerover', e => { const b = e.target.closest('[data-at]'); if (b) centre(list[+b.dataset.at]); });
+  box.addEventListener('pointerout', e => { if (e.target.closest('[data-at]')) centre(null); });
+  box.addEventListener('focusin', e => { box.querySelector('.mj-stage')?.classList.add('held'); const b = e.target.closest('[data-at]'); if (b) centre(list[+b.dataset.at]); });   // the ring stands still while it is read
+  box.addEventListener('focusout', () => { box.querySelector('.mj-stage')?.classList.remove('held'); pick && centre(null); });
   calm.addEventListener?.('change', () => { turning = !calm.matches; draw(); });
 
   // ————— a Story picture of the piece in the folio: his photograph, the maison, the name, its collector's line; no guest's name ever
