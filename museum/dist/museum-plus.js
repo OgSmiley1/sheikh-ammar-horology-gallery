@@ -75,8 +75,8 @@
     history.replaceState(history.state, '', u.pathname + u.search + u.hash);
   }
   function linkFor(w) {   // always the collection page, which loads the ledger first; a private invitation (?for=) travels with it
-    const u = new URL('/collection/', location.href), guest = new URLSearchParams(location.search).get('for');
-    u.searchParams.set('watch', w.slug); if (guest) u.searchParams.set('for', guest);
+    const u = new URL('/collection/', location.href), guest = guestName();
+    u.searchParams.set('watch', w.slug); if (guest) u.hash = 'for=' + encodeURIComponent(guest);
     return u.href;
   }
   async function share(w) {
@@ -95,7 +95,7 @@
   // ————— 4. the watchmaker's loupe, and two pieces side by side —————
   const compare = [];
   function sheetTools(w) {
-    // the pieces either side are fetched and decoded now, so the next turn of the page has its photograph ready
+    // the pieces either side, fetched ahead for the turn
     const k = state.list.indexOf(w); for (const n of [state.list[k + 1], state.list[k - 1]]) if (n) { const i = new Image(); i.src = royalImage(n); i.decode().catch(() => {}); }
     if (!$('#detail')?.open && !state.selected) return;
     writeWatch(w.slug);
@@ -270,8 +270,7 @@
   }
   new MutationObserver(() => { stayWords(); welcome(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 
-  // ————— 9. the home page's scenes are a deck: each lies over the last. A door reached by keyboard under a later scene brings
-  // its own scene back to the top, so focus never sits hidden behind a picture (WCAG 2.4.11). The mouse only meets the top scene.
+  // ————— 9. a home scene's door reached by keyboard under a later scene brings its scene to the top (WCAG 2.4.11)
   document.addEventListener('focusin', e => {
     const s = e.target.closest && e.target.closest('.light-scene'), n = s && s.nextElementSibling;
     if (!n || n.getBoundingClientRect().top >= innerHeight) return;
@@ -279,23 +278,22 @@
     scrollTo(0, s.parentNode.getBoundingClientRect().top + scrollY + k * step);
   });
 
-  // ————— 10. from one piece to the next, the folio turns like a page: the old leaf eases away in the reading direction, the next settles,
-  // and his photograph comes up out of a breath of shade. The site's own entry curve; nothing moves where motion is reduced.
+  // ————— 10. between pieces the folio turns like a page (CLAUDE.md §4); still where motion is reduced
   const turn = stepDetail;
   stepDetail = function (n) {
     const body = $('#detailBody');
     if (!body || !body.animate || !$('#detail').open || reduceMotion() || turn.busy) return turn(n);
     const ease = getComputedStyle(document.documentElement).getPropertyValue('--ease-entry').trim() || 'ease', x = (state.ar ? 16 : -16) * n;
     turn.busy = true;
-    // the leaf stays turned until the next photograph is decoded (≤ 0.7 s), so the whole settling is seen, never swallowed by the work
     const out = body.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: `translateX(${x}px)` }], { duration: 160, easing: ease, fill: 'forwards' });
     out.finished.then(async () => {
+      if (!$('#detail').open) { out.cancel(); turn.busy = false; return; }
       turn(n); const img = $('#zoom img');
       try { await Promise.race([img && img.decode(), new Promise(r => setTimeout(r, 700))]); } catch {}
       requestAnimationFrame(() => { out.cancel(); turn.busy = false;
         body.animate([{ opacity: 0, transform: `translateX(${-x}px)` }, { opacity: 1, transform: 'none' }], { duration: 480, easing: ease });
         img?.animate([{ transform: 'scale(1.03)', filter: 'brightness(.82)' }, { transform: 'none', filter: 'none' }], { duration: 950, easing: ease }); });
-    }, () => { out.cancel(); turn.busy = false; turn(n); });
+    }, () => { out.cancel(); turn.busy = false; if ($('#detail').open) turn(n); });
   };
 
   window.museumAfterDetail = sheetTools;
