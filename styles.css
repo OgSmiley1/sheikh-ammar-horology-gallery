@@ -1611,7 +1611,7 @@ body:is([data-page=home],[data-page=collection]) .colophon :is(p,.sub){color:var
 .v-flat #vRail,.v-flat .v-tools,.v-flat .v-how{display:none}
 .v-flat .v-stage{min-height:0;aspect-ratio:auto;padding:2.5rem 1rem}
 .v-flat .v-veil{position:static;opacity:1}
-.v-flat .v-veil a{color:var(--bronze)}
+.v-flat .v-veil a{color:var(--bronze);pointer-events:auto}
 .specs .undoc dd{color:var(--ink-2);font-style:italic}
 .gift-guest{margin:1rem auto 0;color:var(--moon-2);font-size:.95rem}
 /* the farewell shrinks to the narrowest phone (320 px): a grid item would otherwise keep its widest line and push the page sideways */
