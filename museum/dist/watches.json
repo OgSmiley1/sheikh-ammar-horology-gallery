@@ -2321,8 +2321,8 @@
       "caseSizeAr": "38.7 مم × 47.52 مم × 7.8 مم",
       "powerReserveEn": "Circa 50 hours",
       "powerReserveAr": "نحو 50 ساعة",
-      "complicationsEn": null,
-      "complicationsAr": null,
+      "complicationsEn": "Hours and minutes only",
+      "complicationsAr": "الساعات والدقائق فقط",
       "detailImage": "/assets/plates/richard-mille-rm-67-02-alexis-pinturault.webp",
       "imageWidth": 800,
       "imageHeight": 800,
@@ -2339,6 +2339,15 @@
           "date": null,
           "permission": "gathered by the owner from public social media; owner-confirmed 26 Sep 2026",
           "status": "owner-confirmed"
+        },
+        {
+          "type": "manufacturer",
+          "subject": "movement-specification",
+          "source": "Richard Mille RM 67-02, calibre CRMA7, indications",
+          "url": "https://www.richardmille.com/collections/rm-67-02-automatic-extra-flat",
+          "date": null,
+          "permission": "public editorial reference",
+          "status": "url-cited"
         }
       ],
       "royalSrcset": {
@@ -4053,8 +4062,8 @@
       "caseSizeAr": "٣٣ مم",
       "movementEn": "Calibre CHR 27-525 PS, manual-winding",
       "movementAr": "عيار CHR 27-525 PS، يدوي التعبئة",
-      "powerReserveEn": null,
-      "powerReserveAr": null,
+      "powerReserveEn": "At least 48 hours with the chronograph disengaged",
+      "powerReserveAr": "٤٨ ساعة على الأقل عند إيقاف الكرونوغراف",
       "complicationsEn": "Monopusher split-seconds chronograph; small seconds",
       "complicationsAr": "كرونوغراف أحادي الزر بالثواني المنقسمة (راترابانت)؛ ثوانٍ صغيرة",
       "yearReleased": 2005,
@@ -4088,6 +4097,15 @@
           "date": "2026-12-22",
           "permission": "a lead, not a provenance",
           "status": "cited-no-url"
+        },
+        {
+          "type": "manufacturer",
+          "subject": "movement-specification",
+          "source": "Patek Philippe, Reference 5959 instructions, CHR 27-525 PS movement technical data. The manual illustrates the rose gold variant.",
+          "url": "https://static.patek.com/pdf/instructionsforuse/PatekPhilippe_5959R_001_en_fr_de.pdf#page=7",
+          "date": null,
+          "permission": "public editorial reference",
+          "status": "url-cited"
         }
       ],
       "complicationEssayAr": [
@@ -4195,8 +4213,8 @@
       "caseSizeAr": "٤٠٫٨ مم × ١١ مم",
       "movementEn": "Calibre 324 S C FUS, self-winding",
       "movementAr": "عيار 324 S C FUS، ذاتي التعبئة",
-      "powerReserveEn": null,
-      "powerReserveAr": null,
+      "powerReserveEn": "35 to 45 hours",
+      "powerReserveAr": "من ٣٥ إلى ٤٥ ساعة",
       "complicationsEn": "Travel Time (second time zone); day/night indication for both; date",
       "complicationsAr": "توقيت السفر (منطقة زمنية ثانية)؛ مؤشر الليل والنهار للوقتين؛ التاريخ",
       "yearReleased": 2017,
@@ -4205,7 +4223,7 @@
       "mediaNoteEn": "Photograph supplied by the owner from a watch account’s post; every mark and price left out of the frame",
       "mediaNoteAr": "صورة قدّمها المالك من منشورٍ لأحد حسابات الساعات، من دون أي علامةٍ أو سعر.",
       "sourceUrls": [],
-      "identityNote": "Matched 22 Dec 2026 on his wrist against the watch pictured beside him. Openworked dial at nine o'clock, blue dial and strap match ref. 5650G-001 of 2017, 500 pieces. Patek Philippe's own launch page could not be opened from this workspace, so the power reserve is left blank.",
+      "identityNote": "Matched 22 Dec 2026 on his wrist against the watch pictured beside him. Openworked dial at nine o'clock, blue dial and strap match ref. 5650G-001 of 2017, 500 pieces. The Tokyo 2023 catalogue identifies calibre 324 S C FUS for 5650G-001. The reserve is the published calibre range.",
       "imageWidth": 420,
       "imageHeight": 625,
       "royalImage": "/assets/royal/patek-philippe-aquanaut-travel-time-5650g-advanced-research.webp",
@@ -4230,6 +4248,24 @@
           "date": "2026-12-22",
           "permission": "a lead, not a provenance",
           "status": "cited-no-url"
+        },
+        {
+          "type": "manufacturer",
+          "subject": "movement-specification",
+          "source": "Patek Philippe Watch Art Tokyo 2023, 5650G-001, calibre 324 S C FUS",
+          "url": "https://static.patek.com/pdf/catalogs/PatekPhilippe_Watch_Art_Tokyo_2023_Catalog_EN.pdf#page=110",
+          "date": null,
+          "permission": "public editorial reference",
+          "status": "url-cited"
+        },
+        {
+          "type": "manufacturer",
+          "subject": "movement-specification",
+          "source": "Patek Philippe Aquanaut Travel Time, 324 S C FUS technical specifications",
+          "url": "https://static.patek.com/pdf/instructionsforuse/PatekPhilippe_P2410_Caliber_324_S_C_FUS_Aquanaut.pdf#page=5",
+          "date": null,
+          "permission": "public editorial reference",
+          "status": "url-cited"
         }
       ],
       "complicationEssayAr": [

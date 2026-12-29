@@ -410,7 +410,7 @@ if (!/id="sheet3dWrap"[^>]*data-lenis-prevent/.test(app)) fail('app.js: #sheet3d
 // lower SPEC_GAPS as records are completed against a maker's own documentation. It rose once,
 // from 10 to 17, on 22 Dec 2026 when fifteen pieces joined: seven have no maker's figure we could read;
 // and to 18 on 26 Dec 2026, when the Centregraph of 1937 joined without one.
-const SPEC_GAPS = 18;
+const SPEC_GAPS = 15;
 const specGaps = data.watches.filter(w => !w.powerReserveEn || !w.complicationsEn);
 if (specGaps.length > SPEC_GAPS)
   fail(`technical record: ${specGaps.length} folios lack a power reserve or complications (was ${SPEC_GAPS}) — ${specGaps.slice(0, 3).map(w => w.slug).join(', ')}…`);

@@ -825,3 +825,24 @@ test('Majlis ordered tour survives language switching and keeps its next piece',
     dom.window.close();
   }
 });
+
+test('maker specifications distinguish time-only display and qualified calibre reserves in both languages', async () => {
+  const cases = [
+    [60026, 'CRMA7', 'الساعات والدقائق فقط', 'Hours and minutes only', 'www.richardmille.com'],
+    [200005, 'CHR 27-525 PS', '٤٨ ساعة على الأقل عند إيقاف الكرونوغراف', 'At least 48 hours with the chronograph disengaged', 'static.patek.com'],
+    [200007, '324 S C FUS', 'من ٣٥ إلى ٤٥ ساعة', '35 to 45 hours', 'static.patek.com']
+  ];
+  const { doc, dom } = await mount('collection', 'ar');
+  for (const [id, calibre, ar, en, host] of cases) {
+    const w = data.watches.find(item => item.id === id);
+    assert.ok(w.movementEn.includes(calibre));
+    doc.querySelector('#grid [data-watch="' + w.slug + '"]').click();
+    for (const value of [ar, en]) {
+      assert.ok([...doc.querySelectorAll('#detailContent .specs dd')].some(el => el.textContent === value), w.slug + ' / ' + value);
+      doc.querySelector('#detailLang').click();
+    }
+    assert.ok(w.provenance.some(p => p.type === 'manufacturer' && p.source.includes(calibre) && p.url && new URL(p.url).hostname === host));
+    doc.querySelector('#detailClose').click();
+  }
+  dom.window.close();
+});
