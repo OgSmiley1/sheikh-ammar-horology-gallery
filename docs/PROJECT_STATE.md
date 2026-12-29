@@ -1,6 +1,17 @@
 # Sheikh Ammar Horology Museum — Current Project State
 
-Updated: 28 December 2026
+Updated 29 December 2026
+
+## 29 December 2026 — visitor review on draft #74
+
+Base [#73](https://github.com/OgSmiley1/sheikh-ammar-horology-gallery/pull/73) at `626cb30`. The review branch targets Claude’s draft. No release or change to the owner’s data.
+
+- `28cba84` has the same Git tree as the supplied patch `bfa58f4`. In `museum/dist/museum-plus.js`, sharing a piece omits the invitation name. The deliberate invitation still includes it. Collector’s Eye remembers the previous view key across translation. In `museum/dist/app.js`, the archive and an open tour keep separate lists.
+- `136a8cb` adds `museum/scripts/verify-visitor.mjs` and makes the desktop ring label legible on paper. `808c58c` switches text and background together at night. Both changes in `museum/dist/styles.css` have checks in `museum/scripts/verify-museum.mjs`.
+- Local verification from `museum/` with Node 24 and headless Chromium 158. All three additions to `scripts/runtime.test.mjs` failed on the unpatched base. After the fixes, `npm test` passed 71/71, the nine external integrity scenarios passed, and shared scripts were 83.8 KB gzip under the 84 KB limit.
+- With the local server running, use `node scripts/verify-visitor.mjs`. Set `MUSEUM_URL` to the server root or a local Pages snapshot and `CHROMIUM_PATH` if needed. Both URL layouts passed the captured native and clipboard payloads, 15 decoded photo returns and all three tours in both languages. No real message was sent. The Moon layout passed both languages at eight widths.
+- A separate local run of the layout assertions from `scripts/verify-rendered.mjs` passed 192 combinations with WebGL off after the night change. The full WebGL suite timed out on software rendering. The separate WebGL-disabled run of `node scripts/qa-royal-release.mjs` spanned the CSS changes and recorded 29 passes, zero failures and eight unverified checks.
+- Next, review the changes in [#74](https://github.com/OgSmiley1/sheikh-ammar-horology-gallery/pull/74), repeat the full rendered and release suites on GPU hardware, and confirm memory after 21 model visits. Physical phones, audio, photo provenance, the two Daytona identities, Arabic review and 22 HOLD lines remain open. Keep the 19 low-resolution photographs pending originals. Closing #74 leaves #73 unchanged. Merge and publication require owner approval.
 
 ## 28 December 2026 — the Royal brief («مجلس الوقت»): resilience first
 
@@ -401,7 +412,7 @@ has none of this branch's work; draft PR #43 has been open and unreviewed for tw
 Still owed by the owner: review and merge, the password (below), the 6264/6241 identity, a
 clean 5278 "Horse" maker image.
 
-- **Security — the repository is public, and the admin password was in it.** `MOATH123` was
+- **Security — the repository is public, and the admin password was in it.** It was
   hardcoded in `seed-database.ts` *and* `seed-database.mjs` (CLAUDE.md had recorded only the
   `.ts`), and it was printed to the console on seed. Both now require `SEED_ADMIN_USERNAME`
   and `SEED_ADMIN_PASSWORD` and throw without them; the log no longer prints a password.
