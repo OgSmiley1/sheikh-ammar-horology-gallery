@@ -18,7 +18,7 @@ const words = {
     count: (n, total) => `${n} من ${total} قطعة`,
     zoom: 'تكبير الصورة', zoomOut: 'تصغير الصورة', zoomHint: 'اضغط على الصورة للتكبير، واسحبها لتحريكها',
     views: 'صور القطعة', withHim: 'مع سموّه', makerPhoto: 'المرجع نفسه، من تصوير',
-    view3d: 'عرض ثلاثي الأبعاد', viewPhoto: 'العودة إلى الصورة', s3wait: 'يُحضَّر النموذج الثلاثي الأبعاد، والصورة باقية حتى يكتمل…', s3none: 'تعذّر عرض النموذج الثلاثي الأبعاد على هذا الجهاز، فبقيت الصورة.', s3retry: 'أعيدوا المحاولة', s3cancel: 'إلغاء', eye: 'عين المقتني', undoc: 'غير موثّق', zoomIn3d: 'تكبير', zoomOut3d: 'تصغير', reset3d: 'إعادة الوضع',
+    view3d: 'عرض ثلاثي الأبعاد', viewPhoto: 'العودة إلى الصورة', s3wait: 'يُحضَّر النموذج الثلاثي الأبعاد، والصورة باقية حتى يكتمل…', s3none: 'تعذّر عرض النموذج الثلاثي الأبعاد على هذا الجهاز، فبقيت الصورة.', s3retry: 'أعيدوا المحاولة', s3cancel: 'إلغاء', eye: 'عين المقتني', eyeLook: 'تأمّلوا ما تصفه', eyeBack: 'العودة إلى الصورة السابقة', undoc: 'غير موثّق', zoomIn3d: 'تكبير', zoomOut3d: 'تصغير', reset3d: 'إعادة الوضع',
     hint3d: 'اسحب لتدوير الساعة، وباعد بين إصبعيك لتكبيرها، وانقر مرتين للعودة.',
     note3d: 'نموذجٌ ثلاثي الأبعاد أعدّه المتحف للدراسة، وليس ملف الدار الصانعة.',
     reference: 'المرجع', material: 'مادة العلبة', movement: 'العيار / الحركة', caseSize: 'أبعاد العلبة',
@@ -45,7 +45,7 @@ const words = {
     count: (n, total) => `${n} of ${total} timepieces`,
     zoom: 'Enlarge image', zoomOut: 'Reduce image', zoomHint: 'Select the image to enlarge it, then drag to move it',
     views: 'Views of the timepiece', withHim: 'With him', makerPhoto: 'The same reference, photographed by',
-    view3d: 'View in 3D', viewPhoto: 'Back to the photograph', s3wait: 'Preparing the 3D model; the photograph stays until it is ready…', s3none: 'The 3D model could not be shown on this device, so the photograph remains.', s3retry: 'Try again', s3cancel: 'Cancel', eye: 'The collector’s eye', undoc: 'Not documented', zoomIn3d: 'Zoom in', zoomOut3d: 'Zoom out', reset3d: 'Reset the view',
+    view3d: 'View in 3D', viewPhoto: 'Back to the photograph', s3wait: 'Preparing the 3D model; the photograph stays until it is ready…', s3none: 'The 3D model could not be shown on this device, so the photograph remains.', s3retry: 'Try again', s3cancel: 'Cancel', eye: 'The collector’s eye', eyeLook: 'See what it describes', eyeBack: 'Back to the previous view', undoc: 'Not documented', zoomIn3d: 'Zoom in', zoomOut3d: 'Zoom out', reset3d: 'Reset the view',
     hint3d: 'Drag to turn the watch, pinch to zoom, double-tap to return.',
     note3d: 'A three-dimensional study prepared by the museum — not the maison’s own file.',
     reference: 'Reference', material: 'Case material', movement: 'Calibre', caseSize: 'Case dimensions',
@@ -115,7 +115,24 @@ function applyLanguage() {
   });
   syncMenuLabel();
   renderAll();
-  if ($('#detail')?.open) renderDetail();
+  if ($('#detail')?.open) {
+    const w = state.selected, old = $('#zoom');
+    const i = Number($('#views [aria-pressed=true]')?.dataset.view || 0);
+    const view = w && i ? viewsOf(w)[i-1] : null;
+    const scroll = ['#detailBody','.sheet-copy','.sheet-visual'].map(q => [q, $(q)?.scrollTop || 0]);
+    renderDetail();
+    if (w && !state.view3d && state.selected?.id === w.id) {
+      const idx = view ? viewsOf(w).indexOf(view) + 1 : 0;
+      if (idx) showView(w, idx);
+      const z = $('#zoom');
+      if (z && (!i || idx) && old?.getAttribute('aria-pressed') === 'true') {
+        for (const prop of ['--zx','--zy']) z.style.setProperty(prop, old.style.getPropertyValue(prop));
+        z.setAttribute('aria-pressed','true');
+        z.setAttribute('aria-label',t('zoomOut'));
+      }
+      for (const [q,y] of scroll) { const el = $(q); if (el) el.scrollTop = y; }
+    }
+  }
   updateScreenButtons();
   if (page === 'exhibition') showStop(tour.index, false);
   tickClock();
@@ -235,15 +252,16 @@ function renderGrid() {
   if (!grid) return;
   if (state.loading) return;
   const q = state.query.toLocaleLowerCase().trim();
-  state.list = state.all.filter(w => (state.filter === 'all' || w.brand === state.filter) &&
+  const shown = state.all.filter(w => (state.filter === 'all' || w.brand === state.filter) &&
     (!q || [w.nameAr, w.nameEn, w.referenceNumber, w.brand, maisonAr[w.brand]].join(' ').toLocaleLowerCase().includes(q)) &&
     (!window.museumFacet || window.museumFacet(w)));   // complication, case, decade, path (museum-plus.js)
-  const shown = state.list;
+  state.gridList = shown;
+  if (!$('#detail')?.open) state.list = shown; // an open folio can be walking an ordered Majlis tour
   grid.setAttribute('aria-busy', 'false');
   grid.innerHTML = state.error ? `<p class="empty">${esc(t('failure'))}</p>`
     : shown.length ? shown.map(w => card(w, { lot: page === 'collection' })).join('') : `<p class="empty">${esc(t('empty'))}</p>`;
   const count = $('#resultCount');
-  if (count) count.textContent = state.error ? '' : state.ar ? indic(t('count')(state.list.length, state.all.length)) : t('count')(state.list.length, state.all.length);
+  if (count) count.textContent = state.error ? '' : state.ar ? indic(t('count')(shown.length, state.all.length)) : t('count')(shown.length, state.all.length);
   const retry = $('#retry');
   if (retry) retry.hidden = !state.error;
 }
@@ -343,7 +361,7 @@ function renderDetail() {
 <p class="pairing">${esc(t(w.royalPairing === 'portrait' ? 'pairedPortrait' : 'pairedPhotograph'))}</p>
 <p class="label story-label detail-kicker">${esc(t('editorialRecord'))}</p>
 <p class="story description">${esc(local(w, 'editorial') || local(w, 'description'))}</p>
-${local(w, 'eye') ? `<figure class="eye"><figcaption class="label">${esc(t('eye'))}</figcaption><p>${esc(local(w, 'eye'))}</p></figure>` : ''}
+${local(w, 'eye') ? `<figure class="eye"><figcaption class="label">${esc(t('eye'))}</figcaption><p>${esc(local(w, 'eye'))}</p>${viewsOf(w).some(v => v.key === w.eyeView) ? `<button type="button" class="link eye-look" id="eyeLook" aria-pressed="false" aria-controls="zoom">${esc(t('eyeLook'))}</button>` : ''}</figure>` : ''}
 <h3 class="specs-title detail-tech-title">${esc(t('technicalRecord'))}</h3>
 <dl class="specs">${specs.map(([k, v, gap]) => `<div${gap ? ' class="undoc"' : ''}><dt>${esc(t(k))}</dt><dd${k === 'reference' ? ' dir="ltr"' : ''}>${gap ? esc(t('undoc')) : esc(k === 'reference' || !state.ar ? v : indicText(v))}</dd></div>`).join('')}</dl>
 ${complicationLinks(w)}
@@ -400,16 +418,15 @@ async function show3d(w) {
   btn.setAttribute('aria-pressed', 'true'); btn.firstElementChild.textContent = t('s3cancel'); s3say('s3wait');
   const live = () => gen === show3d.gen && state.selected === w && state.view3d === w.id && stage.isConnected;
   try {
-    const c = document.createElement('canvas'); if (!(c.getContext('webgl2') || c.getContext('webgl'))) throw new Error('no WebGL');
+    if (show3d.gl === undefined) { const x = document.createElement('canvas').getContext('webgl2') || document.createElement('canvas').getContext('webgl'); show3d.gl = !!x; x?.getExtension('WEBGL_lose_context')?.loseContext(); } if (!show3d.gl) throw new Error('no WebGL');   // asked once a page, and the test context given back
     const m = await import('/sheikh-ammar-horology-gallery/vitrine3d.js');
     if (!live()) return;
     const piece = m.PIECES.find(p => p.id === w.id); if (!piece) throw new Error('no model');
     const viewer = m.mount(stage, { reduced: reduceMotion() });
     sheet3d = { viewer };
-    $('#s3In').onclick = () => viewer.zoomBy(.8);
-    $('#s3Out').onclick = () => viewer.zoomBy(1.25);
-    $('#s3Home').onclick = () => viewer.home();
-    await Promise.race([viewer.show(piece, { intro: !reduceMotion() }), new Promise((_, no) => setTimeout(() => no(new Error('timeout')), 25000))]);
+    // the tools ask for the viewer of the moment: a button that held one would keep every closed model alive
+    $('#s3In').onclick = () => sheet3d?.viewer.zoomBy(.8); $('#s3Out').onclick = () => sheet3d?.viewer.zoomBy(1.25); $('#s3Home').onclick = () => sheet3d?.viewer.home();
+    let late; try { await Promise.race([viewer.show(piece, { intro: !reduceMotion() }), new Promise((_, no) => { late = setTimeout(() => no(new Error('timeout')), 25000); })]); } finally { clearTimeout(late); }   // a waiting timer would hold the whole model
     await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
     if (!live()) return;
     wrap.classList.remove('pending'); photo.hidden = true; photo.parentElement.querySelector('.zoom-hint:not(.sheet-3d-hint)').hidden = true;
@@ -465,6 +482,7 @@ function initDetail() {
     dispose3d(); state.view3d = null;
     const slug = state.selected?.slug;
     state.selected = null;
+    if (state.gridList) state.list = state.gridList;
     const back = state.opener?.isConnected && state.opener !== document.body ? state.opener : $$('[data-watch]').find(el => el.dataset.watch === slug);
     state.opener = null;
     back?.focus({ preventScroll: true });
