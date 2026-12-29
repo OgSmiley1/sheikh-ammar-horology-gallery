@@ -724,7 +724,7 @@ blockquote.epigraph,figure.epigraph{margin:2rem auto 0;padding:0;border:none;max
 /* ————— signature: the piece of the day —————
    A wall in Ajman: the sun comes through an eight-pointed lattice and falls beside the
    photograph. The light only ever brightens the wall, and stands behind the frame. */
-.today{position:relative;isolation:isolate;overflow:hidden;background:#e2dacd;background:color-mix(in srgb,#edc296 calc(var(--warm,0)*55%),#e2dacd);color:var(--ink);transition:background-color 1.6s var(--ease-ambient)}
+.today{position:relative;isolation:isolate;overflow:hidden;background:#e2dacd;background:color-mix(in srgb,#edc296 calc(var(--warm,0)*55%),#e2dacd);color:var(--ink)}
 .today .split{max-width:1560px;row-gap:2.5rem}
 @media (min-width:900px){.today .split{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);column-gap:clamp(3rem,6vw,7rem)}}
 .today .royal-frame{margin:0}

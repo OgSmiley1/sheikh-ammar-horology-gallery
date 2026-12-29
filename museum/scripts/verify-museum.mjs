@@ -189,6 +189,7 @@ if ((hour.match(/[^.\w]ring\(/g) || []).length !== 2 || !/function strike\(\) \{
   const hexLum = c => lumRGB([1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16) / 255)), mix = (a, b, f) => '#' + [1, 3, 5].map(i => Math.round(parseInt(a.slice(i, i + 2), 16) * f + parseInt(b.slice(i, i + 2), 16) * (1 - f)).toString(16).padStart(2, '0')).join('');
   const [, wall] = css.match(/\.today\{[^}]*background:(#[0-9a-f]{6});/) || [], [, dusk, share] = css.match(/color-mix\(in srgb,(#[0-9a-f]{6}) calc\(var\(--warm,0\)\*(\d+)%\)/) || [];
   const [, nightWall] = css.match(/data-light=night\] \.today\{background:(#[0-9a-f]{6})/) || [], [, moonlight, alpha] = css.match(/data-light=night\] \.window\{color:(#[0-9a-f]{6});opacity:([.\d]+)\}/) || [];
+  if (/\.today\s*\{[^}]*transition:\s*background-color/.test(css)) fail('styles.css: the day and night text and wall must change together');
   if (!wall || !dusk || !nightWall || !moonlight) fail('styles.css: the wall of the day has lost one of its colours');
   const holds = (fg, bg, where) => { const [x, y] = [hexLum(fg), hexLum(bg)].sort((m, n) => n - m), r = (x + .05) / (y + .05); if (r < 7) fail(`styles.css: ${fg} on the wall ${where} is ${r.toFixed(2)}:1, below WCAG AAA 7:1`); };
   holds(token('ink'), wall, 'at noon'); holds(token('ink'), mix(dusk, wall, share / 100), 'at sunset');
