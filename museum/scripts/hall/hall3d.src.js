@@ -2,7 +2,7 @@
 // Stone and light are painted beforehand by Cycles (hall.py); here they are only worn. The watch
 // under the dome is the working tourbillon of In Your Hands, two and a half metres across.
 // Metres, y up. A wing runs towards −z before it is turned to its place.
-import { GL as THREE, PIECES, finished, ajman } from './vitrine3d.js';
+import { GL as THREE, PIECES, finished, ajman, disposeGalleryObjects } from './vitrine3d.js';
 
 const OCULUS = 15.3, A = 7.8, B = 4.8, GAP = .5, EYE = 1.66, PIC = 1.86, PICX = 3.298, PICY = 1.92, PORT = [.98, 1.225, 2.62], TAU = Math.PI * 2;
 const { sin, cos, min, max, abs, hypot, atan2, PI } = Math, clamp = (v, a, b) => max(a, min(b, v)), smooth = t => t * t * (3 - 2 * t), step = (a, b, t) => smooth(clamp((t - a) / (b - a), 0, 1)), mix = (a, b, k) => a + (b - a) * k;
@@ -21,15 +21,20 @@ async function meshes(url) {
 }
 
 export async function build(stage, { items, portrait, crop = [.5, .5], reduced = false, onStop, onLoad, onTap, sign }) {
-  const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' }), el = renderer.domElement; el.style.cssText = 'display:block;width:100%;height:100%;touch-action:none;outline:none'; el.tabIndex = 0; el.setAttribute('role', 'img'); stage.appendChild(el);
-  renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.NeutralToneMapping; renderer.toneMappingExposure = 1.06; renderer.setClearColor(0x000000);
-  const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(56, 1, .08, 90), real = new THREE.Group(), under = new THREE.Group(); under.scale.y = -1; scene.add(real, under);
+
 
   // ——— what has to arrive before the doors can open
   // (literal paths, so the verifier sees them)
   let got = 0; const need = 12, tick = p => p.then(v => { onLoad && onLoad(++got / need); return v; });
   const LIGHT = [PHONE ? '/assets/hall/bay-2k.webp' : '/assets/hall/bay-3k.webp', PHONE ? '/assets/hall/dome-2k.webp' : '/assets/hall/dome-3k.webp', '/assets/hall/end.webp', '/assets/hall/portrait.webp', '/assets/hall/door.webp', portrait];
-  const [heaven, bay, dome, end, port, door, tBay, tDome, tEnd, tPort, tDoor, tHim] = await Promise.all([tick(fetch('/assets/hall/sky.bin').then(r => r.arrayBuffer())), ...['bay', 'dome', 'end', 'portrait', 'door'].map(k => tick(meshes(`/assets/hall/${k}.bin`))), ...LIGHT.map(u => tick(picture(u)))]);
+  // Load the required assets before allocating a WebGL context; a failed request cannot strand a renderer.
+  const inputs = await Promise.allSettled([tick(fetch('/assets/hall/sky.bin').then(r => r.arrayBuffer())), ...['bay', 'dome', 'end', 'portrait', 'door'].map(k => tick(meshes(`/assets/hall/${k}.bin`))), ...LIGHT.map(u => tick(picture(u)))]);
+  const failure = inputs.find(r => r.status === 'rejected');
+  if (failure) { for (const r of inputs) if (r.status === 'fulfilled') r.value?.dispose?.(); throw failure.reason; }
+  const [heaven, bay, dome, end, port, door, tBay, tDome, tEnd, tPort, tDoor, tHim] = inputs.map(r => r.value);
+  const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' }), el = renderer.domElement; el.style.cssText = 'display:block;width:100%;height:100%;touch-action:none;outline:none'; el.tabIndex = 0; el.setAttribute('role', 'img'); stage.appendChild(el);
+  renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.NeutralToneMapping; renderer.toneMappingExposure = 1.06; renderer.setClearColor(0x000000);
+  const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(56, 1, .08, 90), real = new THREE.Group(), under = new THREE.Group(); under.scale.y = -1; scene.add(real, under);
 
   // ——— stone: the painted light, with a grain of its own close to
   const grain = (() => { const S = 256, c = document.createElement('canvas'); c.width = c.height = S; const g = c.getContext('2d'), I = g.createImageData(S, S); let s = 7; const r = () => (s = s * 16807 % 2147483647) / 2147483647; for (let i = 0; i < S * S; i++) { const v = 128 + (r() + r() + r() - 1.5) * 70; I.data.set([v, v, v, 255], i * 4); } g.putImageData(I, 0, 0); g.globalAlpha = .55; g.filter = 'blur(1.2px)'; g.drawImage(c, 0, 0); const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4; return t; })();
@@ -111,12 +116,12 @@ export async function build(stage, { items, portrait, crop = [.5, .5], reduced =
 
   { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'), r = g.createRadialGradient(64, 64, 20, 64, 64, 64); r.addColorStop(0, '#fffaf0'); r.addColorStop(1, '#ffeccb'); g.fillStyle = r; g.fillRect(0, 0, 128, 128); const o = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c), toneMapped: false })); o.material.map.colorSpace = THREE.SRGBColorSpace; o.rotation.x = PI / 2; o.position.y = OCULUS; real.add(o); } // daylight
   // ——— the watch under the dome: it reflects this very room, and keeps Ajman's time
-  const Z = .061, HANG = 5.3, hang = new THREE.Group(), key = new THREE.DirectionalLight(0xfff6ea, 1.7); key.position.set(2, 12, 7); scene.add(key); { const front = new THREE.DirectionalLight(0xeef3ff, 2.6); front.position.set(-3.2, 3.4, 9); scene.add(front); } hang.position.y = HANG; hang.rotation.order = 'YXZ'; hang.rotation.x = .5; hang.scale.setScalar(Z); scene.add(hang); let watch = null;
+  const Z = .061, HANG = 5.3, hang = new THREE.Group(), key = new THREE.DirectionalLight(0xfff6ea, 1.7); key.position.set(2, 12, 7); scene.add(key); { const front = new THREE.DirectionalLight(0xeef3ff, 2.6); front.position.set(-3.2, 3.4, 9); scene.add(front); } hang.position.y = HANG; hang.rotation.order = 'YXZ'; hang.rotation.x = .5; hang.scale.setScalar(Z); scene.add(hang); let watch = null, environment = null;
   function hangWatch() {
     // the room is photographed from where the watch hangs, with its lamps at their true strength, and becomes what the steel reflects
     const s = new THREE.Scene(), glow = (g, k, x, y, z, rx = 0) => { const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: new THREE.Color(k, k * .975, k * .94), side: THREE.DoubleSide, toneMapped: false })); m.position.set(x, y, z); m.rotation.x = rx; s.add(m); return m; };
     const was = real.parent; s.add(real); const lamps = [glow(new THREE.PlaneGeometry(4.2, 4.2), 16, 0, 13.5, 0, PI / 2), glow(new THREE.PlaneGeometry(5, 1.1), 5.5, 0, 9.4, 6.4), glow(new THREE.PlaneGeometry(1, 5.6), 5, -5.6, 5, 5.4), glow(new THREE.PlaneGeometry(1.4, 4.4), 3.6, 6.2, 5, 4.4), glow(new THREE.PlaneGeometry(7, 2.6), 3.4, 0, .6, 6.6)]; lamps[2].lookAt(0, HANG, 0); lamps[4].lookAt(0, HANG, 0); lamps[3].lookAt(0, HANG, 0);
-    const pm = new THREE.PMREMGenerator(renderer), tone = renderer.toneMapping; scene.environment = pm.fromScene(s, .004, .1, 60, { position: new THREE.Vector3(0, HANG, 0) }).texture; pm.dispose(); renderer.toneMapping = tone; was.add(real); for (const l of lamps) { l.geometry.dispose(); l.material.dispose(); }
+    const pm = new THREE.PMREMGenerator(renderer), tone = renderer.toneMapping; environment = pm.fromScene(s, .004, .1, 60, { position: new THREE.Vector3(0, HANG, 0) }); scene.environment = environment.texture; pm.dispose(); renderer.toneMapping = tone; was.add(real); for (const l of lamps) { l.geometry.dispose(); l.material.dispose(); }
     scene.environmentIntensity = 1.25; watch = finished(PIECES.find(p => p.key === 'royal-oak-tourbillon'), renderer); watch.group.traverse(o => { if (o.isMesh) o.frustumCulled = false; }); hang.add(watch.group);
   }
 
@@ -125,7 +130,7 @@ export async function build(stage, { items, portrait, crop = [.5, .5], reduced =
   let busy = 0; const dim = new THREE.Color(0x0b0a09), lit = new THREE.Color(0xffffff);
   function pictures() {
     const list = stops.filter(s => s.kind === 'piece').map(s => [s, s.wing.g[0].visible ? hypot(...away(s)) : 99]).sort((a, b) => a[1] - b[1]);
-    for (const [s, d] of list) { if (d < 24 && !s.tex && busy < 3) { s.tex = 'coming'; busy++; picture(srcOf(s.w)).then(t => { s.tex = t; s.m.map = t; s.m.needsUpdate = true; s.on = 0; }).catch(() => { s.tex = null; s.dead = true; }).finally(() => { busy--; }); } else if (d > 40 && s.tex && s.tex.dispose) { s.m.map = null; s.m.needsUpdate = true; s.m.color.copy(dim); s.tex.dispose(); s.tex = null; } }
+    for (const [s, d] of list) { if (d < 24 && !s.tex && busy < 3) { s.tex = 'coming'; busy++; picture(srcOf(s.w)).then(t => { if (dead) { t.dispose(); return; } s.tex = t; s.m.map = t; s.m.needsUpdate = true; s.on = 0; }).catch(() => { s.tex = null; s.dead = true; }).finally(() => { busy--; }); } else if (d > 40 && s.tex && s.tex.dispose) { s.m.map = null; s.m.needsUpdate = true; s.m.color.copy(dim); s.tex.dispose(); s.tex = null; } }
   }
   const world = (wing, x, z) => [x * cos(wing.a) + z * sin(wing.a), z * cos(wing.a) - x * sin(wing.a)], away = s => { const [x, z] = world(s.wing, s.s * PICX, s.z); return [x - pos.x, z - pos.z]; };
 
@@ -172,12 +177,13 @@ export async function build(stage, { items, portrait, crop = [.5, .5], reduced =
   // ——— the hand
   const pts = new Map(); let pinch = 0, travel = 0, downAt = 0, lx = 0, ly = 0;
   const free = () => { roaming = true; if (moving) { moving = null; } if (playing) { playing = false; onStop && onStop(here, at, !!here, true); } };
-  el.addEventListener('pointerdown', e => { if (entering) return; try { el.setPointerCapture(e.pointerId); } catch {} pts.set(e.pointerId, [e.clientX, e.clientY]); travel = 0; downAt = performance.now(); lx = e.clientX; ly = e.clientY; pinch = 0; vel.yaw = vel.pitch = 0; });
-  el.addEventListener('pointermove', e => { if (!pts.has(e.pointerId)) return; pts.set(e.pointerId, [e.clientX, e.clientY]);
+  const handlers = new AbortController(), listen = (type, fn, options = {}) => el.addEventListener(type, fn, { ...options, signal: handlers.signal });
+  listen('pointerdown', e => { if (entering) return; try { el.setPointerCapture(e.pointerId); } catch {} pts.set(e.pointerId, [e.clientX, e.clientY]); travel = 0; downAt = performance.now(); lx = e.clientX; ly = e.clientY; pinch = 0; vel.yaw = vel.pitch = 0; });
+  listen('pointermove', e => { if (!pts.has(e.pointerId)) return; pts.set(e.pointerId, [e.clientX, e.clientY]);
     if (pts.size === 1) { const dx = e.clientX - lx, dy = e.clientY - ly; travel += abs(dx) + abs(dy); lx = e.clientX; ly = e.clientY; if (travel > 8) { free(); const k = camera.fov * PI / 180 / h * 1.25; look.yaw += dx * k; look.pitch += dy * k; vel.yaw = mix(vel.yaw, dx * k * 60, .4); vel.pitch = mix(vel.pitch, dy * k * 60, .4); settle(); } }
     else { const [a, b] = [...pts.values()], d = hypot(a[0] - b[0], a[1] - b[1]); if (pinch) { free(); walk((d - pinch) * .02); } pinch = d; travel = 99; } wake(); });
-  const up = e => { if (!pts.delete(e.pointerId)) return; if (e.type === 'pointerup' && travel < 9 && performance.now() - downAt < 500) tap(e.clientX, e.clientY); wake(); }; el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
-  el.addEventListener('wheel', e => { e.preventDefault(); if (entering || !inside) return; free(); vel.f = clamp(vel.f - e.deltaY * (e.deltaMode ? .1 : .0045), -5, 5); wake(); }, { passive: false });
+  const up = e => { if (!pts.delete(e.pointerId)) return; if (e.type === 'pointerup' && travel < 9 && performance.now() - downAt < 500) tap(e.clientX, e.clientY); wake(); }; listen('pointerup', up); listen('pointercancel', up);
+  listen('wheel', e => { e.preventDefault(); if (entering || !inside) return; free(); vel.f = clamp(vel.f - e.deltaY * (e.deltaMode ? .1 : .0045), -5, 5); wake(); }, { passive: false });
   const settle = () => { look.pitch = clamp(view.pitch + look.pitch, -.75, 1.25) - view.pitch; };
   function walk(d) {                    // forwards along the gaze, kept off the walls and the dais
     const y = view.yaw + look.yaw, x = pos.x - sin(y) * d, z = pos.z - cos(y) * d, r = hypot(x, z); let ok = [x, z];
@@ -246,6 +252,9 @@ export async function build(stage, { items, portrait, crop = [.5, .5], reduced =
     // for the checks: how close the walk between two stops comes to the walls and to the dais, in metres (negative: through them)
     strays(i, j) { const a = stand(list[i]), b = stand(list[j]), c = curve(route(a, b, list[j])); let worst = 9; for (let k = 0; k <= 160; k++) { const [x, z] = c.at(k / 160), r = hypot(x, z); let room = r > 1.72 ? A - max(...wings.map(g => 0), ...[0, 1, 2, 3, 4, 5, 6, 7].map(q => abs(x * sin(q * PI / 4) + z * cos(q * PI / 4)))) : -1; if (r < A) room = min(room, r - 1.72); for (const g of wings) { const u = x * cos(g.a) - z * sin(g.a), v = x * sin(g.a) + z * cos(g.a); if (v < -5 && v > start - g.len) room = max(room, (v > start - .1 ? 2.62 : 3) - abs(u)); } if (list[j].kind === 'portrait' || list[i].kind === 'portrait') room = max(room, z < -5 && abs(x) < 1.6 ? .2 : -9); worst = min(worst, room); } return worst; },
     peek(x, y, z, yaw, pitch, door = null) { moving = entering = null; inside = door == null; if (door == null) facing(false); swing(door || 0); pos.set(x, y, z); view.yaw = yaw; view.pitch = pitch; look.yaw = look.pitch = 0; draw(); },
-    close() { dead = true; cancelAnimationFrame(raf); ro.disconnect(); document.removeEventListener('visibilitychange', back); scene.traverse(o => { o.geometry && o.geometry.dispose(); }); for (const s of stops) s.tex && s.tex.dispose && s.tex.dispose(); for (const t of [tBay, tDome, tEnd, tPort, tDoor, tHim, grain]) t.dispose(); renderer.dispose(); renderer.forceContextLoss(); el.remove(); }
+    close() { if (dead) return; dead = true; handlers.abort(); pts.clear(); cancelAnimationFrame(raf); ro.disconnect(); document.removeEventListener('visibilitychange', back);
+      watch?.shade?.dispose(); disposeGalleryObjects([scene]); environment?.dispose(); scene.environment = null; scene.clear(); watch = null;
+      for (const s of stops) { s.tex?.dispose?.(); s.tex = null; } for (const t of [tBay, tDome, tEnd, tPort, tDoor, tHim, grain]) t.dispose();
+      renderer.dispose(); renderer.forceContextLoss(); el.remove(); el.width = el.height = 1; }
   };
 }
