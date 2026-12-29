@@ -66,78 +66,6 @@
     document.addEventListener('visibilitychange', () => { if (document.hidden && L.busy) listenStop(); });
   }
 
-  // ————— 2. the collection, walked by complication, case, decade, or one of three curated paths —————
-  const facet = { path: 'all', comps: new Set(), material: 'all', decade: 'all' };
-  const compText = w => [w.nameEn, w.complicationsEn, w.complicationsAr, w.movementEn, w.movement].flat().filter(Boolean).join(' ').toLowerCase();
-  const hasComp = (w, id) => { const c = COMPLICATIONS.find(x => x[0] === id); return !!c && c[3].test(compText(w)); };
-  // the cases, read as the ledger writes them
-  const MATERIALS = [
-    ['platinum', 'البلاتين', 'Platinum', /platinum|platine/i],
-    ['white-gold', 'الذهب الأبيض', 'White gold', /white gold/i],
-    ['yellow-gold', 'الذهب الأصفر', 'Yellow gold', /yellow gold/i],
-    ['rose-gold', 'الذهب الوردي والأحمر', 'Rose and red gold', /rose gold|red gold|pink gold|everose|sedna|king gold|5n/i],
-    ['steel', 'الفولاذ', 'Steel', /steel/i],
-    ['titanium', 'التيتانيوم', 'Titanium', /titanium/i],
-    ['ceramic', 'السيراميك', 'Ceramic', /ceramic/i],
-    ['carbon', 'الكربون', 'Carbon', /carbon/i],
-    ['zirconium', 'الزركونيوم', 'Zirconium', /zirconium/i]
-  ];
-  const materialText = w => [w.materialEn, w.material].filter(Boolean).join(' ');
-  const INDEPENDENT = new Set(['F.P. Journe', 'H. Moser & Cie', 'Artisans de Genève', 'Lederer', 'Xhevdet Rexhepi', 'Akrivia', 'Simon Brette']);
-  // every path is worked out from the ledger itself, never a hand-kept list, so a new piece finds its own path
-  const PATHS = [
-    { id: 'heritage', ar: 'إرث القرن العشرين', en: 'Twentieth-century heritage', test: w => { const d = tmDecadeOf(w); return d !== null && d < 2000; } },
-    { id: 'independents', ar: 'كبار المستقلّين', en: 'The independent masters', test: w => INDEPENDENT.has(w.brand) },
-    { id: 'grand', ar: 'الصوت والتعقيدات الكبرى', en: 'Sound and grand complications', test: w => ['minute-repeater', 'tourbillon', 'rattrapante', 'perpetual-calendar'].some(id => hasComp(w, id)) }
-  ];
-  const facetsOn = () => facet.path !== 'all' || facet.comps.size > 0 || facet.material !== 'all' || facet.decade !== 'all';
-  window.museumFacet = w => {
-    if (facet.path !== 'all' && !PATHS.find(p => p.id === facet.path).test(w)) return false;
-    for (const id of facet.comps) if (!hasComp(w, id)) return false;
-    if (facet.material !== 'all' && !MATERIALS.find(m => m[0] === facet.material)[3].test(materialText(w))) return false;
-    if (facet.decade !== 'all') { const d = tmDecadeOf(w); if (facet.decade === 'undated' ? d !== null : d !== Number(facet.decade)) return false; }
-    return true;
-  };
-  // a row wider than the phone fades at its far end: more to swipe, not a word cut in two
-  function edges() {
-    for (const r of $$('.discover-pills')) {
-      const more = () => r.classList.toggle('more', r.scrollWidth - r.clientWidth - Math.abs(r.scrollLeft) > 4);
-      if (!r.dataset.edged) { r.dataset.edged = '1'; r.addEventListener('scroll', more, { passive: true }); }
-      more();
-    }
-  }
-  function renderDiscovery() {
-    const box = $('#discover'); if (!box || state.loading || !state.all.length) return;
-    const pill = (attr, value, label, n, on) => `<button type="button" class="pill" data-${attr}="${esc(value)}" aria-pressed="${on}"><bdi>${esc(label)}</bdi>${n == null ? '' : `<span class="n">${num(n)}</span>`}</button>`;
-    $('#pathPills').innerHTML = pill('path', 'all', say('المجموعة كلّها', 'The whole collection'), null, facet.path === 'all') +
-      PATHS.map(p => pill('path', p.id, say(p.ar, p.en), state.all.filter(p.test).length, facet.path === p.id)).join('');
-    $('#compPills').innerHTML = COMPLICATIONS.map(([id, en, ar]) => [id, en, ar, state.all.filter(w => hasComp(w, id)).length]).filter(c => c[3])
-      .map(([id, en, ar, n]) => pill('comp', id, say(ar, en), n, facet.comps.has(id))).join('');
-    edges();
-    const mat = $('#materialFilter'), dec = $('#decadeFilter');
-    mat.innerHTML = `<option value="all">${esc(say('كلّ المواد', 'Every case'))}</option>` + MATERIALS.map(m => [m, state.all.filter(w => m[3].test(materialText(w))).length]).filter(x => x[1])
-      .map(([m, n]) => `<option value="${m[0]}">${esc(say(m[1], m[2]))} (${num(n)})</option>`).join('');
-    mat.value = facet.material;
-    const decades = [...new Set(state.all.map(tmDecadeOf).filter(d => d !== null))].sort((a, b) => a - b);
-    dec.innerHTML = `<option value="all">${esc(say('كلّ العقود', 'Every decade'))}</option>` + decades.map(d => `<option value="${d}">${esc(tmEraName(d) || num(d))}</option>`).join('') +
-      (state.all.some(w => tmDecadeOf(w) === null) ? `<option value="undated">${esc(say('بلا عام موثّق', 'Undated'))}</option>` : '');
-    dec.value = facet.decade;
-    $('#discoverReset').hidden = !facetsOn();
-  }
-  function initDiscovery() {
-    const box = $('#discover'); if (!box) return;
-    box.addEventListener('click', e => {
-      const p = e.target.closest('[data-path]'), c = e.target.closest('[data-comp]');
-      if (p) facet.path = p.dataset.path;
-      else if (c) facet.comps.has(c.dataset.comp) ? facet.comps.delete(c.dataset.comp) : facet.comps.add(c.dataset.comp);
-      else if (e.target.closest('#discoverReset')) { facet.path = 'all'; facet.comps.clear(); facet.material = 'all'; facet.decade = 'all'; }
-      else return;
-      renderDiscovery(); renderGrid();
-    });
-    $('#materialFilter').addEventListener('change', e => { facet.material = e.target.value; renderDiscovery(); renderGrid(); });
-    $('#decadeFilter').addEventListener('change', e => { facet.decade = e.target.value; renderDiscovery(); renderGrid(); });
-  }
-
   // ————— 3. one piece, one link: ?watch=<slug> opens it on any page that has the folio —————
   const watchFromUrl = () => new URLSearchParams(location.search).get('watch');
   function writeWatch(slug) {
@@ -218,7 +146,7 @@
 <div class="sheet-body compare-body" data-lenis-prevent><div class="compare-grid">${ws.map(w => `<article class="compare-col">
 <button type="button" class="compare-pic" data-open="${esc(w.slug)}">${royalPic(w, `alt="${esc(t('royalAlt')(local(w, 'name')))}" width="800" height="800" loading="lazy" decoding="async"`, '(max-width: 760px) 46vw, 560px')}</button>
 <p class="maison">${esc(maison(w))}</p><h3>${esc(local(w, 'name'))}</h3>
-<dl class="specs">${rows.map(k => [k, val(w, k)]).map(([k, v]) => `<div><dt>${esc(t(k))}</dt><dd${k === 'reference' ? ' dir="ltr"' : ''}>${v ? esc(k === 'reference' || !state.ar ? v : indicText(v)) : '—'}</dd></div>`).join('')}</dl>
+<dl class="specs">${rows.map(k => [k, val(w, k)]).map(([k, v]) => `<div${v ? '' : ' class="undoc"'}><dt>${esc(t(k))}</dt><dd${k === 'reference' ? ' dir="ltr"' : ''}>${v ? esc(k === 'reference' || !state.ar ? v : indicText(v)) : esc(t('undoc'))}</dd></div>`).join('')}</dl>
 <button type="button" class="link" data-open="${esc(w.slug)}"><span>${esc(say('افتح القطعة', 'Open the piece'))}</span><span class="arrow" aria-hidden="true">→</span></button></article>`).join('')}</div></div>`;
     if (!dlg.open) dlg.showModal();
   }
@@ -299,7 +227,7 @@
     e.preventDefault();
     const input = $('#giftName'), out = $('#giftOut'), name = input.value.replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, 60);
     if (!name) { input.focus(); return; }
-    const u = new URL($('.wordmark')?.getAttribute('href') || '/', location.href); u.search = ''; u.hash = ''; u.searchParams.set('for', name);
+    const u = new URL($('.wordmark')?.getAttribute('href') || '/', location.href); u.search = ''; u.hash = 'for=' + encodeURIComponent(name);
     const url = u.href, text = say(`بدعوةٍ خاصة إلى ${name}: مجموعة ساعات سموّ الشيخ عمّار بن حميد النعيمي، ولي عهد عجمان.`, `A private invitation for ${name}: the horological collection of H.H. Sheikh Ammar bin Humaid Al Nuaimi, Crown Prince of Ajman.`);
     const show = msg => { const a = document.createElement('a'); a.href = url; try { a.textContent = decodeURI(url); } catch { a.textContent = url; } a.dir = 'ltr'; a.className = 'gift-link'; const p = document.createElement('span'); p.textContent = msg; out.replaceChildren(p, a); };
     const plain = () => show(say('هذا رابط الدعوة:', 'Here is the invitation:'));
@@ -310,6 +238,13 @@
   function initFarewell() {
     const rests = $$('.rest').filter(r => r.querySelector('.stay')); if (!rests.length) return;
     $('#gift')?.addEventListener('submit', invite);
+    // a visit opened by an invitation can let go of the name: it is a courtesy in a link, not an account
+    let g = ''; try { g = sessionStorage.getItem('ammar-guest') || ''; } catch {}
+    const gl = $('#giftGuest');
+    if (g && gl) {
+      gl.hidden = false; gl.innerHTML = `<span>${esc(say('هذه الزيارة باسم ', 'This visit is in the name of ') + g)}</span> <button type="button" class="link">${esc(say('امحوا الاسم', 'Remove the name'))}</button>`;
+      gl.querySelector('button').onclick = () => { try { sessionStorage.removeItem('ammar-guest'); } catch {} location.replace(location.pathname); };
+    }
     stayWords();
     let tick = 0;
     if ('IntersectionObserver' in window) {
@@ -333,8 +268,30 @@
   }
   new MutationObserver(() => { stayWords(); welcome(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 
-  window.museumAfterRender = renderDiscovery;
+  // ————— 9. the home page's scenes are a deck: each lies over the last. A door reached by keyboard under a later scene brings
+  // its own scene back to the top, so focus never sits hidden behind a picture (WCAG 2.4.11). The mouse only meets the top scene.
+  document.addEventListener('focusin', e => {
+    const s = e.target.closest && e.target.closest('.light-scene'), n = s && s.nextElementSibling;
+    if (!n || n.getBoundingClientRect().top >= innerHeight) return;
+    const k = [...s.parentNode.children].indexOf(s), step = s.offsetHeight + parseFloat(getComputedStyle(s).marginBottom);
+    scrollTo(0, s.parentNode.getBoundingClientRect().top + scrollY + k * step);
+  });
+
+  // ————— 10. from one piece to the next, the folio turns like a page: the old leaf eases away in the reading direction, the next settles,
+  // and his photograph comes up out of a breath of shade. The site's own entry curve; nothing moves where motion is reduced.
+  const turn = stepDetail;
+  stepDetail = function (n) {
+    const body = $('#detailBody');
+    if (!body || !body.animate || !$('#detail').open || reduceMotion() || turn.busy) return turn(n);
+    const ease = getComputedStyle(document.documentElement).getPropertyValue('--ease-entry').trim() || 'ease', x = (state.ar ? 16 : -16) * n;
+    turn.busy = true;
+    body.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: `translateX(${x}px)` }], { duration: 160, easing: ease }).finished.then(() => {
+      turn(n); turn.busy = false;
+      body.animate([{ opacity: 0, transform: `translateX(${-x}px)` }, { opacity: 1, transform: 'none' }], { duration: 480, easing: ease });
+      $('#zoom img')?.animate([{ transform: 'scale(1.03)', filter: 'brightness(.82)' }, { transform: 'none', filter: 'none' }], { duration: 950, easing: ease });
+    }, () => { turn.busy = false; turn(n); });
+  };
+
   window.museumAfterDetail = sheetTools;
-  initListen(); initDiscovery(); initLinks(); initGuide(); initKeeper(); initFarewell(); welcome();
-  if (!state.loading) { renderDiscovery(); renderGrid(); }
+  initListen(); initLinks(); initGuide(); initKeeper(); initFarewell(); welcome();
 })();

@@ -33,6 +33,7 @@
 <script defer src="/sheikh-ammar-horology-gallery/royal.js"></script>
 <script defer src="/sheikh-ammar-horology-gallery/gongs.js"></script>
 <script defer src="/sheikh-ammar-horology-gallery/museum-plus.js"></script>
+<script defer src="/sheikh-ammar-horology-gallery/archive.js"></script>
 <script defer src="/sheikh-ammar-horology-gallery/hour.js"></script>
 <script defer src="/sheikh-ammar-horology-gallery/living.js"></script>
 </head>
@@ -53,7 +54,7 @@
 <main id="main" tabindex="-1">
 <section class="living on-night" id="living" aria-labelledby="collectionTitle">
 <div class="living-hold">
-<div class="living-stage" aria-hidden="true"><picture><source media="(max-width: 767px)" srcset="/sheikh-ammar-horology-gallery/assets/vitrine/living-phone.webp" width="1000" height="2000"><img src="/sheikh-ammar-horology-gallery/assets/vitrine/living.webp" alt="" width="2000" height="1000" fetchpriority="high"></picture><div id="livingWatch"></div></div>
+<div class="living-stage" aria-hidden="true"><picture><source media="(max-width: 767px)" type="image/avif" srcset="/sheikh-ammar-horology-gallery/assets/vitrine/living-phone.avif" width="1000" height="2000"><source media="(max-width: 767px)" srcset="/sheikh-ammar-horology-gallery/assets/vitrine/living-phone.webp" width="1000" height="2000"><source type="image/avif" srcset="/sheikh-ammar-horology-gallery/assets/vitrine/living.avif"><img src="/sheikh-ammar-horology-gallery/assets/vitrine/living.webp" alt="" width="2000" height="1000" fetchpriority="high"></picture><div id="livingWatch"></div></div>
 <div class="living-words">
 <p class="label" data-ar="المجموعة" data-en="The Collection">المجموعة</p>
 <h1 class="display" id="collectionTitle" data-ar="للنفائس تفاصيلها." data-en="Distinction is in the details.">للنفائس تفاصيلها.</h1>
@@ -210,6 +211,11 @@
 </section>
 
 <section class="section" id="collection" aria-labelledby="collectionTitle" style="padding-top:0">
+<div class="majlis-invite">
+<p class="label" data-ar="مجلس الوقت" data-en="The Majlis of Time">مجلس الوقت</p>
+<h2 class="majlis-title" data-ar="حيّاكم في مجلس الوقت. اختاروا تفصيلاً نبدأ منه الجولة." data-en="Welcome to the Majlis of Time. Choose a detail to begin.">حيّاكم في مجلس الوقت. اختاروا تفصيلاً نبدأ منه الجولة.</h2>
+<p class="majlis-eye" data-ar="قد يلفتكم لون الميناء أولاً. اقتربوا قليلاً، وتأمّلوا ما يصنعه الضوء بين خطّين من النقش." data-en="Colour might catch your eye first. Come closer and watch the light settle between two engraved lines.">قد يلفتكم لون الميناء أولاً. اقتربوا قليلاً، وتأمّلوا ما يصنعه الضوء بين خطّين من النقش.</p>
+</div>
 <div class="tools">
 <div class="filters" id="filters" role="group" aria-label="تصفية حسب الدار" data-label-ar="تصفية حسب الدار" data-label-en="Filter by maison"></div>
 <div class="search"><label for="search" data-ar="بحث" data-en="Search">بحث</label><input id="search" type="search" autocomplete="off" placeholder="اسم القطعة أو مرجعها" data-placeholder-ar="اسم القطعة أو مرجعها" data-placeholder-en="Timepiece or reference"></div>
@@ -219,6 +225,7 @@
 <div class="discover-row" role="group" aria-labelledby="compLabel"><p class="discover-label" id="compLabel" data-ar="التعقيدات" data-en="Complications">التعقيدات</p><div class="discover-pills" id="compPills"></div></div>
 <div class="discover-row discover-selects"><label class="discover-label" for="materialFilter" data-ar="مادة العلبة" data-en="Case material">مادة العلبة</label><select id="materialFilter" class="discover-select"></select><label class="discover-label" for="decadeFilter" data-ar="العقد" data-en="Decade">العقد</label><select id="decadeFilter" class="discover-select"></select><button type="button" class="link discover-reset" id="discoverReset" hidden><span data-ar="إعادة الضبط" data-en="Reset">إعادة الضبط</span></button></div>
 </div>
+<div class="chips" id="activeChips" role="group" aria-label="الاختيارات الحالية" data-label-ar="الاختيارات الحالية" data-label-en="Current choices" hidden></div>
 <p class="count" id="resultCount" role="status" aria-live="polite"></p>
 <div class="grid" id="grid" aria-busy="true"><p class="status" data-ar="جارٍ فتح المجموعة…" data-en="Opening the collection…">جارٍ فتح المجموعة…</p></div>
 <button class="button retry" id="retry" hidden><span data-ar="حاول مرة أخرى" data-en="Try again">حاول مرة أخرى</span></button>
@@ -236,9 +243,10 @@
 <a class="way-on" href="/sheikh-ammar-horology-gallery/vitrine/"><span class="way-label" data-ar="الطريق التالي" data-en="The way on">الطريق التالي</span><span class="way-name" data-ar="بين يديك" data-en="In Your Hands">بين يديك</span><span class="way-words" data-ar="خذوا ساعةً بين أيديكم: أديروها، وافتحوها، وأنصتوا لمكرّر دقائقها." data-en="Hold a watch: turn it, open it, and hear its minute repeater strike.">خذوا ساعةً بين أيديكم: أديروها، وافتحوها، وأنصتوا لمكرّر دقائقها.</span><span class="arrow" aria-hidden="true">→</span></a>
 <form class="gift" id="gift" autocomplete="off">
 <p class="gift-title" data-ar="أهدوا هذه الزيارة" data-en="Give this visit">أهدوا هذه الزيارة</p>
-<p class="gift-note" data-ar="اكتبوا اسم من تدعونه، فيُفتح له المتحف باسمه، بدعوةٍ خاصة منكم. يبقى الاسم في الرابط وحده." data-en="Write the name of the one you invite; the museum will open for them by name, as your private invitation. The name lives in the link alone.">اكتبوا اسم من تدعونه، فيُفتح له المتحف باسمه، بدعوةٍ خاصة منكم. يبقى الاسم في الرابط وحده.</p>
+<p class="gift-note" data-ar="اكتبوا اسم من تدعونه، فيُفتح له المتحف باسمه. يظهر الاسم في الرابط لكلّ من يفتحه: إنّها دعوةٌ شخصية منكم، لا دخولٌ خاصّ ولا حمايةٌ لشيء." data-en="Write the name of the one you invite, and the museum will open for them by name. The name shows in the link to anyone who opens it: a personal invitation from you, not private or protected access.">اكتبوا اسم من تدعونه، فيُفتح له المتحف باسمه. يظهر الاسم في الرابط لكلّ من يفتحه: إنّها دعوةٌ شخصية منكم، لا دخولٌ خاصّ ولا حمايةٌ لشيء.</p>
 <div class="gift-row"><label class="sr-only" for="giftName" data-ar="اسم الضيف" data-en="Your guest’s name">اسم الضيف</label><input id="giftName" name="giftName" maxlength="60" required placeholder="اسم الضيف" data-placeholder-ar="اسم الضيف" data-placeholder-en="Your guest’s name"><button type="submit" class="button"><span data-ar="أعدّوا الدعوة" data-en="Prepare the invitation">أعدّوا الدعوة</span></button></div>
 <p class="gift-out" id="giftOut" role="status" aria-live="polite"></p>
+<p class="gift-guest" id="giftGuest" hidden></p>
 </form>
 <a class="link rest-top" href="#main"><span data-ar="عودةٌ إلى البداية" data-en="Return to the beginning">عودةٌ إلى البداية</span></a>
 </div>
