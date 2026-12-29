@@ -212,6 +212,8 @@ MUSEUM_URL=http://127.0.0.1:3000/ QA_OUTPUT=/tmp/qa node scripts/qa-royal-releas
   copy's invitation «حيّاكم في مجلس الوقت. اختاروا تفصيلاً نبدأ منه الجولة.» (`.majlis-invite`).
 - **Between pieces the folio turns like a page** (`stepDetail` in `museum-plus.js`): the old leaf eases out in the reading direction, the next settles, his
   photograph rises from a breath of shade, on the site's entry curve; a plain cut where motion is reduced.
+  The leaf stays turned until the next photograph is decoded, the pieces either side are fetched as a folio opens, and the collection's living watch
+  sleeps under any open dialog (`living.js`): it was what stalled the turn (Long Animation Frames, 29 Dec 2026).
 - **Measured, not guessed** (29 Dec 2026, Pixel-class phone, 4× CPU, 1.6 Mbps): LCP 1.1–2.2 s and CLS ≤ 0.03 on all six pages. The collection's still is AVIF
   first (`living*.avif`, half the bytes, PSNR 39 dB to the WebP). 19 of his photographs exist only at 800 px; the folio enlarges them about 1.4×. Only originals
   from the owner can lift that; never upscale or regenerate his face.
