@@ -6,7 +6,7 @@ import { JSDOM } from 'jsdom';
 const data = JSON.parse(readFileSync(new URL('../dist/watches.json', import.meta.url)));
 const code = readFileSync(new URL('../dist/app.js', import.meta.url), 'utf8');
 const hourCode = ['gongs', 'hour'].map(f => readFileSync(new URL(`../dist/${f}.js`, import.meta.url), 'utf8')).join('\n;');
-const plusCode = ['gongs', 'museum-plus', 'archive'].map(f => readFileSync(new URL(`../dist/${f}.js`, import.meta.url), 'utf8')).join('\n;');
+const plusCode = ['gongs', 'museum-plus', 'guide', 'archive'].map(f => readFileSync(new URL(`../dist/${f}.js`, import.meta.url), 'utf8')).join('\n;');
 const files = { home: 'index.html', collection: 'collection/index.html', biography: 'his-highness/index.html', exhibition: 'exhibition/index.html', watchmaking: 'watchmaking/index.html' };
 const paths = { home: '', collection: 'collection/', biography: 'his-highness/', exhibition: 'exhibition/', watchmaking: 'watchmaking/' };
 
@@ -15,7 +15,7 @@ const paths = { home: '', collection: 'collection/', biography: 'his-highness/',
 const opened = [];
 after(() => opened.forEach(w => w.close()));
 
-async function mount(route = 'collection', lang = 'ar', { reduce = false, fail = false, hash = '', edits = { v: 1 }, plus = false, session = {}, local = {} } = {}) {
+async function mount(route = 'collection', lang = 'ar', { reduce = false, fail = false, hash = '', edits = { v: 1 }, plus = false, majlis = false, session = {}, local = {} } = {}) {
   const html = readFileSync(new URL('../dist/' + files[route], import.meta.url), 'utf8');
   const dom = new JSDOM(html, { url: 'https://museum.test/' + paths[route] + hash, runScripts: 'outside-only', pretendToBeVisual: true });
   const w = dom.window, timers = [];
@@ -24,6 +24,9 @@ async function mount(route = 'collection', lang = 'ar', { reduce = false, fail =
   for (const [k, v] of Object.entries(session)) w.sessionStorage.setItem(k, v);
   for (const [k, v] of Object.entries(local)) w.localStorage.setItem(k, v);
   w.matchMedia = () => ({ matches: reduce, addEventListener() {} });
+  // jsdom does not implement these browser APIs; the real runtime uses them for image prefetch and scrolling.
+  w.HTMLImageElement.prototype.decode ||= async function () {};
+  w.Element.prototype.scrollIntoView ||= function () {};
   w.IntersectionObserver = class { observe() {} unobserve() {} };
   w.setInterval = (fn, ms) => { timers.push({ fn, ms }); return timers.length; };
   w.clearInterval = () => {};
@@ -31,7 +34,7 @@ async function mount(route = 'collection', lang = 'ar', { reduce = false, fail =
   w.HTMLDialogElement.prototype.close = function () { if (this.open) { this.open = false; this.dispatchEvent(new w.Event('close')); } };
   w.fetch = async url => ({ ok: !fail, json: async () => structuredClone(String(url).includes('/owner/') ? edits : data) });
   // two classic scripts share one scope in a browser; jsdom's eval gives each its own, so they run as one
-  w.eval(plus ? code + '\n;' + plusCode : route === 'collection' ? code + '\n;' + hourCode : code);
+  w.eval(plus ? code + '\n;' + plusCode + (majlis ? '\n;' + readFileSync(new URL('../dist/majlis.js', import.meta.url), 'utf8') : '') : route === 'collection' ? code + '\n;' + hourCode : code);
   for (let i = 0; i < 3; i++) await new Promise(r => setImmediate(r));
   return { dom, w, doc: w.document, timers };
 }
@@ -747,4 +750,99 @@ test('hiding any one watch leaves every page standing', async () => {
     if (route === 'collection') assert.equal(doc.querySelectorAll('#grid .card').length, 59 - data.watches.filter(w => hidden[w.slug]).length);
     dom.window.close();
   }
+});
+
+// ADR: sharing a single piece is not the act of giving a personalised invitation.
+test('gallery folio sharing omits guest identity while preserving the current invitation', async () => {
+  for (const lang of ['ar', 'en']) {
+    const slug = data.watches[0].slug, fictional = 'Gallery QA Guest';
+    const { dom, w, doc } = await mount('collection', lang, { plus: true, hash: '#for=' + encodeURIComponent(fictional) });
+    doc.querySelector('#grid [data-watch="' + slug + '"]').click();
+    let url;
+    Object.defineProperty(w.navigator, 'share', { value: async info => { url = info.url; }, configurable: true });
+    doc.querySelector('#detailShare').click();
+    assert.equal(new URL(url).searchParams.get('watch'), slug);
+    assert.equal(new URL(url).hash, '', 'native share must never copy an invitation name');
+    Object.defineProperty(w.navigator, 'share', { value: undefined, configurable: true });
+    Object.defineProperty(w.navigator, 'clipboard', { value: { writeText: async value => { url = value; } }, configurable: true });
+    doc.querySelector('#detailShare').click();
+    assert.equal(new URL(url).hash, '', 'clipboard share must also omit the invitation name');
+    assert.match(w.location.hash, /for=/, 'private visit itself is undisturbed');
+    assert.equal(w.sessionStorage.getItem('ammar-guest'), fictional);
+    dom.window.close();
+  }
+});
+
+test('Collector eye back remembers the exact previous picture across language switches on every interactive folio', async () => {
+  const choices = data.watches.filter(x => x.eyeView);
+  assert.equal(choices.length, 15, 'all 15 interactive Collector Eye pieces covered');
+  const frame = w => new Promise(r => w.requestAnimationFrame(() => r()));
+  for (const lang of ['ar', 'en']) {
+    const { dom, w, doc } = await mount('collection', lang, { plus: true });
+    const at = () => Number(doc.querySelector('#views [aria-pressed=true]').dataset.view);
+    for (const watch of choices) {
+      doc.querySelector('#grid [data-watch="' + watch.slug + '"]').click();
+      await frame(w);
+      const views = [...(watch.studio?.views || []), ...(watch.extra || [])];
+      const target = views.findIndex(x => x.key === watch.eyeView) + 1;
+      const previous = views.length > 1 ? (target === 1 ? 2 : 1) : 0;
+      doc.querySelector('#views [data-view="' + previous + '"]').click();
+      await frame(w);
+      doc.querySelector('#eyeLook').click();
+      assert.equal(at(), target, watch.slug + ' opens annotated picture');
+      doc.querySelector('#detailLang').click();
+      await frame(w);
+      assert.equal(at(), target, watch.slug + ' retains picture in translated folio');
+      doc.querySelector('#eyeLook').click();
+      assert.equal(at(), previous, watch.slug + ' returns to the original picture');
+      doc.querySelector('#detailClose').click();
+      doc.querySelector('#lang').click();
+      await frame(w); // allow language observers to settle before closing a jsdom window
+    }
+    dom.window.close();
+  }
+});
+
+// The curated itinerary must not expand to all 59 pieces merely because the guest changes language.
+test('Majlis ordered tour survives language switching and keeps its next piece', async () => {
+  for (const lang of ['ar', 'en']) {
+    const { dom, w, doc } = await mount('collection', lang, { plus: true, majlis: true, reduce: true });
+    for (let i=0; i<10 && !doc.querySelector('[data-k="moon"]'); i++) await new Promise(r=>setTimeout(r, 80));
+    doc.querySelector('[data-k="moon"]').click();
+    const ordered = [...doc.querySelectorAll('#majlis [data-at]')].map(b=>b.dataset.watch);
+    assert.equal(ordered.length,9);
+    doc.querySelector('#mjBegin').click();
+    const position = () => doc.querySelector('#detailPosition').textContent.trim().replace(/[٠-٩]/g,ch=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(ch)));
+    const slug = () => new URL(w.location.href).searchParams.get('watch');
+    assert.equal(slug(),ordered[0]); assert.equal(position(),'1 / 9');
+    doc.querySelector('#detailLang').click();
+    await new Promise(r=>w.requestAnimationFrame(r));
+    assert.equal(position(),'1 / 9','the selected detail and tour ordering survive translation');
+    doc.querySelector('#detailNext').click();
+    assert.equal(slug(),ordered[1],'next still moves within Majlis tour');
+    doc.querySelector('#detailClose').click();
+    await new Promise(r=>w.requestAnimationFrame(r));
+    dom.window.close();
+  }
+});
+
+test('maker specifications distinguish time-only display and qualified calibre reserves in both languages', async () => {
+  const cases = [
+    [60026, 'CRMA7', 'الساعات والدقائق فقط', 'Hours and minutes only', 'www.richardmille.com'],
+    [200005, 'CHR 27-525 PS', '٤٨ ساعة على الأقل عند إيقاف الكرونوغراف', 'At least 48 hours with the chronograph disengaged', 'static.patek.com'],
+    [200007, '324 S C FUS', 'من ٣٥ إلى ٤٥ ساعة', '35 to 45 hours', 'static.patek.com']
+  ];
+  const { doc, dom } = await mount('collection', 'ar');
+  for (const [id, calibre, ar, en, host] of cases) {
+    const w = data.watches.find(item => item.id === id);
+    assert.ok(w.movementEn.includes(calibre));
+    doc.querySelector('#grid [data-watch="' + w.slug + '"]').click();
+    for (const value of [ar, en]) {
+      assert.ok([...doc.querySelectorAll('#detailContent .specs dd')].some(el => el.textContent === value), w.slug + ' / ' + value);
+      doc.querySelector('#detailLang').click();
+    }
+    assert.ok(w.provenance.some(p => p.type === 'manufacturer' && p.source.includes(calibre) && p.url && new URL(p.url).hostname === host));
+    doc.querySelector('#detailClose').click();
+  }
+  dom.window.close();
 });

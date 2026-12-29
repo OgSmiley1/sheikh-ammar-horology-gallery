@@ -126,7 +126,7 @@ function shell({ page, route, titleAr, titleEn, descAr, main, sheet = true }) {
 <link rel="stylesheet" href="/fonts/fonts.css">
 <link rel="stylesheet" href="/styles.css">
 <script defer src="/app.js"></script>
-<script defer src="/royal.js"></script>\n<script defer src="/gongs.js"></script>\n<script defer src="/museum-plus.js"></script>${page === 'collection' ? '\n<script defer src="/archive.js"></script>\n<script defer src="/hour.js"></script>\n<script defer src="/living.js"></script>' : page === 'exhibition' ? '\n<script type="module" src="/hall.js"></script>' : ''}
+<script defer src="/royal.js"></script>\n<script defer src="/gongs.js"></script>\n<script defer src="/museum-plus.js"></script>${page === 'exhibition' ? '\n<script defer src="/guide.js"></script>' : ''}${page === 'collection' ? '\n<script defer src="/majlis.js"></script>' : ''}${page === 'collection' ? '\n<script defer src="/archive.js"></script>\n<script defer src="/hour.js"></script>\n<script defer src="/living.js"></script>' : page === 'exhibition' ? '\n<script type="module" src="/hall.js"></script>' : ''}
 </head>
 <body data-page="${page}">
 ${b('a', 'انتقل إلى المحتوى', 'Skip to content', 'class="skip" href="#main"')}
@@ -482,6 +482,7 @@ ${b('h2', 'المجموعة بعدسة الإعلام.', 'The collection, throug
 ${b('p', 'مجلس الوقت', 'The Majlis of Time', 'class="label"')}
 ${b('h2', 'حيّاكم في مجلس الوقت. اختاروا تفصيلاً نبدأ منه الجولة.', 'Welcome to the Majlis of Time. Choose a detail to begin.', 'class="majlis-title"')}
 ${b('p', 'قد يلفتكم لون الميناء أولاً. اقتربوا قليلاً، وتأمّلوا ما يصنعه الضوء بين خطّين من النقش.', 'Colour might catch your eye first. Come closer and watch the light settle between two engraved lines.', 'class="majlis-eye"')}
+<div class="majlis" id="majlis" aria-live="polite"></div>
 </div>
 <div class="tools">
 <div class="filters" id="filters" role="group" aria-label="تصفية حسب الدار" data-label-ar="تصفية حسب الدار" data-label-en="Filter by maison"></div>

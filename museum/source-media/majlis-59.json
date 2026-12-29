@@ -1,6 +1,6 @@
 {
  "source": "Majlis-59.docx (owner's editorial copy, 29 Dec 2026)",
- "rule": "HOLD means no public use: a HOLD line's text never enters this public repository (it stays in the owner's private copy). Only DRAFT lines are kept here and published, as «عين المقتني» on a folio. IDs are the ledger's.",
+ "rule": "HOLD means no public use: a HOLD line's text never enters this public repository (it stays in the owner's private copy). Only DRAFT lines are kept here and published, as «عين المقتني» on a folio. IDs are the ledger's. A DRAFT line may name `view`: the key of the studio view it describes, opened from the folio by «تأمّلوا ما تصفه».",
  "invitation": {
   "ar": "حيّاكم في مجلس الوقت. اختاروا تفصيلاً نبدأ منه الجولة.",
   "en": "Welcome to the Majlis of Time. Choose a detail to begin."
@@ -19,7 +19,8 @@
    "ar": "عند السادسة، يمرّ القمر داخل حلقة التاريخ. ارفعوا أبصاركم إلى نافذتي اليوم والشهر، ثم اتبعوا عقرب الكرونوغراف الطويل: على هذا الأخضر المتدرّج تُقرأ السنة والثانية معاً.",
    "en": "At six, the moon sits inside the date ring. Look up to the day and month, then follow the long chronograph hand. A year and a second share this green dial.",
    "source_ar": "عند السادسة، يمرّ القمر داخل حلقة التاريخ. ارفع بصرك إلى نافذتي اليوم والشهر، ثم اتبع عقرب الكرونوغراف الطويل: على هذا الأخضر المتدرّج تُقرأ السنة والثانية معاً.",
-   "edit": "address set in the plural of respect"
+   "edit": "address set in the plural of respect",
+   "view": "moon"
   },
   {
    "n": 2,
@@ -28,7 +29,8 @@
    "ref": "5740",
    "status": "DRAFT",
    "ar": "تنساب الخطوط الأفقية للميناء الأزرق بين ثلاثة عدّادات. وبقدر ما يبدو شكل نوتيلوس مألوفاً، تستحقّ تلك الدائرة الصغيرة التي تميّز السنة الكبيسة نظرة ثانية.",
-   "en": "Horizontal ribs run between three registers on the blue Nautilus dial. A small leap-year indication rewards a second look at a familiar silhouette."
+   "en": "Horizontal ribs run between three registers on the blue Nautilus dial. A small leap-year indication rewards a second look at a familiar silhouette.",
+   "view": "dial"
   },
   {
    "n": 3,
@@ -95,7 +97,8 @@
    "ref": "RM 68-01",
    "status": "DRAFT",
    "ar": "يمتدّ لون سيريل كونغو من جسر إلى آخر، ثم يختفي في الفراغ بينهما. وبإدارة المعصم قليلاً، تتغيّر صلة الخطوط المرسومة بعضها ببعض.",
-   "en": "Cyril Kongo’s colour travels across a bridge, breaks over an opening and resumes on another plane. Tilt the watch and the painted lines realign."
+   "en": "Cyril Kongo’s colour travels across a bridge, breaks over an opening and resumes on another plane. Tilt the watch and the painted lines realign.",
+   "view": "front"
   },
   {
    "n": 10,
@@ -104,7 +107,8 @@
    "ref": "RM 26-02",
    "status": "DRAFT",
    "ar": "عين من المينا تحيط بها ألسنة من الذهب الأحمر المنقوش. على مقربة منها يدور قفص التوربيون، فيجاور الحركةَ الفعلية إيحاءُ اللهب بالحركة.",
-   "en": "Engraved red gold curls around an enamel eye. Beside it the tourbillon turns, giving the sculpted flames a moving counterpart."
+   "en": "Engraved red gold curls around an enamel eye. Beside it the tourbillon turns, giving the sculpted flames a moving counterpart.",
+   "view": "dial"
   },
   {
    "n": 11,
@@ -131,7 +135,8 @@
    "ref": "26579CB",
    "status": "DRAFT",
    "ar": "يمنح الخزف الأبيض الميناء الأزرق حدّاً واضحاً. في الداخل تتوزّع بيانات التقويم الدائم، ويأخذ القمر مكانه في أسفل التكوين.",
-   "en": "White ceramic draws a crisp boundary around blue. Inside it the perpetual calendar spreads across the dial, with the moon anchoring the composition."
+   "en": "White ceramic draws a crisp boundary around blue. Inside it the perpetual calendar spreads across the dial, with the moon anchoring the composition.",
+   "view": "dial"
   },
   {
    "n": 14,
@@ -149,7 +154,8 @@
    "ar": "ابحثوا عن المسار بين برميل النابض وعجلة التوازن. تُظهر الفتحات في جسور «جامبو» كيف تنتقل الحركة عبر العجلات، طبقة بعد أخرى.",
    "en": "Follow the route from the mainspring to the balance. Openings in the Jumbo’s bridges reveal the train of wheels one level at a time.",
    "source_ar": "ابحث عن المسار بين نابض الطاقة والميزان. تُظهر الفتحات في جسور «جامبو» كيف تنتقل الحركة عبر العجلات، طبقة بعد أخرى.",
-   "edit": "address set in the plural of respect; house words for parts"
+   "edit": "address set in the plural of respect; house words for parts",
+   "view": "dial"
   },
   {
    "n": 16,
@@ -167,7 +173,8 @@
    "ref": "5271/11P-010",
    "status": "DRAFT",
    "ar": "تلتقي أطراف الياقوت الأزرق بقطع الباغيت حول الإطار. تعكس كلّ واجهة ومضة منفصلة، فيما يحتفظ الميناء بدرجة أهدأ من اللون نفسه.",
-   "en": "Baguette sapphires meet edge to edge around the bezel. Each facet returns a distinct flash against the quieter blue of the dial."
+   "en": "Baguette sapphires meet edge to edge around the bezel. Each facet returns a distinct flash against the quieter blue of the dial.",
+   "view": "front"
   },
   {
    "n": 18,
@@ -223,7 +230,8 @@
    "ref": "5178G-012",
    "status": "DRAFT",
    "ar": "تحت المينا الزرقاء الشفّافة تموّجات محفورة في الذهب. وحين يعمل مكرّر الدقائق، تُسمع الساعات ثم الأرباع ثم ما انقضى بعدها من دقائق.",
-   "en": "Waves engraved in gold lie beneath translucent blue enamel. Activate the repeater and the hours sound first, then the quarters, then the minutes since the last quarter."
+   "en": "Waves engraved in gold lie beneath translucent blue enamel. Activate the repeater and the hours sound first, then the quarters, then the minutes since the last quarter.",
+   "view": "dial"
   },
   {
    "n": 24,
@@ -232,7 +240,8 @@
    "ref": "126719BLRO",
    "status": "DRAFT",
    "ar": "على الميناء النيزكي خطوط متقاطعة لا تتبع تدريجاً. وفوقها يشير عقرب التوقيت الثاني إلى حلقة من أربع وعشرين ساعة يتقاسمها الأحمر والأزرق.",
-   "en": "Intersecting lines in the meteorite follow no scale. Above them, a second time-zone hand reads against a red and blue ring of twenty-four hours."
+   "en": "Intersecting lines in the meteorite follow no scale. Above them, a second time-zone hand reads against a red and blue ring of twenty-four hours.",
+   "view": "dial"
   },
   {
    "n": 25,
@@ -241,7 +250,8 @@
    "ref": "126710BLRO",
    "status": "DRAFT",
    "ar": "يدور عقرب الساعات المحلي مرتين في اليوم، ويكتفي عقرب التوقيت الثاني بدورة واحدة. وفي لونَي الإطار ما يميّز النهار من الليل بنظرة.",
-   "en": "The local hour hand makes two circuits a day; the GMT hand makes one. Two colours on the bezel separate daylight hours from night."
+   "en": "The local hour hand makes two circuits a day; the GMT hand makes one. Two colours on the bezel separate daylight hours from night.",
+   "view": "front"
   },
   {
    "n": 26,
@@ -259,7 +269,8 @@
    "ref": "15202",
    "status": "DRAFT",
    "ar": "على ميناء بلون السلمون ينساب نقش المربّعات حتى حافّة نافذة التاريخ. ومن الجانب يتّضح سرّ التناسب بين رهافة العلبة وعرض الإطار المثمّن.",
-   "en": "A fine grid runs up to the date aperture on the salmon dial. Seen in profile, the broad octagonal bezel sits remarkably close to the wrist."
+   "en": "A fine grid runs up to the date aperture on the salmon dial. Seen in profile, the broad octagonal bezel sits remarkably close to the wrist.",
+   "view": "dial"
   },
   {
    "n": 28,
@@ -279,7 +290,8 @@
    "ar": "لكلٍّ من الميناءين عجلة توازنه. وفي ظاهرة الرنين تميل عجلتا التوازن إلى التوافق في الإيقاع، ولو اختار المقتني أن يقرأ على كلّ ميناء توقيتاً مختلفاً.",
    "en": "Each display has its own balance. Through resonance the balances tend towards a shared rhythm, even when the two dials show different hours.",
    "source_ar": "لكلٍّ من الميناءين ميزانه. وفي ظاهرة الرنين يميل الميزانان إلى التوافق في الإيقاع، ولو اختار المقتني أن يقرأ على كلّ ميناء توقيتاً مختلفاً.",
-   "edit": "address set in the plural of respect; house words for parts"
+   "edit": "address set in the plural of respect; house words for parts",
+   "view": "dial"
   },
   {
    "n": 30,
@@ -299,7 +311,8 @@
    "ref": "5326G-001",
    "status": "DRAFT",
    "ar": "عند السفر يفترق عقربا الساعات، فيبقى أحدهما على توقيت الديار. وفوقهما نافذتان لليوم والشهر، من تقويم سنوي يحتاج إلى التصحيح عند انقضاء فبراير.",
-   "en": "When travelling, two hour hands part, one keeping home time. Above them sit the day and month of an annual calendar that needs attention at the end of February."
+   "en": "When travelling, two hour hands part, one keeping home time. Above them sit the day and month of an annual calendar that needs attention at the end of February.",
+   "view": "dial"
   },
   {
    "n": 32,
@@ -317,7 +330,8 @@
    "ref": "5470P-001",
    "status": "DRAFT",
    "ar": "للعُشر عقربه الخاص. يتقدّم على تدريج محيطي يتيح قراءة ما بين ثانية وأخرى، فيما يجمع ضاغط واحد البدء والإيقاف والإعادة إلى الصفر.",
-   "en": "The tenth of a second has a hand of its own. It reads against a peripheral scale, while one pusher starts, stops and resets the chronograph."
+   "en": "The tenth of a second has a hand of its own. It reads against a peripheral scale, while one pusher starts, stops and resets the chronograph.",
+   "view": "dial"
   },
   {
    "n": 34,
@@ -364,7 +378,8 @@
    "ref": "FB",
    "status": "DRAFT",
    "ar": "في الكرونوغراف الارتدادي تكفي ضغطة أثناء القياس لينطلق توقيت جديد من الصفر. تختصر «إف بي» الفاصل بين مدّتين متتاليتين في حركة إصبع.",
-   "en": "Press during a running interval and the flyback begins another from zero. The FB reduces the gap between successive timings to a single gesture."
+   "en": "Press during a running interval and the flyback begins another from zero. The FB reduces the gap between successive timings to a single gesture.",
+   "view": "dial"
   },
   {
    "n": 39,

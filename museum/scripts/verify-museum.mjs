@@ -1,3 +1,4 @@
+import {verify as verifyEyePolicy} from './eye-policy.mjs';
 import { existsSync, readFileSync, statSync, readdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
@@ -89,6 +90,9 @@ const lum = hex => {
   return .2126 * c[0] + .7152 * c[1] + .0722 * c[2];
 };
 const ratio = (a, b) => { const [x, y] = [lum(token(a)), lum(token(b))].sort((m, n) => n - m); return (x + .05) / (y + .05); };
+// The centre label appears only after choosing a Majlis tour on a wide screen.
+const ringText = css.match(/\.mj-centre\s*\{[^}]*\bcolor:\s*var\(--([\w-]+)\)/)?.[1];
+if (!ringText || ratio(ringText, 'paper') < 7) fail('styles.css: Majlis centre label needs 7:1 contrast on paper');
 for (const [fg, bg] of [['ink', 'paper'], ['ink-2', 'paper'], ['bronze', 'paper'], ['ink', 'white'], ['ink-2', 'white'], ['bronze', 'white'], ['ink-2', 'stone'], ['bronze', 'stone'], ['moon', 'night'], ['moon-2', 'night'], ['gold', 'night'], ['moon-2', 'night-2']]) {
   const r = ratio(fg, bg);
   if (r < 7) fail(`styles.css: --${fg} on --${bg} is ${r.toFixed(2)}:1, below WCAG AAA 7:1`);
@@ -185,6 +189,7 @@ if ((hour.match(/[^.\w]ring\(/g) || []).length !== 2 || !/function strike\(\) \{
   const hexLum = c => lumRGB([1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16) / 255)), mix = (a, b, f) => '#' + [1, 3, 5].map(i => Math.round(parseInt(a.slice(i, i + 2), 16) * f + parseInt(b.slice(i, i + 2), 16) * (1 - f)).toString(16).padStart(2, '0')).join('');
   const [, wall] = css.match(/\.today\{[^}]*background:(#[0-9a-f]{6});/) || [], [, dusk, share] = css.match(/color-mix\(in srgb,(#[0-9a-f]{6}) calc\(var\(--warm,0\)\*(\d+)%\)/) || [];
   const [, nightWall] = css.match(/data-light=night\] \.today\{background:(#[0-9a-f]{6})/) || [], [, moonlight, alpha] = css.match(/data-light=night\] \.window\{color:(#[0-9a-f]{6});opacity:([.\d]+)\}/) || [];
+  if (/\.today\s*\{[^}]*transition:\s*background-color/.test(css)) fail('styles.css: the day and night text and wall must change together');
   if (!wall || !dusk || !nightWall || !moonlight) fail('styles.css: the wall of the day has lost one of its colours');
   const holds = (fg, bg, where) => { const [x, y] = [hexLum(fg), hexLum(bg)].sort((m, n) => n - m), r = (x + .05) / (y + .05); if (r < 7) fail(`styles.css: ${fg} on the wall ${where} is ${r.toFixed(2)}:1, below WCAG AAA 7:1`); };
   holds(token('ink'), wall, 'at noon'); holds(token('ink'), mix(dusk, wall, share / 100), 'at sunset');
@@ -230,7 +235,13 @@ for (const [, part] of watchmaking.matchAll(/class="anatomy-card" data-part="(\w
   // every script a page loads from the root must be one the GitHub Pages snapshot knows how to re-root, or it 404s on the live site
   { const snap = read('scripts/pages-snapshot.py'), names = (snap.match(/names = r"\(([^)]*)\)"/) || [])[1] || '';
     for (const [route, doc] of Object.entries(html)) for (const [, src] of doc.matchAll(/<script[^>]*src="\/([^"]+)"/g)) if (!names.split('|').some(n => new RegExp(`^${n}$`).test(src))) fail(`${route}: /${src} is not re-rooted by scripts/pages-snapshot.py; it would 404 on the live site`); }
-  if ((plus.match(/\.speak\(/g) || []).length !== 1 || !/function utter\(text\) \{\n\s+const synth = window\.speechSynthesis; if \(!G\.on/.test(plus)) fail('museum-plus.js: the audio guide speaks from one place, utter(), and only once a guest has turned it on');
+  if (gz('dist/majlis.js') > 5120) fail(`majlis.js: ${(gz('dist/majlis.js') / 1024).toFixed(1)} KB gzip, over its 5 KB budget`);
+  for (const [route, doc] of Object.entries(html)) if (doc.includes('src="/majlis.js"') !== (route === 'dist/collection/index.html')) fail(`${route}: majlis.js belongs to the collection only`);
+  if (!/state\.list = list\.slice\(\); openDetail/.test(read('dist/majlis.js')) || /for=|guestName/.test(read('dist/majlis.js'))) fail('majlis.js: the tour walks the folio in order, and a Story picture never carries a guest name');
+  const guide = read('dist/guide.js');
+  if (gz('dist/guide.js') > 2048) fail(`guide.js: ${(gz('dist/guide.js') / 1024).toFixed(1)} KB gzip, over its 2 KB budget`);
+  for (const [route, doc] of Object.entries(html)) if (doc.includes('src="/guide.js"') !== (route === 'dist/exhibition/index.html')) fail(`${route}: guide.js belongs to the exhibition only`);
+  if ((guide.match(/\.speak\(/g) || []).length !== 1 || !/function utter\(text\) \{\n\s+const synth = window\.speechSynthesis; if \(!G\.on/.test(guide)) fail('guide.js: the audio guide speaks from one place, utter(), and only once a guest has turned it on');
 }
 const board = read('dist/admin/index.html'), boardJs = read('dist/admin/admin.js');
 if (!/name="robots" content="noindex/.test(board)) fail('admin: must stay out of search engines');
@@ -399,7 +410,7 @@ if (!/id="sheet3dWrap"[^>]*data-lenis-prevent/.test(app)) fail('app.js: #sheet3d
 // lower SPEC_GAPS as records are completed against a maker's own documentation. It rose once,
 // from 10 to 17, on 22 Dec 2026 when fifteen pieces joined: seven have no maker's figure we could read;
 // and to 18 on 26 Dec 2026, when the Centregraph of 1937 joined without one.
-const SPEC_GAPS = 18;
+const SPEC_GAPS = 15;
 const specGaps = data.watches.filter(w => !w.powerReserveEn || !w.complicationsEn);
 if (specGaps.length > SPEC_GAPS)
   fail(`technical record: ${specGaps.length} folios lack a power reserve or complications (was ${SPEC_GAPS}) — ${specGaps.slice(0, 3).map(w => w.slug).join(', ')}…`);
@@ -407,6 +418,7 @@ if (specGaps.length < SPEC_GAPS)
   fail(`technical record: ${specGaps.length} folios now complete — lower SPEC_GAPS in verify-museum.mjs to ${specGaps.length}`);
 // «عين المقتني» (owner's Majlis-59 copy, 29 Dec 2026): only DRAFT lines are published; HOLD means no public use
 { const m = JSON.parse(read('source-media/majlis-59.json')), by = new Map(data.watches.map(w => [w.id, w]));
+  verifyEyePolicy(m,data);
   for (const x of m.pieces) { const w = by.get(x.id);
     if (!w || (w.referenceNumber || '') !== x.ref) fail(`majlis-59: line ${x.n} names ${x.id} ${x.ref}, which the ledger does not hold`);
     if (x.status === 'HOLD' && (w.eyeAr || w.eyeEn || x.ar || x.en)) fail(`majlis-59: ${w.slug} is HOLD: its line is not public, here or on the folio`);
