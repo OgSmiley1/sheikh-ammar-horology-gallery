@@ -50,9 +50,10 @@ const farewellParts = page => {
 <a class="way-on" href="${href}">${b('span', 'الطريق التالي', 'The way on', 'class="way-label"')}${b('span', ar, en, 'class="way-name"')}${b('span', wAr, wEn, 'class="way-words"')}${arrow}</a>
 <form class="gift" id="gift" autocomplete="off">
 ${b('p', 'أهدوا هذه الزيارة', 'Give this visit', 'class="gift-title"')}
-${b('p', 'اكتبوا اسم من تدعونه، فيُفتح له المتحف باسمه، بدعوةٍ خاصة منكم. يبقى الاسم في الرابط وحده.', 'Write the name of the one you invite; the museum will open for them by name, as your private invitation. The name lives in the link alone.', 'class="gift-note"')}
+${b('p', 'اكتبوا اسم من تدعونه، فيُفتح له المتحف باسمه. يظهر الاسم في الرابط لكلّ من يفتحه: إنّها دعوةٌ شخصية منكم، لا دخولٌ خاصّ ولا حمايةٌ لشيء.', 'Write the name of the one you invite, and the museum will open for them by name. The name shows in the link to anyone who opens it: a personal invitation from you, not private or protected access.', 'class="gift-note"')}
 <div class="gift-row"><label class="sr-only" for="giftName" data-ar="اسم الضيف" data-en="Your guest’s name">اسم الضيف</label><input id="giftName" name="giftName" maxlength="60" required placeholder="اسم الضيف" data-placeholder-ar="اسم الضيف" data-placeholder-en="Your guest’s name"><button type="submit" class="button">${b('span', 'أعدّوا الدعوة', 'Prepare the invitation')}</button></div>
 <p class="gift-out" id="giftOut" role="status" aria-live="polite"></p>
+<p class="gift-guest" id="giftGuest" hidden></p>
 </form>`;
 };
 const farewell = page => `<aside class="rest farewell on-night" id="farewell" aria-labelledby="farewellTitle">
@@ -125,7 +126,7 @@ function shell({ page, route, titleAr, titleEn, descAr, main, sheet = true }) {
 <link rel="stylesheet" href="/fonts/fonts.css">
 <link rel="stylesheet" href="/styles.css">
 <script defer src="/app.js"></script>
-<script defer src="/royal.js"></script>\n<script defer src="/gongs.js"></script>\n<script defer src="/museum-plus.js"></script>${page === 'collection' ? '\n<script defer src="/hour.js"></script>\n<script defer src="/living.js"></script>' : page === 'exhibition' ? '\n<script type="module" src="/hall.js"></script>' : ''}
+<script defer src="/royal.js"></script>\n<script defer src="/gongs.js"></script>\n<script defer src="/museum-plus.js"></script>${page === 'collection' ? '\n<script defer src="/archive.js"></script>\n<script defer src="/hour.js"></script>\n<script defer src="/living.js"></script>' : page === 'exhibition' ? '\n<script type="module" src="/hall.js"></script>' : ''}
 </head>
 <body data-page="${page}">
 ${b('a', 'انتقل إلى المحتوى', 'Skip to content', 'class="skip" href="#main"')}
@@ -162,6 +163,48 @@ ${sheet ? `<dialog class="sheet" id="detail" aria-labelledby="detailTitle">
 `;
 }
 
+// ————— The illustrated tour (28 Dec 2026): the whole exhibition as pictures, for any device —————
+// Static markup from the ledger, so it needs no 3D and no script to be seen; the folio opens from app.js as everywhere.
+// Maison names come from app.js's own table, so there is one source for them. Pieces added later by the owner's board
+// appear in the hall and the collection at once, and here at the next build.
+const LEDGER = JSON.parse(readFileSync(new URL('../dist/watches.json', import.meta.url), 'utf8')).watches;
+const MAISON_AR = Object.fromEntries([...readFileSync(new URL('../dist/app.js', import.meta.url), 'utf8').split('const maisonAr = {')[1].split('};')[0].matchAll(/'([^']+)':\s*'([^']+)'/g)].map(m => [m[1], m[2]]));
+const slugOf = brand => 'ill-' + brand.toLowerCase().normalize('NFD').replace(/[^a-z]+/g, '-').replace(/^-|-$/g, '');
+const illustrated = (() => {
+  const houses = [...new Set(LEDGER.map(w => w.brand))].map(brand => [brand, LEDGER.filter(w => w.brand === brand)]).sort((a, b) => b[1].length - a[1].length);
+  const pic = w => { const set = w.royalSrcset, src = esc(w.royalImage || w.displayImage), alt = `alt="${esc(w.nameAr)}" data-alt-ar="${esc(w.nameAr)}" data-alt-en="${esc(w.nameEn)}" width="400" height="400" loading="lazy" decoding="async"`, sizes = '(max-width: 640px) 44vw, 220px';
+    return set ? `<picture>${set.avif ? `<source type="image/avif" srcset="${esc(set.avif)}" sizes="${sizes}">` : ''}<img src="${src}" srcset="${esc(set.webp)}" sizes="${sizes}" ${alt}></picture>` : `<img src="${src}" ${alt}>`; };
+  const year = w => w.yearReleased ? b('span', arabicDigits(w.yearReleased), String(w.yearReleased), 'class="ill-year"') : '';
+  return `<section class="section illustrated" id="illustrated" aria-labelledby="illustratedTitle">
+<div class="inner">
+${b('p', 'الجولة المصوّرة', 'The illustrated tour', 'class="label"')}
+${b('h2', 'المعرض كلّه، صورةً صورة.', 'The whole exhibition, picture by picture.', 'class="title" id="illustratedTitle"')}
+${b('p', `لمن يؤثر التأمّل الهادئ، أو لا يعرض جهازه القاعة ثلاثية الأبعاد: ساعات سموّه كلّها، ${arabicDigits(LEDGER.length)} قطعة، كلٌّ منها في صورةٍ له وهو يرتديها، مرتّبةً بحسب الدار. المسوها لتقرؤوا قصّتها.`, `For a quieter visit, or a device that cannot draw the hall in 3D: all ${LEDGER.length} of his timepieces, each in a photograph of him wearing it, arranged by maison. Touch any one to read its story.`, 'class="body-2"')}
+<nav class="ill-houses" aria-label="الدور" data-label-ar="الدور" data-label-en="The maisons">${houses.map(([brand, ws]) => `<a href="#${slugOf(brand)}">${b('span', MAISON_AR[brand] || brand, brand)}<span class="n">${b('span', arabicDigits(ws.length), String(ws.length))}</span></a>`).join('')}</nav>
+${houses.map(([brand, ws]) => `<div class="ill-house" id="${slugOf(brand)}">
+${b('h3', MAISON_AR[brand] || brand, brand)}
+<ul class="ill-grid">${ws.map(w => `<li><button type="button" data-watch="${esc(w.slug)}">${pic(w)}${b('span', w.nameAr, w.nameEn, 'class="ill-name"')}<span class="ill-meta"><bdi class="ill-ref" dir="ltr">${esc(w.referenceNumber || '')}</bdi>${year(w)}</span></button></li>`).join('')}</ul>
+</div>`).join('\n')}
+</div>
+</section>`;
+})();
+
+// The seven of In Your Hands, in his photographs (28 Dec 2026): always on the page, and all of it where no 3D can be drawn.
+// The ids come from the model registry itself (PIECES in scripts/vitrine3d.src.js), so the two can never disagree.
+const VITRINE_IDS = [...readFileSync(new URL('./vitrine3d.src.js', import.meta.url), 'utf8').split('export const PIECES')[1].split('];')[0].matchAll(/\{ id: (\d+), key: '([a-z0-9-]+)'/g)].map(m => +m[1]);
+const vitrinePhotos = (() => {
+  const ws = VITRINE_IDS.map(id => LEDGER.find(w => w.id === id));
+  if (ws.length !== 7 || ws.some(w => !w || w.wornClaim !== true || !w.royalImage)) throw new Error('vitrine: each of the seven models needs its ledger record and its photograph of him');
+  return `<section class="section v-photos" id="vPhotos" aria-labelledby="vPhotosTitle">
+<div class="inner">
+${b('p', 'بين يديك، في الصور', 'In your hands, in photographs', 'class="label"')}
+${b('h2', 'السبع، كما ارتداها سموّه.', 'The seven, as His Highness wore them.', 'class="title" id="vPhotosTitle"')}
+${b('p', 'الساعات التي تُدار في الأعلى بأبعادها الثلاثة، في صورها له وهو يرتديها. والنماذج الثلاثية الأبعاد دراسةٌ رسمها المتحف، لا صورٌ من الدور.', 'The watches you can turn above, in his photographs wearing them. The 3D models are studies drawn by the museum, not the maisons’ photographs.', 'class="body-2"')}
+<ul class="ill-grid">${ws.map(w => `<li><button type="button" data-watch="${esc(w.slug)}"><img src="${esc(w.royalImage)}" alt="${esc(w.nameAr)}" data-alt-ar="${esc(w.nameAr)}" data-alt-en="${esc(w.nameEn)}" width="400" height="400" loading="lazy" decoding="async">${b('span', w.nameAr, w.nameEn, 'class="ill-name"')}<span class="ill-meta"><bdi class="ill-ref" dir="ltr">${esc(w.referenceNumber || '')}</bdi></span></button></li>`).join('')}</ul>
+</div>
+</section>`;
+})();
+
 // ————— Home —————
 // His official photographs (build_official_media.py): sizes, never retouched, credited to his own site
 const official = (name, widths, w, h, ar, en, sizes, extra = 'loading="lazy" decoding="async"') => {
@@ -179,7 +222,7 @@ ${b('p', 'عجمان · الإمارات العربية المتحدة', 'Ajman 
 ${b('h1', 'سمو الشيخ عمّار<em>بن حميد النعيمي</em>', 'His Highness Sheikh Ammar<em>bin Humaid Al Nuaimi</em>', 'class="display" id="heroTitle"')}
 ${b('p', 'ولي عهد عجمان · رئيس المجلس التنفيذي', 'Crown Prince of Ajman · Chairman of the Executive Council', 'class="role"')}
 ${b('p', 'الوقتُ يمضي، والأثرُ يبقى.', 'Time passes. What we leave in it remains.', 'class="standfirst"')}
-<p class="hero-ways"><a class="button" href="#life">${b('span', 'سيرة سموّه', 'His life')}</a><a class="link" href="#light">${b('span', 'ساعات سموّه', 'His timepieces')}</a></p>
+<p class="hero-ways"><a class="button" href="/exhibition/">${b('span', 'تفضّلوا إلى المعرض', 'Enter the exhibition')}</a><a class="link" href="/collection/#collection">${b('span', 'استكشفوا المجموعة', 'Explore the collection')}</a></p>
 <p class="welcome-back" id="welcomeBack" hidden></p>
 </div>
 </section>`;
@@ -382,7 +425,7 @@ const collection = shell({
   descAr: 'تسعٌ وخمسون ساعة من اثنتي عشرة داراً، كلٌّ منها على معصم صاحب السمو الشيخ عمّار بن حميد النعيمي.',
   main: `<section class="living on-night" id="living" aria-labelledby="collectionTitle">
 <div class="living-hold">
-<div class="living-stage" aria-hidden="true"><picture><source media="(max-width: 767px)" srcset="/assets/vitrine/living-phone.webp" width="1000" height="2000"><img src="/assets/vitrine/living.webp" alt="" width="2000" height="1000" fetchpriority="high"></picture><div id="livingWatch"></div></div>
+<div class="living-stage" aria-hidden="true"><picture><source media="(max-width: 767px)" type="image/avif" srcset="/assets/vitrine/living-phone.avif" width="1000" height="2000"><source media="(max-width: 767px)" srcset="/assets/vitrine/living-phone.webp" width="1000" height="2000"><source type="image/avif" srcset="/assets/vitrine/living.avif"><img src="/assets/vitrine/living.webp" alt="" width="2000" height="1000" fetchpriority="high"></picture><div id="livingWatch"></div></div>
 <div class="living-words">
 ${b('p', 'المجموعة', 'The Collection', 'class="label"')}
 ${b('h1', 'للنفائس تفاصيلها.', 'Distinction is in the details.', 'class="display" id="collectionTitle"')}
@@ -435,6 +478,11 @@ ${b('h2', 'المجموعة بعدسة الإعلام.', 'The collection, throug
 </section>
 
 <section class="section" id="collection" aria-labelledby="collectionTitle" style="padding-top:0">
+<div class="majlis-invite">
+${b('p', 'مجلس الوقت', 'The Majlis of Time', 'class="label"')}
+${b('h2', 'حيّاكم في مجلس الوقت. اختاروا تفصيلاً نبدأ منه الجولة.', 'Welcome to the Majlis of Time. Choose a detail to begin.', 'class="majlis-title"')}
+${b('p', 'قد يلفتكم لون الميناء أولاً. اقتربوا قليلاً، وتأمّلوا ما يصنعه الضوء بين خطّين من النقش.', 'Colour might catch your eye first. Come closer and watch the light settle between two engraved lines.', 'class="majlis-eye"')}
+</div>
 <div class="tools">
 <div class="filters" id="filters" role="group" aria-label="تصفية حسب الدار" data-label-ar="تصفية حسب الدار" data-label-en="Filter by maison"></div>
 <div class="search">${b('label', 'بحث', 'Search', 'for="search"')}<input id="search" type="search" autocomplete="off" placeholder="اسم القطعة أو مرجعها" data-placeholder-ar="اسم القطعة أو مرجعها" data-placeholder-en="Timepiece or reference"></div>
@@ -444,6 +492,7 @@ ${b('h2', 'المجموعة بعدسة الإعلام.', 'The collection, throug
 <div class="discover-row" role="group" aria-labelledby="compLabel">${b('p', 'التعقيدات', 'Complications', 'class="discover-label" id="compLabel"')}<div class="discover-pills" id="compPills"></div></div>
 <div class="discover-row discover-selects"><label class="discover-label" for="materialFilter" data-ar="مادة العلبة" data-en="Case material">مادة العلبة</label><select id="materialFilter" class="discover-select"></select><label class="discover-label" for="decadeFilter" data-ar="العقد" data-en="Decade">العقد</label><select id="decadeFilter" class="discover-select"></select><button type="button" class="link discover-reset" id="discoverReset" hidden>${b('span', 'إعادة الضبط', 'Reset')}</button></div>
 </div>
+<div class="chips" id="activeChips" role="group" aria-label="الاختيارات الحالية" data-label-ar="الاختيارات الحالية" data-label-en="Current choices" hidden></div>
 <p class="count" id="resultCount" role="status" aria-live="polite"></p>
 <div class="grid" id="grid" aria-busy="true"><p class="status" data-ar="جارٍ فتح المجموعة…" data-en="Opening the collection…">جارٍ فتح المجموعة…</p></div>
 <button class="button retry" id="retry" hidden>${b('span', 'حاول مرة أخرى', 'Try again')}</button>
@@ -465,6 +514,7 @@ ${b('p', 'المعرض', 'The Exhibition', 'class="label"')}
 ${b('h1', 'بابٌ يُفتح لكم.', 'A door opens for you.', 'class="title" id="hallTitle"')}
 ${b('p', 'قبّةٌ تحمل سماء عجمان كما كانت فجرَ يوم مولده، وأربعة أروقة تحتضن ساعات سموّه، لكلٍّ منها قوسُها وضوؤها. تمضي الجولة وحدها، ولكم أن تتوقّفوا أينما شئتم.', 'A dome that carries the sky over Ajman as it stood at dawn on the day he was born, and four galleries of his timepieces, each in its own arch and its own light. The tour leads by itself; stop wherever you wish.', 'class="body-2"')}
 <button type="button" class="button gate-enter" id="hallEnter">${b('span', 'تفضّلوا', 'Welcome, come in')}</button>
+<a class="link gate-alt" id="illustratedTour" href="#illustrated">${b('span', 'تفضّلوا إلى الجولة المصوّرة', 'Enter the illustrated tour')}${arrow}</a>
 </div>
 <div class="hall-room" id="hallRoom" role="dialog" aria-modal="true" aria-labelledby="hallTitle" data-lenis-prevent hidden>
 <div class="hall-stage" id="hallStage" data-lenis-prevent></div>
@@ -522,6 +572,7 @@ ${b('p', 'ثلاث محطات، من شخصية الميناء إلى جرأة �
 <p class="guide-note" id="guideNote" role="status" aria-live="polite"></p>
 <p class="center" style="margin-top:2.5rem"><a class="link" href="/collection/" style="color:var(--moon)">${b('span', 'المجموعة كاملة', 'The full collection')}${arrow}</a></p>
 </section>
+${illustrated}
 <section class="crown-room on-night" id="crown" aria-labelledby="crownTitle">
 <div class="inner center">
 ${b('p', 'قطع التاج', 'The Crown Pieces', 'class="label"')}
@@ -586,10 +637,11 @@ ${b('p', 'وُلد في عجمان في ٣١ مارس ١٩٦٩. تلقّى تع�
 <section class="section stone center" aria-label="الوقت والقيادة" data-label-ar="الوقت والقيادة" data-label-en="Time and leadership">
 <div class="inner center">
 ${b('p', 'الوقت والقيادة', 'Time and leadership', 'class="label"')}
-<blockquote class="epigraph">
+<figure class="epigraph">
 <p class="verse" lang="ar" dir="rtl">الوقتُ انعكاسٌ للقيادة<br>والانضباط والوعي الراقي.</p>
 <p class="verse-rendering" lang="en" dir="ltr">Time is a reflection of leadership,<br>of discipline, and of a refined awareness.</p>
-</blockquote>
+${b('figcaption', 'تأمّلٌ من المتحف، لا قولٌ منسوبٌ إلى سموّه.', 'A reflection by the museum, not a quotation of His Highness.', 'class="epigraph-note"')}
+</figure>
 </div>
 </section>
 ${lifeSection}
@@ -992,6 +1044,7 @@ ${b('h2', 'مواصفات الساعة', 'Watch specifications', 'id="vSpecsTitl
 ${b('p', 'نماذج ثلاثية الأبعاد أعدّها المتحف للدراسة، وليست ملفات الدور الصانعة، ولا تحمل شعاراتها. والحركة الظاهرة في داخلها رسمٌ توضيحي. تعمل الساعات كلها بتوقيت عجمان.', 'Three-dimensional study models prepared by the museum — not the maisons’ own files, and without their marks. The movement shown inside them is illustrative. Every watch keeps Ajman time.', 'class="v-note"')}
 <noscript>${b('p', 'يتطلّب هذا العرض JavaScript وWebGL.', 'This view requires JavaScript and WebGL.', 'class="v-note"')}</noscript>
 </section>
+${vitrinePhotos}
 <script type="module" src="/vitrine.js"></script>`
 });
 

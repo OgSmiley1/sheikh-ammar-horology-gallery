@@ -142,6 +142,11 @@ if (!/if \(reduce\) reduced\(\); else motion\(\);/.test(royal)) fail('royal.js: 
 const gz = file => gzipSync(readFileSync(path.join(root, file)), { level: 9 }).length;
 const scriptKB = ['dist/vendor/gsap.min.js', 'dist/vendor/lenis.min.js', 'dist/royal.js', 'dist/app.js', 'dist/museum-plus.js'].reduce((s, f) => s + gz(f), 0) / 1024;
 if (scriptKB > 84) fail(`scripts weigh ${scriptKB.toFixed(1)} KB gzip, over the 84 KB budget`);
+// the archive's filters run on the collection only (28 Dec 2026), so the other five pages never carry them
+if (gz('dist/archive.js') / 1024 > 4) fail('archive.js is over its 4 KB gzip budget');
+
+for (const f of ['index', 'his-highness/index', 'exhibition/index', 'vitrine/index', 'watchmaking/index']) if (read(`dist/${f}.html`).includes('/archive.js')) fail(`${f}: archive.js belongs to the collection only`);
+if (!read('dist/collection/index.html').includes('<script defer src="/archive.js"></script>')) fail('collection: archive.js is missing; the filters would not work');
 
 // The hour (22 Dec 2026; on the collection page since 24 Dec): there only, small, no sound file, and no sound before a press.
 const hour = read('dist/hour.js'), homeDoc = html['dist/index.html'], roomDoc = html['dist/collection/index.html'];
@@ -400,6 +405,21 @@ if (specGaps.length > SPEC_GAPS)
   fail(`technical record: ${specGaps.length} folios lack a power reserve or complications (was ${SPEC_GAPS}) — ${specGaps.slice(0, 3).map(w => w.slug).join(', ')}…`);
 if (specGaps.length < SPEC_GAPS)
   fail(`technical record: ${specGaps.length} folios now complete — lower SPEC_GAPS in verify-museum.mjs to ${specGaps.length}`);
+// «عين المقتني» (owner's Majlis-59 copy, 29 Dec 2026): only DRAFT lines are published; HOLD means no public use
+{ const m = JSON.parse(read('source-media/majlis-59.json')), by = new Map(data.watches.map(w => [w.id, w]));
+  for (const x of m.pieces) { const w = by.get(x.id);
+    if (!w || (w.referenceNumber || '') !== x.ref) fail(`majlis-59: line ${x.n} names ${x.id} ${x.ref}, which the ledger does not hold`);
+    if (x.status === 'HOLD' && (w.eyeAr || w.eyeEn || x.ar || x.en)) fail(`majlis-59: ${w.slug} is HOLD: its line is not public, here or on the folio`);
+    if (x.status === 'DRAFT' && (w.eyeAr !== x.ar || w.eyeEn !== x.en)) fail(`majlis-59: ${w.slug} must carry its DRAFT line exactly (run scripts/build-eye.mjs)`); }
+  if (!read('dist/app.js').includes("local(w, 'eye')")) fail('folio: «عين المقتني» must be shown on the folio'); }
+// the illustrated tour holds every piece of the ledger, and the vitrine's photographs its seven models (Royal brief, 28 Dec 2026)
+{ const ex = read('dist/exhibition/index.html'), ill = (ex.split('id="illustrated"')[1] || '').split('</section>')[0], slugs = [...ill.matchAll(/data-watch="([^"]+)"/g)].map(m => m[1]);
+  if (!ex.includes('id="illustratedTour"') || slugs.length !== data.watches.length || new Set(slugs).size !== slugs.length || data.watches.some(w => !slugs.includes(w.slug))) fail(`exhibition: the illustrated tour must hold all ${data.watches.length} pieces, once each (found ${slugs.length})`);
+  const ids = [...read('scripts/vitrine3d.src.js').split('export const PIECES')[1].split('];')[0].matchAll(/\{ id: (\d+)/g)].map(m => +m[1]);
+  const vp = [...(read('dist/vitrine/index.html').split('id="vPhotos"')[1] || '').split('</section>')[0].matchAll(/data-watch="([^"]+)"/g)].map(m => m[1]);
+  if (ids.length !== 7 || vp.length !== 7 || ids.some(id => !vp.includes(data.watches.find(w => w.id === id)?.slug))) fail('vitrine: its seven models must each have their photograph of him on the page');
+  const vj = read('dist/vitrine.js'); if (/^import[^\n]*vitrine3d/m.test(vj) || !/await import\('\/vitrine3d\.js'\)/.test(vj)) fail('vitrine.js: the 3D engine must load inside a guard, never as a static import that can blank the page');
+  const hj = read('dist/hall.js'); if (!/const g = \+\+gen/.test(hj) || !/function leave\(\) \{ gen\+\+/.test(hj)) fail('hall.js: a hall left while loading must never be built behind the guest (generation guard)'); }
 // Every English value must carry its Arabic twin; a half-translated row is worse than none.
 for (const w of data.watches)
   for (const k of ['powerReserve', 'complications', 'caseSize', 'material', 'movement'])

@@ -124,3 +124,20 @@ Found in public posts and two articles, each matched on his wrist: Audemars Pigu
 Rolex Day-Date 36 Puzzle 128235, F.P. Journe Centigraphe Souverain in platinum with a pink-gold dial (the post says rose gold; the case
 is white), and the Simon Brette Chronomètre Artisans (post `DXZeCL_k51E`, listed above as a Greubel Forsey: the watch in it is the Brette).
 The F.P. Journe FFC was checked again (post `DE4sM3ztGlt`): the watch on his wrist is about 70 px wide and cannot be read, so it still waits.
+
+## 28 December 2026 — nine photographs sent by the owner
+
+The owner states these photographs are legitimate. Each was read at the wrist (enlarged crops), not by its caption or pasted render.
+None enters the ledger yet: either the piece is already shown with its one photograph, or the exact reference cannot be read.
+
+| # | What the wrist shows | Pasted render / mark | Ledger | Next step |
+|---|---|---|---|---|
+| 17 | Steel Submariner with a skeleton dial (boat, orange cap) | maker render pasted at left | Already in: Artisans de Genève × Pirlo Submariner | None; the piece keeps its one photograph |
+| 18 | Black-ceramic Royal Oak case and bracelet, openworked or dark dial | none | Not in | Reference needed (for example 15416CE, unconfirmed). A larger photograph, or the owner's word |
+| 19 | Rose-gold round case, two white sub-dials, dark strap | none | Not in | Unidentified. A larger photograph |
+| 20 | Yellow-gold round case, white dial, dark-green strap (profile, cup in hand) | none | Not in | Unidentified. A larger photograph |
+| 21 | Yellow-gold Oyster, polychrome cloisonné dial, blue strap | render on black strap; spotter mark | Already in: Rolex 6100 cloisonné | None |
+| 22 | Ten-panel publisher collage | collage | Every panel matches a piece already in | Collages are never published (§8) |
+| 23 | Black square watch on a fabric strap | "Time Keeper KW" mark | Not in | Refused by the gate (the Time Keeper mark); not usable |
+| 24 | Steel round case on a black strap; dial reads grey or dark at the wrist | render reads RÉMY COX tourbillon, salmon dial; spotter mark | Not in; would add a 13th maison | The wrist does not clearly match the salmon render. Needs a larger photograph and the maker's page (remycox.com is outside this environment's network) |
+| 25 | Steel case, olive strap, hammered dial | render reads SIMON BRETTE | Already in: Chronomètre Artisans | None |

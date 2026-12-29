@@ -462,7 +462,8 @@ dialog.sheet::backdrop{background:rgba(15,15,14,.6)}
 /* the epigraph: the Arabic verse never swaps away in English view — a small
    rendering sits beneath it instead, the way a translated line of poetry
    is set under the original in print. */
-blockquote.epigraph{margin:2rem auto 0;padding:0;border:none;max-width:640px}
+blockquote.epigraph,figure.epigraph{margin:2rem auto 0;padding:0;border:none;max-width:640px}
+.epigraph-note{margin:1.4rem 0 0;color:var(--ink-2);font-size:.82rem;line-height:1.6}
 .epigraph .verse{font:400 1.55rem/2 'Amiri','Cormorant Garamond',serif;color:var(--ink);margin:0 0 .4rem}
 .epigraph .verse-rendering{font:italic 300 .95rem/1.6 var(--serif);color:var(--ink-2);margin:0 0 2.1rem}
 .epigraph .verse-rendering:last-child{margin-bottom:0}
@@ -701,7 +702,7 @@ blockquote.epigraph{margin:2rem auto 0;padding:0;border:none;max-width:640px}
 /* ————— signature: the opening veil ————— */
 .veil{position:fixed;inset:0;z-index:90;background:var(--night);color:var(--moon);display:grid;place-items:center;text-align:center;transition:opacity .9s var(--ease),visibility 0s .9s;cursor:pointer}
 .veil[hidden]{display:none}
-.veil.lift{clip-path:inset(0 0 100% 0);visibility:hidden;transition:clip-path 1s var(--ease-entry),visibility 0s 1s}
+.veil.lift{clip-path:inset(0 0 100% 0);visibility:hidden;pointer-events:none;transition:clip-path 1s var(--ease-entry),visibility 0s 1s}
 .veil-mark{display:block;font:400 clamp(4.5rem,14vw,7.5rem)/1 'Amiri',serif;color:var(--gold);animation:engrave 1.6s var(--ease) both}
 .veil-rule{display:block;width:64px;height:1px;background:var(--gold);margin:1.5rem auto;transform-origin:center;animation:draw 1.2s .35s var(--ease) both}
 .veil-line{font:400 .78rem/1 'Jost',sans-serif;letter-spacing:.34em;text-transform:uppercase;color:var(--moon);margin:0;animation:rise 1s .6s var(--ease) both}
@@ -1578,3 +1579,55 @@ body:is([data-page=home],[data-page=collection]) .colophon :is(p,.sub){color:var
 .discover-pills.more{-webkit-mask-image:linear-gradient(to left,transparent 0,#000 2.6rem);mask-image:linear-gradient(to left,transparent 0,#000 2.6rem)}
 :root[dir=rtl] .discover-pills.more{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 2.6rem);mask-image:linear-gradient(to right,transparent 0,#000 2.6rem)}
 .wordmark{padding-block:13px;margin-block:-13px}
+/* the archive's active choices (28 Dec 2026): each one a chip that can be taken away */
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:.9rem 0 .2rem}
+.chip{display:inline-flex;align-items:center;gap:.55em;min-height:44px;padding:0 .95rem;border:1px solid var(--ink-2);border-radius:999px;background:transparent;color:var(--ink);font:400 .9rem/1 var(--sans)}
+.chip span{font-size:1.1rem;color:var(--bronze)}
+.chip:hover,.chip:focus-visible{background:var(--ink);color:var(--paper)}
+.chip:focus-visible{outline:2px solid var(--bronze);outline-offset:3px}
+.empty .empty-all{margin-top:1rem}
+/* the folio's 3D view loads unseen, under the photograph, which stays until the model has drawn (28 Dec 2026) */
+.sheet-visual>div{position:relative}
+.sheet-3d-wrap.pending{position:absolute;inset:0;visibility:hidden;pointer-events:none}
+.sheet-3d-status{margin:.7rem 0 0;max-width:32rem;color:var(--ink-2);font-size:.95rem;line-height:1.7;text-align:center}
+.sheet-3d-status .link{margin-inline-start:.4rem}
+/* the illustrated tour (28 Dec 2026): the whole exhibition as pictures, on any device */
+.gate-alt{display:inline-flex;margin-top:1.2rem;margin-inline-start:1.4rem;color:var(--moon)}
+.hall:not(.can-enter) .gate-alt{margin-inline-start:0;font-size:1.05rem}
+.illustrated .inner{max-width:1240px}
+.ill-houses{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;margin:1.8rem 0 .6rem}
+.ill-houses a{display:inline-flex;align-items:center;gap:.45em;min-height:44px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--hair)}
+.ill-houses a:hover,.ill-houses a:focus-visible{border-color:var(--bronze)}
+.ill-houses .n{color:var(--bronze);font-size:.85em}
+.ill-house{margin-top:2.6rem;scroll-margin-top:calc(var(--header) + 1rem)}
+.ill-house h3{font:400 clamp(1.5rem,3vw,2rem)/1.3 var(--serif);margin:0 0 1rem;padding-bottom:.6rem;border-bottom:1px solid var(--hair)}
+.ill-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(44vw,200px),1fr));gap:1.4rem 1rem}
+.ill-grid button{display:grid;gap:.45rem;width:100%;padding:0;border:0;background:none;color:inherit;text-align:start;cursor:pointer}
+.ill-grid img{display:block;width:100%;aspect-ratio:1;object-fit:cover;background:var(--stone)}
+.ill-grid button:focus-visible{outline:2px solid var(--bronze);outline-offset:4px}
+.ill-name{font:400 1.05rem/1.45 var(--serif);color:var(--ink)}
+.ill-meta{display:flex;flex-wrap:wrap;gap:.2rem .8rem;color:var(--ink-2);font-size:.85rem}
+.v-photos .ill-grid{margin-top:1.6rem}
+.v-flat #vRail,.v-flat .v-tools,.v-flat .v-how{display:none}
+.v-flat .v-stage{min-height:0;aspect-ratio:auto;padding:2.5rem 1rem}
+.v-flat .v-veil{position:static;opacity:1}
+.v-flat .v-veil a{color:var(--bronze)}
+.specs .undoc dd{color:var(--ink-2);font-style:italic}
+.gift-guest{margin:1rem auto 0;color:var(--moon-2);font-size:.95rem}
+/* the farewell shrinks to the narrowest phone (320 px): a grid item would otherwise keep its widest line and push the page sideways */
+.rest{grid-template-columns:minmax(0,1fr)}
+.rest-in{min-width:0;width:100%}
+.rest h2{overflow-wrap:anywhere}
+/* «عين المقتني»: where to look, set apart from the record by a gold hairline */
+.sheet-copy .eye{margin:1.8rem 0 0;padding:1.1rem 0 0 0;border-top:1px solid rgba(216,189,138,.5)}
+.sheet-copy .eye figcaption{margin:0 0 .55rem}
+.sheet-copy .eye p{margin:0;font:italic 300 1.12rem/1.75 var(--serif);color:var(--ink)}
+:root[lang=ar] .sheet-copy .eye p{font:400 1.18rem/2 'Amiri',serif}
+.majlis-invite{max-width:44rem;margin:0 auto clamp(2.2rem,5vw,3.5rem);padding:clamp(2.5rem,6vw,4.5rem) var(--gutter) 0;text-align:center}
+.majlis-title{margin:.9rem 0 0;font:300 clamp(1.7rem,3.6vw,2.6rem)/1.35 var(--serif);color:var(--ink);text-wrap:balance}
+:root[lang=ar] .majlis-title{font:400 clamp(1.7rem,3.6vw,2.5rem)/1.7 'Amiri',serif}
+.majlis-eye{margin:1.1rem auto 0;max-width:36rem;color:var(--ink-2);font-size:1.02rem;line-height:1.85}
+/* the paths and complications: on a wide screen every choice is in sight; on a phone the row scrolls, and its far edge fades to say so */
+@media (min-width:620px){.discover-pills{flex-wrap:wrap;overflow:visible}}
+@media (max-width:619px){.discover-pills{-webkit-mask-image:linear-gradient(to left,transparent 0,#000 2.2rem);mask-image:linear-gradient(to left,transparent 0,#000 2.2rem)}
+:root[dir=ltr] .discover-pills{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 2.2rem);mask-image:linear-gradient(to right,transparent 0,#000 2.2rem)}}

@@ -6,7 +6,7 @@ const num = n => ar() ? String(n).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[
 const room = $('hall'), box = $('hallRoom'), stage = $('hallStage'), enter = $('hallEnter');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const able = () => { try { return !!document.createElement('canvas').getContext('webgl2'); } catch { return false; } };
-let hall = null, now = null, arrived = false, count = 0, framedFor = null;
+let hall = null, now = null, arrived = false, count = 0, framedFor = null, gen = 0;   // gen: each entry's number; leaving advances it, so a late build knows it is stale
 
 function say() {
   if (!hall) return; const s = now, piece = s && s.kind === 'piece'; box.classList.toggle('has-words', !!s && arrived && (!piece || framedFor === s));
@@ -57,18 +57,21 @@ const awake = async () => { try { if (!box.hidden && !lock) { lock = await navig
 const full = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen({ navigationUI: 'hide' });
 
 async function come() {
-  enter.disabled = true; document.documentElement.classList.add('in-hall'); document.body.append(box); aside(true); box.hidden = false; $('hallFull').hidden = !document.fullscreenEnabled; $('hallClose').focus(); awake();
+  const g = ++gen; enter.disabled = true; document.documentElement.classList.add('in-hall'); document.body.append(box); aside(true); box.hidden = false; $('hallFull').hidden = !document.fullscreenEnabled; $('hallClose').focus(); awake();
   try {
     const fonts = ["700 64px Amiri", "400 32px 'Cormorant Garamond'", "400 32px 'IBM Plex Sans Arabic'"].map(f => document.fonts?.load(f, 'باتيك Patek').catch(() => {}));
     const { build } = await import('/hall3d.js'); await Promise.all(fonts);
-    for (let i = 0; i < 60 && !state.all.length; i++) await new Promise(r => setTimeout(r, 100));
+    for (let i = 0; i < 60 && !state.all.length && g === gen; i++) await new Promise(r => setTimeout(r, 100));
+    if (g !== gen) return;
     count = state.all.length;
-    hall = await build(stage, { items: state.all, portrait: innerWidth < 760 ? '/images/sheikh/official/studio-1200.webp' : '/images/sheikh/official/studio-2000.avif', reduced,
-      onLoad: k => box.style.setProperty('--got', k.toFixed(2)), onTap: more, sign, onStop: (s, i, there) => { now = s; arrived = there; say(); } });
+    const h = await build(stage, { items: state.all, portrait: innerWidth < 760 ? '/images/sheikh/official/studio-1200.webp' : '/images/sheikh/official/studio-2000.avif', reduced,
+      onLoad: k => g === gen && box.style.setProperty('--got', k.toFixed(2)), onTap: more, sign, onStop: (s, i, there) => { if (g === gen) { now = s; arrived = there; say(); } } });
+    if (g !== gen) { h.close(); return; }   // the guest left while it was being built: it never becomes the hall
+    hall = h;
     window.__hall = hall; houses(); say(); box.classList.add('is-ready'); hall.play(!reduced); hall.enter(); say();
-  } catch (e) { box.classList.add('is-sorry'); console.warn(e); }
+  } catch (e) { if (g === gen) { box.classList.add('is-sorry'); console.warn(e); } }
 }
-function leave() { lock && lock.release(); aside(false); if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); hall && hall.close(); hall = now = null; window.__hall = null; box.hidden = true; box.classList.remove('is-ready', 'has-words', 'is-sorry'); box.style.removeProperty('--got'); list(false); document.documentElement.classList.remove('in-hall'); room.append(box); enter.disabled = false; enter.focus(); }
+function leave() { gen++; lock && lock.release(); aside(false); if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); hall && hall.close(); hall = now = null; window.__hall = null; box.hidden = true; box.classList.remove('is-ready', 'has-words', 'is-sorry'); box.style.removeProperty('--got'); list(false); document.documentElement.classList.remove('in-hall'); room.append(box); enter.disabled = false; enter.focus(); }
 
 if (room && able()) {
   room.classList.add('can-enter'); enter.onclick = come; $('hallClose').onclick = leave; $('hallMore').onclick = more; $('hallFull').onclick = () => full().catch(() => {}); document.addEventListener('visibilitychange', () => { document.hidden || awake(); });

@@ -1,0 +1,519 @@
+{
+ "source": "Majlis-59.docx (owner's editorial copy, 29 Dec 2026)",
+ "rule": "HOLD means no public use: a HOLD line's text never enters this public repository (it stays in the owner's private copy). Only DRAFT lines are kept here and published, as «عين المقتني» on a folio. IDs are the ledger's.",
+ "invitation": {
+  "ar": "حيّاكم في مجلس الوقت. اختاروا تفصيلاً نبدأ منه الجولة.",
+  "en": "Welcome to the Majlis of Time. Choose a detail to begin."
+ },
+ "eye": {
+  "ar": "قد يلفتكم لون الميناء أولاً. اقتربوا قليلاً، وتأمّلوا ما يصنعه الضوء بين خطّين من النقش.",
+  "en": "Colour might catch your eye first. Come closer and watch the light settle between two engraved lines."
+ },
+ "pieces": [
+  {
+   "n": 1,
+   "id": 60021,
+   "maison": "Patek Philippe",
+   "ref": "5270P-014",
+   "status": "DRAFT",
+   "ar": "عند السادسة، يمرّ القمر داخل حلقة التاريخ. ارفعوا أبصاركم إلى نافذتي اليوم والشهر، ثم اتبعوا عقرب الكرونوغراف الطويل: على هذا الأخضر المتدرّج تُقرأ السنة والثانية معاً.",
+   "en": "At six, the moon sits inside the date ring. Look up to the day and month, then follow the long chronograph hand. A year and a second share this green dial.",
+   "source_ar": "عند السادسة، يمرّ القمر داخل حلقة التاريخ. ارفع بصرك إلى نافذتي اليوم والشهر، ثم اتبع عقرب الكرونوغراف الطويل: على هذا الأخضر المتدرّج تُقرأ السنة والثانية معاً.",
+   "edit": "address set in the plural of respect"
+  },
+  {
+   "n": 2,
+   "id": 60022,
+   "maison": "Patek Philippe",
+   "ref": "5740",
+   "status": "DRAFT",
+   "ar": "تنساب الخطوط الأفقية للميناء الأزرق بين ثلاثة عدّادات. وبقدر ما يبدو شكل نوتيلوس مألوفاً، تستحقّ تلك الدائرة الصغيرة التي تميّز السنة الكبيسة نظرة ثانية.",
+   "en": "Horizontal ribs run between three registers on the blue Nautilus dial. A small leap-year indication rewards a second look at a familiar silhouette."
+  },
+  {
+   "n": 3,
+   "id": 60029,
+   "maison": "Artisans de Genève",
+   "ref": "Custom",
+   "status": "DRAFT",
+   "ar": "تُبقي «لا مونتويا» على دوائر الكرونوغراف وتفتح ما بينها. تتبّعوا حافّة أحد العدّادات، وسترون كيف تصير العجلات خلفه جزءاً من الرسم.",
+   "en": "La Montoya keeps the circles of the chronograph and opens the spaces between them. Trace the rim of a counter and the wheels behind it become part of the drawing.",
+   "source_ar": "تُبقي «لا مونتويا» على دوائر الكرونوغراف وتفتح ما بينها. تتبّع حافة أحد العدّادات، وسترى كيف تصير العجلات خلفه جزءاً من الرسم.",
+   "edit": "address set in the plural of respect"
+  },
+  {
+   "n": 4,
+   "id": 60004,
+   "maison": "Audemars Piguet",
+   "ref": "26317BC",
+   "status": "DRAFT",
+   "ar": "في الأزرق الجليدي مربّعات دقيقة تلتقط الضوء من حافّة وتردّه من أخرى. وتقطع دوائر الكرونوغراف انتظامها، فتبدو كأنها محفورة في سطح ساكن.",
+   "en": "Tiny squares catch light along opposing edges of the ice-blue dial. The chronograph registers interrupt the grid like circles cut into still water."
+  },
+  {
+   "n": 5,
+   "id": 60005,
+   "maison": "Audemars Piguet",
+   "ref": "26530TI",
+   "status": "DRAFT",
+   "ar": "عند السادسة، ينفتح الميناء بلون السلمون على توربيون طائر. لا جسر يعلو القفص، فتبقى دورته مكشوفة تحت صفّ الأرقام العربية المشرقية.",
+   "en": "A flying tourbillon opens at six beneath Eastern Arabic numerals. With no upper bridge across the cage, its rotation is in full view against the salmon dial."
+  },
+  {
+   "n": 6,
+   "id": 60027,
+   "maison": "F.P. Journe",
+   "ref": "Tourbillon Souverain",
+   "status": "DRAFT",
+   "ar": "تستوقف العين حمرة الميناء أولاً، ثم تستقرّ عند حافّة الفتحة الدائرية. هناك، يمكن متابعة القفص وهو يغيّر موضعه فيما يظلّ الإطار ثابتاً.",
+   "en": "Red catches the eye first. At the edge of the aperture, the fixed rim gives a point of reference from which to follow the turning cage."
+  },
+  {
+   "n": 7,
+   "id": 60007,
+   "maison": "Rolex",
+   "ref": "18239",
+   "status": "DRAFT",
+   "ar": "ينحني اسم اليوم مع تقوّس الميناء عند الثانية عشرة، فيما يكبّر زجاج العدسة رقم التاريخ عند الثالثة. لكلٍّ من نافذتي داي ديت طريقة مختلفة في مخاطبة العين.",
+   "en": "The weekday follows the curve at twelve. At three, a lens enlarges the date. Each opening on the Day-Date has its own way of drawing the eye."
+  },
+  {
+   "n": 8,
+   "id": 60008,
+   "maison": "Rolex",
+   "ref": "6263",
+   "status": "DRAFT",
+   "ar": "بين عدّادات دايتونا يظهر الصقر. تأمّلوا المساحة التي يشغلها على ميناء تتنافس على كلّ جزء منه تدريجات الزمن وعلامات الساعات.",
+   "en": "A falcon occupies a small interval between the Daytona registers. Notice how much space the dial finds for it among the scales and hour markers.",
+   "source_ar": "بين عدّادات دايتونا يظهر الصقر. تأمّل المساحة التي يشغلها على ميناء تتنافس على كلّ جزء منه تدريجات الزمن وعلامات الساعات.",
+   "edit": "address set in the plural of respect"
+  },
+  {
+   "n": 9,
+   "id": 60025,
+   "maison": "Richard Mille",
+   "ref": "RM 68-01",
+   "status": "DRAFT",
+   "ar": "يمتدّ لون سيريل كونغو من جسر إلى آخر، ثم يختفي في الفراغ بينهما. وبإدارة المعصم قليلاً، تتغيّر صلة الخطوط المرسومة بعضها ببعض.",
+   "en": "Cyril Kongo’s colour travels across a bridge, breaks over an opening and resumes on another plane. Tilt the watch and the painted lines realign."
+  },
+  {
+   "n": 10,
+   "id": 60024,
+   "maison": "Richard Mille",
+   "ref": "RM 26-02",
+   "status": "DRAFT",
+   "ar": "عين من المينا تحيط بها ألسنة من الذهب الأحمر المنقوش. على مقربة منها يدور قفص التوربيون، فيجاور الحركةَ الفعلية إيحاءُ اللهب بالحركة.",
+   "en": "Engraved red gold curls around an enamel eye. Beside it the tourbillon turns, giving the sculpted flames a moving counterpart."
+  },
+  {
+   "n": 11,
+   "id": 60011,
+   "maison": "Rolex",
+   "ref": "6239",
+   "status": "DRAFT",
+   "ar": "أدقّ ملامح ميناء بول نيومان تكاد تضيع في النظرة الأولى. اقتربوا من طرف كلّ تدريجة داخل العدّاد، حيث يمنحها مربّع صغير إيقاعها المميّز.",
+   "en": "Look to the ends of the marks inside the registers. Tiny square tips give this Paul Newman dial a rhythm easily missed at wrist distance.",
+   "source_ar": "أدقّ ملامح ميناء بول نيومان تكاد تضيع في النظرة الأولى. اقترب من طرف كلّ تدريجة داخل العدّاد، حيث يمنحها مربّع صغير إيقاعها المميّز.",
+   "edit": "address set in the plural of respect"
+  },
+  {
+   "n": 12,
+   "id": 60012,
+   "maison": "Rolex",
+   "ref": "6264",
+   "status": "HOLD"
+  },
+  {
+   "n": 13,
+   "id": 60003,
+   "maison": "Audemars Piguet",
+   "ref": "26579CB",
+   "status": "DRAFT",
+   "ar": "يمنح الخزف الأبيض الميناء الأزرق حدّاً واضحاً. في الداخل تتوزّع بيانات التقويم الدائم، ويأخذ القمر مكانه في أسفل التكوين.",
+   "en": "White ceramic draws a crisp boundary around blue. Inside it the perpetual calendar spreads across the dial, with the moon anchoring the composition."
+  },
+  {
+   "n": 14,
+   "id": 60014,
+   "maison": "Rolex",
+   "ref": "6241",
+   "status": "HOLD"
+  },
+  {
+   "n": 15,
+   "id": 60002,
+   "maison": "Audemars Piguet",
+   "ref": "16204ST",
+   "status": "DRAFT",
+   "ar": "ابحثوا عن المسار بين برميل النابض وعجلة التوازن. تُظهر الفتحات في جسور «جامبو» كيف تنتقل الحركة عبر العجلات، طبقة بعد أخرى.",
+   "en": "Follow the route from the mainspring to the balance. Openings in the Jumbo’s bridges reveal the train of wheels one level at a time.",
+   "source_ar": "ابحث عن المسار بين نابض الطاقة والميزان. تُظهر الفتحات في جسور «جامبو» كيف تنتقل الحركة عبر العجلات، طبقة بعد أخرى.",
+   "edit": "address set in the plural of respect; house words for parts"
+  },
+  {
+   "n": 16,
+   "id": 60016,
+   "maison": "Rolex",
+   "ref": "Custom",
+   "status": "DRAFT",
+   "ar": "في تعديل «أبوظبي» تمتدّ الشفافية إلى جوانب العلبة. من تلك الزاوية يظهر البعد بين الميناء والحركة، وهو ما تخفيه عادةً حافّة المعدن.",
+   "en": "In the Abu Dhabi customisation, transparency extends to the case sides. From there the distance between dial and movement becomes visible."
+  },
+  {
+   "n": 17,
+   "id": 60017,
+   "maison": "Patek Philippe",
+   "ref": "5271/11P-010",
+   "status": "DRAFT",
+   "ar": "تلتقي أطراف الياقوت الأزرق بقطع الباغيت حول الإطار. تعكس كلّ واجهة ومضة منفصلة، فيما يحتفظ الميناء بدرجة أهدأ من اللون نفسه.",
+   "en": "Baguette sapphires meet edge to edge around the bezel. Each facet returns a distinct flash against the quieter blue of the dial."
+  },
+  {
+   "n": 18,
+   "id": 60020,
+   "maison": "Patek Philippe",
+   "ref": "5711/1300A-001",
+   "status": "DRAFT",
+   "ar": "في نوتيلوس هذه يقابل انتظامُ الخطوط الزيتونية على الميناء انتظامَ أحجار الإطار. يمرّ الضوء على الأولى في شريط، ويتجزّأ على الثانية إلى ومضات.",
+   "en": "Olive ridges across the dial answer the row of stones around the bezel. Light crosses one in bands and breaks into points on the other."
+  },
+  {
+   "n": 19,
+   "id": 120001,
+   "maison": "Rolex",
+   "ref": "DIW Motley 3S / bespoke",
+   "status": "DRAFT",
+   "ar": "على خلفية الكربون الداكنة تتوزّع الألوان بحسب مواقع العدّادات. اختارت DiW في تعديل «موتلي» أن تجعل لكلّ دائرة حضوراً يُعرف من بعيد.",
+   "en": "Colour marks out the registers against dark carbon. In DiW’s Motley interpretation, each counter is recognisable even at a glance."
+  },
+  {
+   "n": 20,
+   "id": 60013,
+   "maison": "Rolex",
+   "ref": "6265",
+   "status": "DRAFT",
+   "ar": "ابدؤوا بالميناء الكريمي والعدّادات السوداء، ثم انظروا إلى جانب العلبة. يحيط بكلّ ضاغط طوق لولبي، تفصيل صغير يغيّر الخط الخارجي لدايتونا.",
+   "en": "From the cream dial and black counters, turn to the case flank. A threaded collar around each pusher subtly changes the outline of the Daytona.",
+   "source_ar": "ابدأ بالميناء الكريمي والعدّادات السوداء، ثم انظر إلى جانب العلبة. يحيط بكلّ ضاغط طوق لولبي، تفصيل صغير يغيّر الخط الخارجي لدايتونا.",
+   "edit": "address set in the plural of respect"
+  },
+  {
+   "n": 21,
+   "id": 60019,
+   "maison": "Patek Philippe",
+   "ref": "6007A",
+   "status": "DRAFT",
+   "ar": "دائرة داخل أخرى، وبينهما درجات من الرمادي والأزرق. عند الوسط يتبدّل اتجاه النقش، فينفصل قلب كالاترافا عن مسار الدقائق من دون خطّ ثقيل.",
+   "en": "Circles of blue-grey lead inward. A change of texture separates the centre of this Calatrava from the minute track without a heavy dividing line."
+  },
+  {
+   "n": 22,
+   "id": 60001,
+   "maison": "H. Moser & Cie",
+   "ref": "1804-0212",
+   "status": "DRAFT",
+   "ar": "في سواد فانتا بلاك تكاد المسافة بين العقارب والميناء تختفي. وحده قفص التوربيون يردّ إلى العين إحساسها بالعمق.",
+   "en": "Vantablack all but erases the distance between hands and dial. The turning tourbillon cage restores a sense of depth."
+  },
+  {
+   "n": 23,
+   "id": 90001,
+   "maison": "Patek Philippe",
+   "ref": "5178G-012",
+   "status": "DRAFT",
+   "ar": "تحت المينا الزرقاء الشفّافة تموّجات محفورة في الذهب. وحين يعمل مكرّر الدقائق، تُسمع الساعات ثم الأرباع ثم ما انقضى بعدها من دقائق.",
+   "en": "Waves engraved in gold lie beneath translucent blue enamel. Activate the repeater and the hours sound first, then the quarters, then the minutes since the last quarter."
+  },
+  {
+   "n": 24,
+   "id": 60010,
+   "maison": "Rolex",
+   "ref": "126719BLRO",
+   "status": "DRAFT",
+   "ar": "على الميناء النيزكي خطوط متقاطعة لا تتبع تدريجاً. وفوقها يشير عقرب التوقيت الثاني إلى حلقة من أربع وعشرين ساعة يتقاسمها الأحمر والأزرق.",
+   "en": "Intersecting lines in the meteorite follow no scale. Above them, a second time-zone hand reads against a red and blue ring of twenty-four hours."
+  },
+  {
+   "n": 25,
+   "id": 60009,
+   "maison": "Rolex",
+   "ref": "126710BLRO",
+   "status": "DRAFT",
+   "ar": "يدور عقرب الساعات المحلي مرتين في اليوم، ويكتفي عقرب التوقيت الثاني بدورة واحدة. وفي لونَي الإطار ما يميّز النهار من الليل بنظرة.",
+   "en": "The local hour hand makes two circuits a day; the GMT hand makes one. Two colours on the bezel separate daylight hours from night."
+  },
+  {
+   "n": 26,
+   "id": 60026,
+   "maison": "Richard Mille",
+   "ref": "RM 67-02",
+   "status": "DRAFT",
+   "ar": "تُرسم هيئة العلبة المنحنية مرةً أخرى داخلها بخطوط الجسور المائلة. وبين هذه الخطوط يمكن رؤية ما تتركه الحركة مكشوفاً من فراغ.",
+   "en": "Angled bridges echo the sweep of the curved case. Open spaces between them make the lightness of the composition visible."
+  },
+  {
+   "n": 27,
+   "id": 60006,
+   "maison": "Audemars Piguet",
+   "ref": "15202",
+   "status": "DRAFT",
+   "ar": "على ميناء بلون السلمون ينساب نقش المربّعات حتى حافّة نافذة التاريخ. ومن الجانب يتّضح سرّ التناسب بين رهافة العلبة وعرض الإطار المثمّن.",
+   "en": "A fine grid runs up to the date aperture on the salmon dial. Seen in profile, the broad octagonal bezel sits remarkably close to the wrist."
+  },
+  {
+   "n": 28,
+   "id": 60015,
+   "maison": "Rolex",
+   "ref": "116509",
+   "status": "DRAFT",
+   "ar": "يتبدّل الأزرق حول العدّادات مع ميل المعصم. ويبقى تدريج السرعة محفوراً على الإطار المصنوع من الذهب الأبيض، خارج مسار العقارب.",
+   "en": "Blue shifts around the counters as the wrist turns. The engraved speed scale stays on the white-gold bezel, beyond the sweep of the hands."
+  },
+  {
+   "n": 29,
+   "id": 60028,
+   "maison": "F.P. Journe",
+   "ref": "Résonance",
+   "status": "DRAFT",
+   "ar": "لكلٍّ من الميناءين عجلة توازنه. وفي ظاهرة الرنين تميل عجلتا التوازن إلى التوافق في الإيقاع، ولو اختار المقتني أن يقرأ على كلّ ميناء توقيتاً مختلفاً.",
+   "en": "Each display has its own balance. Through resonance the balances tend towards a shared rhythm, even when the two dials show different hours.",
+   "source_ar": "لكلٍّ من الميناءين ميزانه. وفي ظاهرة الرنين يميل الميزانان إلى التوافق في الإيقاع، ولو اختار المقتني أن يقرأ على كلّ ميناء توقيتاً مختلفاً.",
+   "edit": "address set in the plural of respect; house words for parts"
+  },
+  {
+   "n": 30,
+   "id": 60023,
+   "maison": "Patek Philippe",
+   "ref": "5230G-013",
+   "status": "DRAFT",
+   "ar": "على حلقة المدن اسمٌ قريب من الخليج: المنامة. حاذوه مع قرص الساعات الأربع والعشرين، ثم تتبّعوا كيف يختلف الوقت من مدينة إلى أخرى.",
+   "en": "Find Manama on the city ring. Read its hour against the twenty-four-hour disc, then trace the changes from city to city.",
+   "source_ar": "على حلقة المدن اسمٌ قريب من الخليج: المنامة. حاذِه مع قرص الساعات الأربع والعشرين، ثم تتبّع كيف يختلف الوقت من مدينة إلى أخرى.",
+   "edit": "address set in the plural of respect"
+  },
+  {
+   "n": 31,
+   "id": 60018,
+   "maison": "Patek Philippe",
+   "ref": "5326G-001",
+   "status": "DRAFT",
+   "ar": "عند السفر يفترق عقربا الساعات، فيبقى أحدهما على توقيت الديار. وفوقهما نافذتان لليوم والشهر، من تقويم سنوي يحتاج إلى التصحيح عند انقضاء فبراير.",
+   "en": "When travelling, two hour hands part, one keeping home time. Above them sit the day and month of an annual calendar that needs attention at the end of February."
+  },
+  {
+   "n": 32,
+   "id": 90002,
+   "maison": "F.P. Journe",
+   "ref": "Jade Dial",
+   "status": "DRAFT",
+   "ar": "في اليشم الأخضر تفاوت لطيف في اللون. وبمحاذاة الحجر يظهر انتظام دوران القفص، فيتجاور على الميناء أثر الطبيعة ودقّة الضبط.",
+   "en": "Subtle changes of green run through the jade. Beside the stone, the cage turns at a regular pace, setting natural variation against mechanical order."
+  },
+  {
+   "n": 33,
+   "id": 90004,
+   "maison": "Patek Philippe",
+   "ref": "5470P-001",
+   "status": "DRAFT",
+   "ar": "للعُشر عقربه الخاص. يتقدّم على تدريج محيطي يتيح قراءة ما بين ثانية وأخرى، فيما يجمع ضاغط واحد البدء والإيقاف والإعادة إلى الصفر.",
+   "en": "The tenth of a second has a hand of its own. It reads against a peripheral scale, while one pusher starts, stops and resets the chronograph."
+  },
+  {
+   "n": 34,
+   "id": 90008,
+   "maison": "Patek Philippe",
+   "ref": "5278/500G-001",
+   "status": "DRAFT",
+   "ar": "تظهر الخيل على وجه الساعة، ويختبئ خلفها مكرّر الدقائق. وحين يخفت الضوء تبقى للساعة وسيلة أخرى للإفصاح عن الوقت.",
+   "en": "An equestrian scene occupies the dial. Behind it a minute repeater offers another way to tell the time when the light fades."
+  },
+  {
+   "n": 35,
+   "id": 180001,
+   "maison": "Artisans de Genève",
+   "ref": "Artisans de Genève x Andrea Pirlo Project / Calibre 3130",
+   "status": "DRAFT",
+   "ar": "في مشروع أندريا بيرلو، يحدّد إطار الغوص دائرة واضحة حول حركة مفرّغة. وداخل الدائرة تكشف الحواف المشطوفة عن مقدار ما أُزيل من المعدن.",
+   "en": "In the Andrea Pirlo project, the diving bezel draws a firm circle around an openworked movement. Bevelled edges trace the metal left behind."
+  },
+  {
+   "n": 36,
+   "id": 60043,
+   "maison": "Lederer",
+   "ref": "CIC 39 InVerto",
+   "status": "DRAFT",
+   "ar": "تنقل «إنفرتو» جانباً من الحركة إلى الواجهة. انظروا إلى مواضع تثبيت الجسور، ثم اتبعوا الخطّ الذي ترسمه من محور إلى آخر.",
+   "en": "InVerto brings the movement to the front. Start at the bridge fixings and follow the line each bridge draws from one pivot to the next.",
+   "source_ar": "تنقل «إنفرتو» جانباً من الحركة إلى الواجهة. انظر إلى مواضع تثبيت الجسور، ثم اتبع الخطّ الذي ترسمه من محور إلى آخر.",
+   "edit": "address set in the plural of respect"
+  },
+  {
+   "n": 37,
+   "id": 190002,
+   "maison": "Rolex",
+   "ref": "6100",
+   "status": "DRAFT",
+   "ar": "قبل أن يأخذ التنّين ألوانه، ترسم أسلاك الذهب حدوده. تبقى تلك الخطوط الرفيعة ظاهرة بين مساحات المينا، فتفصل لوناً عن آخر.",
+   "en": "Fine gold wires draw the dragon before the enamel gives it colour. The lines remain visible between the cells, separating one shade from the next."
+  },
+  {
+   "n": 38,
+   "id": 60045,
+   "maison": "F.P. Journe",
+   "ref": "FB",
+   "status": "DRAFT",
+   "ar": "في الكرونوغراف الارتدادي تكفي ضغطة أثناء القياس لينطلق توقيت جديد من الصفر. تختصر «إف بي» الفاصل بين مدّتين متتاليتين في حركة إصبع.",
+   "en": "Press during a running interval and the flyback begins another from zero. The FB reduces the gap between successive timings to a single gesture."
+  },
+  {
+   "n": 39,
+   "id": 190003,
+   "maison": "Xhevdet Rexhepi",
+   "ref": "Minute Inerte",
+   "status": "DRAFT",
+   "ar": "يبلغ عقرب الثواني أعلى الميناء قبل نهاية الدقيقة بثانيتين. ينتظر هناك، ثم ينطلق من جديد مع انتقال عقرب الدقائق، على إيقاع ساعات المحطّات السويسرية.",
+   "en": "The seconds hand reaches twelve two seconds early. It waits there until the minute hand advances, then sets off in the rhythm of a Swiss station clock."
+  },
+  {
+   "n": 40,
+   "id": 200001,
+   "maison": "Patek Philippe",
+   "ref": "5531G-001",
+   "status": "HOLD"
+  },
+  {
+   "n": 41,
+   "id": 200002,
+   "maison": "Patek Philippe",
+   "ref": "5016P",
+   "status": "HOLD"
+  },
+  {
+   "n": 42,
+   "id": 150001,
+   "maison": "Patek Philippe",
+   "ref": "3939HP",
+   "status": "HOLD"
+  },
+  {
+   "n": 43,
+   "id": 200003,
+   "maison": "Patek Philippe",
+   "ref": "2499",
+   "status": "HOLD"
+  },
+  {
+   "n": 44,
+   "id": 200004,
+   "maison": "Patek Philippe",
+   "ref": "5004A",
+   "status": "HOLD"
+  },
+  {
+   "n": 45,
+   "id": 200005,
+   "maison": "Patek Philippe",
+   "ref": "5959P-011",
+   "status": "HOLD"
+  },
+  {
+   "n": 46,
+   "id": 200006,
+   "maison": "Patek Philippe",
+   "ref": "1463",
+   "status": "HOLD"
+  },
+  {
+   "n": 47,
+   "id": 200007,
+   "maison": "Patek Philippe",
+   "ref": "5650G-001",
+   "status": "HOLD"
+  },
+  {
+   "n": 48,
+   "id": 200008,
+   "maison": "Patek Philippe",
+   "ref": "5168G-010",
+   "status": "HOLD"
+  },
+  {
+   "n": 49,
+   "id": 200009,
+   "maison": "Patek Philippe",
+   "ref": "5711/1A-014",
+   "status": "HOLD"
+  },
+  {
+   "n": 50,
+   "id": 200010,
+   "maison": "Patek Philippe",
+   "ref": "5610/1P-001",
+   "status": "HOLD"
+  },
+  {
+   "n": 51,
+   "id": 200011,
+   "maison": "F.P. Journe",
+   "ref": "Tourbillon Souverain, ref. T",
+   "status": "HOLD"
+  },
+  {
+   "n": 52,
+   "id": 200012,
+   "maison": "Cartier",
+   "ref": "W7200001",
+   "status": "HOLD"
+  },
+  {
+   "n": 53,
+   "id": 200013,
+   "maison": "Akrivia",
+   "ref": "AK-06",
+   "status": "HOLD"
+  },
+  {
+   "n": 54,
+   "id": 200014,
+   "maison": "Rolex",
+   "ref": "6241",
+   "status": "HOLD"
+  },
+  {
+   "n": 55,
+   "id": 60047,
+   "maison": "Audemars Piguet",
+   "ref": "26579CS",
+   "status": "HOLD"
+  },
+  {
+   "n": 56,
+   "id": 200016,
+   "maison": "Rolex",
+   "ref": "3346",
+   "status": "HOLD"
+  },
+  {
+   "n": 57,
+   "id": 200017,
+   "maison": "Rolex",
+   "ref": "128235",
+   "status": "HOLD"
+  },
+  {
+   "n": 58,
+   "id": 200018,
+   "maison": "F.P. Journe",
+   "ref": "Centigraphe Souverain, ref. CT",
+   "status": "HOLD"
+  },
+  {
+   "n": 59,
+   "id": 200019,
+   "maison": "Simon Brette",
+   "ref": "Chronomètre Artisans",
+   "status": "HOLD"
+  }
+ ]
+}
