@@ -129,7 +129,7 @@ async function start() {
     $('vRef').textContent = [w.referenceNumber, [size, mat].filter(Boolean).join(' - ')].filter(Boolean).join(' · ');
     const rows = [[['الرقم المرجعي', 'Reference'], w.referenceNumber], [['أبعاد العلبة', 'Case dimensions'], size], [['المادة', 'Material'], mat], [['وصف الميناء', 'Dial'], S.dial?.[L] && digits(S.dial[L])], [['الوظائف', 'Functions'], S.functions?.[L]], [['مادة السوار', 'Bracelet'], S.bracelet?.[L]], [['سنة الإصدار', 'Year'], w.yearReleased && digits(w.yearReleased)]];
     $('vSpecs').innerHTML = rows.filter(r => r[1]).map(([k, v]) => `<div><dt>${k[L]}</dt><dd${k[1] === 'Reference' ? ' dir="ltr"' : ''}>${String(v).replace(/[<&]/g, c => c === '<' ? '&lt;' : '&amp;')}</dd></div>`).join('');
-    const img = $('vWornImg'); img.src = w.royalImage; img.alt = ar() ? `صاحب السمو مرتديًا ساعة ${name}` : `His Highness wearing the ${name}`;
+    const img = $('vWornImg'); img.src = w.royalImage; img.alt = ar() ? `سموّه مرتديًا ساعة ${name}` : `His Highness wearing the ${name}`;
     if (w.royalSrcset?.webp) { img.srcset = w.royalSrcset.webp; img.sizes = '96px'; }
     $('vRecord').dataset.openSlug = w.slug;
     rail.querySelectorAll('button').forEach((b, i) => {
