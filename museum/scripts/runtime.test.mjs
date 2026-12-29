@@ -6,7 +6,7 @@ import { JSDOM } from 'jsdom';
 const data = JSON.parse(readFileSync(new URL('../dist/watches.json', import.meta.url)));
 const code = readFileSync(new URL('../dist/app.js', import.meta.url), 'utf8');
 const hourCode = ['gongs', 'hour'].map(f => readFileSync(new URL(`../dist/${f}.js`, import.meta.url), 'utf8')).join('\n;');
-const plusCode = ['gongs', 'museum-plus', 'archive'].map(f => readFileSync(new URL(`../dist/${f}.js`, import.meta.url), 'utf8')).join('\n;');
+const plusCode = ['gongs', 'museum-plus', 'guide', 'archive'].map(f => readFileSync(new URL(`../dist/${f}.js`, import.meta.url), 'utf8')).join('\n;');
 const files = { home: 'index.html', collection: 'collection/index.html', biography: 'his-highness/index.html', exhibition: 'exhibition/index.html', watchmaking: 'watchmaking/index.html' };
 const paths = { home: '', collection: 'collection/', biography: 'his-highness/', exhibition: 'exhibition/', watchmaking: 'watchmaking/' };
 

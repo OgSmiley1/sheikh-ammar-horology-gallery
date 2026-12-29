@@ -115,7 +115,24 @@ function applyLanguage() {
   });
   syncMenuLabel();
   renderAll();
-  if ($('#detail')?.open) renderDetail();
+  if ($('#detail')?.open) {
+    const w = state.selected, old = $('#zoom');
+    const i = Number($('#views [aria-pressed=true]')?.dataset.view || 0);
+    const view = w && i ? viewsOf(w)[i-1] : null;
+    const scroll = ['#detailBody','.sheet-copy','.sheet-visual'].map(q => [q, $(q)?.scrollTop || 0]);
+    renderDetail();
+    if (w && !state.view3d && state.selected?.id === w.id) {
+      const idx = view ? viewsOf(w).indexOf(view) + 1 : 0;
+      if (idx) showView(w, idx);
+      const z = $('#zoom');
+      if (z && (!i || idx) && old?.getAttribute('aria-pressed') === 'true') {
+        for (const prop of ['--zx','--zy']) z.style.setProperty(prop, old.style.getPropertyValue(prop));
+        z.setAttribute('aria-pressed','true');
+        z.setAttribute('aria-label',t('zoomOut'));
+      }
+      for (const [q,y] of scroll) { const el = $(q); if (el) el.scrollTop = y; }
+    }
+  }
   updateScreenButtons();
   if (page === 'exhibition') showStop(tour.index, false);
   tickClock();

@@ -1,3 +1,4 @@
+import {verify as verifyEyePolicy} from './eye-policy.mjs';
 import { existsSync, readFileSync, statSync, readdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
@@ -230,7 +231,10 @@ for (const [, part] of watchmaking.matchAll(/class="anatomy-card" data-part="(\w
   // every script a page loads from the root must be one the GitHub Pages snapshot knows how to re-root, or it 404s on the live site
   { const snap = read('scripts/pages-snapshot.py'), names = (snap.match(/names = r"\(([^)]*)\)"/) || [])[1] || '';
     for (const [route, doc] of Object.entries(html)) for (const [, src] of doc.matchAll(/<script[^>]*src="\/([^"]+)"/g)) if (!names.split('|').some(n => new RegExp(`^${n}$`).test(src))) fail(`${route}: /${src} is not re-rooted by scripts/pages-snapshot.py; it would 404 on the live site`); }
-  if ((plus.match(/\.speak\(/g) || []).length !== 1 || !/function utter\(text\) \{\n\s+const synth = window\.speechSynthesis; if \(!G\.on/.test(plus)) fail('museum-plus.js: the audio guide speaks from one place, utter(), and only once a guest has turned it on');
+  const guide = read('dist/guide.js');
+  if (gz('dist/guide.js') > 2048) fail(`guide.js: ${(gz('dist/guide.js') / 1024).toFixed(1)} KB gzip, over its 2 KB budget`);
+  for (const [route, doc] of Object.entries(html)) if (doc.includes('src="/guide.js"') !== (route === 'dist/exhibition/index.html')) fail(`${route}: guide.js belongs to the exhibition only`);
+  if ((guide.match(/\.speak\(/g) || []).length !== 1 || !/function utter\(text\) \{\n\s+const synth = window\.speechSynthesis; if \(!G\.on/.test(guide)) fail('guide.js: the audio guide speaks from one place, utter(), and only once a guest has turned it on');
 }
 const board = read('dist/admin/index.html'), boardJs = read('dist/admin/admin.js');
 if (!/name="robots" content="noindex/.test(board)) fail('admin: must stay out of search engines');
@@ -407,6 +411,7 @@ if (specGaps.length < SPEC_GAPS)
   fail(`technical record: ${specGaps.length} folios now complete — lower SPEC_GAPS in verify-museum.mjs to ${specGaps.length}`);
 // «عين المقتني» (owner's Majlis-59 copy, 29 Dec 2026): only DRAFT lines are published; HOLD means no public use
 { const m = JSON.parse(read('source-media/majlis-59.json')), by = new Map(data.watches.map(w => [w.id, w]));
+  verifyEyePolicy(m,data);
   for (const x of m.pieces) { const w = by.get(x.id);
     if (!w || (w.referenceNumber || '') !== x.ref) fail(`majlis-59: line ${x.n} names ${x.id} ${x.ref}, which the ledger does not hold`);
     if (x.status === 'HOLD' && (w.eyeAr || w.eyeEn || x.ar || x.en)) fail(`majlis-59: ${w.slug} is HOLD: its line is not public, here or on the folio`);
