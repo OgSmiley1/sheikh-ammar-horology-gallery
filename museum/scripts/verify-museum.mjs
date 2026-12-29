@@ -90,6 +90,9 @@ const lum = hex => {
   return .2126 * c[0] + .7152 * c[1] + .0722 * c[2];
 };
 const ratio = (a, b) => { const [x, y] = [lum(token(a)), lum(token(b))].sort((m, n) => n - m); return (x + .05) / (y + .05); };
+// The centre label appears only after choosing a Majlis tour on a wide screen.
+const ringText = css.match(/\.mj-centre\s*\{[^}]*\bcolor:\s*var\(--([\w-]+)\)/)?.[1];
+if (!ringText || ratio(ringText, 'paper') < 7) fail('styles.css: Majlis centre label needs 7:1 contrast on paper');
 for (const [fg, bg] of [['ink', 'paper'], ['ink-2', 'paper'], ['bronze', 'paper'], ['ink', 'white'], ['ink-2', 'white'], ['bronze', 'white'], ['ink-2', 'stone'], ['bronze', 'stone'], ['moon', 'night'], ['moon-2', 'night'], ['gold', 'night'], ['moon-2', 'night-2']]) {
   const r = ratio(fg, bg);
   if (r < 7) fail(`styles.css: --${fg} on --${bg} is ${r.toFixed(2)}:1, below WCAG AAA 7:1`);
@@ -186,6 +189,7 @@ if ((hour.match(/[^.\w]ring\(/g) || []).length !== 2 || !/function strike\(\) \{
   const hexLum = c => lumRGB([1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16) / 255)), mix = (a, b, f) => '#' + [1, 3, 5].map(i => Math.round(parseInt(a.slice(i, i + 2), 16) * f + parseInt(b.slice(i, i + 2), 16) * (1 - f)).toString(16).padStart(2, '0')).join('');
   const [, wall] = css.match(/\.today\{[^}]*background:(#[0-9a-f]{6});/) || [], [, dusk, share] = css.match(/color-mix\(in srgb,(#[0-9a-f]{6}) calc\(var\(--warm,0\)\*(\d+)%\)/) || [];
   const [, nightWall] = css.match(/data-light=night\] \.today\{background:(#[0-9a-f]{6})/) || [], [, moonlight, alpha] = css.match(/data-light=night\] \.window\{color:(#[0-9a-f]{6});opacity:([.\d]+)\}/) || [];
+  if (/\.today\s*\{[^}]*transition:\s*background-color/.test(css)) fail('styles.css: the day and night text and wall must change together');
   if (!wall || !dusk || !nightWall || !moonlight) fail('styles.css: the wall of the day has lost one of its colours');
   const holds = (fg, bg, where) => { const [x, y] = [hexLum(fg), hexLum(bg)].sort((m, n) => n - m), r = (x + .05) / (y + .05); if (r < 7) fail(`styles.css: ${fg} on the wall ${where} is ${r.toFixed(2)}:1, below WCAG AAA 7:1`); };
   holds(token('ink'), wall, 'at noon'); holds(token('ink'), mix(dusk, wall, share / 100), 'at sunset');
@@ -406,7 +410,7 @@ if (!/id="sheet3dWrap"[^>]*data-lenis-prevent/.test(app)) fail('app.js: #sheet3d
 // lower SPEC_GAPS as records are completed against a maker's own documentation. It rose once,
 // from 10 to 17, on 22 Dec 2026 when fifteen pieces joined: seven have no maker's figure we could read;
 // and to 18 on 26 Dec 2026, when the Centregraph of 1937 joined without one.
-const SPEC_GAPS = 18;
+const SPEC_GAPS = 15;
 const specGaps = data.watches.filter(w => !w.powerReserveEn || !w.complicationsEn);
 if (specGaps.length > SPEC_GAPS)
   fail(`technical record: ${specGaps.length} folios lack a power reserve or complications (was ${SPEC_GAPS}) — ${specGaps.slice(0, 3).map(w => w.slug).join(', ')}…`);

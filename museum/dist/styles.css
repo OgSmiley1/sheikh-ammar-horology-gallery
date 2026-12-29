@@ -724,7 +724,7 @@ blockquote.epigraph,figure.epigraph{margin:2rem auto 0;padding:0;border:none;max
 /* ————— signature: the piece of the day —————
    A wall in Ajman: the sun comes through an eight-pointed lattice and falls beside the
    photograph. The light only ever brightens the wall, and stands behind the frame. */
-.today{position:relative;isolation:isolate;overflow:hidden;background:#e2dacd;background:color-mix(in srgb,#edc296 calc(var(--warm,0)*55%),#e2dacd);color:var(--ink);transition:background-color 1.6s var(--ease-ambient)}
+.today{position:relative;isolation:isolate;overflow:hidden;background:#e2dacd;background:color-mix(in srgb,#edc296 calc(var(--warm,0)*55%),#e2dacd);color:var(--ink)}
 .today .split{max-width:1560px;row-gap:2.5rem}
 @media (min-width:900px){.today .split{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);column-gap:clamp(3rem,6vw,7rem)}}
 .today .royal-frame{margin:0}
@@ -1655,7 +1655,7 @@ body:is([data-page=home],[data-page=collection]) .colophon :is(p,.sub){color:var
   .mj-ring{position:absolute;inset:0;display:block;margin:0}
   .mj-ring li{position:absolute;left:50%;top:50%;width:17cqi;margin:-8.5cqi 0 0 -8.5cqi;transform:rotate(calc(360deg / var(--n) * var(--i))) translateY(-39cqi) rotate(calc(-360deg / var(--n) * var(--i)))}
   .mj-ring .mj-name{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-  .mj-centre{position:absolute;inset:22%;display:grid;place-items:center;margin:0;text-align:center;font:400 clamp(1.3rem,5cqi,2.2rem)/1.45 'Amiri',serif;color:var(--gold);pointer-events:none;text-wrap:balance}
+  .mj-centre{position:absolute;inset:22%;display:grid;place-items:center;margin:0;text-align:center;font:400 clamp(1.3rem,5cqi,2.2rem)/1.45 'Amiri',serif;color:var(--bronze);pointer-events:none;text-wrap:balance}
   .mj-stage.turning .mj-ring{animation:mjTurn 26s var(--ease-ambient) infinite alternate}
   .mj-stage.turning .mj-ring li>button{animation:mjTurn 26s var(--ease-ambient) infinite alternate-reverse}
   .mj-stage.held .mj-ring,.mj-stage.held .mj-ring li>button,.mj-stage:hover .mj-ring,.mj-stage:hover .mj-ring li>button{animation-play-state:paused}
