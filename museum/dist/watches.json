@@ -125,7 +125,8 @@
         ]
       },
       "eyeAr": "عند السادسة، يمرّ القمر داخل حلقة التاريخ. ارفعوا أبصاركم إلى نافذتي اليوم والشهر، ثم اتبعوا عقرب الكرونوغراف الطويل: على هذا الأخضر المتدرّج تُقرأ السنة والثانية معاً.",
-      "eyeEn": "At six, the moon sits inside the date ring. Look up to the day and month, then follow the long chronograph hand. A year and a second share this green dial."
+      "eyeEn": "At six, the moon sits inside the date ring. Look up to the day and month, then follow the long chronograph hand. A year and a second share this green dial.",
+      "eyeView": "moon"
     },
     {
       "id": 60022,
@@ -250,7 +251,8 @@
         ]
       },
       "eyeAr": "تنساب الخطوط الأفقية للميناء الأزرق بين ثلاثة عدّادات. وبقدر ما يبدو شكل نوتيلوس مألوفاً، تستحقّ تلك الدائرة الصغيرة التي تميّز السنة الكبيسة نظرة ثانية.",
-      "eyeEn": "Horizontal ribs run between three registers on the blue Nautilus dial. A small leap-year indication rewards a second look at a familiar silhouette."
+      "eyeEn": "Horizontal ribs run between three registers on the blue Nautilus dial. A small leap-year indication rewards a second look at a familiar silhouette.",
+      "eyeView": "dial"
     },
     {
       "id": 60029,
@@ -837,7 +839,8 @@
         ]
       },
       "eyeAr": "يمتدّ لون سيريل كونغو من جسر إلى آخر، ثم يختفي في الفراغ بينهما. وبإدارة المعصم قليلاً، تتغيّر صلة الخطوط المرسومة بعضها ببعض.",
-      "eyeEn": "Cyril Kongo’s colour travels across a bridge, breaks over an opening and resumes on another plane. Tilt the watch and the painted lines realign."
+      "eyeEn": "Cyril Kongo’s colour travels across a bridge, breaks over an opening and resumes on another plane. Tilt the watch and the painted lines realign.",
+      "eyeView": "front"
     },
     {
       "id": 60024,
@@ -929,7 +932,8 @@
         ]
       },
       "eyeAr": "عين من المينا تحيط بها ألسنة من الذهب الأحمر المنقوش. على مقربة منها يدور قفص التوربيون، فيجاور الحركةَ الفعلية إيحاءُ اللهب بالحركة.",
-      "eyeEn": "Engraved red gold curls around an enamel eye. Beside it the tourbillon turns, giving the sculpted flames a moving counterpart."
+      "eyeEn": "Engraved red gold curls around an enamel eye. Beside it the tourbillon turns, giving the sculpted flames a moving counterpart.",
+      "eyeView": "dial"
     },
     {
       "id": 60011,
@@ -1197,7 +1201,8 @@
         ]
       },
       "eyeAr": "يمنح الخزف الأبيض الميناء الأزرق حدّاً واضحاً. في الداخل تتوزّع بيانات التقويم الدائم، ويأخذ القمر مكانه في أسفل التكوين.",
-      "eyeEn": "White ceramic draws a crisp boundary around blue. Inside it the perpetual calendar spreads across the dial, with the moon anchoring the composition."
+      "eyeEn": "White ceramic draws a crisp boundary around blue. Inside it the perpetual calendar spreads across the dial, with the moon anchoring the composition.",
+      "eyeView": "dial"
     },
     {
       "id": 60014,
@@ -1368,7 +1373,8 @@
         ]
       },
       "eyeAr": "ابحثوا عن المسار بين برميل النابض وعجلة التوازن. تُظهر الفتحات في جسور «جامبو» كيف تنتقل الحركة عبر العجلات، طبقة بعد أخرى.",
-      "eyeEn": "Follow the route from the mainspring to the balance. Openings in the Jumbo’s bridges reveal the train of wheels one level at a time."
+      "eyeEn": "Follow the route from the mainspring to the balance. Openings in the Jumbo’s bridges reveal the train of wheels one level at a time.",
+      "eyeView": "dial"
     },
     {
       "id": 60016,
@@ -1578,7 +1584,8 @@
         ]
       },
       "eyeAr": "تلتقي أطراف الياقوت الأزرق بقطع الباغيت حول الإطار. تعكس كلّ واجهة ومضة منفصلة، فيما يحتفظ الميناء بدرجة أهدأ من اللون نفسه.",
-      "eyeEn": "Baguette sapphires meet edge to edge around the bezel. Each facet returns a distinct flash against the quieter blue of the dial."
+      "eyeEn": "Baguette sapphires meet edge to edge around the bezel. Each facet returns a distinct flash against the quieter blue of the dial.",
+      "eyeView": "front"
     },
     {
       "id": 60020,
@@ -2075,7 +2082,8 @@
         ]
       },
       "eyeAr": "تحت المينا الزرقاء الشفّافة تموّجات محفورة في الذهب. وحين يعمل مكرّر الدقائق، تُسمع الساعات ثم الأرباع ثم ما انقضى بعدها من دقائق.",
-      "eyeEn": "Waves engraved in gold lie beneath translucent blue enamel. Activate the repeater and the hours sound first, then the quarters, then the minutes since the last quarter."
+      "eyeEn": "Waves engraved in gold lie beneath translucent blue enamel. Activate the repeater and the hours sound first, then the quarters, then the minutes since the last quarter.",
+      "eyeView": "dial"
     },
     {
       "id": 60010,
@@ -2172,7 +2180,8 @@
         ]
       },
       "eyeAr": "على الميناء النيزكي خطوط متقاطعة لا تتبع تدريجاً. وفوقها يشير عقرب التوقيت الثاني إلى حلقة من أربع وعشرين ساعة يتقاسمها الأحمر والأزرق.",
-      "eyeEn": "Intersecting lines in the meteorite follow no scale. Above them, a second time-zone hand reads against a red and blue ring of twenty-four hours."
+      "eyeEn": "Intersecting lines in the meteorite follow no scale. Above them, a second time-zone hand reads against a red and blue ring of twenty-four hours.",
+      "eyeView": "dial"
     },
     {
       "id": 60009,
@@ -2269,7 +2278,8 @@
         ]
       },
       "eyeAr": "يدور عقرب الساعات المحلي مرتين في اليوم، ويكتفي عقرب التوقيت الثاني بدورة واحدة. وفي لونَي الإطار ما يميّز النهار من الليل بنظرة.",
-      "eyeEn": "The local hour hand makes two circuits a day; the GMT hand makes one. Two colours on the bezel separate daylight hours from night."
+      "eyeEn": "The local hour hand makes two circuits a day; the GMT hand makes one. Two colours on the bezel separate daylight hours from night.",
+      "eyeView": "front"
     },
     {
       "id": 60026,
@@ -2419,7 +2429,8 @@
         ]
       },
       "eyeAr": "على ميناء بلون السلمون ينساب نقش المربّعات حتى حافّة نافذة التاريخ. ومن الجانب يتّضح سرّ التناسب بين رهافة العلبة وعرض الإطار المثمّن.",
-      "eyeEn": "A fine grid runs up to the date aperture on the salmon dial. Seen in profile, the broad octagonal bezel sits remarkably close to the wrist."
+      "eyeEn": "A fine grid runs up to the date aperture on the salmon dial. Seen in profile, the broad octagonal bezel sits remarkably close to the wrist.",
+      "eyeView": "dial"
     },
     {
       "id": 60015,
@@ -2609,7 +2620,8 @@
         ]
       },
       "eyeAr": "لكلٍّ من الميناءين عجلة توازنه. وفي ظاهرة الرنين تميل عجلتا التوازن إلى التوافق في الإيقاع، ولو اختار المقتني أن يقرأ على كلّ ميناء توقيتاً مختلفاً.",
-      "eyeEn": "Each display has its own balance. Through resonance the balances tend towards a shared rhythm, even when the two dials show different hours."
+      "eyeEn": "Each display has its own balance. Through resonance the balances tend towards a shared rhythm, even when the two dials show different hours.",
+      "eyeView": "dial"
     },
     {
       "id": 60023,
@@ -2826,7 +2838,8 @@
         ]
       },
       "eyeAr": "عند السفر يفترق عقربا الساعات، فيبقى أحدهما على توقيت الديار. وفوقهما نافذتان لليوم والشهر، من تقويم سنوي يحتاج إلى التصحيح عند انقضاء فبراير.",
-      "eyeEn": "When travelling, two hour hands part, one keeping home time. Above them sit the day and month of an annual calendar that needs attention at the end of February."
+      "eyeEn": "When travelling, two hour hands part, one keeping home time. Above them sit the day and month of an annual calendar that needs attention at the end of February.",
+      "eyeView": "dial"
     },
     {
       "id": 90002,
@@ -3047,7 +3060,8 @@
         ]
       },
       "eyeAr": "للعُشر عقربه الخاص. يتقدّم على تدريج محيطي يتيح قراءة ما بين ثانية وأخرى، فيما يجمع ضاغط واحد البدء والإيقاف والإعادة إلى الصفر.",
-      "eyeEn": "The tenth of a second has a hand of its own. It reads against a peripheral scale, while one pusher starts, stops and resets the chronograph."
+      "eyeEn": "The tenth of a second has a hand of its own. It reads against a peripheral scale, while one pusher starts, stops and resets the chronograph.",
+      "eyeView": "dial"
     },
     {
       "id": 90008,
@@ -3450,7 +3464,8 @@
         ]
       },
       "eyeAr": "في الكرونوغراف الارتدادي تكفي ضغطة أثناء القياس لينطلق توقيت جديد من الصفر. تختصر «إف بي» الفاصل بين مدّتين متتاليتين في حركة إصبع.",
-      "eyeEn": "Press during a running interval and the flyback begins another from zero. The FB reduces the gap between successive timings to a single gesture."
+      "eyeEn": "Press during a running interval and the flyback begins another from zero. The FB reduces the gap between successive timings to a single gesture.",
+      "eyeView": "dial"
     },
     {
       "id": 190003,

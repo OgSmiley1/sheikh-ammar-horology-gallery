@@ -15,11 +15,12 @@ export function verify(src, ledger, checkOutput=true) {
     assert.equal(p.status,hold.has(p.id)?'HOLD':'DRAFT','review required '+p.id);
     if(hold.has(p.id)) {
       assert(Object.keys(p).every(k=>['n','id','maison','ref','status'].includes(k)),'private content '+p.id);
-      if(checkOutput) assert(!('eyeAr' in w || 'eyeEn' in w),'held fields '+p.id);
+      if(checkOutput) assert(!('eyeAr' in w || 'eyeEn' in w || 'eyeView' in w),'held fields '+p.id);
     } else {
       assert(w.provenance.some(x=>x.subject==='photograph' && x.status==='owner-confirmed'),'unconfirmed photo '+p.id);
       assert(typeof p.ar==='string' && /[ء-ي]/.test(p.ar) && typeof p.en==='string' && /[a-z]/i.test(p.en),'missing language '+p.id);
-      if(checkOutput)assert(w.eyeAr===p.ar&&w.eyeEn===p.en,'stale copy '+p.id);
+      if(checkOutput)assert(w.eyeAr===p.ar&&w.eyeEn===p.en&&(w.eyeView||null)===(p.view||null),'stale copy '+p.id);
+      if(p.view)assert((w.studio?.views||[]).some(v=>v.key===p.view),'no such view '+p.id);
     }
   }
 }

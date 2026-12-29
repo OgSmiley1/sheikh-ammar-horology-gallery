@@ -18,7 +18,7 @@ const words = {
     count: (n, total) => `${n} من ${total} قطعة`,
     zoom: 'تكبير الصورة', zoomOut: 'تصغير الصورة', zoomHint: 'اضغط على الصورة للتكبير، واسحبها لتحريكها',
     views: 'صور القطعة', withHim: 'مع سموّه', makerPhoto: 'المرجع نفسه، من تصوير',
-    view3d: 'عرض ثلاثي الأبعاد', viewPhoto: 'العودة إلى الصورة', s3wait: 'يُحضَّر النموذج الثلاثي الأبعاد، والصورة باقية حتى يكتمل…', s3none: 'تعذّر عرض النموذج الثلاثي الأبعاد على هذا الجهاز، فبقيت الصورة.', s3retry: 'أعيدوا المحاولة', s3cancel: 'إلغاء', eye: 'عين المقتني', undoc: 'غير موثّق', zoomIn3d: 'تكبير', zoomOut3d: 'تصغير', reset3d: 'إعادة الوضع',
+    view3d: 'عرض ثلاثي الأبعاد', viewPhoto: 'العودة إلى الصورة', s3wait: 'يُحضَّر النموذج الثلاثي الأبعاد، والصورة باقية حتى يكتمل…', s3none: 'تعذّر عرض النموذج الثلاثي الأبعاد على هذا الجهاز، فبقيت الصورة.', s3retry: 'أعيدوا المحاولة', s3cancel: 'إلغاء', eye: 'عين المقتني', eyeLook: 'تأمّلوا ما تصفه', eyeBack: 'العودة إلى الصورة السابقة', undoc: 'غير موثّق', zoomIn3d: 'تكبير', zoomOut3d: 'تصغير', reset3d: 'إعادة الوضع',
     hint3d: 'اسحب لتدوير الساعة، وباعد بين إصبعيك لتكبيرها، وانقر مرتين للعودة.',
     note3d: 'نموذجٌ ثلاثي الأبعاد أعدّه المتحف للدراسة، وليس ملف الدار الصانعة.',
     reference: 'المرجع', material: 'مادة العلبة', movement: 'العيار / الحركة', caseSize: 'أبعاد العلبة',
@@ -45,7 +45,7 @@ const words = {
     count: (n, total) => `${n} of ${total} timepieces`,
     zoom: 'Enlarge image', zoomOut: 'Reduce image', zoomHint: 'Select the image to enlarge it, then drag to move it',
     views: 'Views of the timepiece', withHim: 'With him', makerPhoto: 'The same reference, photographed by',
-    view3d: 'View in 3D', viewPhoto: 'Back to the photograph', s3wait: 'Preparing the 3D model; the photograph stays until it is ready…', s3none: 'The 3D model could not be shown on this device, so the photograph remains.', s3retry: 'Try again', s3cancel: 'Cancel', eye: 'The collector’s eye', undoc: 'Not documented', zoomIn3d: 'Zoom in', zoomOut3d: 'Zoom out', reset3d: 'Reset the view',
+    view3d: 'View in 3D', viewPhoto: 'Back to the photograph', s3wait: 'Preparing the 3D model; the photograph stays until it is ready…', s3none: 'The 3D model could not be shown on this device, so the photograph remains.', s3retry: 'Try again', s3cancel: 'Cancel', eye: 'The collector’s eye', eyeLook: 'See what it describes', eyeBack: 'Back to the previous view', undoc: 'Not documented', zoomIn3d: 'Zoom in', zoomOut3d: 'Zoom out', reset3d: 'Reset the view',
     hint3d: 'Drag to turn the watch, pinch to zoom, double-tap to return.',
     note3d: 'A three-dimensional study prepared by the museum — not the maison’s own file.',
     reference: 'Reference', material: 'Case material', movement: 'Calibre', caseSize: 'Case dimensions',
@@ -360,7 +360,7 @@ function renderDetail() {
 <p class="pairing">${esc(t(w.royalPairing === 'portrait' ? 'pairedPortrait' : 'pairedPhotograph'))}</p>
 <p class="label story-label detail-kicker">${esc(t('editorialRecord'))}</p>
 <p class="story description">${esc(local(w, 'editorial') || local(w, 'description'))}</p>
-${local(w, 'eye') ? `<figure class="eye"><figcaption class="label">${esc(t('eye'))}</figcaption><p>${esc(local(w, 'eye'))}</p></figure>` : ''}
+${local(w, 'eye') ? `<figure class="eye"><figcaption class="label">${esc(t('eye'))}</figcaption><p>${esc(local(w, 'eye'))}</p>${viewsOf(w).some(v => v.key === w.eyeView) ? `<button type="button" class="link eye-look" id="eyeLook" aria-pressed="false" aria-controls="zoom">${esc(t('eyeLook'))}</button>` : ''}</figure>` : ''}
 <h3 class="specs-title detail-tech-title">${esc(t('technicalRecord'))}</h3>
 <dl class="specs">${specs.map(([k, v, gap]) => `<div${gap ? ' class="undoc"' : ''}><dt>${esc(t(k))}</dt><dd${k === 'reference' ? ' dir="ltr"' : ''}>${gap ? esc(t('undoc')) : esc(k === 'reference' || !state.ar ? v : indicText(v))}</dd></div>`).join('')}</dl>
 ${complicationLinks(w)}

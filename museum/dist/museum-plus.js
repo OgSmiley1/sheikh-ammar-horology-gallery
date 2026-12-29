@@ -95,6 +95,12 @@
   // ————— 4. the watchmaker's loupe, and two pieces side by side —————
   const compare = [];
   function sheetTools(w) {
+    // «عين المقتني»: its line opens the very view it describes, and gives back the one the guest was on
+    const look = $('#eyeLook'), at = () => +($('#views [aria-pressed=true]')?.dataset.view || 0), eye = viewsOf(w).findIndex(v => v.key === w.eyeView) + 1;
+    if (look) { const set = on => { look.setAttribute('aria-pressed', on); look.textContent = t(on ? 'eyeBack' : 'eyeLook'); }; requestAnimationFrame(() => set(at() === eye));
+      look.onclick = () => { const on = look.getAttribute('aria-pressed') !== 'true'; if (on) look.dataset.back = at(); showView(w, on ? eye : +look.dataset.back || 0); set(on);
+        if (on) $('#zoom').scrollIntoView({ block: 'nearest', behavior: reduceMotion() ? 'auto' : 'smooth' }); look.focus({ preventScroll: true }); };
+      $('#views')?.addEventListener('click', () => requestAnimationFrame(() => set(at() === eye))); }
     // the pieces either side, fetched ahead for the turn
     const k = state.list.indexOf(w); for (const n of [state.list[k + 1], state.list[k - 1]]) if (n) { const i = new Image(); i.src = royalImage(n); i.decode().catch(() => {}); }
     if (!$('#detail')?.open && !state.selected) return;
