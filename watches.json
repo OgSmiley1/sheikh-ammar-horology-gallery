@@ -38,8 +38,8 @@
       "movementAr": "عيار CH 29-535 PS Q، كرونوغراف بحركة يدوية التعبئة وتقويم دائم",
       "caseSizeEn": "41mm",
       "caseSizeAr": "41 مم",
-      "powerReserveEn": "55–65 hours",
-      "powerReserveAr": "من 55 إلى 65 ساعة",
+      "powerReserveEn": "55–65 hours with the chronograph disengaged",
+      "powerReserveAr": "من ٥٥ إلى ٦٥ ساعة عند إيقاف الكرونوغراف",
       "complicationsEn": "Chronograph; perpetual calendar; moon phase; day/night and leap-year indication",
       "complicationsAr": "كرونوغراف؛ تقويم دائم؛ أطوار القمر؛ مؤشرا الليل والنهار والسنة الكبيسة",
       "detailImage": "/sheikh-ammar-horology-gallery/assets/plates/patek-philippe-perpetual-calendar-5270p-green.webp",
@@ -58,13 +58,23 @@
           "date": null,
           "permission": "gathered by the owner from public social media; owner-confirmed 26 Sep 2026",
           "status": "owner-confirmed"
+        },
+        {
+          "type": "manufacturer",
+          "subject": "specification",
+          "source": "Patek Philippe official model specification, qualified power reserve",
+          "url": "https://www.patek.com/en/collection/grand-complications/5270p-014",
+          "date": "2026-12-30",
+          "permission": "public editorial reference",
+          "status": "url-checked",
+          "checkedDate": "2026-12-30"
         }
       ],
       "complicationEssayAr": [
         {
           "id": "perpetual-calendar",
           "title": "التقويم الدائم",
-          "text": "التقويم الدائم ذاكرةٌ ميكانيكية تعرف أطوال الشهور كلها، وتحسب السنة الكبيسة كل أربع سنوات، فتعرض التاريخ الصحيح دون تصحيحٍ يدوي حتى الأول من مارس عام 2100، حين تُسقط القواعد الغريغورية يوم الكبيسة. وفي قلبه، في بنائه التقليدي، كامةٌ تُتمّ دورتها في أربع سنوات، ينزل ذراعٌ في أثلامها المتفاوتة العمق فيعرف طول كل شهر. لهذا يعدّه الجامعون من التعقيدات الكبرى: آلةٌ تحفظ التقويم قرناً كاملاً."
+          "text": "التقويم الدائم ذاكرةٌ ميكانيكية تعرف أطوال الشهور كلها، وتحسب السنة الكبيسة كل أربع سنوات، وفي بنائه الغريغوري التقليدي، إذا ضُبطت الساعة واستمرّت في العمل، تعرض التاريخ الصحيح دون تصحيحٍ يدوي حتى الأول من مارس عام 2100، حين تُسقط القواعد الغريغورية يوم الكبيسة. وفي قلبه، في بنائه التقليدي، كامةٌ تُتمّ دورتها في أربع سنوات، ينزل ذراعٌ في أثلامها المتفاوتة العمق فيعرف طول كل شهر. لهذا يعدّه الجامعون من التعقيدات الكبرى: آلةٌ تحفظ التقويم قرناً كاملاً."
         },
         {
           "id": "moon-phase",
@@ -74,14 +84,14 @@
         {
           "id": "chronograph",
           "title": "الكرونوغراف",
-          "text": "الكرونوغراف آليةٌ مستقلة لقياس الأزمنة القصيرة، تنطلق وتتوقف وتعود إلى الصفر بأزرارٍ على جانب العلبة، فيما تواصل الساعة عرض الوقت دون انقطاع. تحكم تعشيقَه عجلةٌ عمودية أو كامة، وتسجّل عدّاداته الفرعية الدقائق والساعات المنقضية. ولأنه رفيق السباقات والطيران منذ أوائل القرن العشرين، صار من أحبّ التعقيدات إلى الجامعين وأغناها تاريخاً."
+          "text": "الكرونوغراف آليةٌ مستقلة لقياس الأزمنة القصيرة، تنطلق وتتوقف وتعود إلى الصفر بأزرارٍ على جانب العلبة، فيما تواصل الساعة عرض الوقت دون انقطاع. تحكم تعشيقَه عجلةٌ عمودية أو كامة، وقد تسجّل عدّاداته الفرعية الدقائق المنقضية، والساعات إن وُجد عدّادٌ لها. ولأنه رفيق السباقات والطيران منذ أوائل القرن العشرين، صار من أحبّ التعقيدات إلى الجامعين وأغناها تاريخاً."
         }
       ],
       "complicationEssayEn": [
         {
           "id": "perpetual-calendar",
           "title": "The perpetual calendar",
-          "text": "The perpetual calendar is a mechanical memory: it knows the length of every month and the four-year leap cycle, and shows the correct date without correction until 1 March 2100, when the Gregorian rules skip a leap day. At its heart, in the traditional layout, a cam turns once in four years; a lever drops into its notches and reads from their depth the length of each month. Collectors count it among the grand complications: a machine that keeps the calendar for a century."
+          "text": "The perpetual calendar is a mechanical memory: it knows the length of every month and the four-year leap cycle, and, in a conventional Gregorian design when correctly set and kept running, shows the correct date without correction until 1 March 2100, when the Gregorian rules skip a leap day. At its heart, in the traditional layout, a cam turns once in four years; a lever drops into its notches and reads from their depth the length of each month. Collectors count it among the grand complications: a machine that keeps the calendar for a century."
         },
         {
           "id": "moon-phase",
@@ -91,7 +101,7 @@
         {
           "id": "chronograph",
           "title": "The chronograph",
-          "text": "The chronograph is an independent mechanism for timing short intervals: it starts, stops and returns to zero by pushers on the case-band while the watch keeps the time without pause. A column wheel or cam governs its coupling, and sub-counters record elapsed minutes and hours. Companion of racing and aviation since the early twentieth century, it is among the most beloved — and storied — complications."
+          "text": "The chronograph is an independent mechanism for timing short intervals: it starts, stops and returns to zero by pushers on the case-band while the watch keeps the time without pause. A column wheel or cam governs its coupling, and sub-counters may record elapsed minutes and, where fitted, hours. Companion of racing and aviation since the early twentieth century, it is among the most beloved — and storied — complications."
         }
       ],
       "royalSrcset": {
@@ -193,14 +203,15 @@
           "url": "https://static.patek.com/pdf/pressreleases/ar/2018_PatekPhilippe_Nautilus_Ref_5740_1G_Aquanaut_Ref_5968A.pdf",
           "date": "2018-03",
           "permission": "maker press release; editorial use",
-          "status": "url-cited"
+          "status": "url-checked",
+          "checkedDate": "2026-12-30"
         }
       ],
       "complicationEssayAr": [
         {
           "id": "perpetual-calendar",
           "title": "التقويم الدائم",
-          "text": "التقويم الدائم ذاكرةٌ ميكانيكية تعرف أطوال الشهور كلها، وتحسب السنة الكبيسة كل أربع سنوات، فتعرض التاريخ الصحيح دون تصحيحٍ يدوي حتى الأول من مارس عام 2100، حين تُسقط القواعد الغريغورية يوم الكبيسة. وفي قلبه، في بنائه التقليدي، كامةٌ تُتمّ دورتها في أربع سنوات، ينزل ذراعٌ في أثلامها المتفاوتة العمق فيعرف طول كل شهر. لهذا يعدّه الجامعون من التعقيدات الكبرى: آلةٌ تحفظ التقويم قرناً كاملاً."
+          "text": "التقويم الدائم ذاكرةٌ ميكانيكية تعرف أطوال الشهور كلها، وتحسب السنة الكبيسة كل أربع سنوات، وفي بنائه الغريغوري التقليدي، إذا ضُبطت الساعة واستمرّت في العمل، تعرض التاريخ الصحيح دون تصحيحٍ يدوي حتى الأول من مارس عام 2100، حين تُسقط القواعد الغريغورية يوم الكبيسة. وفي قلبه، في بنائه التقليدي، كامةٌ تُتمّ دورتها في أربع سنوات، ينزل ذراعٌ في أثلامها المتفاوتة العمق فيعرف طول كل شهر. لهذا يعدّه الجامعون من التعقيدات الكبرى: آلةٌ تحفظ التقويم قرناً كاملاً."
         },
         {
           "id": "moon-phase",
@@ -212,7 +223,7 @@
         {
           "id": "perpetual-calendar",
           "title": "The perpetual calendar",
-          "text": "The perpetual calendar is a mechanical memory: it knows the length of every month and the four-year leap cycle, and shows the correct date without correction until 1 March 2100, when the Gregorian rules skip a leap day. At its heart, in the traditional layout, a cam turns once in four years; a lever drops into its notches and reads from their depth the length of each month. Collectors count it among the grand complications: a machine that keeps the calendar for a century."
+          "text": "The perpetual calendar is a mechanical memory: it knows the length of every month and the four-year leap cycle, and, in a conventional Gregorian design when correctly set and kept running, shows the correct date without correction until 1 March 2100, when the Gregorian rules skip a leap day. At its heart, in the traditional layout, a cam turns once in four years; a lever drops into its notches and reads from their depth the length of each month. Collectors count it among the grand complications: a machine that keeps the calendar for a century."
         },
         {
           "id": "moon-phase",
@@ -314,20 +325,40 @@
           "date": null,
           "permission": "gathered by the owner from public social media; owner-confirmed 26 Sep 2026",
           "status": "owner-confirmed"
+        },
+        {
+          "type": "manufacturer",
+          "subject": "specification",
+          "source": "Rolex base calibre 4130 brochure (original movement, not a measured customized reserve)",
+          "url": "https://content.rolex.com/dam/media/brochures/cosmograph-daytona/m116503-0004.pdf#page=5",
+          "date": "2026-12-30",
+          "permission": "public editorial reference",
+          "status": "url-checked",
+          "checkedDate": "2026-12-30"
+        },
+        {
+          "type": "manufacturer",
+          "subject": "atelier attribution",
+          "source": "Artisans de Genève independent customization atelier",
+          "url": "https://www.artisansdegeneve.com/en/about",
+          "date": "2026-12-30",
+          "permission": "public editorial reference",
+          "status": "url-checked",
+          "checkedDate": "2026-12-30"
         }
       ],
       "complicationEssayAr": [
         {
           "id": "chronograph",
           "title": "الكرونوغراف",
-          "text": "الكرونوغراف آليةٌ مستقلة لقياس الأزمنة القصيرة، تنطلق وتتوقف وتعود إلى الصفر بأزرارٍ على جانب العلبة، فيما تواصل الساعة عرض الوقت دون انقطاع. تحكم تعشيقَه عجلةٌ عمودية أو كامة، وتسجّل عدّاداته الفرعية الدقائق والساعات المنقضية. ولأنه رفيق السباقات والطيران منذ أوائل القرن العشرين، صار من أحبّ التعقيدات إلى الجامعين وأغناها تاريخاً."
+          "text": "الكرونوغراف آليةٌ مستقلة لقياس الأزمنة القصيرة، تنطلق وتتوقف وتعود إلى الصفر بأزرارٍ على جانب العلبة، فيما تواصل الساعة عرض الوقت دون انقطاع. تحكم تعشيقَه عجلةٌ عمودية أو كامة، وقد تسجّل عدّاداته الفرعية الدقائق المنقضية، والساعات إن وُجد عدّادٌ لها. ولأنه رفيق السباقات والطيران منذ أوائل القرن العشرين، صار من أحبّ التعقيدات إلى الجامعين وأغناها تاريخاً."
         }
       ],
       "complicationEssayEn": [
         {
           "id": "chronograph",
           "title": "The chronograph",
-          "text": "The chronograph is an independent mechanism for timing short intervals: it starts, stops and returns to zero by pushers on the case-band while the watch keeps the time without pause. A column wheel or cam governs its coupling, and sub-counters record elapsed minutes and hours. Companion of racing and aviation since the early twentieth century, it is among the most beloved — and storied — complications."
+          "text": "The chronograph is an independent mechanism for timing short intervals: it starts, stops and returns to zero by pushers on the case-band while the watch keeps the time without pause. A column wheel or cam governs its coupling, and sub-counters may record elapsed minutes and, where fitted, hours. Companion of racing and aviation since the early twentieth century, it is among the most beloved — and storied — complications."
         }
       ],
       "royalSrcset": {
@@ -401,14 +432,14 @@
         {
           "id": "chronograph",
           "title": "الكرونوغراف",
-          "text": "الكرونوغراف آليةٌ مستقلة لقياس الأزمنة القصيرة، تنطلق وتتوقف وتعود إلى الصفر بأزرارٍ على جانب العلبة، فيما تواصل الساعة عرض الوقت دون انقطاع. تحكم تعشيقَه عجلةٌ عمودية أو كامة، وتسجّل عدّاداته الفرعية الدقائق والساعات المنقضية. ولأنه رفيق السباقات والطيران منذ أوائل القرن العشرين، صار من أحبّ التعقيدات إلى الجامعين وأغناها تاريخاً."
+          "text": "الكرونوغراف آليةٌ مستقلة لقياس الأزمنة القصيرة، تنطلق وتتوقف وتعود إلى الصفر بأزرارٍ على جانب العلبة، فيما تواصل الساعة عرض الوقت دون انقطاع. تحكم تعشيقَه عجلةٌ عمودية أو كامة، وقد تسجّل عدّاداته الفرعية الدقائق المنقضية، والساعات إن وُجد عدّادٌ لها. ولأنه رفيق السباقات والطيران منذ أوائل القرن العشرين، صار من أحبّ التعقيدات إلى الجامعين وأغناها تاريخاً."
         }
       ],
       "complicationEssayEn": [
         {
           "id": "chronograph",
           "title": "The chronograph",
-          "text": "The chronograph is an independent mechanism for timing short intervals: it starts, stops and returns to zero by pushers on the case-band while the watch keeps the time without pause. A column wheel or cam governs its coupling, and sub-counters record elapsed minutes and hours. Companion of racing and aviation since the early twentieth century, it is among the most beloved — and storied — complications."
+          "text": "The chronograph is an independent mechanism for timing short intervals: it starts, stops and returns to zero by pushers on the case-band while the watch keeps the time without pause. A column wheel or cam governs its coupling, and sub-counters may record elapsed minutes and, where fitted, hours. Companion of racing and aviation since the early twentieth century, it is among the most beloved — and storied — complications."
         }
       ],
       "royalSrcset": {
@@ -732,14 +763,14 @@
         {
           "id": "chronograph",
           "title": "الكرونوغراف",
-          "text": "الكرونوغراف آليةٌ مستقلة لقياس الأزمنة القصيرة، تنطلق وتتوقف وتعود إلى الصفر بأزرارٍ على جانب العلبة، فيما تواصل الساعة عرض الوقت دون انقطاع. تحكم تعشيقَه عجلةٌ عمودية أو كامة، وتسجّل عدّاداته الفرعية الدقائق والساعات المنقضية. ولأنه رفيق السباقات والطيران منذ أوائل القرن العشرين، صار من أحبّ التعقيدات إلى الجامعين وأغناها تاريخاً."
+          "text": "الكرونوغراف آليةٌ مستقلة لقياس الأزمنة القصيرة، تنطلق وتتوقف وتعود إلى الصفر بأزرارٍ على جانب العلبة، فيما تواصل الساعة عرض الوقت دون انقطاع. تحكم تعشيقَه عجلةٌ عمودية أو كامة، وقد تسجّل عدّاداته الفرعية الدقائق المنقضية، والساعات إن وُجد عدّادٌ لها. ولأنه رفيق السباقات والطيران منذ أوائل القرن العشرين، صار من أحبّ التعقيدات إلى الجامعين وأغناها تاريخاً."
         }
       ],
       "complicationEssayEn": [
         {
           "id": "chronograph",
           "title": "The chronograph",
-          "text": "The chronograph is an independent mechanism for timing short intervals: it starts, stops and returns to zero by pushers on the case-band while the watch keeps the time without pause. A column wheel or cam governs its coupling, and sub-counters record elapsed minutes and hours. Companion of racing and aviation since the early twentieth century, it is among the most beloved — and storied — complications."
+          "text": "The chronograph is an independent mechanism for timing short intervals: it starts, stops and returns to zero by pushers on the case-band while the watch keeps the time without pause. A column wheel or cam governs its coupling, and sub-counters may record elapsed minutes and, where fitted, hours. Companion of racing and aviation since the early twentieth century, it is among the most beloved — and storied — complications."
         }
       ],
       "royalSrcset": {
@@ -999,14 +1030,14 @@
         {
           "id": "chronograph",
           "title": "الكرونوغراف",
-          "text": "الكرونوغراف آليةٌ مستقلة لقياس الأزمنة القصيرة، تنطلق وتتوقف وتعود إلى الصفر بأزرارٍ على جانب العلبة، فيما تواصل الساعة عرض الوقت دون انقطاع. تحكم تعشيقَه عجلةٌ عمودية أو كامة، وتسجّل عدّاداته الفرعية الدقائق والساعات المنقضية. ولأنه رفيق السباقات والطيران منذ أوائل القرن العشرين، صار من أحبّ التعقيدات إلى الجامعين وأغناها تاريخاً."
+          "text": "الكرونوغراف آليةٌ مستقلة لقياس الأزمنة القصيرة، تنطلق وتتوقف وتعود إلى الصفر بأزرارٍ على جانب العلبة، فيما تواصل الساعة عرض الوقت دون انقطاع. تحكم تعشيقَه عجلةٌ عمودية أو كامة، وقد تسجّل عدّاداته الفرعية الدقائق المنقضية، والساعات إن وُجد عدّادٌ لها. ولأنه رفيق السباقات والطيران منذ أوائل القرن العشرين، صار من أحبّ التعقيدات إلى الجامعين وأغناها تاريخاً."
         }
       ],
       "complicationEssayEn": [
         {
           "id": "chronograph",
           "title": "The chronograph",
-          "text": "The chronograph is an independent mechanism for timing short intervals: it starts, stops and returns to zero by pushers on the case-band while the watch keeps the time without pause. A column wheel or cam governs its coupling, and sub-counters record elapsed minutes and hours. Companion of racing and aviation since the early twentieth century, it is among the most beloved — and storied — complications."
+          "text": "The chronograph is an independent mechanism for timing short intervals: it starts, stops and returns to zero by pushers on the case-band while the watch keeps the time without pause. A column wheel or cam governs its coupling, and sub-counters may record elapsed minutes and, where fitted, hours. Companion of racing and aviation since the early twentieth century, it is among the most beloved — and storied — complications."
         }
       ],
       "royalSrcset": {
@@ -1023,10 +1054,10 @@
       "nameEn": "Daytona Paul Newman",
       "nameAr": "دايتونا بول نيومان",
       "slug": "rolex-daytona-paul-newman-6264-green-strap",
-      "descriptionEn": "A rare Rolex Daytona 6264 featuring the coveted Paul Newman dial, presented on a distinctive green leather strap that adds a unique character to this legendary chronograph.",
-      "descriptionAr": "رولكس دايتونا نادرة بالمرجع 6264 وميناء «بول نيومان»، على سوارٍ جلديٍّ أخضر يمنح هذا الكرونوغراف الأسطوري طابعاً فريداً.",
-      "storyEn": "The reference 6264 belongs to the transitional generation of the Daytona, with pump pushers and the higher-beat calibre 727. This example's Paul Newman dial, on an unusual green leather strap, gives it a striking presence among vintage Daytonas.",
-      "storyAr": "ينتمي المرجع 6264 إلى الجيل الانتقالي في سلالة دايتونا، بأزرارٍ ضاغطة غير ملولبة والعيار 727 الأعلى تردداً. وميناء «بول نيومان» في هذه القطعة، على سوارٍ جلديٍّ أخضر غير مألوف، يمنحها حضوراً لافتاً بين دايتونات الحقبة العتيقة.",
+      "descriptionEn": "A Paul Newman-style dial paired with a green strap. The provisional attribution to reference 6264 remains subject to confirmation; the photograph alone cannot settle it.",
+      "descriptionAr": "ميناء بطابع «بول نيومان» مع سوارٍ أخضر. ولا يزال إسناد القطعة إلى المرجع ٦٢٦٤ قيد التحقق؛ فالصورة وحدها لا تحسم هويتها.",
+      "storyEn": "A Paul Newman-style dial paired with a green strap. The provisional attribution to reference 6264 remains subject to confirmation; the photograph alone cannot settle it.",
+      "storyAr": "ميناء بطابع «بول نيومان» مع سوارٍ أخضر. ولا يزال إسناد القطعة إلى المرجع ٦٢٦٤ قيد التحقق؛ فالصورة وحدها لا تحسم هويتها.",
       "material": "Yellow gold",
       "dialColor": null,
       "caseSize": "37mm",
@@ -1046,8 +1077,8 @@
       "updatedAt": "2026-09-06T13:02:27.000Z",
       "brand": "Rolex",
       "displayImage": "/sheikh-ammar-horology-gallery/assets/watches/rolex-daytona-6264-1681913860634_800x.webp",
-      "editorialAr": "ميناء «بول نيومان» على حزامٍ أخضر، وعلبةٌ من الذهب الأصفر. قراءةٌ متفرّدة لدايتونا الكلاسيكية يقدّمها المرجع 6264.",
-      "editorialEn": "A Paul Newman dial paired with a green strap. Reference 6264 offers an individual reading of the vintage Daytona.",
+      "editorialAr": "ميناء بطابع «بول نيومان» مع سوارٍ أخضر. ولا يزال إسناد القطعة إلى المرجع ٦٢٦٤ قيد التحقق؛ فالصورة وحدها لا تحسم هويتها.",
+      "editorialEn": "A Paul Newman-style dial paired with a green strap. The provisional attribution to reference 6264 remains subject to confirmation; the photograph alone cannot settle it.",
       "materialEn": "Yellow gold",
       "materialAr": "ذهب أصفر",
       "movementEn": "Caliber 727, Manual Chronograph",
@@ -1081,20 +1112,22 @@
         {
           "id": "chronograph",
           "title": "الكرونوغراف",
-          "text": "الكرونوغراف آليةٌ مستقلة لقياس الأزمنة القصيرة، تنطلق وتتوقف وتعود إلى الصفر بأزرارٍ على جانب العلبة، فيما تواصل الساعة عرض الوقت دون انقطاع. تحكم تعشيقَه عجلةٌ عمودية أو كامة، وتسجّل عدّاداته الفرعية الدقائق والساعات المنقضية. ولأنه رفيق السباقات والطيران منذ أوائل القرن العشرين، صار من أحبّ التعقيدات إلى الجامعين وأغناها تاريخاً."
+          "text": "الكرونوغراف آليةٌ مستقلة لقياس الأزمنة القصيرة، تنطلق وتتوقف وتعود إلى الصفر بأزرارٍ على جانب العلبة، فيما تواصل الساعة عرض الوقت دون انقطاع. تحكم تعشيقَه عجلةٌ عمودية أو كامة، وقد تسجّل عدّاداته الفرعية الدقائق المنقضية، والساعات إن وُجد عدّادٌ لها. ولأنه رفيق السباقات والطيران منذ أوائل القرن العشرين، صار من أحبّ التعقيدات إلى الجامعين وأغناها تاريخاً."
         }
       ],
       "complicationEssayEn": [
         {
           "id": "chronograph",
           "title": "The chronograph",
-          "text": "The chronograph is an independent mechanism for timing short intervals: it starts, stops and returns to zero by pushers on the case-band while the watch keeps the time without pause. A column wheel or cam governs its coupling, and sub-counters record elapsed minutes and hours. Companion of racing and aviation since the early twentieth century, it is among the most beloved — and storied — complications."
+          "text": "The chronograph is an independent mechanism for timing short intervals: it starts, stops and returns to zero by pushers on the case-band while the watch keeps the time without pause. A column wheel or cam governs its coupling, and sub-counters may record elapsed minutes and, where fitted, hours. Companion of racing and aviation since the early twentieth century, it is among the most beloved — and storied — complications."
         }
       ],
       "royalSrcset": {
         "webp": "/sheikh-ammar-horology-gallery/assets/royal/v/rolex-daytona-paul-newman-6264-green-strap-400.webp 400w, /sheikh-ammar-horology-gallery/assets/royal/v/rolex-daytona-paul-newman-6264-green-strap-600.webp 600w, /sheikh-ammar-horology-gallery/assets/royal/rolex-daytona-paul-newman-6264-green-strap.webp 800w",
         "avif": "/sheikh-ammar-horology-gallery/assets/royal/v/rolex-daytona-paul-newman-6264-green-strap-400.avif 400w, /sheikh-ammar-horology-gallery/assets/royal/v/rolex-daytona-paul-newman-6264-green-strap-600.avif 600w, /sheikh-ammar-horology-gallery/assets/royal/v/rolex-daytona-paul-newman-6264-green-strap-800.avif 800w"
-      }
+      },
+      "referenceEn": "6264 (attributed)",
+      "referenceAr": "٦٢٦٤ (قيد التحقق)"
     },
     {
       "id": 60003,
@@ -1136,8 +1169,8 @@
       "caseSizeAr": "41 مم × 9.5 مم",
       "powerReserveEn": "40 hours",
       "powerReserveAr": "40 ساعة",
-      "complicationsEn": "Perpetual calendar; week of the year; astronomical moon; leap year",
-      "complicationsAr": "تقويم دائم؛ رقم الأسبوع في السنة؛ أطوار القمر الفلكية؛ السنة الكبيسة",
+      "complicationsEn": "Perpetual calendar; week of the year; astronomical moon-phase indication; leap year",
+      "complicationsAr": "تقويم دائم؛ رقم الأسبوع في السنة؛ مؤشر أطوار القمر الفلكية؛ السنة الكبيسة",
       "detailImage": "/sheikh-ammar-horology-gallery/assets/plates/audemars-piguet-royal-oak-perpetual-calendar-white-ceramic-26579cb.webp",
       "imageWidth": 800,
       "imageHeight": 800,
@@ -1154,13 +1187,23 @@
           "date": null,
           "permission": "gathered by the owner from public social media; owner-confirmed 26 Sep 2026",
           "status": "owner-confirmed"
+        },
+        {
+          "type": "manufacturer",
+          "subject": "specification",
+          "source": "Audemars Piguet Royal Oak Perpetual Calendar exact official model, functions",
+          "url": "https://www.audemarspiguet.com/us/en/watch-collection/royal-oak/26579CB.OO.1225CB.01",
+          "date": "2026-12-30",
+          "permission": "public editorial reference",
+          "status": "url-checked",
+          "checkedDate": "2026-12-30"
         }
       ],
       "complicationEssayAr": [
         {
           "id": "perpetual-calendar",
           "title": "التقويم الدائم",
-          "text": "التقويم الدائم ذاكرةٌ ميكانيكية تعرف أطوال الشهور كلها، وتحسب السنة الكبيسة كل أربع سنوات، فتعرض التاريخ الصحيح دون تصحيحٍ يدوي حتى الأول من مارس عام 2100، حين تُسقط القواعد الغريغورية يوم الكبيسة. وفي قلبه، في بنائه التقليدي، كامةٌ تُتمّ دورتها في أربع سنوات، ينزل ذراعٌ في أثلامها المتفاوتة العمق فيعرف طول كل شهر. لهذا يعدّه الجامعون من التعقيدات الكبرى: آلةٌ تحفظ التقويم قرناً كاملاً."
+          "text": "التقويم الدائم ذاكرةٌ ميكانيكية تعرف أطوال الشهور كلها، وتحسب السنة الكبيسة كل أربع سنوات، وفي بنائه الغريغوري التقليدي، إذا ضُبطت الساعة واستمرّت في العمل، تعرض التاريخ الصحيح دون تصحيحٍ يدوي حتى الأول من مارس عام 2100، حين تُسقط القواعد الغريغورية يوم الكبيسة. وفي قلبه، في بنائه التقليدي، كامةٌ تُتمّ دورتها في أربع سنوات، ينزل ذراعٌ في أثلامها المتفاوتة العمق فيعرف طول كل شهر. لهذا يعدّه الجامعون من التعقيدات الكبرى: آلةٌ تحفظ التقويم قرناً كاملاً."
         },
         {
           "id": "moon-phase",
@@ -1172,7 +1215,7 @@
         {
           "id": "perpetual-calendar",
           "title": "The perpetual calendar",
-          "text": "The perpetual calendar is a mechanical memory: it knows the length of every month and the four-year leap cycle, and shows the correct date without correction until 1 March 2100, when the Gregorian rules skip a leap day. At its heart, in the traditional layout, a cam turns once in four years; a lever drops into its notches and reads from their depth the length of each month. Collectors count it among the grand complications: a machine that keeps the calendar for a century."
+          "text": "The perpetual calendar is a mechanical memory: it knows the length of every month and the four-year leap cycle, and, in a conventional Gregorian design when correctly set and kept running, shows the correct date without correction until 1 March 2100, when the Gregorian rules skip a leap day. At its heart, in the traditional layout, a cam turns once in four years; a lever drops into its notches and reads from their depth the length of each month. Collectors count it among the grand complications: a machine that keeps the calendar for a century."
         },
         {
           "id": "moon-phase",
@@ -1208,13 +1251,13 @@
       "id": 60014,
       "brandId": 4,
       "referenceNumber": "6241",
-      "nameEn": "Daytona, ref. 6241",
-      "nameAr": "دايتونا، المرجع 6241",
+      "nameEn": "Daytona, attributed ref. 6241",
+      "nameAr": "دايتونا، المرجع المرجّح ٦٢٤١",
       "slug": "rolex-daytona-6241-john-player-special",
-      "descriptionEn": "The Rolex Daytona ref. 6241 in yellow gold: a black Paul Newman dial with champagne counters, a black acrylic bezel, and pump pushers.",
-      "descriptionAr": "رولكس دايتونا المرجع 6241 من الذهب الأصفر: ميناء «بول نيومان» أسود بعدّاداتٍ ذهبية، وإطارٌ أسود من الأكريليك، وأزرارٌ ضاغطة غير ملولبة.",
-      "storyEn": "The 'John Player Special' name comes from the black and gold livery of the Lotus Formula 1 cars of the 1970s. These yellow gold Daytonas with black Paul Newman dials are among the rarest vintage Rolex chronographs.",
-      "storyAr": "يأتي لقب «جون بلاير سبيشال» من تناغم الأسود والذهبي الذي عُرفت به سيارات لوتس في سباقات الفورمولا 1 خلال السبعينيات. ودايتونات الذهب الأصفر بميناء «بول نيومان» الأسود من أندر كرونوغرافات رولكس العتيقة.",
+      "descriptionEn": "A tachymeter bezel and three balanced counters recall the classical Daytona. The provisional attribution to reference 6241 remains subject to confirmation.",
+      "descriptionAr": "إطارٌ بمقياس التاكيميتر وثلاثة عدّادات متوازنة تستحضر تصميم دايتونا الكلاسيكي. ولا يزال إسناد هذه القطعة إلى المرجع ٦٢٤١ قيد التحقق.",
+      "storyEn": "A tachymeter bezel and three balanced counters recall the classical Daytona. The provisional attribution to reference 6241 remains subject to confirmation.",
+      "storyAr": "إطارٌ بمقياس التاكيميتر وثلاثة عدّادات متوازنة تستحضر تصميم دايتونا الكلاسيكي. ولا يزال إسناد هذه القطعة إلى المرجع ٦٢٤١ قيد التحقق.",
       "material": "Yellow gold",
       "dialColor": null,
       "caseSize": "37mm",
@@ -1234,8 +1277,8 @@
       "updatedAt": "2026-08-27T23:58:33.000Z",
       "brand": "Rolex",
       "displayImage": "/sheikh-ammar-horology-gallery/assets/watches/rolex-daytona-john-player-special-1681913884253_800x.webp",
-      "editorialAr": "إطارٌ بمقياس التاكيميتر وثلاثة عدّاداتٍ متوازنة: ملامح دايتونا التاريخية كما عرفها عشّاقها. يحفظ المرجع 6241 روح الكرونوغراف الرياضي.",
-      "editorialEn": "A tachymeter bezel and three balanced counters express the historical Daytona. Reference 6241 preserves its sporting chronograph language.",
+      "editorialAr": "إطارٌ بمقياس التاكيميتر وثلاثة عدّادات متوازنة تستحضر تصميم دايتونا الكلاسيكي. ولا يزال إسناد هذه القطعة إلى المرجع ٦٢٤١ قيد التحقق.",
+      "editorialEn": "A tachymeter bezel and three balanced counters recall the classical Daytona. The provisional attribution to reference 6241 remains subject to confirmation.",
       "materialEn": "Yellow gold",
       "materialAr": "ذهب أصفر",
       "movementEn": "Manual chronograph, calibre 722 family",
@@ -1278,20 +1321,22 @@
         {
           "id": "chronograph",
           "title": "الكرونوغراف",
-          "text": "الكرونوغراف آليةٌ مستقلة لقياس الأزمنة القصيرة، تنطلق وتتوقف وتعود إلى الصفر بأزرارٍ على جانب العلبة، فيما تواصل الساعة عرض الوقت دون انقطاع. تحكم تعشيقَه عجلةٌ عمودية أو كامة، وتسجّل عدّاداته الفرعية الدقائق والساعات المنقضية. ولأنه رفيق السباقات والطيران منذ أوائل القرن العشرين، صار من أحبّ التعقيدات إلى الجامعين وأغناها تاريخاً."
+          "text": "الكرونوغراف آليةٌ مستقلة لقياس الأزمنة القصيرة، تنطلق وتتوقف وتعود إلى الصفر بأزرارٍ على جانب العلبة، فيما تواصل الساعة عرض الوقت دون انقطاع. تحكم تعشيقَه عجلةٌ عمودية أو كامة، وقد تسجّل عدّاداته الفرعية الدقائق المنقضية، والساعات إن وُجد عدّادٌ لها. ولأنه رفيق السباقات والطيران منذ أوائل القرن العشرين، صار من أحبّ التعقيدات إلى الجامعين وأغناها تاريخاً."
         }
       ],
       "complicationEssayEn": [
         {
           "id": "chronograph",
           "title": "The chronograph",
-          "text": "The chronograph is an independent mechanism for timing short intervals: it starts, stops and returns to zero by pushers on the case-band while the watch keeps the time without pause. A column wheel or cam governs its coupling, and sub-counters record elapsed minutes and hours. Companion of racing and aviation since the early twentieth century, it is among the most beloved — and storied — complications."
+          "text": "The chronograph is an independent mechanism for timing short intervals: it starts, stops and returns to zero by pushers on the case-band while the watch keeps the time without pause. A column wheel or cam governs its coupling, and sub-counters may record elapsed minutes and, where fitted, hours. Companion of racing and aviation since the early twentieth century, it is among the most beloved — and storied — complications."
         }
       ],
       "royalSrcset": {
         "webp": "/sheikh-ammar-horology-gallery/assets/royal/v/rolex-daytona-6241-john-player-special-400.webp 400w, /sheikh-ammar-horology-gallery/assets/royal/v/rolex-daytona-6241-john-player-special-600.webp 600w, /sheikh-ammar-horology-gallery/assets/royal/rolex-daytona-6241-john-player-special.webp 800w",
         "avif": "/sheikh-ammar-horology-gallery/assets/royal/v/rolex-daytona-6241-john-player-special-400.avif 400w, /sheikh-ammar-horology-gallery/assets/royal/v/rolex-daytona-6241-john-player-special-600.avif 600w, /sheikh-ammar-horology-gallery/assets/royal/v/rolex-daytona-6241-john-player-special-800.avif 800w"
-      }
+      },
+      "referenceEn": "6241 (attributed)",
+      "referenceAr": "٦٢٤١ (قيد التحقق)"
     },
     {
       "id": 60002,
@@ -1333,8 +1378,8 @@
       "caseSizeAr": "39 مم × 8.1 مم",
       "powerReserveEn": "52 hours",
       "powerReserveAr": "52 ساعة",
-      "complicationsEn": "Openworked movement; hours and minutes",
-      "complicationsAr": "حركة مفرّغة؛ الساعات والدقائق",
+      "complicationsEn": "Hours and minutes",
+      "complicationsAr": "الساعات والدقائق",
       "imageWidth": 800,
       "imageHeight": 800,
       "royalImage": "/sheikh-ammar-horology-gallery/assets/royal/audemars-piguet-royal-oak-jumbo-openworked-16204st.webp",
@@ -1350,6 +1395,16 @@
           "date": null,
           "permission": "gathered by the owner from public social media; owner-confirmed 26 Sep 2026",
           "status": "owner-confirmed"
+        },
+        {
+          "type": "manufacturer",
+          "subject": "specification",
+          "source": "Audemars Piguet reference 16204ST.OO.1240ST.01, functions",
+          "url": "https://www.audemarspiguet.com/us/en/watch-collection/royal-oak/16204ST.OO.1240ST.01",
+          "date": "2026-12-30",
+          "permission": "public editorial reference",
+          "status": "url-checked",
+          "checkedDate": "2026-12-30"
         }
       ],
       "royalSrcset": {
@@ -1442,14 +1497,14 @@
         {
           "id": "chronograph",
           "title": "الكرونوغراف",
-          "text": "الكرونوغراف آليةٌ مستقلة لقياس الأزمنة القصيرة، تنطلق وتتوقف وتعود إلى الصفر بأزرارٍ على جانب العلبة، فيما تواصل الساعة عرض الوقت دون انقطاع. تحكم تعشيقَه عجلةٌ عمودية أو كامة، وتسجّل عدّاداته الفرعية الدقائق والساعات المنقضية. ولأنه رفيق السباقات والطيران منذ أوائل القرن العشرين، صار من أحبّ التعقيدات إلى الجامعين وأغناها تاريخاً."
+          "text": "الكرونوغراف آليةٌ مستقلة لقياس الأزمنة القصيرة، تنطلق وتتوقف وتعود إلى الصفر بأزرارٍ على جانب العلبة، فيما تواصل الساعة عرض الوقت دون انقطاع. تحكم تعشيقَه عجلةٌ عمودية أو كامة، وقد تسجّل عدّاداته الفرعية الدقائق المنقضية، والساعات إن وُجد عدّادٌ لها. ولأنه رفيق السباقات والطيران منذ أوائل القرن العشرين، صار من أحبّ التعقيدات إلى الجامعين وأغناها تاريخاً."
         }
       ],
       "complicationEssayEn": [
         {
           "id": "chronograph",
           "title": "The chronograph",
-          "text": "The chronograph is an independent mechanism for timing short intervals: it starts, stops and returns to zero by pushers on the case-band while the watch keeps the time without pause. A column wheel or cam governs its coupling, and sub-counters record elapsed minutes and hours. Companion of racing and aviation since the early twentieth century, it is among the most beloved — and storied — complications."
+          "text": "The chronograph is an independent mechanism for timing short intervals: it starts, stops and returns to zero by pushers on the case-band while the watch keeps the time without pause. A column wheel or cam governs its coupling, and sub-counters may record elapsed minutes and, where fitted, hours. Companion of racing and aviation since the early twentieth century, it is among the most beloved — and storied — complications."
         }
       ],
       "royalSrcset": {
@@ -1497,8 +1552,8 @@
       "movementAr": "عيار CH 29-535 PS Q، يدوي التعبئة",
       "caseSizeEn": "41mm",
       "caseSizeAr": "41 مم",
-      "powerReserveEn": "55–65 hours",
-      "powerReserveAr": "من 55 إلى 65 ساعة",
+      "powerReserveEn": "55–65 hours with the chronograph disengaged",
+      "powerReserveAr": "من ٥٥ إلى ٦٥ ساعة عند إيقاف الكرونوغراف",
       "complicationsEn": "Chronograph; perpetual calendar; moon phase; day/night and leap-year indication",
       "complicationsAr": "كرونوغراف؛ تقويم دائم؛ أطوار القمر؛ مؤشرا الليل والنهار والسنة الكبيسة",
       "detailImage": "/sheikh-ammar-horology-gallery/assets/plates/patek-philippe-perpetual-calendar-5271p-blue-sapphire.webp",
@@ -1517,13 +1572,23 @@
           "date": null,
           "permission": "gathered by the owner from public social media; owner-confirmed 26 Sep 2026",
           "status": "owner-confirmed"
+        },
+        {
+          "type": "manufacturer",
+          "subject": "specification",
+          "source": "Patek Philippe official model specification, qualified power reserve",
+          "url": "https://www.patek.com/en/collection/grand-complications/5271-11p-010",
+          "date": "2026-12-30",
+          "permission": "public editorial reference",
+          "status": "url-checked",
+          "checkedDate": "2026-12-30"
         }
       ],
       "complicationEssayAr": [
         {
           "id": "perpetual-calendar",
           "title": "التقويم الدائم",
-          "text": "التقويم الدائم ذاكرةٌ ميكانيكية تعرف أطوال الشهور كلها، وتحسب السنة الكبيسة كل أربع سنوات، فتعرض التاريخ الصحيح دون تصحيحٍ يدوي حتى الأول من مارس عام 2100، حين تُسقط القواعد الغريغورية يوم الكبيسة. وفي قلبه، في بنائه التقليدي، كامةٌ تُتمّ دورتها في أربع سنوات، ينزل ذراعٌ في أثلامها المتفاوتة العمق فيعرف طول كل شهر. لهذا يعدّه الجامعون من التعقيدات الكبرى: آلةٌ تحفظ التقويم قرناً كاملاً."
+          "text": "التقويم الدائم ذاكرةٌ ميكانيكية تعرف أطوال الشهور كلها، وتحسب السنة الكبيسة كل أربع سنوات، وفي بنائه الغريغوري التقليدي، إذا ضُبطت الساعة واستمرّت في العمل، تعرض التاريخ الصحيح دون تصحيحٍ يدوي حتى الأول من مارس عام 2100، حين تُسقط القواعد الغريغورية يوم الكبيسة. وفي قلبه، في بنائه التقليدي، كامةٌ تُتمّ دورتها في أربع سنوات، ينزل ذراعٌ في أثلامها المتفاوتة العمق فيعرف طول كل شهر. لهذا يعدّه الجامعون من التعقيدات الكبرى: آلةٌ تحفظ التقويم قرناً كاملاً."
         },
         {
           "id": "moon-phase",
@@ -1533,14 +1598,14 @@
         {
           "id": "chronograph",
           "title": "الكرونوغراف",
-          "text": "الكرونوغراف آليةٌ مستقلة لقياس الأزمنة القصيرة، تنطلق وتتوقف وتعود إلى الصفر بأزرارٍ على جانب العلبة، فيما تواصل الساعة عرض الوقت دون انقطاع. تحكم تعشيقَه عجلةٌ عمودية أو كامة، وتسجّل عدّاداته الفرعية الدقائق والساعات المنقضية. ولأنه رفيق السباقات والطيران منذ أوائل القرن العشرين، صار من أحبّ التعقيدات إلى الجامعين وأغناها تاريخاً."
+          "text": "الكرونوغراف آليةٌ مستقلة لقياس الأزمنة القصيرة، تنطلق وتتوقف وتعود إلى الصفر بأزرارٍ على جانب العلبة، فيما تواصل الساعة عرض الوقت دون انقطاع. تحكم تعشيقَه عجلةٌ عمودية أو كامة، وقد تسجّل عدّاداته الفرعية الدقائق المنقضية، والساعات إن وُجد عدّادٌ لها. ولأنه رفيق السباقات والطيران منذ أوائل القرن العشرين، صار من أحبّ التعقيدات إلى الجامعين وأغناها تاريخاً."
         }
       ],
       "complicationEssayEn": [
         {
           "id": "perpetual-calendar",
           "title": "The perpetual calendar",
-          "text": "The perpetual calendar is a mechanical memory: it knows the length of every month and the four-year leap cycle, and shows the correct date without correction until 1 March 2100, when the Gregorian rules skip a leap day. At its heart, in the traditional layout, a cam turns once in four years; a lever drops into its notches and reads from their depth the length of each month. Collectors count it among the grand complications: a machine that keeps the calendar for a century."
+          "text": "The perpetual calendar is a mechanical memory: it knows the length of every month and the four-year leap cycle, and, in a conventional Gregorian design when correctly set and kept running, shows the correct date without correction until 1 March 2100, when the Gregorian rules skip a leap day. At its heart, in the traditional layout, a cam turns once in four years; a lever drops into its notches and reads from their depth the length of each month. Collectors count it among the grand complications: a machine that keeps the calendar for a century."
         },
         {
           "id": "moon-phase",
@@ -1550,7 +1615,7 @@
         {
           "id": "chronograph",
           "title": "The chronograph",
-          "text": "The chronograph is an independent mechanism for timing short intervals: it starts, stops and returns to zero by pushers on the case-band while the watch keeps the time without pause. A column wheel or cam governs its coupling, and sub-counters record elapsed minutes and hours. Companion of racing and aviation since the early twentieth century, it is among the most beloved — and storied — complications."
+          "text": "The chronograph is an independent mechanism for timing short intervals: it starts, stops and returns to zero by pushers on the case-band while the watch keeps the time without pause. A column wheel or cam governs its coupling, and sub-counters may record elapsed minutes and, where fitted, hours. Companion of racing and aviation since the early twentieth century, it is among the most beloved — and storied — complications."
         }
       ],
       "royalSrcset": {
@@ -1596,7 +1661,7 @@
       "slug": "patek-philippe-nautilus-5711-1300a-olive-green",
       "descriptionEn": "Patek Philippe Nautilus with a 'Sunburst Olive-Green' Dial 5711/1300A - one of the most sought-after modern Patek Philippe watches.",
       "descriptionAr": "نوتيلوس 5711/1300A من باتيك فيليب بميناءٍ أخضر زيتوني شعاعيّ اللمعة، من أكثر ساعات الدار الحديثة طلباً.",
-      "storyEn": "The final iteration of the legendary 5711A before its discontinuation, this olive-green dial variant was released in 2021 and immediately became one of the most desirable watches in the world. The sunburst olive-green dial paired with the integrated bracelet creates an iconic silhouette that has defined luxury sports watches for decades.",
+      "storyEn": "Introduced in 2021, the final regular production year of the steel 5711 line, this variant pairs an olive-green sunburst dial with a baguette-cut diamond bezel.",
       "storyAr": "آخر فصول المرجع الأسطوري 5711A قبل توقّفه؛ صدرت بالميناء الأخضر الزيتوني عام 2021 فغدت فوراً من أكثر الساعات طلباً في العالم. ميناءٌ شعاعيّ اللمعة وسوارٌ مدمج يرسمان خطّاً أيقونياً عرّف الساعة الرياضية الفاخرة لعقود.",
       "material": "Stainless Steel",
       "dialColor": "Olive green",
@@ -1645,6 +1710,16 @@
           "date": null,
           "permission": "gathered by the owner from public social media; owner-confirmed 26 Sep 2026",
           "status": "owner-confirmed"
+        },
+        {
+          "type": "manufacturer",
+          "subject": "specification",
+          "source": "Patek Philippe 2021 Nautilus models official press release",
+          "url": "https://static.patek.com/pdf/pressreleases/en/2021_PatekPhilippe_New_Nautilus_Models.pdf#page=3",
+          "date": "2026-12-30",
+          "permission": "public editorial reference",
+          "status": "url-checked",
+          "checkedDate": "2026-12-30"
         }
       ],
       "royalSrcset": {
@@ -1719,14 +1794,14 @@
         {
           "id": "chronograph",
           "title": "الكرونوغراف",
-          "text": "الكرونوغراف آليةٌ مستقلة لقياس الأزمنة القصيرة، تنطلق وتتوقف وتعود إلى الصفر بأزرارٍ على جانب العلبة، فيما تواصل الساعة عرض الوقت دون انقطاع. تحكم تعشيقَه عجلةٌ عمودية أو كامة، وتسجّل عدّاداته الفرعية الدقائق والساعات المنقضية. ولأنه رفيق السباقات والطيران منذ أوائل القرن العشرين، صار من أحبّ التعقيدات إلى الجامعين وأغناها تاريخاً."
+          "text": "الكرونوغراف آليةٌ مستقلة لقياس الأزمنة القصيرة، تنطلق وتتوقف وتعود إلى الصفر بأزرارٍ على جانب العلبة، فيما تواصل الساعة عرض الوقت دون انقطاع. تحكم تعشيقَه عجلةٌ عمودية أو كامة، وقد تسجّل عدّاداته الفرعية الدقائق المنقضية، والساعات إن وُجد عدّادٌ لها. ولأنه رفيق السباقات والطيران منذ أوائل القرن العشرين، صار من أحبّ التعقيدات إلى الجامعين وأغناها تاريخاً."
         }
       ],
       "complicationEssayEn": [
         {
           "id": "chronograph",
           "title": "The chronograph",
-          "text": "The chronograph is an independent mechanism for timing short intervals: it starts, stops and returns to zero by pushers on the case-band while the watch keeps the time without pause. A column wheel or cam governs its coupling, and sub-counters record elapsed minutes and hours. Companion of racing and aviation since the early twentieth century, it is among the most beloved — and storied — complications."
+          "text": "The chronograph is an independent mechanism for timing short intervals: it starts, stops and returns to zero by pushers on the case-band while the watch keeps the time without pause. A column wheel or cam governs its coupling, and sub-counters may record elapsed minutes and, where fitted, hours. Companion of racing and aviation since the early twentieth century, it is among the most beloved — and storied — complications."
         }
       ],
       "royalSrcset": {
@@ -1802,14 +1877,14 @@
         {
           "id": "chronograph",
           "title": "الكرونوغراف",
-          "text": "الكرونوغراف آليةٌ مستقلة لقياس الأزمنة القصيرة، تنطلق وتتوقف وتعود إلى الصفر بأزرارٍ على جانب العلبة، فيما تواصل الساعة عرض الوقت دون انقطاع. تحكم تعشيقَه عجلةٌ عمودية أو كامة، وتسجّل عدّاداته الفرعية الدقائق والساعات المنقضية. ولأنه رفيق السباقات والطيران منذ أوائل القرن العشرين، صار من أحبّ التعقيدات إلى الجامعين وأغناها تاريخاً."
+          "text": "الكرونوغراف آليةٌ مستقلة لقياس الأزمنة القصيرة، تنطلق وتتوقف وتعود إلى الصفر بأزرارٍ على جانب العلبة، فيما تواصل الساعة عرض الوقت دون انقطاع. تحكم تعشيقَه عجلةٌ عمودية أو كامة، وقد تسجّل عدّاداته الفرعية الدقائق المنقضية، والساعات إن وُجد عدّادٌ لها. ولأنه رفيق السباقات والطيران منذ أوائل القرن العشرين، صار من أحبّ التعقيدات إلى الجامعين وأغناها تاريخاً."
         }
       ],
       "complicationEssayEn": [
         {
           "id": "chronograph",
           "title": "The chronograph",
-          "text": "The chronograph is an independent mechanism for timing short intervals: it starts, stops and returns to zero by pushers on the case-band while the watch keeps the time without pause. A column wheel or cam governs its coupling, and sub-counters record elapsed minutes and hours. Companion of racing and aviation since the early twentieth century, it is among the most beloved — and storied — complications."
+          "text": "The chronograph is an independent mechanism for timing short intervals: it starts, stops and returns to zero by pushers on the case-band while the watch keeps the time without pause. A column wheel or cam governs its coupling, and sub-counters may record elapsed minutes and, where fitted, hours. Companion of racing and aviation since the early twentieth century, it is among the most beloved — and storied — complications."
         }
       ],
       "royalSrcset": {
@@ -2035,6 +2110,16 @@
           "date": null,
           "permission": "maker publicity image; editorial use",
           "status": "cited-no-url"
+        },
+        {
+          "type": "manufacturer",
+          "subject": "specification",
+          "source": "Patek Philippe exact reference 5178G-012, calibre and cathedral gongs",
+          "url": "https://www.patek.com/en/collection/grand-complications/5178g-012",
+          "date": "2026-12-30",
+          "permission": "public editorial reference",
+          "status": "url-checked",
+          "checkedDate": "2026-12-30"
         }
       ],
       "complicationEssayAr": [
@@ -2286,12 +2371,12 @@
       "brandId": 2,
       "referenceNumber": "RM 67-02",
       "nameEn": "RM 67-02 Automatic",
-      "nameAr": "إصدار ألكسيس بينتورو",
+      "nameAr": "فائقة النحافة ذاتية التعبئة، إصدار أليكسي بانتورو",
       "slug": "richard-mille-rm-67-02-alexis-pinturault",
       "descriptionEn": "The Richard Mille RM 67-02 Automatic Alexis Pinturault Edition, designed for the French alpine ski racer and built to withstand the extreme conditions of professional skiing.",
-      "descriptionAr": "RM 67-02 ذاتية التعبئة، إصدار ألكسيس بينتورو من ريتشارد ميل: صُمّمت لبطل التزلّج الألبي الفرنسي، وبُنيت لتحتمل أقسى ظروف التزلّج الاحترافي.",
+      "descriptionAr": "RM 67-02 ذاتية التعبئة، إصدار أليكسي بانتورو من ريتشارد ميل: صُمّمت لبطل التزلّج الألبي الفرنسي، وبُنيت لتحتمل أقسى ظروف التزلّج الاحترافي.",
       "storyEn": "The RM 67-02 was designed for the French alpine skiing champion Alexis Pinturault: an ultra-light automatic built to withstand the violent accelerations of the slopes. Its skeletonised movement and bright colours express technical prowess and sporting spirit alike.",
-      "storyAr": "صُمّمت RM 67-02 لبطل التزلّج الألبي الفرنسي ألكسيس بينتورو: ساعةٌ ذاتية التعبئة فائقة الخفّة، بُنيت لتحتمل تسارعات المنحدرات العنيفة. وحركتها المفرّغة بالكامل وألوانها الزاهية تجمع البراعة التقنية إلى روح الرياضة.",
+      "storyAr": "صُمّمت RM 67-02 لبطل التزلّج الألبي الفرنسي أليكسي بانتورو: ساعةٌ ذاتية التعبئة فائقة الخفّة، بُنيت لتحتمل تسارعات المنحدرات العنيفة. وحركتها المفرّغة بالكامل وألوانها الزاهية تجمع البراعة التقنية إلى روح الرياضة.",
       "material": "Carbon TPT and Quartz TPT",
       "dialColor": null,
       "caseSize": "38.7mm × 47.52mm × 7.8mm",
@@ -2311,7 +2396,7 @@
       "updatedAt": "2026-08-27T23:58:33.000Z",
       "brand": "Richard Mille",
       "displayImage": "/sheikh-ammar-horology-gallery/assets/watches/rm67-02-alexis-pinturault-1681913841692_800x.webp",
-      "editorialAr": "خطوطٌ خفيفة وحركةٌ مفرّغة في إصدار ألكسيس بينتورو. رؤيةٌ رياضية لعالم ريتشارد ميل، في علبةٍ من الكربون والكوارتز.",
+      "editorialAr": "خطوطٌ خفيفة وحركةٌ مفرّغة في إصدار أليكسي بانتورو. رؤيةٌ رياضية لعالم ريتشارد ميل، في علبةٍ من الكربون والكوارتز.",
       "editorialEn": "Light lines and an exposed movement in the Alexis Pinturault edition. A sporting interpretation of Richard Mille’s mechanical design.",
       "materialEn": "Carbon TPT and Quartz TPT",
       "materialAr": "كربون «تي بي تي» وكوارتز «تي بي تي»",
@@ -2347,7 +2432,8 @@
           "url": "https://www.richardmille.com/collections/rm-67-02-automatic-extra-flat",
           "date": null,
           "permission": "public editorial reference",
-          "status": "url-cited"
+          "status": "url-checked",
+          "checkedDate": "2026-12-30"
         }
       ],
       "royalSrcset": {
@@ -2505,14 +2591,14 @@
         {
           "id": "chronograph",
           "title": "الكرونوغراف",
-          "text": "الكرونوغراف آليةٌ مستقلة لقياس الأزمنة القصيرة، تنطلق وتتوقف وتعود إلى الصفر بأزرارٍ على جانب العلبة، فيما تواصل الساعة عرض الوقت دون انقطاع. تحكم تعشيقَه عجلةٌ عمودية أو كامة، وتسجّل عدّاداته الفرعية الدقائق والساعات المنقضية. ولأنه رفيق السباقات والطيران منذ أوائل القرن العشرين، صار من أحبّ التعقيدات إلى الجامعين وأغناها تاريخاً."
+          "text": "الكرونوغراف آليةٌ مستقلة لقياس الأزمنة القصيرة، تنطلق وتتوقف وتعود إلى الصفر بأزرارٍ على جانب العلبة، فيما تواصل الساعة عرض الوقت دون انقطاع. تحكم تعشيقَه عجلةٌ عمودية أو كامة، وقد تسجّل عدّاداته الفرعية الدقائق المنقضية، والساعات إن وُجد عدّادٌ لها. ولأنه رفيق السباقات والطيران منذ أوائل القرن العشرين، صار من أحبّ التعقيدات إلى الجامعين وأغناها تاريخاً."
         }
       ],
       "complicationEssayEn": [
         {
           "id": "chronograph",
           "title": "The chronograph",
-          "text": "The chronograph is an independent mechanism for timing short intervals: it starts, stops and returns to zero by pushers on the case-band while the watch keeps the time without pause. A column wheel or cam governs its coupling, and sub-counters record elapsed minutes and hours. Companion of racing and aviation since the early twentieth century, it is among the most beloved — and storied — complications."
+          "text": "The chronograph is an independent mechanism for timing short intervals: it starts, stops and returns to zero by pushers on the case-band while the watch keeps the time without pause. A column wheel or cam governs its coupling, and sub-counters may record elapsed minutes and, where fitted, hours. Companion of racing and aviation since the early twentieth century, it is among the most beloved — and storied — complications."
         }
       ],
       "royalSrcset": {
@@ -2582,6 +2668,16 @@
           "date": null,
           "permission": "gathered by the owner from public social media; owner-confirmed 26 Sep 2026",
           "status": "owner-confirmed"
+        },
+        {
+          "type": "manufacturer",
+          "subject": "mechanism family",
+          "source": "F.P. Journe historical brass-collection Chronomètre à Résonance: twin movements; resonance is a timekeeping mechanism, not a striking complication",
+          "url": "https://www.fpjourne.com/en/collection/brass-collection/chronometre-resonance",
+          "date": "2026-12-30",
+          "permission": "public editorial reference",
+          "status": "url-checked",
+          "checkedDate": "2026-12-30"
         }
       ],
       "royalSrcset": {
@@ -2779,7 +2875,8 @@
           "url": "https://static.patek.com/pdf/pressreleases/en/2022_PatekPhilippe_Annual_Calendar_Travel_Time_5326G.pdf",
           "date": "2022-03",
           "permission": "maker press release; editorial use",
-          "status": "url-cited"
+          "status": "url-checked",
+          "checkedDate": "2026-12-30"
         }
       ],
       "complicationEssayAr": [
@@ -2870,7 +2967,7 @@
       "powerReserve": "Circa 42 hours",
       "limitedEdition": false,
       "productionQuantity": null,
-      "yearReleased": 2020,
+      "yearReleased": null,
       "rarity": "Special-request jade dial (auction reference)",
       "mainImageUrl": null,
       "displayOrder": 1,
@@ -2915,12 +3012,23 @@
         },
         {
           "type": "auction",
-          "subject": "identity",
-          "source": "Phillips catalogue (cited in record text)",
-          "url": null,
+          "subject": "comparable example",
+          "source": "Phillips NY Watch Auction Six lot 10, comparable platinum jade-dial calibre 1403 with 2015 warranty; not attribution to pictured example",
+          "url": "https://www.phillips.com/detail/fp-journe/NY080222/10",
           "date": null,
           "permission": "public editorial reference",
-          "status": "cited-no-url"
+          "status": "url-checked",
+          "checkedDate": "2026-12-30"
+        },
+        {
+          "type": "manufacturer",
+          "subject": "reference family",
+          "source": "F.P. Journe retrospective, 1403 Tourbillon Souverain generation (2003–2018)",
+          "url": "https://www.fpjourne.com/collections/souveraine-collection/retrospective-tourbillon-souverain-souveraine",
+          "date": "2026-12-30",
+          "permission": "public editorial reference",
+          "status": "url-checked",
+          "checkedDate": "2026-12-30"
         }
       ],
       "complicationEssayAr": [
@@ -2952,7 +3060,8 @@
         "avif": "/sheikh-ammar-horology-gallery/assets/royal/v/fp-journe-tourbillon-souverain-400.avif 400w, /sheikh-ammar-horology-gallery/assets/royal/v/fp-journe-tourbillon-souverain-600.avif 600w, /sheikh-ammar-horology-gallery/assets/royal/v/fp-journe-tourbillon-souverain-800.avif 800w, /sheikh-ammar-horology-gallery/assets/royal/v/fp-journe-tourbillon-souverain-1200.avif 1200w"
       },
       "eyeAr": "في اليشم الأخضر تفاوت لطيف في اللون. وبمحاذاة الحجر يظهر انتظام دوران القفص، فيتجاور على الميناء أثر الطبيعة ودقّة الضبط.",
-      "eyeEn": "Subtle changes of green run through the jade. Beside the stone, the cage turns at a regular pace, setting natural variation against mechanical order."
+      "eyeEn": "Subtle changes of green run through the jade. Beside the stone, the cage turns at a regular pace, setting natural variation against mechanical order.",
+      "identityNote": " The comparable jade-dial 1403 example catalogued by Phillips had a 2015 certificate; the maker dates the calibre’s Tourbillon Souverain generation to 2003–2018. This photographed example’s precise model year is not established."
     },
     {
       "id": 90004,
@@ -2963,8 +3072,8 @@
       "slug": "patek-philippe-grand-complications-110th-second-monopusher-chronograph",
       "descriptionEn": "Patek Philippe’s ref. 5470P-001 is a 41 mm platinum monopusher chronograph that measures to one tenth of a second, with the manually wound calibre CH 29-535 PS 1/10.",
       "descriptionAr": "المرجع 5470P-001 من باتيك فيليب كرونوغرافٌ أحادي الزر يقيس بدقة عُشر الثانية، في علبةٍ من البلاتين بقطر 41 مم، بالعيار يدوي التعبئة CH 29-535 PS 1/10.",
-      "storyEn": "Two chronograph hands leave twelve together: one counts the seconds, while the other sweeps the whole dial in twelve seconds, so that tenths can be read with the naked eye. A single pusher in the crown starts, stops and returns them both.",
-      "storyAr": "ينطلق عقربا الكرونوغراف معاً من الثانية عشرة: أحدهما يعدّ الثواني، والآخر يطوف الميناء كاملاً في اثنتي عشرة ثانية، فيُقرأ عُشر الثانية بالعين المجرّدة. وزرٌّ واحد يُطلقهما ويوقفهما ويعيدهما إلى الصفر.",
+      "storyEn": "Two chronograph hands leave twelve together: one counts the seconds, while the other sweeps the whole dial in twelve seconds, so that tenths can be read with the naked eye. A single pusher at two o’clock starts, stops and returns them both.",
+      "storyAr": "ينطلق عقربا الكرونوغراف معاً من الثانية عشرة: أحدهما يعدّ الثواني، والآخر يطوف الميناء كاملاً في اثنتي عشرة ثانية، فيُقرأ عُشر الثانية بالعين المجرّدة. وزرٌّ واحد عند الساعة الثانية يُطلقهما ويوقفهما ويعيدهما إلى الصفر.",
       "material": "Platinum",
       "dialColor": null,
       "caseSize": "41mm",
@@ -2992,10 +3101,10 @@
       "movementAr": "عيار CH 29-535 PS 1/10، يدوي التعبئة",
       "caseSizeEn": "41mm",
       "caseSizeAr": "41 مم",
-      "powerReserveEn": "At least 48 hours",
-      "powerReserveAr": "48 ساعة على الأقل",
-      "complicationsEn": "1/10th-of-a-second monopusher chronograph; small seconds",
-      "complicationsAr": "كرونوغراف أحادي الزر لقياس عُشر الثانية؛ ثوانٍ صغيرة",
+      "powerReserveEn": "At least 48 hours with the chronograph disengaged",
+      "powerReserveAr": "٤٨ ساعة على الأقل عند إيقاف الكرونوغراف",
+      "complicationsEn": "Monopusher chronograph measuring 1/10 of a second; instantaneous 30-minute counter",
+      "complicationsAr": "كرونوغراف بزرٍّ واحد لقياس عُشر الثانية؛ عدّاد فوري لثلاثين دقيقة",
       "mediaNoteEn": "Patek Philippe official model image",
       "mediaNoteAr": "صورة مرجعية للطراز من مصدر مراجَع.",
       "imageWidth": 1284,
@@ -3022,20 +3131,30 @@
           "date": null,
           "permission": "maker publicity image; editorial use",
           "status": "cited-no-url"
+        },
+        {
+          "type": "manufacturer",
+          "subject": "specification",
+          "source": "Patek Philippe reference 5470P technical press release, calibre CH 29-535 PS 1/10",
+          "url": "https://static.patek.com/pdf/pressreleases/en/2022_PatekPhilippe_10th_Second_Monopusher_Chronograph_5470P.pdf#page=7",
+          "date": "2026-12-30",
+          "permission": "public editorial reference",
+          "status": "url-checked",
+          "checkedDate": "2026-12-30"
         }
       ],
       "complicationEssayAr": [
         {
           "id": "chronograph",
           "title": "الكرونوغراف",
-          "text": "الكرونوغراف آليةٌ مستقلة لقياس الأزمنة القصيرة، تنطلق وتتوقف وتعود إلى الصفر بأزرارٍ على جانب العلبة، فيما تواصل الساعة عرض الوقت دون انقطاع. تحكم تعشيقَه عجلةٌ عمودية أو كامة، وتسجّل عدّاداته الفرعية الدقائق والساعات المنقضية. ولأنه رفيق السباقات والطيران منذ أوائل القرن العشرين، صار من أحبّ التعقيدات إلى الجامعين وأغناها تاريخاً."
+          "text": "الكرونوغراف آليةٌ مستقلة لقياس الأزمنة القصيرة، تنطلق وتتوقف وتعود إلى الصفر بأزرارٍ على جانب العلبة، فيما تواصل الساعة عرض الوقت دون انقطاع. تحكم تعشيقَه عجلةٌ عمودية أو كامة، وقد تسجّل عدّاداته الفرعية الدقائق المنقضية، والساعات إن وُجد عدّادٌ لها. ولأنه رفيق السباقات والطيران منذ أوائل القرن العشرين، صار من أحبّ التعقيدات إلى الجامعين وأغناها تاريخاً."
         }
       ],
       "complicationEssayEn": [
         {
           "id": "chronograph",
           "title": "The chronograph",
-          "text": "The chronograph is an independent mechanism for timing short intervals: it starts, stops and returns to zero by pushers on the case-band while the watch keeps the time without pause. A column wheel or cam governs its coupling, and sub-counters record elapsed minutes and hours. Companion of racing and aviation since the early twentieth century, it is among the most beloved — and storied — complications."
+          "text": "The chronograph is an independent mechanism for timing short intervals: it starts, stops and returns to zero by pushers on the case-band while the watch keeps the time without pause. A column wheel or cam governs its coupling, and sub-counters may record elapsed minutes and, where fitted, hours. Companion of racing and aviation since the early twentieth century, it is among the most beloved — and storied — complications."
         }
       ],
       "royalSrcset": {
@@ -3194,8 +3313,8 @@
       "caseSizeAr": null,
       "powerReserveEn": null,
       "powerReserveAr": null,
-      "complicationsEn": "Fully openworked movement; hand-bevelled and polished components; ultra-light balance bridge",
-      "complicationsAr": "حركة مفرّغة بالكامل؛ مكوّنات مشطوفة ومصقولة يدوياً؛ جسر عجلة التوازن فائق الخفّة",
+      "complicationsEn": "Hours, minutes and central seconds only",
+      "complicationsAr": "الساعات والدقائق والثواني المركزية فقط",
       "imageWidth": 1080,
       "imageHeight": 1350,
       "royalImage": "/sheikh-ammar-horology-gallery/assets/royal/artisans-de-geneve-andrea-pirlo-rolex-submariner.webp",
@@ -3213,6 +3332,26 @@
           "date": null,
           "permission": "gathered by the owner from public social media; owner-confirmed 26 Sep 2026",
           "status": "owner-confirmed"
+        },
+        {
+          "type": "manufacturer",
+          "subject": "specification",
+          "source": "Rolex original calibre 3130 Submariner 114060 brochure (archived original; base configuration, not a measured customized reserve)",
+          "url": "https://manuals.plus/m/87ff1266a6d217ae9802d29b8a2217315b940a22a38e85ed4ba98a39a4b6474f",
+          "date": "2026-12-30",
+          "permission": "public editorial reference",
+          "status": "url-checked",
+          "checkedDate": "2026-12-30"
+        },
+        {
+          "type": "manufacturer",
+          "subject": "atelier attribution",
+          "source": "Artisans de Genève is an independent atelier customizing customers’ watches",
+          "url": "https://www.artisansdegeneve.com/en/about",
+          "date": "2026-12-30",
+          "permission": "public editorial reference",
+          "status": "url-checked",
+          "checkedDate": "2026-12-30"
         }
       ],
       "royalSrcset": {
@@ -3290,12 +3429,12 @@
       "brandId": 4,
       "referenceNumber": "6100",
       "nameEn": "Rolex 6100 ‘Chinese Dragon’ Cloisonné Enamel",
-      "nameAr": "رولكس 6100 «التنين الصيني» بميناء من المينا المقصوصة (كلوازونيه)",
+      "nameAr": "رولكس 6100 «التنين الصيني» بميناء من المينا المحجّزة (كلوازونيه)",
       "slug": "rolex-6100-chinese-dragon-cloisonne",
       "descriptionEn": "Rolex reference 6100 is among the maison’s exceptionally rare mid-century cloisonné-enamel wristwatches. Christie’s identifies it as an 18K-gold automatic watch from circa 1954 with a 34 mm case and a dragon dial made in gold by Stern Frères, with the enamelling attributed to Nelly Richard.",
-      "descriptionAr": "رولكس المرجع 6100 من أندر ساعات الدار، بميناءٍ من المينا المقصوصة (كلوازونيه) من منتصف القرن العشرين. وتعرّف كريستيز المرجع ساعةً ذاتية التعبئة من الذهب عيار 18 قيراطاً، تعود إلى نحو عام 1954، بعلبةٍ قطرها 34 مم، وميناء تنّينٍ من الذهب صنعته «شتيرن فرير» ونُسب تنفيذ المينا فيه إلى نيلي ريشار.",
+      "descriptionAr": "رولكس المرجع 6100 من أندر ساعات الدار، بميناءٍ من المينا المحجّزة (كلوازونيه) من منتصف القرن العشرين. وتعرّف كريستيز المرجع ساعةً ذاتية التعبئة من الذهب عيار 18 قيراطاً، تعود إلى نحو عام 1954، بعلبةٍ قطرها 34 مم، وميناء تنّينٍ من الذهب صنعته «شتيرن فرير» ونُسب تنفيذ المينا فيه إلى نيلي ريشار.",
       "storyEn": "Christie’s describes this reference 6100 as a rare union of 1950s Rolex design and grand-feu cloisonné enamel. Its solid-gold dial plate was made by Stern Frères; fine gold wires define the dragon before the enamel cells are filled and fired, and the execution is attributed to Nelly Richard. Christie’s notes that only around half a dozen Rolex wristwatches with the ‘Chinese Dragon’ cloisonné dial are known today, each of a different reference, and that the offered 6100 had remained in the King’s Art Collection after its 1990 auction purchase. In July 2025 Waqt reported His Highness wearing the reference 6100.",
-      "storyAr": "تصف كريستيز المرجع 6100 بوصفه لقاءً نادراً بين تصميم رولكس في خمسينيات القرن العشرين وفن المينا المقصوصة (كلوازونيه) بمينا «غران فو». صُنعت قاعدة الميناء من الذهب لدى «شتيرن فرير»، ثم رسمت أسلاكٌ ذهبية دقيقة حدود التنين قبل ملء خلاياه بالمينا وصهرها، ونُسب التنفيذ إلى الفنانة نيلي ريشار. وتشير كريستيز إلى أن المعروف اليوم من رولكس ذات ميناء «التنين الصيني» نحو نصف دزينة، لكلٍّ منها مرجعٌ مختلف. وفي يوليو 2025 ذكرت «وقت» أن سموّ الشيخ عمّار شوهد مرتدياً رولكس المرجع 6100.",
+      "storyAr": "تصف كريستيز المرجع 6100 بوصفه لقاءً نادراً بين تصميم رولكس في خمسينيات القرن العشرين وفن المينا المحجّزة (كلوازونيه) بمينا «غران فو». صُنعت قاعدة الميناء من الذهب لدى «شتيرن فرير»، ثم رسمت أسلاكٌ ذهبية دقيقة حدود التنين قبل ملء خلاياه بالمينا وصهرها، ونُسب التنفيذ إلى الفنانة نيلي ريشار. وتشير كريستيز إلى أن المعروف اليوم من رولكس ذات ميناء «التنين الصيني» نحو نصف دزينة، لكلٍّ منها مرجعٌ مختلف. وفي يوليو 2025 ذكرت «وقت» أن سموّ الشيخ عمّار شوهد مرتدياً رولكس المرجع 6100.",
       "material": "18K Yellow Gold",
       "dialColor": "Cloisonné enamel — Chinese Dragon motif",
       "caseSize": "34mm",
@@ -3323,8 +3462,8 @@
       "caseSizeAr": "34 مم",
       "powerReserveEn": null,
       "powerReserveAr": null,
-      "complicationsEn": null,
-      "complicationsAr": null,
+      "complicationsEn": "Hours, minutes and central seconds only",
+      "complicationsAr": "الساعات والدقائق والثواني المركزية فقط",
       "mediaNoteEn": "Documentary crop derived from owner-supplied reference imagery; higher-resolution master imagery remains desirable.",
       "mediaNoteAr": "قصّ توثيقي مستخرج من صورة مرجعية قدّمها صاحب المشروع؛ وتبقى صورة رئيسية أعلى دقة مطلوبة عند توفرها.",
       "identityConfidence": "high",
@@ -3358,7 +3497,8 @@
           "url": "https://www.christies.com/en/lot/lot-6533541",
           "date": null,
           "permission": "public editorial reference",
-          "status": "url-cited"
+          "status": "url-checked",
+          "checkedDate": "2026-12-30"
         },
         {
           "type": "sighting_report",
@@ -3368,6 +3508,26 @@
           "date": null,
           "permission": "public editorial reference",
           "status": "url-cited"
+        },
+        {
+          "type": "auction",
+          "subject": "specification",
+          "source": "Christie's catalogue: comparison example of reference 6100 with sweep centre seconds",
+          "url": "https://www.christies.com/en/lot/lot-6478612",
+          "date": "2026-12-30",
+          "permission": "public editorial reference",
+          "status": "url-checked",
+          "checkedDate": "2026-12-30"
+        },
+        {
+          "type": "auction",
+          "subject": "specification",
+          "source": "Christie's official 2025 market report, photograph of exact 6100 dragon dial with central seconds hand",
+          "url": "https://www.christies.com.cn/hk/pdf/2025/Christies_Watches_Market_Report_2025_EN.pdf#page=6",
+          "date": "2026-12-30",
+          "permission": "public editorial reference",
+          "status": "url-checked",
+          "checkedDate": "2026-12-30"
         }
       ],
       "royalSrcset": {
@@ -3430,21 +3590,22 @@
           "url": "https://www.fpjourne.com/collections/tokyo-boutique-anniversary-series/retrospective-chronographe-fb",
           "date": "2026-12-22",
           "permission": "public editorial reference",
-          "status": "url-cited"
+          "status": "url-checked",
+          "checkedDate": "2026-12-30"
         }
       ],
       "complicationEssayAr": [
         {
           "id": "chronograph",
           "title": "الكرونوغراف",
-          "text": "الكرونوغراف آليةٌ مستقلة لقياس الأزمنة القصيرة، تنطلق وتتوقف وتعود إلى الصفر بأزرارٍ على جانب العلبة، فيما تواصل الساعة عرض الوقت دون انقطاع. تحكم تعشيقَه عجلةٌ عمودية أو كامة، وتسجّل عدّاداته الفرعية الدقائق والساعات المنقضية. ولأنه رفيق السباقات والطيران منذ أوائل القرن العشرين، صار من أحبّ التعقيدات إلى الجامعين وأغناها تاريخاً."
+          "text": "الكرونوغراف آليةٌ مستقلة لقياس الأزمنة القصيرة، تنطلق وتتوقف وتعود إلى الصفر بأزرارٍ على جانب العلبة، فيما تواصل الساعة عرض الوقت دون انقطاع. تحكم تعشيقَه عجلةٌ عمودية أو كامة، وقد تسجّل عدّاداته الفرعية الدقائق المنقضية، والساعات إن وُجد عدّادٌ لها. ولأنه رفيق السباقات والطيران منذ أوائل القرن العشرين، صار من أحبّ التعقيدات إلى الجامعين وأغناها تاريخاً."
         }
       ],
       "complicationEssayEn": [
         {
           "id": "chronograph",
           "title": "The chronograph",
-          "text": "The chronograph is an independent mechanism for timing short intervals: it starts, stops and returns to zero by pushers on the case-band while the watch keeps the time without pause. A column wheel or cam governs its coupling, and sub-counters record elapsed minutes and hours. Companion of racing and aviation since the early twentieth century, it is among the most beloved — and storied — complications."
+          "text": "The chronograph is an independent mechanism for timing short intervals: it starts, stops and returns to zero by pushers on the case-band while the watch keeps the time without pause. A column wheel or cam governs its coupling, and sub-counters may record elapsed minutes and, where fitted, hours. Companion of racing and aviation since the early twentieth century, it is among the most beloved — and storied — complications."
         }
       ],
       "royalSrcset": {
@@ -3533,8 +3694,8 @@
           "status": "cited-no-url"
         },
         {
-          "type": "manufacturer",
-          "subject": "identity",
+          "type": "editorial_reference",
+          "subject": "independent editorial coverage",
           "source": "Watchonista editorial coverage of the Xhevdet Rexhepi Minute Inerte",
           "url": "https://www.watchonista.com/watches/xhevdet-rexhepi-minute-inerte/",
           "date": null,
@@ -3543,12 +3704,13 @@
         },
         {
           "type": "manufacturer",
-          "subject": "identity",
-          "source": "GPHG (Grand Prix d'Horlogerie de Genève) entry for Minute Inerte",
+          "subject": "maker-submitted model specification",
+          "source": "GPHG maker-submitted competition entry, Minute Inerte",
           "url": "https://gphg.org/en/watches/minute-inerte",
           "date": null,
           "permission": "public editorial reference",
-          "status": "url-cited"
+          "status": "url-checked",
+          "checkedDate": "2026-12-30"
         }
       ],
       "complicationEssayAr": [
@@ -3579,8 +3741,8 @@
       "nameEn": "World Time Minute Repeater",
       "nameAr": "مُكرِّر الدقائق بالتوقيت العالمي",
       "referenceNumber": "5531G-001",
-      "editorialEn": "Most repeating watches strike home. This one strikes wherever you are: choose the city, and the chime follows it. At the centre of the dial, in cloisonné enamel, a steamboat crosses Lake Geneva.",
-      "editorialAr": "أغلب الساعات الدقّاقة تدقّ وقت بلدها. أمّا هذه فتدقّ وقت المكان الذي أنت فيه: اختر المدينة، فيتبعها الصوت. وفي قلب الميناء باخرةٌ تعبر بحيرة جنيف، مرسومةٌ بالمينا المقصوصة (كلوازونيه).",
+      "editorialEn": "The World Time mechanism and minute repeater work in concert: the chime sounds the time of the zone selected at twelve o’clock. At the centre, grand feu cloisonné enamel depicts a Belle Époque steamboat on Lake Geneva.",
+      "editorialAr": "يلتقي التوقيت العالمي ومُكرِّر الدقائق في آليةٍ واحدة: يدقّ المُكرِّر وقت المنطقة الزمنية المختارة عند الساعة الثانية عشرة. وفي قلب الميناء باخرةٌ من العصر الجميل تعبر بحيرة جنيف، مرسومةٌ بالمينا المحجّزة بتقنية «غران فو».",
       "materialEn": "White gold",
       "materialAr": "ذهب أبيض",
       "caseSizeEn": "40.2 mm × 11.49 mm",
@@ -3623,7 +3785,18 @@
           "url": "https://www.patek.com/en/collection/grand-complications/5531g-001",
           "date": "2026-12-22",
           "permission": "public editorial reference",
-          "status": "url-cited"
+          "status": "url-checked",
+          "checkedDate": "2026-12-30"
+        },
+        {
+          "type": "manufacturer",
+          "subject": "specification",
+          "source": "Patek Philippe reference 5531G-001, official instructions for use",
+          "url": "https://static.patek.com/pdf/instructionsforuse/PatekPhilippe_5531G_001_en_fr.pdf#page=6",
+          "date": "2026-12-30",
+          "permission": "public editorial reference",
+          "status": "url-checked",
+          "checkedDate": "2026-12-30"
         }
       ],
       "studio": {
@@ -3632,7 +3805,7 @@
         "views": [
           {
             "key": "dial",
-            "ar": "المينا المقصوصة",
+            "ar": "المينا المحجّزة",
             "en": "The enamel"
           },
           {
@@ -3727,12 +3900,23 @@
         },
         {
           "type": "manufacturer",
-          "subject": "identity and specification",
-          "source": "patek.com",
-          "url": "https://www.patek.com/en/collection/grand-complications/5316-50p-001",
-          "date": "2026-12-22",
+          "subject": "reference family",
+          "source": "Patek Philippe 2015 Only Watch press release: historical 5016 family, not the photographed platinum variant",
+          "url": "https://static.patek.com/pdf/pressreleases/en/2015_PatekPhilippe_Only_Watch_Auction_2015.pdf#page=1",
+          "date": "2026-12-30",
           "permission": "public editorial reference",
-          "status": "url-cited"
+          "status": "url-checked",
+          "checkedDate": "2026-12-30"
+        },
+        {
+          "type": "manufacturer",
+          "subject": "movement-specification",
+          "source": "Patek Philippe 5316 manual, published specification of same R TO 27 PS QR calibre; not exact 5016P identity",
+          "url": "https://static.patek.com/pdf/instructionsforuse/PatekPhilippe_5316_50P_001_en_fr.pdf#page=7",
+          "date": "2026-12-30",
+          "permission": "public editorial reference",
+          "status": "url-checked",
+          "checkedDate": "2026-12-30"
         }
       ],
       "complicationEssayAr": [
@@ -3749,7 +3933,7 @@
         {
           "id": "perpetual-calendar",
           "title": "التقويم الدائم",
-          "text": "التقويم الدائم ذاكرةٌ ميكانيكية تعرف أطوال الشهور كلها، وتحسب السنة الكبيسة كل أربع سنوات، فتعرض التاريخ الصحيح دون تصحيحٍ يدوي حتى الأول من مارس عام 2100، حين تُسقط القواعد الغريغورية يوم الكبيسة. وفي قلبه، في بنائه التقليدي، كامةٌ تُتمّ دورتها في أربع سنوات، ينزل ذراعٌ في أثلامها المتفاوتة العمق فيعرف طول كل شهر. لهذا يعدّه الجامعون من التعقيدات الكبرى: آلةٌ تحفظ التقويم قرناً كاملاً."
+          "text": "التقويم الدائم ذاكرةٌ ميكانيكية تعرف أطوال الشهور كلها، وتحسب السنة الكبيسة كل أربع سنوات، وفي بنائه الغريغوري التقليدي، إذا ضُبطت الساعة واستمرّت في العمل، تعرض التاريخ الصحيح دون تصحيحٍ يدوي حتى الأول من مارس عام 2100، حين تُسقط القواعد الغريغورية يوم الكبيسة. وفي قلبه، في بنائه التقليدي، كامةٌ تُتمّ دورتها في أربع سنوات، ينزل ذراعٌ في أثلامها المتفاوتة العمق فيعرف طول كل شهر. لهذا يعدّه الجامعون من التعقيدات الكبرى: آلةٌ تحفظ التقويم قرناً كاملاً."
         },
         {
           "id": "moon-phase",
@@ -3771,7 +3955,7 @@
         {
           "id": "perpetual-calendar",
           "title": "The perpetual calendar",
-          "text": "The perpetual calendar is a mechanical memory: it knows the length of every month and the four-year leap cycle, and shows the correct date without correction until 1 March 2100, when the Gregorian rules skip a leap day. At its heart, in the traditional layout, a cam turns once in four years; a lever drops into its notches and reads from their depth the length of each month. Collectors count it among the grand complications: a machine that keeps the calendar for a century."
+          "text": "The perpetual calendar is a mechanical memory: it knows the length of every month and the four-year leap cycle, and, in a conventional Gregorian design when correctly set and kept running, shows the correct date without correction until 1 March 2100, when the Gregorian rules skip a leap day. At its heart, in the traditional layout, a cam turns once in four years; a lever drops into its notches and reads from their depth the length of each month. Collectors count it among the grand complications: a machine that keeps the calendar for a century."
         },
         {
           "id": "moon-phase",
@@ -3791,16 +3975,16 @@
       "nameEn": "Minute Repeater Tourbillon",
       "nameAr": "مُكرِّر الدقائق مع التوربيون",
       "referenceNumber": "3939HP",
-      "editorialEn": "From the front it is a small black watch with red stitching. Inside are a tourbillon and a repeater that strikes the hours, quarters and minutes. Only the wearer knows; the dial gives it away in one word, at six o’clock.",
-      "editorialAr": "من الأمام ساعةٌ سوداء صغيرة بخياطةٍ حمراء. وفي داخلها توربيون، ومُكرِّرٌ يدقّ الساعات والأرباع والدقائق. لا يعرف سرّها إلا من يرتديها؛ وكلمةٌ واحدة على الميناء، عند السادسة، تبوح به.",
+      "editorialEn": "The restrained black dial gives little away beyond the word TOURBILLON at six o’clock. Within the case, a tourbillon and a minute repeater unite two of the most intricate mechanisms in watchmaking.",
+      "editorialAr": "لا يفصح الميناء الأسود إلا عن كلمة «توربيون» عند الساعة السادسة. وفي داخل العلبة يجتمع التوربيون ومُكرِّر الدقائق، وهما من أدقّ آليات فنون الساعات.",
       "materialEn": "Platinum",
       "materialAr": "بلاتين",
       "caseSizeEn": "33.5 mm",
       "caseSizeAr": "٣٣٫٥ مم",
       "movementEn": "Calibre R TO 27 PS, manual-winding",
       "movementAr": "عيار R TO 27 PS، يدوي التعبئة",
-      "powerReserveEn": null,
-      "powerReserveAr": null,
+      "powerReserveEn": "40–48 hours (published specification of the same calibre)",
+      "powerReserveAr": "من ٤٠ إلى ٤٨ ساعة (وفق مواصفات العيار المنشورة)",
       "complicationsEn": "Minute repeater; tourbillon; small seconds",
       "complicationsAr": "مُكرِّر الدقائق؛ التوربيون؛ ثوانٍ صغيرة",
       "yearReleased": 1993,
@@ -3834,6 +4018,26 @@
           "date": "2026-12-22",
           "permission": "a lead, not a provenance",
           "status": "cited-no-url"
+        },
+        {
+          "type": "manufacturer",
+          "subject": "movement-specification",
+          "source": "Patek Philippe reference 5539 manual: same original 28 mm R TO 27 PS calibre, 336 parts, 28 jewels; published reserve, not measured on this example",
+          "url": "https://static.patek.com/pdf/instructionsforuse/PatekPhilippe_5539G_010_en_fr_de.pdf#page=7",
+          "date": "2026-12-30",
+          "permission": "public editorial reference",
+          "status": "url-checked",
+          "checkedDate": "2026-12-30"
+        },
+        {
+          "type": "auction",
+          "subject": "specification",
+          "source": "Christie's catalogue, historical reference 3939H corroborates original movement construction",
+          "url": "https://www.christies.com/en/lot/lot-4970260",
+          "date": "2026-12-30",
+          "permission": "public editorial reference",
+          "status": "url-checked",
+          "checkedDate": "2026-12-30"
         }
       ],
       "complicationEssayAr": [
@@ -3915,13 +4119,23 @@
           "date": "2026-12-22",
           "permission": "a lead, not a provenance",
           "status": "cited-no-url"
+        },
+        {
+          "type": "manufacturer",
+          "subject": "specification",
+          "source": "Patek Philippe WATCH ART Tokyo catalogue: reference 2499, calibre and indications (reserve not stated)",
+          "url": "https://static.patek.com/pdf/catalogs/PatekPhilippe_Watch_Art_Tokyo_2023_Catalog_EN.pdf#page=65",
+          "date": "2026-12-30",
+          "permission": "public editorial reference",
+          "status": "url-checked",
+          "checkedDate": "2026-12-30"
         }
       ],
       "complicationEssayAr": [
         {
           "id": "perpetual-calendar",
           "title": "التقويم الدائم",
-          "text": "التقويم الدائم ذاكرةٌ ميكانيكية تعرف أطوال الشهور كلها، وتحسب السنة الكبيسة كل أربع سنوات، فتعرض التاريخ الصحيح دون تصحيحٍ يدوي حتى الأول من مارس عام 2100، حين تُسقط القواعد الغريغورية يوم الكبيسة. وفي قلبه، في بنائه التقليدي، كامةٌ تُتمّ دورتها في أربع سنوات، ينزل ذراعٌ في أثلامها المتفاوتة العمق فيعرف طول كل شهر. لهذا يعدّه الجامعون من التعقيدات الكبرى: آلةٌ تحفظ التقويم قرناً كاملاً."
+          "text": "التقويم الدائم ذاكرةٌ ميكانيكية تعرف أطوال الشهور كلها، وتحسب السنة الكبيسة كل أربع سنوات، وفي بنائه الغريغوري التقليدي، إذا ضُبطت الساعة واستمرّت في العمل، تعرض التاريخ الصحيح دون تصحيحٍ يدوي حتى الأول من مارس عام 2100، حين تُسقط القواعد الغريغورية يوم الكبيسة. وفي قلبه، في بنائه التقليدي، كامةٌ تُتمّ دورتها في أربع سنوات، ينزل ذراعٌ في أثلامها المتفاوتة العمق فيعرف طول كل شهر. لهذا يعدّه الجامعون من التعقيدات الكبرى: آلةٌ تحفظ التقويم قرناً كاملاً."
         },
         {
           "id": "moon-phase",
@@ -3931,14 +4145,14 @@
         {
           "id": "chronograph",
           "title": "الكرونوغراف",
-          "text": "الكرونوغراف آليةٌ مستقلة لقياس الأزمنة القصيرة، تنطلق وتتوقف وتعود إلى الصفر بأزرارٍ على جانب العلبة، فيما تواصل الساعة عرض الوقت دون انقطاع. تحكم تعشيقَه عجلةٌ عمودية أو كامة، وتسجّل عدّاداته الفرعية الدقائق والساعات المنقضية. ولأنه رفيق السباقات والطيران منذ أوائل القرن العشرين، صار من أحبّ التعقيدات إلى الجامعين وأغناها تاريخاً."
+          "text": "الكرونوغراف آليةٌ مستقلة لقياس الأزمنة القصيرة، تنطلق وتتوقف وتعود إلى الصفر بأزرارٍ على جانب العلبة، فيما تواصل الساعة عرض الوقت دون انقطاع. تحكم تعشيقَه عجلةٌ عمودية أو كامة، وقد تسجّل عدّاداته الفرعية الدقائق المنقضية، والساعات إن وُجد عدّادٌ لها. ولأنه رفيق السباقات والطيران منذ أوائل القرن العشرين، صار من أحبّ التعقيدات إلى الجامعين وأغناها تاريخاً."
         }
       ],
       "complicationEssayEn": [
         {
           "id": "perpetual-calendar",
           "title": "The perpetual calendar",
-          "text": "The perpetual calendar is a mechanical memory: it knows the length of every month and the four-year leap cycle, and shows the correct date without correction until 1 March 2100, when the Gregorian rules skip a leap day. At its heart, in the traditional layout, a cam turns once in four years; a lever drops into its notches and reads from their depth the length of each month. Collectors count it among the grand complications: a machine that keeps the calendar for a century."
+          "text": "The perpetual calendar is a mechanical memory: it knows the length of every month and the four-year leap cycle, and, in a conventional Gregorian design when correctly set and kept running, shows the correct date without correction until 1 March 2100, when the Gregorian rules skip a leap day. At its heart, in the traditional layout, a cam turns once in four years; a lever drops into its notches and reads from their depth the length of each month. Collectors count it among the grand complications: a machine that keeps the calendar for a century."
         },
         {
           "id": "moon-phase",
@@ -3948,7 +4162,7 @@
         {
           "id": "chronograph",
           "title": "The chronograph",
-          "text": "The chronograph is an independent mechanism for timing short intervals: it starts, stops and returns to zero by pushers on the case-band while the watch keeps the time without pause. A column wheel or cam governs its coupling, and sub-counters record elapsed minutes and hours. Companion of racing and aviation since the early twentieth century, it is among the most beloved — and storied — complications."
+          "text": "The chronograph is an independent mechanism for timing short intervals: it starts, stops and returns to zero by pushers on the case-band while the watch keeps the time without pause. A column wheel or cam governs its coupling, and sub-counters may record elapsed minutes and, where fitted, hours. Companion of racing and aviation since the early twentieth century, it is among the most beloved — and storied — complications."
         }
       ],
       "royalSrcset": {
@@ -4012,12 +4226,12 @@
         {
           "id": "perpetual-calendar",
           "title": "التقويم الدائم",
-          "text": "التقويم الدائم ذاكرةٌ ميكانيكية تعرف أطوال الشهور كلها، وتحسب السنة الكبيسة كل أربع سنوات، فتعرض التاريخ الصحيح دون تصحيحٍ يدوي حتى الأول من مارس عام 2100، حين تُسقط القواعد الغريغورية يوم الكبيسة. وفي قلبه، في بنائه التقليدي، كامةٌ تُتمّ دورتها في أربع سنوات، ينزل ذراعٌ في أثلامها المتفاوتة العمق فيعرف طول كل شهر. لهذا يعدّه الجامعون من التعقيدات الكبرى: آلةٌ تحفظ التقويم قرناً كاملاً."
+          "text": "التقويم الدائم ذاكرةٌ ميكانيكية تعرف أطوال الشهور كلها، وتحسب السنة الكبيسة كل أربع سنوات، وفي بنائه الغريغوري التقليدي، إذا ضُبطت الساعة واستمرّت في العمل، تعرض التاريخ الصحيح دون تصحيحٍ يدوي حتى الأول من مارس عام 2100، حين تُسقط القواعد الغريغورية يوم الكبيسة. وفي قلبه، في بنائه التقليدي، كامةٌ تُتمّ دورتها في أربع سنوات، ينزل ذراعٌ في أثلامها المتفاوتة العمق فيعرف طول كل شهر. لهذا يعدّه الجامعون من التعقيدات الكبرى: آلةٌ تحفظ التقويم قرناً كاملاً."
         },
         {
           "id": "rattrapante",
           "title": "كرونوغراف الثواني المنقسمة (راترابانت)",
-          "text": "كرونوغراف الثواني المنقسمة (راترابانت) يضع عقربين متراكبين للثواني: ينطلقان معاً، ثم يُوقِف ضغطُ زرٍّ ثالث أحدَهما ليقيس زمناً وسيطاً أو زمنَ متسابقٍ ثانٍ، بينما يواصل الآخر سيره، فإذا ضُغط الزرّ ثانيةً «لحق» العقرب الموقوف برفيقه في لحظة. ويقتضي ذلك عجلةً عمودية ثانية ومكابح دقيقة تُضبط بكسور المليمتر؛ ولذلك يُعدّ من أصعب الكرونوغرافات إنجازاً وأرفعها مقاماً."
+          "text": "كرونوغراف الثواني المنقسمة (راترابانت) يضع عقربين متراكبين للثواني: ينطلقان معاً، ثم يُوقِف ضغطُ زرٍّ ثالث أحدَهما ليقيس زمناً وسيطاً أو زمنَ متسابقٍ ثانٍ، بينما يواصل الآخر سيره، فإذا ضُغط الزرّ ثانيةً «لحق» العقرب الموقوف برفيقه في لحظة. وتستعين بعض التصاميم التقليدية بعجلةٍ عمودية ثانية، إلى جانب مكابح دقيقة؛ ولذلك يُعدّ من أصعب الكرونوغرافات إنجازاً وأرفعها مقاماً."
         },
         {
           "id": "moon-phase",
@@ -4029,12 +4243,12 @@
         {
           "id": "perpetual-calendar",
           "title": "The perpetual calendar",
-          "text": "The perpetual calendar is a mechanical memory: it knows the length of every month and the four-year leap cycle, and shows the correct date without correction until 1 March 2100, when the Gregorian rules skip a leap day. At its heart, in the traditional layout, a cam turns once in four years; a lever drops into its notches and reads from their depth the length of each month. Collectors count it among the grand complications: a machine that keeps the calendar for a century."
+          "text": "The perpetual calendar is a mechanical memory: it knows the length of every month and the four-year leap cycle, and, in a conventional Gregorian design when correctly set and kept running, shows the correct date without correction until 1 March 2100, when the Gregorian rules skip a leap day. At its heart, in the traditional layout, a cam turns once in four years; a lever drops into its notches and reads from their depth the length of each month. Collectors count it among the grand complications: a machine that keeps the calendar for a century."
         },
         {
           "id": "rattrapante",
           "title": "The split-seconds chronograph",
-          "text": "The split-seconds chronograph (rattrapante) has two superimposed seconds hands. They start together; a third pusher halts one to record an intermediate or second time while the other runs on, and a further press makes it catch up in an instant. It demands a second column wheel and a brake adjusted to fractions of a millimetre — among the hardest chronographs to make, and the most esteemed."
+          "text": "The split-seconds chronograph (rattrapante) has two superimposed seconds hands. They start together; a third pusher halts one to record an intermediate or second time while the other runs on, and a further press makes it catch up in an instant. Some traditional designs employ a second column wheel and a finely adjusted brake — among the hardest chronographs to make, and the most esteemed."
         },
         {
           "id": "moon-phase",
@@ -4105,21 +4319,22 @@
           "url": "https://static.patek.com/pdf/instructionsforuse/PatekPhilippe_5959R_001_en_fr_de.pdf#page=7",
           "date": null,
           "permission": "public editorial reference",
-          "status": "url-cited"
+          "status": "url-checked",
+          "checkedDate": "2026-12-30"
         }
       ],
       "complicationEssayAr": [
         {
           "id": "rattrapante",
           "title": "كرونوغراف الثواني المنقسمة (راترابانت)",
-          "text": "كرونوغراف الثواني المنقسمة (راترابانت) يضع عقربين متراكبين للثواني: ينطلقان معاً، ثم يُوقِف ضغطُ زرٍّ ثالث أحدَهما ليقيس زمناً وسيطاً أو زمنَ متسابقٍ ثانٍ، بينما يواصل الآخر سيره، فإذا ضُغط الزرّ ثانيةً «لحق» العقرب الموقوف برفيقه في لحظة. ويقتضي ذلك عجلةً عمودية ثانية ومكابح دقيقة تُضبط بكسور المليمتر؛ ولذلك يُعدّ من أصعب الكرونوغرافات إنجازاً وأرفعها مقاماً."
+          "text": "كرونوغراف الثواني المنقسمة (راترابانت) يضع عقربين متراكبين للثواني: ينطلقان معاً، ثم يُوقِف ضغطُ زرٍّ ثالث أحدَهما ليقيس زمناً وسيطاً أو زمنَ متسابقٍ ثانٍ، بينما يواصل الآخر سيره، فإذا ضُغط الزرّ ثانيةً «لحق» العقرب الموقوف برفيقه في لحظة. وتستعين بعض التصاميم التقليدية بعجلةٍ عمودية ثانية، إلى جانب مكابح دقيقة؛ ولذلك يُعدّ من أصعب الكرونوغرافات إنجازاً وأرفعها مقاماً."
         }
       ],
       "complicationEssayEn": [
         {
           "id": "rattrapante",
           "title": "The split-seconds chronograph",
-          "text": "The split-seconds chronograph (rattrapante) has two superimposed seconds hands. They start together; a third pusher halts one to record an intermediate or second time while the other runs on, and a further press makes it catch up in an instant. It demands a second column wheel and a brake adjusted to fractions of a millimetre — among the hardest chronographs to make, and the most esteemed."
+          "text": "The split-seconds chronograph (rattrapante) has two superimposed seconds hands. They start together; a third pusher halts one to record an intermediate or second time while the other runs on, and a further press makes it catch up in an instant. Some traditional designs employ a second column wheel and a finely adjusted brake — among the hardest chronographs to make, and the most esteemed."
         }
       ],
       "royalSrcset": {
@@ -4134,8 +4349,8 @@
       "nameEn": "Chronograph “Tasti Tondi”",
       "nameAr": "كرونوغراف «الأزرار المستديرة»",
       "referenceNumber": "1463",
-      "editorialEn": "The oldest design in the collection, from 1940. Italian collectors named it for its round pushers. It was Patek Philippe’s first water-resistant chronograph, built for a life lived out of doors.",
-      "editorialAr": "أقدم تصميمٍ في المجموعة، ويعود إلى عام ١٩٤٠. سمّاه هواة الساعات في إيطاليا باسم أزراره المستديرة. وكان أول كرونوغراف مقاومٍ للماء من باتيك فيليب، لمن يعيش يومه في الهواء الطلق.",
+      "editorialEn": "Introduced in 1940, this chronograph earned its Italian nickname, Tasti Tondi, from its rounded pushers. Its water-resistant case marked an important chapter in Patek Philippe’s chronograph history.",
+      "editorialAr": "طُرح هذا الكرونوغراف عام ١٩٤٠، واستمدّ لقبه الإيطالي «تاستي توندي» من زرّيه المستديرين. وشكّلت علبته المقاومة للماء محطةً في تاريخ كرونوغرافات باتيك فيليب.",
       "materialEn": "Yellow gold",
       "materialAr": "ذهب أصفر",
       "caseSizeEn": "35 mm",
@@ -4177,20 +4392,30 @@
           "date": "2026-12-22",
           "permission": "a lead, not a provenance",
           "status": "cited-no-url"
+        },
+        {
+          "type": "manufacturer",
+          "subject": "specification",
+          "source": "Patek Philippe, 2009 chronograph press release, historical reference 1463",
+          "url": "https://static.patek.com/pdf/pressreleases/en/2009_PatekPhilippe_Ref_7071_CH29_535PS.pdf#page=2",
+          "date": "2026-12-30",
+          "permission": "public editorial reference",
+          "status": "url-checked",
+          "checkedDate": "2026-12-30"
         }
       ],
       "complicationEssayAr": [
         {
           "id": "chronograph",
           "title": "الكرونوغراف",
-          "text": "الكرونوغراف آليةٌ مستقلة لقياس الأزمنة القصيرة، تنطلق وتتوقف وتعود إلى الصفر بأزرارٍ على جانب العلبة، فيما تواصل الساعة عرض الوقت دون انقطاع. تحكم تعشيقَه عجلةٌ عمودية أو كامة، وتسجّل عدّاداته الفرعية الدقائق والساعات المنقضية. ولأنه رفيق السباقات والطيران منذ أوائل القرن العشرين، صار من أحبّ التعقيدات إلى الجامعين وأغناها تاريخاً."
+          "text": "الكرونوغراف آليةٌ مستقلة لقياس الأزمنة القصيرة، تنطلق وتتوقف وتعود إلى الصفر بأزرارٍ على جانب العلبة، فيما تواصل الساعة عرض الوقت دون انقطاع. تحكم تعشيقَه عجلةٌ عمودية أو كامة، وقد تسجّل عدّاداته الفرعية الدقائق المنقضية، والساعات إن وُجد عدّادٌ لها. ولأنه رفيق السباقات والطيران منذ أوائل القرن العشرين، صار من أحبّ التعقيدات إلى الجامعين وأغناها تاريخاً."
         }
       ],
       "complicationEssayEn": [
         {
           "id": "chronograph",
           "title": "The chronograph",
-          "text": "The chronograph is an independent mechanism for timing short intervals: it starts, stops and returns to zero by pushers on the case-band while the watch keeps the time without pause. A column wheel or cam governs its coupling, and sub-counters record elapsed minutes and hours. Companion of racing and aviation since the early twentieth century, it is among the most beloved — and storied — complications."
+          "text": "The chronograph is an independent mechanism for timing short intervals: it starts, stops and returns to zero by pushers on the case-band while the watch keeps the time without pause. A column wheel or cam governs its coupling, and sub-counters may record elapsed minutes and, where fitted, hours. Companion of racing and aviation since the early twentieth century, it is among the most beloved — and storied — complications."
         }
       ],
       "royalSrcset": {
@@ -4338,7 +4563,8 @@
           "url": "https://www.patek.com/en/collection/aquanaut/5168g-010",
           "date": "2026-12-22",
           "permission": "public editorial reference",
-          "status": "url-cited"
+          "status": "url-checked",
+          "checkedDate": "2026-12-30"
         }
       ],
       "studio": {
@@ -4379,8 +4605,8 @@
       "nameEn": "Nautilus, Olive Green in Steel",
       "nameAr": "نوتيلوس بالأخضر الزيتوني، من الفولاذ",
       "referenceNumber": "5711/1A-014",
-      "editorialEn": "The last colour given to the steel 5711 before the model came to an end. It lasted one year. Its companion, the same green ringed with diamonds, is in this collection too.",
-      "editorialAr": "آخر لونٍ حمله المرجع 5711 الفولاذي قبل أن ينتهي الطراز، ولم يدم إلا عاماً واحداً. ورفيقته في المجموعة أيضاً، بالأخضر نفسه، يحيط بها الألماس.",
+      "editorialEn": "Introduced in 2021, the final regular production year of the steel reference 5711, this olive-green dial gave the familiar case a new chromatic expression. Its diamond-set companion is shown in the gallery as well.",
+      "editorialAr": "قُدّم هذا الميناء الأخضر الزيتوني في عام ٢٠٢١، آخر أعوام الإنتاج المعتاد للمرجع 5711 الفولاذي، فأضفى على تصميمه المألوف طابعاً جديداً. وتُعرض في المعرض أيضاً رفيقته المرصّعة بالألماس.",
       "materialEn": "Stainless steel",
       "materialAr": "فولاذ مقاوم للصدأ",
       "caseSizeEn": "40 mm × 8.3 mm",
@@ -4422,6 +4648,16 @@
           "date": "2026-12-22",
           "permission": "a lead, not a provenance",
           "status": "cited-no-url"
+        },
+        {
+          "type": "manufacturer",
+          "subject": "specification",
+          "source": "Patek Philippe 2021 Nautilus models official press release",
+          "url": "https://static.patek.com/pdf/pressreleases/en/2021_PatekPhilippe_New_Nautilus_Models.pdf#page=2",
+          "date": "2026-12-30",
+          "permission": "public editorial reference",
+          "status": "url-checked",
+          "checkedDate": "2026-12-30"
         }
       ],
       "royalSrcset": {
@@ -4480,7 +4716,8 @@
           "url": "https://www.patek.com/en/collection/nautilus/5610-1p-001",
           "date": "2026-12-22",
           "permission": "public editorial reference",
-          "status": "url-cited"
+          "status": "url-checked",
+          "checkedDate": "2026-12-30"
         }
       ],
       "studio": {
@@ -4531,8 +4768,8 @@
       "caseSizeAr": "٣٨ مم × ٩٫٩ مم",
       "movementEn": "Calibre 1498, manual-winding",
       "movementAr": "عيار 1498، يدوي التعبئة",
-      "powerReserveEn": "42 hours",
-      "powerReserveAr": "٤٢ ساعة",
+      "powerReserveEn": "42 ± 2 hours",
+      "powerReserveAr": "٤٢ ساعة ± ساعتين",
       "complicationsEn": "Tourbillon; constant-force remontoire; power-reserve indicator",
       "complicationsAr": "توربيون؛ آلية القوة الثابتة (ريمونتوار)؛ مؤشر احتياطي الطاقة",
       "yearReleased": 1999,
@@ -4562,12 +4799,13 @@
         },
         {
           "type": "manufacturer",
-          "subject": "identity and specification",
-          "source": "fpjourne.com",
-          "url": "https://www.fpjourne.com/",
+          "subject": "reference family and movement-specification",
+          "source": "F.P. Journe official retrospective, reference T, calibre 1498",
+          "url": "https://www.fpjourne.com/collections/brass-collection/retrospective-tourbillon-souverain",
           "date": "2026-12-22",
           "permission": "public editorial reference",
-          "status": "url-cited"
+          "status": "url-checked",
+          "checkedDate": "2026-12-30"
         }
       ],
       "studio": {
@@ -4630,8 +4868,8 @@
       "caseSizeAr": "٤٥٫٣٢ مم × ٢٨٫١٥ مم",
       "movementEn": "Calibre 9618 MC, manual-winding",
       "movementAr": "عيار 9618 MC، يدوي التعبئة",
-      "powerReserveEn": "3 days",
-      "powerReserveAr": "ثلاثة أيام",
+      "powerReserveEn": "Approximately 72 hours",
+      "powerReserveAr": "نحو ٧٢ ساعة",
       "complicationsEn": "Hours and minutes; skeleton movement",
       "complicationsAr": "الساعات والدقائق؛ حركة مفرّغة",
       "yearReleased": 2015,
@@ -4665,6 +4903,16 @@
           "date": "2026-12-22",
           "permission": "a lead, not a provenance",
           "status": "cited-no-url"
+        },
+        {
+          "type": "manufacturer",
+          "subject": "specification",
+          "source": "Cartier official user guide exact W7200001, power reserve",
+          "url": "https://www.userguide.cartier.com/W7200001.html",
+          "date": "2026-12-30",
+          "permission": "public editorial reference",
+          "status": "url-checked",
+          "checkedDate": "2026-12-30"
         }
       ],
       "royalSrcset": {
@@ -4787,14 +5035,14 @@
         {
           "id": "chronograph",
           "title": "الكرونوغراف",
-          "text": "الكرونوغراف آليةٌ مستقلة لقياس الأزمنة القصيرة، تنطلق وتتوقف وتعود إلى الصفر بأزرارٍ على جانب العلبة، فيما تواصل الساعة عرض الوقت دون انقطاع. تحكم تعشيقَه عجلةٌ عمودية أو كامة، وتسجّل عدّاداته الفرعية الدقائق والساعات المنقضية. ولأنه رفيق السباقات والطيران منذ أوائل القرن العشرين، صار من أحبّ التعقيدات إلى الجامعين وأغناها تاريخاً."
+          "text": "الكرونوغراف آليةٌ مستقلة لقياس الأزمنة القصيرة، تنطلق وتتوقف وتعود إلى الصفر بأزرارٍ على جانب العلبة، فيما تواصل الساعة عرض الوقت دون انقطاع. تحكم تعشيقَه عجلةٌ عمودية أو كامة، وقد تسجّل عدّاداته الفرعية الدقائق المنقضية، والساعات إن وُجد عدّادٌ لها. ولأنه رفيق السباقات والطيران منذ أوائل القرن العشرين، صار من أحبّ التعقيدات إلى الجامعين وأغناها تاريخاً."
         }
       ],
       "complicationEssayEn": [
         {
           "id": "chronograph",
           "title": "The chronograph",
-          "text": "The chronograph is an independent mechanism for timing short intervals: it starts, stops and returns to zero by pushers on the case-band while the watch keeps the time without pause. A column wheel or cam governs its coupling, and sub-counters record elapsed minutes and hours. Companion of racing and aviation since the early twentieth century, it is among the most beloved — and storied — complications."
+          "text": "The chronograph is an independent mechanism for timing short intervals: it starts, stops and returns to zero by pushers on the case-band while the watch keeps the time without pause. A column wheel or cam governs its coupling, and sub-counters may record elapsed minutes and, where fitted, hours. Companion of racing and aviation since the early twentieth century, it is among the most beloved — and storied — complications."
         }
       ],
       "royalSrcset": {
@@ -4821,8 +5069,8 @@
       "movementAr": "عيار 5134، ذاتي التعبئة",
       "powerReserveEn": "40 hours",
       "powerReserveAr": "٤٠ ساعة",
-      "complicationsEn": "Perpetual calendar; week of the year; astronomical moon; leap year",
-      "complicationsAr": "تقويم دائم؛ أسبوع السنة؛ القمر الفلكي؛ السنة الكبيسة",
+      "complicationsEn": "Perpetual calendar; week of the year; astronomical moon-phase indication; leap year",
+      "complicationsAr": "تقويم دائم؛ رقم الأسبوع في السنة؛ مؤشر أطوار القمر الفلكية؛ السنة الكبيسة",
       "yearReleased": 2022,
       "displayOrder": 26,
       "displayImage": "/sheikh-ammar-horology-gallery/assets/watches/audemars-piguet-royal-oak-perpetual-calendar-blue-ceramic-26579cs.webp",
@@ -4865,14 +5113,25 @@
           "url": "https://www.audemarspiguet.com/us/en/watch-collection/royal-oak/26579CS.OO.1225CS.01",
           "date": "2026-12-26",
           "permission": "cited",
-          "status": "url-cited"
+          "status": "url-checked",
+          "checkedDate": "2026-12-30"
+        },
+        {
+          "type": "manufacturer",
+          "subject": "specification",
+          "source": "Audemars Piguet Royal Oak Perpetual Calendar exact official model, functions",
+          "url": "https://www.audemarspiguet.com/en/watch-collection/royal-oak/26579CS.OO.1225CS.01",
+          "date": "2026-12-30",
+          "permission": "public editorial reference",
+          "status": "url-checked",
+          "checkedDate": "2026-12-30"
         }
       ],
       "complicationEssayAr": [
         {
           "id": "perpetual-calendar",
           "title": "التقويم الدائم",
-          "text": "التقويم الدائم ذاكرةٌ ميكانيكية تعرف أطوال الشهور كلها، وتحسب السنة الكبيسة كل أربع سنوات، فتعرض التاريخ الصحيح دون تصحيحٍ يدوي حتى الأول من مارس عام 2100، حين تُسقط القواعد الغريغورية يوم الكبيسة. وفي قلبه، في بنائه التقليدي، كامةٌ تُتمّ دورتها في أربع سنوات، ينزل ذراعٌ في أثلامها المتفاوتة العمق فيعرف طول كل شهر. لهذا يعدّه الجامعون من التعقيدات الكبرى: آلةٌ تحفظ التقويم قرناً كاملاً."
+          "text": "التقويم الدائم ذاكرةٌ ميكانيكية تعرف أطوال الشهور كلها، وتحسب السنة الكبيسة كل أربع سنوات، وفي بنائه الغريغوري التقليدي، إذا ضُبطت الساعة واستمرّت في العمل، تعرض التاريخ الصحيح دون تصحيحٍ يدوي حتى الأول من مارس عام 2100، حين تُسقط القواعد الغريغورية يوم الكبيسة. وفي قلبه، في بنائه التقليدي، كامةٌ تُتمّ دورتها في أربع سنوات، ينزل ذراعٌ في أثلامها المتفاوتة العمق فيعرف طول كل شهر. لهذا يعدّه الجامعون من التعقيدات الكبرى: آلةٌ تحفظ التقويم قرناً كاملاً."
         },
         {
           "id": "moon-phase",
@@ -4884,7 +5143,7 @@
         {
           "id": "perpetual-calendar",
           "title": "The perpetual calendar",
-          "text": "The perpetual calendar is a mechanical memory: it knows the length of every month and the four-year leap cycle, and shows the correct date without correction until 1 March 2100, when the Gregorian rules skip a leap day. At its heart, in the traditional layout, a cam turns once in four years; a lever drops into its notches and reads from their depth the length of each month. Collectors count it among the grand complications: a machine that keeps the calendar for a century."
+          "text": "The perpetual calendar is a mechanical memory: it knows the length of every month and the four-year leap cycle, and, in a conventional Gregorian design when correctly set and kept running, shows the correct date without correction until 1 March 2100, when the Gregorian rules skip a leap day. At its heart, in the traditional layout, a cam turns once in four years; a lever drops into its notches and reads from their depth the length of each month. Collectors count it among the grand complications: a machine that keeps the calendar for a century."
         },
         {
           "id": "moon-phase",
@@ -4955,14 +5214,14 @@
         {
           "id": "chronograph",
           "title": "الكرونوغراف",
-          "text": "الكرونوغراف آليةٌ مستقلة لقياس الأزمنة القصيرة، تنطلق وتتوقف وتعود إلى الصفر بأزرارٍ على جانب العلبة، فيما تواصل الساعة عرض الوقت دون انقطاع. تحكم تعشيقَه عجلةٌ عمودية أو كامة، وتسجّل عدّاداته الفرعية الدقائق والساعات المنقضية. ولأنه رفيق السباقات والطيران منذ أوائل القرن العشرين، صار من أحبّ التعقيدات إلى الجامعين وأغناها تاريخاً."
+          "text": "الكرونوغراف آليةٌ مستقلة لقياس الأزمنة القصيرة، تنطلق وتتوقف وتعود إلى الصفر بأزرارٍ على جانب العلبة، فيما تواصل الساعة عرض الوقت دون انقطاع. تحكم تعشيقَه عجلةٌ عمودية أو كامة، وقد تسجّل عدّاداته الفرعية الدقائق المنقضية، والساعات إن وُجد عدّادٌ لها. ولأنه رفيق السباقات والطيران منذ أوائل القرن العشرين، صار من أحبّ التعقيدات إلى الجامعين وأغناها تاريخاً."
         }
       ],
       "complicationEssayEn": [
         {
           "id": "chronograph",
           "title": "The chronograph",
-          "text": "The chronograph is an independent mechanism for timing short intervals: it starts, stops and returns to zero by pushers on the case-band while the watch keeps the time without pause. A column wheel or cam governs its coupling, and sub-counters record elapsed minutes and hours. Companion of racing and aviation since the early twentieth century, it is among the most beloved — and storied — complications."
+          "text": "The chronograph is an independent mechanism for timing short intervals: it starts, stops and returns to zero by pushers on the case-band while the watch keeps the time without pause. A column wheel or cam governs its coupling, and sub-counters may record elapsed minutes and, where fitted, hours. Companion of racing and aviation since the early twentieth century, it is among the most beloved — and storied — complications."
         }
       ],
       "royalSrcset": {
@@ -5040,8 +5299,8 @@
       "referenceNumber": "Centigraphe Souverain, ref. CT",
       "referenceEn": "Platinum · pink-gold dial",
       "referenceAr": "بلاتين · ميناء من الذهب الوردي",
-      "editorialEn": "A chronograph that reads the hundredth of a second, on three small dials. It has its own drive, so timing an instant never disturbs the hour. Platinum with a pink-gold dial is the pairing seldom seen.",
-      "editorialAr": "كرونوغراف يقرأ جزءاً من مئةٍ من الثانية على ثلاثة عدّادات. له مصدر طاقةٍ مستقلّ عن الساعات والدقائق، فلا يضطرب الوقت حين يُقاس. وقليلاً ما يجتمع البلاتين وميناء الذهب الوردي.",
+      "editorialEn": "A chronograph that reads a hundredth of a second across three counters. Separate gear trains powered by the same mainspring isolate the chronograph from timekeeping, leaving the balance amplitude unaffected. Platinum and pink gold make a discreet pairing.",
+      "editorialAr": "كرونوغراف يقيس جزءاً من مئةٍ من الثانية عبر ثلاثة عدّادات. تفصل مسارات التروس، التي تتغذّى من النابض الرئيسي نفسه، بين الكرونوغراف وحركة قياس الوقت، فلا تتأثر سعة تذبذب عجلة التوازن عند تشغيله. تزاوجٌ هادئ بين البلاتين وميناء الذهب الوردي.",
       "materialEn": "Platinum",
       "materialAr": "بلاتين",
       "caseSizeEn": "40 mm × 10.1 mm",
@@ -5094,21 +5353,22 @@
           "url": "https://www.fpjourne.com/collections/souveraine-collection/retrospective-centigraphe-souverain-souveraine",
           "date": "2026-12-26",
           "permission": "cited",
-          "status": "url-cited"
+          "status": "url-checked",
+          "checkedDate": "2026-12-30"
         }
       ],
       "complicationEssayAr": [
         {
           "id": "chronograph",
           "title": "الكرونوغراف",
-          "text": "الكرونوغراف آليةٌ مستقلة لقياس الأزمنة القصيرة، تنطلق وتتوقف وتعود إلى الصفر بأزرارٍ على جانب العلبة، فيما تواصل الساعة عرض الوقت دون انقطاع. تحكم تعشيقَه عجلةٌ عمودية أو كامة، وتسجّل عدّاداته الفرعية الدقائق والساعات المنقضية. ولأنه رفيق السباقات والطيران منذ أوائل القرن العشرين، صار من أحبّ التعقيدات إلى الجامعين وأغناها تاريخاً."
+          "text": "الكرونوغراف آليةٌ مستقلة لقياس الأزمنة القصيرة، تنطلق وتتوقف وتعود إلى الصفر بأزرارٍ على جانب العلبة، فيما تواصل الساعة عرض الوقت دون انقطاع. تحكم تعشيقَه عجلةٌ عمودية أو كامة، وقد تسجّل عدّاداته الفرعية الدقائق المنقضية، والساعات إن وُجد عدّادٌ لها. ولأنه رفيق السباقات والطيران منذ أوائل القرن العشرين، صار من أحبّ التعقيدات إلى الجامعين وأغناها تاريخاً."
         }
       ],
       "complicationEssayEn": [
         {
           "id": "chronograph",
           "title": "The chronograph",
-          "text": "The chronograph is an independent mechanism for timing short intervals: it starts, stops and returns to zero by pushers on the case-band while the watch keeps the time without pause. A column wheel or cam governs its coupling, and sub-counters record elapsed minutes and hours. Companion of racing and aviation since the early twentieth century, it is among the most beloved — and storied — complications."
+          "text": "The chronograph is an independent mechanism for timing short intervals: it starts, stops and returns to zero by pushers on the case-band while the watch keeps the time without pause. A column wheel or cam governs its coupling, and sub-counters may record elapsed minutes and, where fitted, hours. Companion of racing and aviation since the early twentieth century, it is among the most beloved — and storied — complications."
         }
       ],
       "royalSrcset": {
