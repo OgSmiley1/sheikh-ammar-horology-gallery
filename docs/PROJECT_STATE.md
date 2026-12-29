@@ -1,6 +1,10 @@
 # Sheikh Ammar Horology Museum — Current Project State
 
-Updated 29 December 2026
+Updated 30 December 2026
+
+## 30 December 2026 — draft #74 follow-up
+
+[Claude review instructions](../CLAUDE-START.md) replace the earlier ZIP handoff. At `8ae0176`, museum/dist/watches.json and the generated provenance table record the manufacturer specifications for 60026, 200005 and 200007. The earlier 18 gaps now number 15. The source gate and bilingual test in museum/scripts/verify-museum.mjs and runtime.test.mjs protect this change. The repository suite passed 72/72 and the updated folios passed 48 browser checks with WebGL off. No extra Collector’s Eye line, photo confirmation, change to #73 or publication. Next steps are review of #74, full GPU and physical-device checks, then owner decisions.
 
 ## 29 December 2026 — visitor review on draft #74
 
