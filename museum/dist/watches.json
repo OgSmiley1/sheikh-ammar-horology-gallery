@@ -203,7 +203,8 @@
           "url": "https://static.patek.com/pdf/pressreleases/ar/2018_PatekPhilippe_Nautilus_Ref_5740_1G_Aquanaut_Ref_5968A.pdf",
           "date": "2018-03",
           "permission": "maker press release; editorial use",
-          "status": "url-cited"
+          "status": "url-checked",
+          "checkedDate": "2026-12-30"
         }
       ],
       "complicationEssayAr": [
@@ -2874,7 +2875,8 @@
           "url": "https://static.patek.com/pdf/pressreleases/en/2022_PatekPhilippe_Annual_Calendar_Travel_Time_5326G.pdf",
           "date": "2022-03",
           "permission": "maker press release; editorial use",
-          "status": "url-cited"
+          "status": "url-checked",
+          "checkedDate": "2026-12-30"
         }
       ],
       "complicationEssayAr": [
@@ -3588,7 +3590,8 @@
           "url": "https://www.fpjourne.com/collections/tokyo-boutique-anniversary-series/retrospective-chronographe-fb",
           "date": "2026-12-22",
           "permission": "public editorial reference",
-          "status": "url-cited"
+          "status": "url-checked",
+          "checkedDate": "2026-12-30"
         }
       ],
       "complicationEssayAr": [
@@ -4316,7 +4319,8 @@
           "url": "https://static.patek.com/pdf/instructionsforuse/PatekPhilippe_5959R_001_en_fr_de.pdf#page=7",
           "date": null,
           "permission": "public editorial reference",
-          "status": "url-cited"
+          "status": "url-checked",
+          "checkedDate": "2026-12-30"
         }
       ],
       "complicationEssayAr": [
@@ -4559,7 +4563,8 @@
           "url": "https://www.patek.com/en/collection/aquanaut/5168g-010",
           "date": "2026-12-22",
           "permission": "public editorial reference",
-          "status": "url-cited"
+          "status": "url-checked",
+          "checkedDate": "2026-12-30"
         }
       ],
       "studio": {
@@ -4711,7 +4716,8 @@
           "url": "https://www.patek.com/en/collection/nautilus/5610-1p-001",
           "date": "2026-12-22",
           "permission": "public editorial reference",
-          "status": "url-cited"
+          "status": "url-checked",
+          "checkedDate": "2026-12-30"
         }
       ],
       "studio": {
