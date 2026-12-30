@@ -239,7 +239,9 @@ for (const [, part] of watchmaking.matchAll(/class="anatomy-card" data-part="(\w
   for (const [route, doc] of Object.entries(html)) if (doc.includes('src="/majlis.js"') !== (route === 'dist/collection/index.html')) fail(`${route}: majlis.js belongs to the collection only`);
   if (!/state\.list = list\.slice\(\); openDetail/.test(read('dist/majlis.js')) || /for=|guestName/.test(read('dist/majlis.js'))) fail('majlis.js: the tour walks the folio in order, and a Story picture never carries a guest name');
   const guide = read('dist/guide.js');
-  if (gz('dist/guide.js') > 2048) fail(`guide.js: ${(gz('dist/guide.js') / 1024).toFixed(1)} KB gzip, over its 2 KB budget`);
+  if (gz('dist/guide.js') > 2560) fail(`guide.js: ${(gz('dist/guide.js') / 1024).toFixed(1)} KB gzip, over its 2.5 KB budget`);
+  if (!/voiceschanged/.test(guide) || !/#hallGuide span/.test(guide)) fail('guide.js: a voice that arrives late must be used, and a device without one must say so on the button in the hall');
+  if (!/dataset\.reading/.test(read('scripts/hall/hall3d.src.js')) || !/dataset\.reading/.test(read('dist/app.js'))) fail('the tour must wait while the spoken guide is reading');
   for (const [route, doc] of Object.entries(html)) if (doc.includes('src="/guide.js"') !== (route === 'dist/exhibition/index.html')) fail(`${route}: guide.js belongs to the exhibition only`);
   if ((guide.match(/\.speak\(/g) || []).length !== 1 || !/function utter\(text\) \{\n\s+const synth = window\.speechSynthesis; if \(!G\.on/.test(guide)) fail('guide.js: the audio guide speaks from one place, utter(), and only once a guest has turned it on');
 }

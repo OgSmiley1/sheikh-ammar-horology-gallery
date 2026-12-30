@@ -231,7 +231,8 @@ export async function build(stage, { items, portrait, crop = [.5, .5], reduced =
       if (abs(vel.f) > .01) { walk(vel.f * dt); vel.f *= Math.exp(-dt * 2.6); if (!pts.size) leveling = true; }   // a person walking looks ahead, not at the dome
       if (leveling && !pts.size) { const tot = view.pitch + look.pitch, d = .05 - tot; look.pitch += d * (1 - Math.exp(-dt * 2.4)); if (abs(d) < .01 && abs(vel.f) < .01) leveling = false; }
       if (roaming && inside && !playing && now - lastNear > 180) { lastNear = now; standing(); }
-      if (playing && here && !pts.size) { wait -= dt; if (wait < 0) { go(at + 1); } }
+      if (playing && here && !pts.size && !document.documentElement.dataset.reading) {   // the tour waits for the spoken guide to finish
+        wait -= dt; if (wait < 0) { go(at + 1); } }
     }
     // before a piece the picture is drawn whole in the room above its card, never under it: the camera narrows or widens until it fits there, and the view is lifted to its middle
     { const [f, o, s] = framing(), k = 1 - Math.exp(-dt * (s ? 4 : 3)), f0 = camera.fov, o0 = offY; camera.fov += (f - camera.fov) * k; offY += (o - offY) * k; zk = s ? 1 : 0; lens(abs(camera.fov - f0) > 1e-3 || abs(offY - o0) > .05);
