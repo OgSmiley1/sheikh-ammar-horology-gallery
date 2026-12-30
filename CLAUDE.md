@@ -185,7 +185,9 @@ MUSEUM_URL=http://127.0.0.1:3000/ QA_OUTPUT=/tmp/qa node scripts/qa-royal-releas
   - the loupe (3×) follows a mouse at once, and a finger or the arrow keys once «عدسة الساعاتي» is pressed; on his photograph it opens on the watch half.
   - «اختر للمقارنة» puts two folios side by side (`#compareSheet`). The pictures stand whole and the words sit beneath them.
   - the audio guide on `/exhibition/` reads the stops, or inside the hall the card the guest stands before. It uses the device's voice, says so, and is silent
-    where the device has no voice for the language on screen. Speech comes from one place, `utter()` (gate). Replace it with recorded narration when it exists.
+    where the device has no voice for the language on screen. Speech comes from one place, `utter()` (gate).
+    Phones list their voices late or never (30 Dec 2026): it asks for the language alone, tries again on `voiceschanged`, and a device that stays silent says so
+    on the hall's own button; the tour waits while it reads (`data-reading`). Replace it with recorded narration when it exists.
 - **The visit has an order** (owner, 28 Dec 2026, from the journey plan): the menu runs الرئيسية · صاحب السمو · المعرض · المجموعة · بين يديك · الساعات الراقية
   (gated), and every page but the home page ends on **the farewell** (`farewell()` / `farewellParts()` in `build-pages.mjs`; on the collection it is part of `#rest`):
   «شكراً على وقتكم», the minutes the guest gave drawn on a dial, «أنصتوا لوقتكم معنا» which strikes that time on the gongs as a repeater strikes the hour
