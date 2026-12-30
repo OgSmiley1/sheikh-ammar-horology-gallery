@@ -2,6 +2,18 @@
 
 Updated 30 December 2026
 
+## 30 December 2026 — his photographs, larger
+
+- **Found:** the archive's 29 collages came from the iflwatches article on his collection, which still carries them at 1080 px. Ours were
+  800 px copies. Measured in the frequency domain, the larger files hold real detail above 800 px; they are not enlargements.
+- **Done:** 19 pictures re-cut whole at 1080; in ten more only his half was replaced, because the watch half already comes from the maker
+  at 1600. Same photographs, same framing (correlation .98 to .998), the publisher's badge and the two other people still left out.
+  No retouching. The source address is now in each record. Script: `museum/scripts/build_archive_media.py`.
+- **6264 and 6241:** the article lists them as two watches, in two photographs with two straps. Both studio pictures show the same dial with the hands
+  in the same place, and the two references look alike from the front, so neither settles it. Both stay under review.
+- **Still open:** no photograph was found for the six waiting pieces (the Waqt article on the FFC has product pictures only; superwatchman.com is
+  outside this environment's network). No maker's power reserve was found for the last 14. The 22 held lines are the owner's to release.
+
 ## 30 December 2026 — draft #74 follow-up
 
 [Claude review instructions](../CLAUDE-START.md) replace the earlier ZIP handoff. At `8ae0176`, museum/dist/watches.json and the generated provenance table record the manufacturer specifications for 60026, 200005 and 200007. The earlier 18 gaps now number 15. The source gate and bilingual test in museum/scripts/verify-museum.mjs and runtime.test.mjs protect this change. The repository suite passed 72/72 and the updated folios passed 48 browser checks with WebGL off. No extra Collector’s Eye line, photo confirmation, change to #73 or publication. Next steps are review of #74, full GPU and physical-device checks, then owner decisions.
