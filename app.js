@@ -1222,7 +1222,7 @@ function initExhibition() {
   $('#tourDetail').onclick = () => { state.list = STOPS.map(s => bySlug(s.slug)).filter(Boolean); openDetail(bySlug(STOPS[tour.index].slug)); };
   $('#tourPlay').onclick = () => {
     if (tour.timer) { stopTour(); showStop(tour.index, false); return; }
-    tour.timer = setInterval(() => { if (!document.hidden && !$('#detail').open) showStop(tour.index + 1); }, 7000);
+    tour.timer = setInterval(() => { if (!document.hidden && !$('#detail').open && !document.documentElement.dataset.reading) showStop(tour.index + 1); }, 7000);
     showStop(0);
   };
 }
