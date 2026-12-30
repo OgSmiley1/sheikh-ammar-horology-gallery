@@ -4,6 +4,8 @@ The owner's gate: 9.9 / 10 in **every** category on its own, scored only on evid
 Three passes: a luxury horology collector, a royal museum creative director, a senior frontend and accessibility auditor.
 Scores are the reviewer's judgement on the evidence listed; none is a measurement in itself.
 
+> **30 Dec 2026:** the 19 photographs at 800 px named below are now 1080 px, and ten more carry his half from 1080 px files. The scores were not revised.
+
 ## Scores
 
 | Category | Owner's start | Now | 9.9? | Evidence | What stands between it and 9.9 |
