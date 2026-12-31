@@ -10,6 +10,9 @@ let hall = null, now = null, arrived = false, count = 0, framedFor = null, gen =
 
 function say() {
   if (!hall) return; const s = now, piece = s && s.kind === 'piece'; box.classList.toggle('has-words', !!s && arrived && (!piece || framedFor === s));
+  // The guide follows the framed work, even when two timepieces share a title.
+  const cue = piece ? String(s.w.id) : s?.kind || '';
+  if (box.dataset.cue !== cue) box.dataset.cue = cue;
   $('hallMaison').textContent = !s ? '' : piece ? maison(s.w) : s.kind === 'watch' ? maison(bySlug('audemars-piguet-royal-oak-flying-tourbillon-salmon-26530ti') || {}) : s.kind === 'sky' ? two('سماء عجمان', 'The sky over Ajman') : two('ولي عهد عجمان', 'Crown Prince of Ajman');
   $('hallName').textContent = !s ? '' : piece ? local(s.w, 'name') : s.kind === 'watch' ? two('رويال أوك بالتوربيون الطائر', 'Royal Oak Flying Tourbillon') : s.kind === 'sky' ? two('فجر ٣١ مارس ١٩٦٩', 'First light, 31 March 1969') : two('سموّ الشيخ عمّار بن حميد النعيمي', 'H.H. Sheikh Ammar bin Humaid Al Nuaimi');
   $('hallRef').textContent = !s ? '' : piece ? [reference(s.w), s.w.yearReleased && num(s.w.yearReleased)].filter(Boolean).join(' · ') : s.kind === 'watch' ? two('تعمل الآن بتوقيت عجمان', 'Running now, on Ajman time') : s.kind === 'sky' ? two('نجوم الفجر يوم مولد سموّه، وكوكبة الفرس تطلع من الشرق.', 'The stars as they stood at dawn on the day His Highness was born, the Horse rising in the east.') : two('الوقتُ يمضي، والأثرُ يبقى.', 'Time passes. What we leave in it remains.');
