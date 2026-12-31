@@ -284,6 +284,11 @@ window.museumListening = ({G, set, say, root, room, label, reading}) => {
   $('#illustratedTour').after(quick);
   // Printed gallery numbers are permanent. Keep them independent of the live sort order.
   const labels = [60008, 90002, 60024, 60021, 60022, 60029, 60004, 60005, 60027, 60007, 60025, 60011, 60012, 60003, 60014, 60002, 60016, 60017, 60020, 120001, 60013, 60019, 60001, 90001, 60010, 60009, 60026, 60006, 60015, 60028, 60023, 60018, 90004, 90008, 180001, 60043, 190002, 60045, 190003, 200001, 200002, 150001, 200003, 200004, 200005, 200006, 200007, 200008, 200009, 200010, 200011, 200012, 200013, 200014, 60047, 200016, 200017, 200018, 200019];
+  function galleryOrder() {
+    const byId = new Map(state.all.map(w => [Number(w.id), w]));
+    const ordered = labels.map(id => byId.get(id)).filter(Boolean);
+    return ordered.concat(state.all.filter(w => !labels.includes(Number(w.id))));
+  }
   const finder = document.createElement('details');
   finder.className = 'listen-find';
   const heading = document.createElement('summary');
@@ -305,7 +310,7 @@ window.museumListening = ({G, set, say, root, room, label, reading}) => {
       input.focus(); return;
     }
     error.textContent = ''; set(false);
-    state.list = labels.map(id => state.all.find(w => Number(w.id) === id)).filter(Boolean);
+    state.list = galleryOrder();
     openDetail(item);
   };
   const note = $('#guideNote'), toggle = $('#guideToggle'), hb = $('#hallGuide');
@@ -335,6 +340,18 @@ window.museumListening = ({G, set, say, root, room, label, reading}) => {
   function sheet() {
     const ref = $('.sheet-copy .ref');
     if (!ref || $('#sheetListen')) return;
+    // Direct QR links can open before the guide script arrives. Keep the
+    // catalogue intact and preserve shorter, curated routes such as the three stops.
+    if (state.selected && state.list === state.all) {
+      state.list = galleryOrder();
+      const i = state.list.indexOf(state.selected);
+      if (i >= 0) {
+        const position = (i + 1) + ' / ' + state.list.length;
+        $('#detailPosition').textContent = say(indic(position),position);
+        $('#detailPrev').disabled = i === 0;
+        $('#detailNext').disabled = i === state.list.length - 1;
+      }
+    }
     const panel = document.createElement('div');
     panel.className = 'listen-panel'; panel.id = 'sheetListen';
     const main = button('main', () => set(!G.on));
