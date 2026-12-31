@@ -10,6 +10,7 @@
     { k: 'tourbillon', ar: 'التوربيون', en: 'The tourbillon', test: /tourbillon/i, lineAr: 'قفصٌ يدور ليعدل الزمن.', lineEn: 'A cage that turns to keep time true.' },
     { k: 'chime', ar: 'الرنين', en: 'The chime', test: /repeater|chim/i, lineAr: 'ساعاتٌ تُسمَع كما تُرى.', lineEn: 'Watches heard as well as seen.' }
   ];
+  const narrow = matchMedia('(max-width: 899px)');
   let pick = null, list = [], turning = !calm.matches;
   const pieces = d => state.all.filter(w => d.test.test(w.complicationsEn || '')).sort((a, b) => (a.yearReleased || 3000) - (b.yearReleased || 3000));
   const pic = w => (w.royalSrcset?.webp.match(/(\S+-400\.webp) 400w/) || [])[1] || royalImage(w);
@@ -19,7 +20,7 @@
       + (pick ? `<p class="mj-line">${esc(say(pick.lineAr, pick.lineEn))}</p>
 <div class="mj-stage${turning ? ' turning' : ''}" style="--n:${n}"><ol class="mj-ring" aria-label="${esc(say('قطع الجولة بالترتيب', 'The tour, in order'))}">${list.map((w, i) => `<li style="--i:${i}"><button type="button" data-watch="${esc(w.slug)}" data-at="${i}"><img src="${esc(pic(w))}" alt="" width="400" height="400" loading="lazy" decoding="async"><span class="mj-n">${esc(state.ar ? indic(String(i + 1)) : String(i + 1))}</span><span class="mj-name">${esc(local(w, 'name'))}</span></button></li>`).join('')}</ol>
 <p class="mj-centre">${esc(say(pick.ar, pick.en))}</p></div>
-<div class="mj-tools"><button type="button" class="button" id="mjBegin">${esc(say('ابدؤوا الجولة', 'Begin the tour'))}</button>${calm.matches ? '' : `<button type="button" class="link" id="mjTurn" aria-pressed="${!turning}">${esc(turning ? say('أوقفوا الدوران', 'Pause the ring') : say('أديروا الحلقة', 'Turn the ring'))}</button>`}</div>` : '');
+<div class="mj-tools"><button type="button" class="button" id="mjBegin">${esc(say('ابدؤوا الجولة', 'Begin the tour'))}</button>${calm.matches || narrow.matches ? '' : `<button type="button" class="link" id="mjTurn" aria-pressed="${!turning}">${esc(turning ? say('أوقفوا الدوران', 'Pause the ring') : say('أديروا الحلقة', 'Turn the ring'))}</button>`}</div>` : '');
   }
   function choose(k) { pick = DETAILS.find(d => d.k === k) || null; list = pick ? pieces(pick) : []; draw(); box.querySelector(`[data-k="${k}"]`)?.focus({ preventScroll: true }); }
   function tour(at = 0) { if (!list.length) return; state.list = list.slice(); openDetail(list[at]); }   // the folio's own next and previous now walk the tour
@@ -34,8 +35,9 @@
   const centre = w => { const c = box.querySelector('.mj-centre'); if (c) c.textContent = w ? local(w, 'name') : say(pick.ar, pick.en); };
   box.addEventListener('pointerover', e => { const b = e.target.closest('[data-at]'); if (b) centre(list[+b.dataset.at]); });
   box.addEventListener('pointerout', e => { if (e.target.closest('[data-at]')) centre(null); });
-  box.addEventListener('focusin', e => { box.querySelector('.mj-stage')?.classList.add('held'); const b = e.target.closest('[data-at]'); if (b) centre(list[+b.dataset.at]); });   // the ring stands still while it is read
+  box.addEventListener('focusin', e => { const b = e.target.closest('[data-at]'); if (!b) return; box.querySelector('.mj-stage')?.classList.add('held'); centre(list[+b.dataset.at]); });   // the ring stands still while it is read
   box.addEventListener('focusout', () => { box.querySelector('.mj-stage')?.classList.remove('held'); pick && centre(null); });
+  narrow.addEventListener?.('change', () => { if (pick) draw(); });
   calm.addEventListener?.('change', () => { turning = !calm.matches; draw(); });
 
   // ————— a Story picture of the piece in the folio: his photograph, the maison, the name, its collector's line; no guest's name ever
@@ -60,5 +62,8 @@
     const b = document.createElement('button'); b.type = 'button'; b.className = 'link story-keep'; b.id = 'storyKeep'; b.textContent = say('احفظوها صورةً للقصص', 'Keep it as a Story picture');
     b.onclick = () => story(state.selected).catch(() => { b.textContent = say('تعذّر حفظ الصورة', 'The picture could not be made'); }); (copy.querySelector('.eye') || copy.querySelector('.story'))?.after(b); };
   new MutationObserver(() => { if (state.all.length) draw(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
-  const ready = () => state.all.length ? draw() : setTimeout(ready, 150); ready();
+  // Wait for the ledger, including a visitor's retry after a failed request.
+  const ready = () => { if (state.all.length) draw(); };
+  $('#retry')?.addEventListener('click', () => ledger().then(ready));
+  ledger().then(ready);
 })();
