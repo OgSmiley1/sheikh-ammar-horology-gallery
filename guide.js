@@ -128,7 +128,7 @@
   window.addEventListener('pagehide', () => set(false));
   const label = $('#hallGuide span');
   const script = document.createElement('script');
-  script.src = new URL('listening.js', root).href;
+  script.src = new URL('listening.js?v=2', root).href;
   $('#guideToggle').disabled = true;
   script.onload = () => {
     G.ui = window.museumListening({G, set, say, root, room, label, reading});
