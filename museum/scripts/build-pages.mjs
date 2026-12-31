@@ -125,6 +125,8 @@ function shell({ page, route, titleAr, titleEn, descAr, main, sheet = true }) {
 <meta name="twitter:image:alt" content="${esc(ogAlt)}">
 <link rel="stylesheet" href="/fonts/fonts.css">
 <link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/assets/credits.css">
+<meta name="author" content="Maaz Shareef">
 <script defer src="/app.js"></script>
 <script defer src="/royal.js"></script>\n<script defer src="/gongs.js"></script>\n<script defer src="/museum-plus.js"></script>${page === 'exhibition' ? '\n<script defer src="/guide.js"></script>' : ''}${page === 'collection' ? '\n<script defer src="/majlis.js"></script>' : ''}${page === 'collection' ? '\n<script defer src="/archive.js"></script>\n<script defer src="/hour.js"></script>\n<script defer src="/living.js"></script>' : page === 'exhibition' ? '\n<script type="module" src="/hall.js"></script>' : ''}
 </head>
@@ -150,6 +152,12 @@ ${main}
 ${b('span', 'الشيخ عمّار بن حميد النعيمي · عجمان', 'Sheikh Ammar bin Humaid Al Nuaimi · Ajman', 'class="sub"')}
 <nav aria-label="روابط التذييل" data-label-ar="روابط التذييل" data-label-en="Footer links">${foot}</nav>
 ${b('p', 'مشروعٌ مستقل في فنون الساعات، أُعدّ للدراسة والتأمّل؛ وليس موقعاً رسمياً.', 'An independent horological tribute for study and contemplation; not an official website.')}
+<div class="vision-signature" id="credits">
+${b('span','فكرة وإشراف إبداعي','Concept & Creative Direction','class="sub"')}
+${b('strong','معاذ شريف','Maaz Shareef')}
+${page === 'vision' ? '' : b('a','الرؤية وراء المتحف','The Vision Behind the Museum','href="/vision/"')}
+${b('p','© ٢٠٢٦ معاذ شريف. جميع الحقوق محفوظة في أعماله الأصلية.','© 2026 Maaz Shareef. All rights reserved in his original work.')}
+</div>
 <p class="edition" id="edition" hidden></p>
 </footer>
 ${sheet ? `<dialog class="sheet" id="detail" aria-labelledby="detailTitle">
@@ -1049,7 +1057,29 @@ ${vitrinePhotos}
 <script type="module" src="/vitrine.js"></script>`
 });
 
-const pages = { 'index.html': home, 'collection/index.html': collection, 'exhibition/index.html': exhibition, 'his-highness/index.html': highness, 'watchmaking/index.html': watchmaking, 'vitrine/index.html': vitrine };
+const vision = shell({
+  page: 'vision', route: '/vision/', sheet: false,
+  titleAr: 'الرؤية وراء المتحف | معاذ شريف', titleEn: 'The Vision Behind the Museum | Maaz Shareef',
+  descAr: 'فكرة معاذ شريف وإشرافه الإبداعي على تجربة مستقلة تستكشف مجموعة ساعات سموّ الشيخ عمّار بن حميد النعيمي.',
+  main: `<article class="vision">
+<header>
+${b('p','عجمان · ٢٠٢٦','Ajman · 2026','class="label"')}
+${b('h1','الرؤية وراء المتحف','The Vision Behind the Museum')}
+${b('p','فكرة وإشراف إبداعي','Concept & Creative Direction','class="role"')}
+${b('p','معاذ شريف','Maaz Shareef','class="author"')}
+</header>
+${b('p','أين يذهب بصرك حين ترى ساعةً على معصم سموّه؟ قد يلفتك لون الميناء أولاً. وحين تقترب، تكتشف هلالاً صغيراً عند السادسة، أو توقيعاً بين عدّادين.','What catches your eye when you see a timepiece on His Highness’s wrist? Perhaps the colour of the dial. Look closer and you may find a slender moon at six or a signature between two counters.','class="opening"')}
+${b('p','من هذه اللحظة صاغ معاذ شريف فكرة المتحف وأشرف على إخراجه الإبداعي. تجمع التجربة بين صور سموّ الشيخ عمّار بن حميد النعيمي، وليّ عهد عجمان، وتفاصيل ساعات المجموعة. يختار الزائر أين يتوقّف، وما الذي يتأمّله تحت عدسة الساعاتي.','Maaz Shareef conceived the museum and directed its creative development around that moment of discovery. Photographs of His Highness Sheikh Ammar bin Humaid Al Nuaimi, Crown Prince of Ajman, accompany the timepieces. Visitors choose where to pause and which details to explore through the watchmaker’s loupe.')}
+${b('h2','من سجلّ المشروع','From the project archive')}
+${b('p','في سبتمبر ٢٠٢٦ أُعيد تصميم المعرض الرقمي. وفي ديسمبر من العام نفسه، أُضيف الدليل الصوتي بالعربية والإنجليزية، مع بطاقات مرقّمة تصل كلّ قطعة من القطع التسع والخمسين بروايتها.','In September 2026 the digital gallery was redesigned. In December, the museum introduced an Arabic and English audio guide with numbered cards linking each of the 59 timepieces to its own narration.')}
+${b('h2','الحقوق ونسب الأعمال','Rights and credits')}
+${b('p','هذا مشروع مستقل. يُنسب إلى معاذ شريف التصوّر الإبداعي للتجربة والإشراف على تقديمها. يقتصر إشعار حقوق النشر على مساهماته الأصلية التي يملك حقوقها.','This is an independent project. Maaz Shareef is credited for the concept and creative direction of the visitor experience. The copyright notice applies only to original contributions in which he holds the rights.')}
+${b('p','تعود حقوق الصور والأفلام والعلامات التجارية وسائر مواد الغير إلى أصحابها. تَرِد اعتمادات التصوير مع الصور حيث تتوافر. أُنتج صوت الدليل بالعربية والإنجليزية باستخدام صوت جورج الاصطناعي من ElevenLabs.','Photographs, films, trademarks and other third-party materials belong to their respective rights holders. Photo credits appear alongside the images where available. The Arabic and English guide uses the AI voice George from ElevenLabs.')}
+${b('a','زيارة المعرض','Visit the exhibition','href="/exhibition/"')}
+</article>`
+});
+
+const pages = { 'vision/index.html': vision, 'index.html': home, 'collection/index.html': collection, 'exhibition/index.html': exhibition, 'his-highness/index.html': highness, 'watchmaking/index.html': watchmaking, 'vitrine/index.html': vitrine };
 for (const [file, html] of Object.entries(pages)) {
   mkdirSync(path.dirname(path.join(dist, file)), { recursive: true });
   writeFileSync(path.join(dist, file), html);
