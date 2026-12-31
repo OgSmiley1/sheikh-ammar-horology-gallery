@@ -336,9 +336,11 @@ function showView(w, i) {
   const alt = v ? `${local(w, 'name')} — ${state.ar ? v.ar : v.en}` : t('royalAlt')(local(w, 'name'));
   // a phone takes the 800 px file until it is worth more; everything else takes the full one
   const sizes = '(max-width: 700px) 100vw, 1600px', f = x => [800, 1600].map(n => `${esc(studioPic(w, v, n))}.${x} ${n}w`).join(', ');
+  LOUPE.hide?.();
   pic.innerHTML = v?.src ? `<img src="${esc(v.src)}" alt="${esc(alt)}" width="800" height="800">` : v
     ? `<source type="image/avif" srcset="${f('avif')}" sizes="${sizes}"><img src="${esc(studioPic(w, v, 1600))}.webp" srcset="${f('webp')}" sizes="${sizes}" alt="${esc(alt)}" width="800" height="800">`
     : `<img src="${esc(royalImage(w))}" alt="${esc(alt)}" width="800" height="800">`;
+  if (LOUPE.on) LOUPE.centre?.();
   $$('#views .view').forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.view) === i)));
   $('#viewCredit').innerHTML = v?.src ? esc(state.ar ? v.ar : v.en) : v ? `${esc(t('makerPhoto'))} <span dir="ltr" lang="en">${esc(w.studio.maker)}</span>` : esc(t('zoomHint'));
 }
@@ -382,6 +384,7 @@ ${complicationEssays(w)}
     if (zoom._dragged) { zoom._dragged = false; return; }
     if (LOUPE.on) return;   // with the loupe in hand, a touch moves the lens and never enlarges
     const on = zoom.getAttribute('aria-pressed') !== 'true';
+    if (on) requestDetail(zoom);
     if (on && e.clientX) {
       const r = zoom.getBoundingClientRect();
       zoom.style.setProperty('--zx', ((e.clientX - r.left) / r.width * 100) + '%');
@@ -443,7 +446,7 @@ function attachPan(zoom) {
   zoom.addEventListener('pointerdown', e => {
     if (zoom.getAttribute('aria-pressed') !== 'true') return;
     const r = zoom.getBoundingClientRect();
-    drag = { id: e.pointerId, x: e.clientX, y: e.clientY, ox: parseFloat(zoom.style.getPropertyValue('--zx')) || 50, oy: parseFloat(zoom.style.getPropertyValue('--zy')) || 50, w: r.width, h: r.height, moved: 0 };
+    drag = { id: e.pointerId, x: e.clientX, y: e.clientY, ox: parseFloat(zoom.style.getPropertyValue('--zx') || '50'), oy: parseFloat(zoom.style.getPropertyValue('--zy') || '50'), w: r.width, h: r.height, moved: 0 };
   });
   zoom.addEventListener('pointermove', e => {
     if (!drag || e.pointerId !== drag.id) return;
@@ -1353,15 +1356,29 @@ function initDial() {
 // The watchmaker's loupe: a circle that magnifies three times. A mouse carries it whenever it is over the photograph;
 // a finger, a pen or the keyboard (arrow keys) once the visitor takes it up with the switch beside the photograph.
 const LOUPE = { on: false, hide: null, centre: null };
+// Let <picture> retain the current frame until the larger source is ready.
+// Only maker views have responsive sources. Archive photographs are already full size.
+function requestDetail(zoom) {
+  for (const el of zoom.querySelectorAll('picture [srcset]')) {
+    if (el.sizes !== '1600px') el.sizes = '1600px';
+  }
+}
 function attachLoupe(zoom) {
   const lens = document.createElement('span');
   lens.className = 'loupe'; lens.setAttribute('aria-hidden', 'true');
   zoom.append(lens);
-  const power = 3; let at = null;
+  const power = 3; let at = null, current = null;
+  zoom.addEventListener('load', e => {
+    if (e.target !== zoom.querySelector('img') || !zoom.isConnected) return;
+    if (at && lens.classList.contains('on')) place(...at);
+    else if (LOUPE.on && !zoom.hidden) LOUPE.centre?.();
+  }, true);
   const place = (x, y) => {
     const r = zoom.getBoundingClientRect(), size = lens.offsetWidth || 200; x = Math.max(0, Math.min(r.width, x)); y = Math.max(0, Math.min(r.height, y)); at = [x, y];
     lens.style.left = (x - size / 2) + 'px'; lens.style.top = (y - size / 2) + 'px';
     const img = zoom.querySelector('img');   // the view may have changed
+    if (img !== current) { current = img; requestDetail(zoom); }
+    if (!img.naturalWidth) return;
     lens.style.backgroundImage = `url("${img.currentSrc || img.src}")`;
     lens.style.backgroundSize = `${r.width * power}px ${r.height * power}px`;
     lens.style.backgroundPosition = `${-(x * power - size / 2)}px ${-(y * power - size / 2)}px`;
@@ -1369,14 +1386,39 @@ function attachLoupe(zoom) {
   };
   const hide = () => lens.classList.remove('on');
   const from = e => { const r = zoom.getBoundingClientRect(); place(e.clientX - r.left, e.clientY - r.top); };
-  LOUPE.hide = hide; LOUPE.centre = () => { const r = zoom.getBoundingClientRect(), royal = /\/assets\/royal\//.test(zoom.querySelector('img')?.currentSrc || ''); place(r.width * (royal ? .75 : .5), r.height / 2); };   // in his photograph the watch stands on the right half: the lens opens on it
+  LOUPE.hide = hide; LOUPE.centre = () => {
+    if (!zoom.isConnected || $('#zoom') !== zoom || !LOUPE.on) return;
+    zoom.setAttribute('aria-pressed','false'); zoom.setAttribute('aria-label',t('zoom'));
+    const r = zoom.getBoundingClientRect(), royal = /\/assets\/royal\//.test(zoom.querySelector('img')?.currentSrc || zoom.querySelector('img')?.src || ''); place(r.width * (royal ? .75 : .5), r.height / 2); };   // in his photograph the watch stands on the right half: the lens opens on it
   zoom.addEventListener('pointermove', e => {
     if (zoom.getAttribute('aria-pressed') === 'true' || (e.pointerType !== 'mouse' && !LOUPE.on)) { hide(); return; }
     from(e);
   });
-  zoom.addEventListener('pointerdown', e => { if (LOUPE.on && e.pointerType !== 'mouse') from(e); });
+  zoom.addEventListener('pointerdown', e => { if (LOUPE.on && e.pointerType !== 'mouse') {
+      try { zoom.setPointerCapture(e.pointerId); } catch {}
+      from(e);
+    } });
   zoom.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && !LOUPE.on) hide(); });
   zoom.addEventListener('keydown', e => {
+    const enlarged = zoom.getAttribute('aria-pressed') === 'true';
+    if (e.key === 'Escape' && (LOUPE.on || enlarged)) {
+      e.preventDefault();
+      if (LOUPE.on) $('#loupeToggle')?.click();
+      if (enlarged) { zoom.setAttribute('aria-pressed','false'); zoom.setAttribute('aria-label',t('zoom')); }
+      hide(); return;
+    }
+    if (e.key === 'Home' && LOUPE.on) { e.preventDefault(); LOUPE.centre?.(); return; }
+    if (enlarged) {
+      const move = { ArrowLeft:[-1,0], ArrowRight:[1,0], ArrowUp:[0,-1], ArrowDown:[0,1], Home:[0,0] }[e.key];
+      if (!move) return;
+      e.preventDefault();
+      for (const [i,axis] of ['--zx','--zy'].entries()) {
+        const old = parseFloat(zoom.style.getPropertyValue(axis) || '50');
+        const next = e.key === 'Home' ? 50 : Math.max(0,Math.min(100,old+move[i]*(e.shiftKey?15:5)));
+        zoom.style.setProperty(axis,next+'%');
+      }
+      return;
+    }
     if (!LOUPE.on || !at) return; const step = e.shiftKey ? 40 : 12, k = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] }[e.key];
     if (k) { e.preventDefault(); place(at[0] + k[0], at[1] + k[1]); }
   });
@@ -1576,6 +1618,8 @@ $('#filters')?.addEventListener('click', e => {
 $('#search')?.addEventListener('input', e => { state.query = e.target.value; renderGrid(); });
 $('#retry')?.addEventListener('click', () => { ledgerOnce = load(); });
 document.addEventListener('keydown', e => {
+  // The loupe and other focused controls get first use of arrow keys.
+  if (e.defaultPrevented) return;
   const d = $('#detail');
   if (e.key === 'Escape' && $('#menu')?.getAttribute('aria-expanded') === 'true') { setMenu(false); $('#menu').focus(); }
   if (d?.open && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) {
