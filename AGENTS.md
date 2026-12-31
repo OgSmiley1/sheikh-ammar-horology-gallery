@@ -6,3 +6,11 @@ Mandatory workflow for every continued session: continuity-guard → domain-spec
 Never duplicate an existing project, fabricate tests or runtime, expand publication visibility, delete infrastructure or add paid services without authorization. Make proposed changes on a branch, use a draft PR, and preserve the canonical main and its current production/runtime configuration. Do not expose user secrets or private images/logs.
 
 Completion report: exact commit, actual verification evidence, what is still NOT VERIFIED, the next concrete step and any necessary owner decision. Keep explanations concise and avoid repetition.
+
+
+## Working with Replit
+
+# Project agent entry point
+Read root replit.md as the canonical rules, then load relevant .agents/skills/<name>/SKILL.md files. If another agent tool reads this file instead of replit.md, follow the same workflow. Preserve any repository-specific instructions and resolve contradictions explicitly. Do not invent capabilities or overwrite working code.
+
+The existing museum rules above still apply. Follow replit.md in the Replit workspace.
