@@ -19,8 +19,22 @@
     }
     reading(false);
   }
+  function stopQuick() {
+    if (!G.quick) return;
+    G.quick = false;
+    clearInterval(tour.timer); tour.timer = null;
+    original(tour.index, false);
+  }
   function finish(message = '') {
     cancel(); G.status = message;
+    if (G.quick && G.target === 'tour') {
+      if (tour.index === STOPS.length - 1 || message) {
+        stopQuick(); G.on = false;
+      } else {
+        reading(true);
+        G.wait = setTimeout(() => showStop(tour.index + 1), 950);
+      }
+    }
     G.ui.paint();
   }
   function utter(text) {
@@ -60,6 +74,7 @@
     if (!force && key === G.key) return;
     const previous = G.target;
     cancel(); G.ui.stopChime();
+    if (target !== 'tour') stopQuick();
     if (previous === 'sheet' && !sheet) G.on = false;
     if (previous === 'tour' && target !== 'tour' && tour.timer) { clearInterval(tour.timer); tour.timer = null; original(tour.index, false); }
     G.key = key; G.id = id; G.target = target; G.status = '';
@@ -89,8 +104,16 @@
     audio.play().catch(fallback);
   }
   const player = document.createElement('audio');
-  function set(on) { G.on = on; sync(true); }
+  function set(on) { if (!on) stopQuick(); G.on = on; sync(true); }
   const original = showStop;
+  $('#stayChime')?.addEventListener('click', () => set(false), true);
+  for (const selector of ['#tourPlay','#tourPrev','#tourNext','#tourDots']) {
+    $(selector)?.addEventListener('click', () => {
+      if (!G.quick) return;
+      if (selector === '#tourPlay') G.quick = false;
+      set(false);
+    }, true);
+  }
   showStop = function (...args) { original.apply(this, args); sync(); };
   const watch = new MutationObserver(records => {
     if (room.hidden && records.some(r => r.attributeName === 'hidden' && r.target === room)) set(false);

@@ -1,6 +1,12 @@
 # Sheikh Ammar Horology Museum — Current Project State
 
-Updated 30 December 2026
+Updated 31 December 2026
+
+## 31 December 2026 — bilingual exhibition audio
+
+The exhibition guide uses the existing museum language setting, including a switch inside the hall. Each of the 59 catalogue entries plus the dome watch, sky and portrait has independent Arabic and English narration by ElevenLabs George, labelled as AI. Only the current MP3 is loaded on request. Device narration and the transcript are fallbacks. The three-piece listening route stops after the eye. Repeater examples use the existing Ajman simulation. Catalogue and attribution holds are unchanged.
+
+Checked all 124 unique MP3s by FFmpeg decoding and comparing Git blob hashes, with exact catalogue ID coverage. A Node harness using simulated DOM and audio events checked language and navigation at all 62 cues, detail, exit and the end of the short tour. Actual phone speakers and WebGL devices remain to be checked. Prior preview was 6134902.
 
 ## 30 December 2026 — his photographs, larger
 
