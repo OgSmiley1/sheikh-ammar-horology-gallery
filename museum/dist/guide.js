@@ -1,65 +1,140 @@
 'use strict';
-// The exhibition's spoken guide (owner's brief, 28 Dec 2026; CLAUDE.md §4), on /exhibition/ only, so no other page carries it.
-// A classic script after app.js and museum-plus.js, sharing app.js's globals. Nothing speaks before a press.
+// One channel for the three stops, the walk under the dome and the illustrated tour.
 (() => {
+  const room = $('#hallRoom'), detail = $('#detail');
+  if (!room || !$('#guideToggle')) return;
   const say = (ar, en) => state.ar ? ar : en;
-  // the device's own voice, labelled as such. Phones often list their voices late, or never, yet still speak: so with no list
-  // the language alone is asked for, once more when the list arrives, and a device that stays silent says so on the button itself.
-  const G = { on: false };
-  const voices = () => window.speechSynthesis?.getVoices() || [];
-  const voiceFor = () => { const vs = voices().filter(v => v.lang?.toLowerCase().startsWith(state.ar ? 'ar' : 'en')); return vs.find(v => v.localService) || vs[0] || null; };
-  const reading = on => { const d = document.documentElement.dataset; if (on) d.reading = '1'; else delete d.reading; };   // the tour waits while this is set
-  const note = text => { const n = $('#guideNote'); if (n) n.textContent = text; };
-  function silent() {
-    guideSet(false); note(say('لا يحمل هذا الجهاز صوتاً عربياً للقراءة.', 'This device has no English voice to read with.'));
-    const s = $('#hallGuide span'); if (!s) return;
-    s.textContent = say('لا صوت عربي في جهازكم', 'No English voice here'); clearTimeout(G.back); G.back = setTimeout(() => { s.textContent = say(s.dataset.ar, s.dataset.en); }, 6000);
+  const G = {on:false, serial:0};
+  const reading = on => { const d = document.documentElement.dataset; if (on) d.reading = '1'; else delete d.reading; };
+  const source = document.currentScript?.src || $('script[src$="/guide.js"]')?.src;
+  if (!source) return;
+  const root = new URL('./assets/guide/', source);
+  function cancel() {
+    G.serial++;
+    clearTimeout(G.wait);
+    if (G.u) { G.u = null; window.speechSynthesis?.cancel(); }
+    if (G.player) {
+      G.player.onended = G.player.onerror = G.player.onplaying = null;
+      G.player.pause(); G.player.removeAttribute('src'); G.player.load(); G.player = null;
+    }
+    reading(false);
+  }
+  function stopQuick() {
+    if (!G.quick) return;
+    G.quick = false;
+    clearInterval(tour.timer); tour.timer = null;
+    original(tour.index, false);
+  }
+  function finish(message = '') {
+    cancel(); G.status = message;
+    if (G.quick && G.target === 'tour') {
+      if (tour.index === STOPS.length - 1 || message) {
+        stopQuick(); G.on = false;
+      } else {
+        reading(true);
+        G.wait = setTimeout(() => showStop(tour.index + 1), 950);
+      }
+    }
+    G.ui.paint();
   }
   function utter(text) {
-    const synth = window.speechSynthesis; if (!G.on || !synth || !text) return;
-    const v = voiceFor(); clearTimeout(G.wait); G.text = text; if (synth.speaking || synth.pending) synth.cancel();
-    if (!v && voices().length) { silent(); return; }
-    const u = G.u = new SpeechSynthesisUtterance(text);   // held in G: some browsers drop an utterance nothing refers to
-    if (v) u.voice = v; u.lang = v?.lang || (state.ar ? 'ar-SA' : 'en-GB'); u.rate = .92;
-    u.onstart = () => { if (G.u === u) { clearTimeout(G.wait); G.text = ''; } };
-    u.onend = () => { if (G.u === u) reading(false); };
-    u.onerror = e => { if (G.u === u) reading(false); if (G.u === u && G.on && voices().length && !/interrupted|canceled/.test(e.error)) silent(); };
-    G.wait = setTimeout(() => { if (G.u === u && G.on) { synth.cancel(); silent(); } }, 7000);
-    note(say('بصوت الجهاز، إلى أن تُسجَّل رواية المتحف.', 'Read in the device’s voice until the museum’s own narration is recorded.'));
-    reading(true); synth.resume(); synth.speak(u);
+    const synth = window.speechSynthesis; if (!G.on || !text) return finish();
+    const failed = () => finish(say('النص متاح للقراءة', 'Transcript available'));
+    if (!synth || !window.SpeechSynthesisUtterance) return failed();
+    const voices = synth.getVoices().filter(v => v.lang?.toLowerCase().startsWith(state.ar ? 'ar' : 'en'));
+    const u = G.u = new SpeechSynthesisUtterance(text);
+    const v = voices.find(v => v.localService) || voices[0];
+    if (v) u.voice = v;
+    u.lang = v?.lang || (state.ar ? 'ar-SA' : 'en-GB');
+    u.rate = .91;
+    G.status = say('بصوت الجهاز', 'Device voice');
+    G.ui.paint();
+    const done = () => { if (G.u === u) finish(); };
+    u.onend = done;
+    u.onerror = () => { if (G.u === u) failed(); };
+    u.onstart = () => {
+      if (G.u !== u) return;
+      clearTimeout(G.wait); G.pending = false;
+      G.wait = setTimeout(done, 60000);
+    };
+    G.pending = !v;
+    G.wait = setTimeout(() => { if (G.u === u) failed(); }, 7000);
+    try { synth.resume(); synth.speak(u); } catch { failed(); }
   }
-  // the three stops of the page, and, inside the hall, the card of whatever the guest stands before
-  const stopText = () => { const stop = STOPS[tour.index]; return stop && `${local(bySlug(stop.slug) || {}, 'name')}. ${state.ar ? stop.ar : stop.en}`; };
-  const inHall = () => { const r = $('#hallRoom'); return r && !r.hidden; };
-  const cardText = () => ['#hallMaison', '#hallName', '#hallRef', '#hallStory'].map(s => $(s)?.textContent.trim()).filter(Boolean).join('. ');
-  const guideSpeak = () => utter(inHall() ? cardText() : stopText());
-  function guideSet(on) {
-    G.on = on; G.last = G.text = ''; clearTimeout(G.wait); clearTimeout(G.back);
-    for (const b of $$('#guideToggle, #hallGuide')) {
-      const s = b.querySelector('[data-ar]'); b.setAttribute('aria-pressed', String(on));
-      s.dataset.ar = on ? 'إيقاف الدليل الصوتي' : 'الدليل الصوتي'; s.dataset.en = on ? 'Stop the audio guide' : 'Audio guide'; s.textContent = say(s.dataset.ar, s.dataset.en);
+  window.speechSynthesis?.addEventListener?.('voiceschanged', () => {
+    if (G.u && G.pending && G.on && speechSynthesis.getVoices().some(v => v.lang?.toLowerCase().startsWith(state.ar ? 'ar' : 'en'))) sync(true);
+  });
+  function sync(force = false) {
+    if (!G.ui) return;
+    const sheet = detail?.open, hall = !room.hidden;
+    const target = sheet ? 'sheet' : hall ? 'hall' : 'tour';
+    const w = sheet ? state.selected : hall ? null : bySlug(STOPS[tour.index].slug);
+    const id = hall && !sheet ? (room.classList.contains('has-words') ? room.dataset.cue : '') : w?.id;
+    const key = [target, id, state.ar].join('/');
+    if (!force && key === G.key) return;
+    const previous = G.target;
+    cancel(); G.ui.stopChime();
+    if (target !== 'tour') stopQuick();
+    if (previous === 'sheet' && !sheet) G.on = false;
+    if (previous === 'tour' && target !== 'tour' && tour.timer) { clearInterval(tour.timer); tour.timer = null; original(tour.index, false); }
+    G.key = key; G.id = id; G.target = target; G.status = '';
+    const item = w || (id && state.all.find(p => String(p.id) === id));
+    G.text = G.ui.line(id, item);
+    G.ui.paint();
+    if (!G.on || !G.text || document.hidden) return;
+    reading(true);
+    const url = G.ui.recording(id);
+    if (!url) return utter(G.text);
+    const audio = G.player = player, n = G.serial;
+    function fallback() {
+      if (n !== G.serial || !G.on) return;
+      cancel(); reading(true); utter(G.text);
     }
-    if (on) { if (!inHall() || $('#hallRoom').classList.contains('has-words')) { G.last = inHall() ? cardText() : ''; guideSpeak(); } }
-    else { reading(false); window.speechSynthesis?.cancel(); note(''); }
+    G.status = say('جارٍ التحميل…', 'Loading…'); G.ui.paint();
+    G.wait = setTimeout(fallback, 9000);
+    audio.onplaying = () => {
+      if (n !== G.serial) return;
+      clearTimeout(G.wait);
+      G.wait = setTimeout(fallback, 45000);
+      G.status = say('جورج · صوت اصطناعي', 'George · AI narration'); G.ui.paint();
+    };
+    audio.onended = () => { if (n === G.serial) finish(); };
+    audio.onerror = fallback;
+    audio.src = new URL(url, root).href;
+    audio.play().catch(fallback);
   }
-  function initGuide() {
-    const bs = $$('#guideToggle, #hallGuide'); if (!bs.length) return;
-    if (!('speechSynthesis' in window)) { $('#audioGuide')?.setAttribute('hidden', ''); return; }
-    const hb = $('#hallGuide'); if (hb) { hb.hidden = false; hb.title = say('بصوت الجهاز، إلى أن تُسجَّل رواية المتحف.', 'Read in the device’s voice until the museum’s own narration is recorded.'); }
-    for (const b of bs) b.addEventListener('click', () => guideSet(!G.on));
-    speechSynthesis.addEventListener?.('voiceschanged', () => { if (G.on && G.text) utter(G.text); });
-    const show = showStop;   // a new stop, or a new language, is read afresh
-    showStop = function (...a) { show.apply(this, a); if (G.on && !inHall()) guideSpeak(); };
-    // in the hall the card is shown only once the picture is framed above it; it is read then, once per piece
-    const room = $('#hallRoom');
-    if (room) new MutationObserver(() => {
-      if (room.hidden) { if (G.on) guideSet(false); return; }
-      if (!G.on || !room.classList.contains('has-words')) return;
-      const t = cardText(); if (t && t !== G.last) { G.last = t; utter(t); }
-    }).observe(room, { attributes: true, attributeFilter: ['class', 'hidden'] });
-    document.addEventListener('visibilitychange', () => { if (document.hidden && G.on) guideSet(false); });
-    $('#detail')?.addEventListener('toggle', () => { if ($('#detail').open && G.on) { reading(false); window.speechSynthesis.cancel(); } });
+  const player = document.createElement('audio');
+  function set(on) { if (!on) stopQuick(); G.on = on; sync(true); }
+  const original = showStop;
+  $('#stayChime')?.addEventListener('click', () => set(false), true);
+  for (const selector of ['#tourPlay','#tourPrev','#tourNext','#tourDots']) {
+    $(selector)?.addEventListener('click', () => {
+      if (!G.quick) return;
+      if (selector === '#tourPlay') G.quick = false;
+      set(false);
+    }, true);
   }
-
-  initGuide();
+  showStop = function (...args) { original.apply(this, args); sync(); };
+  const watch = new MutationObserver(records => {
+    if (room.hidden && records.some(r => r.attributeName === 'hidden' && r.target === room)) set(false);
+    else sync();
+  });
+  watch.observe(room, {attributes:true, attributeFilter:['data-cue','class','hidden']});
+  watch.observe(document.documentElement, {attributes:true, attributeFilter:['lang']});
+  if (detail) watch.observe(detail, {attributes:true, attributeFilter:['open']});
+  const after = window.museumAfterDetail;
+  window.museumAfterDetail = w => { after?.(w); G.ui?.sheet(); sync(); G.ui?.paint(); };
+  document.addEventListener('visibilitychange', () => { if (document.hidden) set(false); });
+  window.addEventListener('pagehide', () => set(false));
+  const label = $('#hallGuide span');
+  const script = document.createElement('script');
+  script.src = new URL('listening.js', root).href;
+  $('#guideToggle').disabled = true;
+  script.onload = () => {
+    G.ui = window.museumListening({G, set, say, root, room, label, reading});
+    $('#hallGuide').hidden = false; $('#guideToggle').disabled = false;
+    G.ui.sheet(); sync(true);
+  };
+  script.onerror = () => { $('#audioGuide').hidden = true; $('#guideNote').textContent = say('تعذّر تحميل الدليل الصوتي.', 'The audio guide could not load.'); };
+  document.head.append(script);
 })();
