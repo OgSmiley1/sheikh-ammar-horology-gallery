@@ -1,0 +1,13 @@
+.vision-signature{margin:2rem auto 0;max-width:38rem}
+.vision-signature:before{content:"";display:block;width:3rem;border-top:1px solid currentColor;opacity:.4;margin:0 auto 1.6rem}
+.vision-signature strong,.vision .author{display:block;font:500 1.95rem/1.4 var(--serif);margin:.4rem 0}
+.vision-signature a,.vision>a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:.35em;text-decoration-thickness:1px;font:400 1rem/1.6 var(--sans)}
+.vision-signature p{margin-top:.6rem}
+.vision{max-width:46rem;width:calc(100% - 3rem);margin:auto;padding:calc(var(--header,5rem) + 4rem) 0 6rem;color:var(--ink)}
+.vision header{text-align:center;padding-bottom:2rem;border-bottom:1px solid var(--hair)}
+.vision h1,.vision h2,.vision .opening{font:400 clamp(2.6rem,6vw,4.8rem)/1.23 var(--serif);text-wrap:balance;margin:1rem 0 2rem}
+.vision h2{font-size:2.1rem;margin:2.5rem 0 .7rem}
+.vision>p{font:400 1.18rem/1.8 var(--sans);color:var(--ink-2);margin:0 0 1rem}
+.vision .opening{font-size:clamp(1.7rem,3vw,2.1rem);margin:2rem 0;line-height:1.5}
+.vision .role,.vision>a{color:var(--bronze)}
+:root[lang=ar] .vision :is(h1,h2,.opening,.author),:root[lang=ar] .vision-signature strong{font-family:Amiri,serif;line-height:1.65}
