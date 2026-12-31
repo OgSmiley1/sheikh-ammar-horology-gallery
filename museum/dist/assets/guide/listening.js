@@ -282,6 +282,32 @@ window.museumListening = ({G, set, say, root, room, label, reading}) => {
     set(true);
   });
   $('#illustratedTour').after(quick);
+  // Printed gallery numbers are permanent. Keep them independent of the live sort order.
+  const labels = [60008, 90002, 60024, 60021, 60022, 60029, 60004, 60005, 60027, 60007, 60025, 60011, 60012, 60003, 60014, 60002, 60016, 60017, 60020, 120001, 60013, 60019, 60001, 90001, 60010, 60009, 60026, 60006, 60015, 60028, 60023, 60018, 90004, 90008, 180001, 60043, 190002, 60045, 190003, 200001, 200002, 150001, 200003, 200004, 200005, 200006, 200007, 200008, 200009, 200010, 200011, 200012, 200013, 200014, 60047, 200016, 200017, 200018, 200019];
+  const finder = document.createElement('details');
+  finder.className = 'listen-find';
+  const heading = document.createElement('summary');
+  const form = document.createElement('form');
+  const input = document.createElement('input');
+  input.type = 'text'; input.inputMode = 'numeric'; input.maxLength = 2;
+  input.autocomplete = 'off'; input.dir = 'ltr'; input.placeholder = '01';
+  const go = document.createElement('button'); go.type = 'submit';
+  const error = document.createElement('span'); error.setAttribute('role','status');
+  form.append(input,go); finder.append(heading,form,error); quick.after(finder);
+  input.oninput = () => { error.textContent = ''; };
+  form.onsubmit = e => {
+    e.preventDefault();
+    const n = input.value.trim().replace(/[٠-٩۰-۹]/g, d => String(d.charCodeAt(0) & 15));
+    const id = /^\d{1,2}$/.test(n) && labels[Number(n)-1];
+    const item = id && state.all.find(w => Number(w.id) === id);
+    if (!item) {
+      error.textContent = say('أدخلوا رقماً من ٠١ إلى ٥٩.', 'Enter a number from 01 to 59.');
+      input.focus(); return;
+    }
+    error.textContent = ''; set(false);
+    state.list = labels.map(id => state.all.find(w => Number(w.id) === id)).filter(Boolean);
+    openDetail(item);
+  };
   const note = $('#guideNote'), toggle = $('#guideToggle'), hb = $('#hallGuide');
   const language = button('lang', () => changeLanguage());
   language.classList.add('hall-key');
@@ -324,7 +350,11 @@ window.museumListening = ({G, set, say, root, room, label, reading}) => {
     language.lang = say('en', 'ar');
     language.setAttribute('aria-label', say('Switch to English', 'التبديل إلى العربية'));
     quick.textContent = say('استمعوا إلى ثلاث قطع', 'Listen to three timepieces');
-    quick.disabled = !state.all.length;
+    quick.disabled = go.disabled = !state.all.length;
+    heading.textContent = say('معكم رقم القطعة؟', 'Have a gallery number?');
+    input.setAttribute('aria-label',say('رقم القطعة','Gallery number'));
+    go.textContent = say('افتحوا القطعة', 'Find timepiece');
+    error.textContent = '';
     const name = G.on ? say('إيقاف الدليل','Stop guide') : say('الدليل الصوتي','Audio guide');
     for (const b of [toggle,hb,$('#sheetListen .listen-main')]) {
       if (!b) continue;
@@ -346,7 +376,10 @@ window.museumListening = ({G, set, say, root, room, label, reading}) => {
       again.textContent = say('إعادة الاستماع','Replay'); again.hidden = !G.on;
       bell.hidden = ![90001,90008,150001,200001,200002].includes(Number(G.id));
       bell.textContent = mute ? say('إيقاف الرنين','Stop chime') : say('اسمعوا توقيت عجمان · محاكاة','Hear Ajman time · simulation');
-      panel.querySelector('small').textContent = G.status;
+      const number = labels.indexOf(Number(G.id)) + 1;
+      const code = String(number).padStart(2,'0');
+      const caption = number ? say('القطعة ' + indic(code), 'Gallery No. ' + code) : '';
+      panel.querySelector('small').textContent = [caption, G.status].filter(Boolean).join(' · ');
       panel.querySelector('p').textContent = G.on ? G.text : '';
     }
   }

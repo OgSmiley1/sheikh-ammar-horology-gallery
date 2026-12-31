@@ -16,3 +16,10 @@
   .hall-top .hall-map,.hall-top .hall-guide{padding-inline:.42rem;flex-shrink:1;line-height:1.15}
   .hall-top .hall-map{max-width:76px}
 }
+
+.listen-find{margin:.25rem auto;width:fit-content;text-align:center;color:var(--moon)}
+.listen-find summary{cursor:pointer;line-height:44px;font-size:.94rem}
+.listen-find form{display:flex;justify-content:center;align-items:center;gap:.9rem}
+.listen-find input{width:4rem;text-align:center;font:inherit;font-size:1.25rem;letter-spacing:.13em;color:inherit;border:1px solid var(--hair);border-radius:.45rem;background:rgba(0,0,0,.45);height:44px}
+.listen-find button{font:inherit;min-height:44px;color:var(--gold);text-decoration:underline;text-underline-offset:.3em}
+.listen-find [role=status]{display:block;font-size:.9rem}
